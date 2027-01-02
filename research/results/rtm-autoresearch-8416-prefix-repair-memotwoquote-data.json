@@ -1,0 +1,1 @@
+{"layout":"384 event prefixes with a common terminal marker. 336 training and 336 held-out instructions, each encoded as full, outside, and inside view. No test labels or pairing supplied.","raw":"364fe008a49a5d081e7a165fcad92b286e3a95a9b0c9b596abdc325457e471d4","registration":"0686eeb5fc646bafc4d9f7acb53cebc7cd7687f0","run":8416,"seeds":[841601,841602],"sources":[]}

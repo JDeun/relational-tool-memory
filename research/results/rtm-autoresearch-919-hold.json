@@ -1,0 +1,97 @@
+{
+  "cost": {
+    "agree": {
+      "affected": 6769,
+      "extraStepsStandalone": 24475,
+      "maxZeroOrSingleError": 6.661338147750939e-16,
+      "multiple": 1654
+    },
+    "all": {
+      "affected": 7305,
+      "extraStepsStandalone": 26559,
+      "maxZeroOrSingleError": 6.661338147750939e-16,
+      "multiple": 1891
+    },
+    "conflict": {
+      "affected": 776,
+      "extraStepsStandalone": 2737,
+      "maxZeroOrSingleError": 8.881784197001252e-16,
+      "multiple": 77
+    }
+  },
+  "heldTargets": 24576,
+  "inputs": "eff983b64fdb322b1e7d3a68754ca1cccc678299c7301b0bed4c5373a0157351",
+  "newTargets": 0,
+  "panels": {
+    "827": {
+      "bounds": [
+        -0.0006457076342331739,
+        1.580272106144515e-06
+      ],
+      "controls": {
+        "agree": -0.0001817979502313471,
+        "all": 5.678236636709615e-05
+      },
+      "gain": -0.00029888154510074197,
+      "novel": -0.0004991842390737291,
+      "pass": false
+    },
+    "848": {
+      "bounds": [
+        -0.0001405245772213429,
+        0.00034655510721579144
+      ],
+      "controls": {
+        "agree": 0.00014718315671127428,
+        "all": -7.015009401106094e-06
+      },
+      "gain": 0.00012138265845477909,
+      "novel": 0.0001372605801732643,
+      "pass": false
+    },
+    "886": {
+      "bounds": [
+        -0.0007346312400204339,
+        0.0001541129451847449
+      ],
+      "controls": {
+        "agree": -5.5890482469074805e-05,
+        "all": 0.00015262727987591047
+      },
+      "gain": -0.0002574501790926864,
+      "novel": -0.0003625910409820549,
+      "pass": false
+    }
+  },
+  "pass": false,
+  "phase": {
+    "changedRule": -0.0005165214276409019,
+    "inspectionFault": -0.006230262771524645,
+    "returnedInspection": 0.00042541789906912957,
+    "returnedRule": 0.00021924019578917106,
+    "stableOrBefore": 0.00020453119500191347
+  },
+  "run": 919,
+  "scopes": {
+    "matched": {
+      "gain": -0.0002677173054708421,
+      "n": 192
+    },
+    "multiple": {
+      "gain": -0.0013340453845299843,
+      "n": 59
+    },
+    "none": {
+      "gain": 2.4355326134139054e-19,
+      "n": 230
+    },
+    "one": {
+      "gain": 0.00024247576076549384,
+      "n": 95
+    },
+    "unmatched": {
+      "gain": -2.2248738354924088e-05,
+      "n": 192
+    }
+  }
+}

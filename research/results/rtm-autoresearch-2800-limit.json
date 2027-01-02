@@ -1,0 +1,491 @@
+{
+  "oracleOnly": true,
+  "profiles": {
+    "alarm": {
+      "all": {
+        "bounds": {
+          "both": {
+            "gain": {
+              "full": 1.4269490469394072e-05,
+              "internal": 1.4319634191181478e-05,
+              "none": 0.00030244333569573635
+            },
+            "missesProtection": false,
+            "width": 3.778127325158322e-05
+          },
+          "returnOnly": {
+            "gain": {
+              "full": 9.078149990945598e-06,
+              "internal": 9.128293712733005e-06,
+              "none": 0.00029725199521728787
+            },
+            "missesProtection": false,
+            "width": 2.3442807047587037e-05
+          },
+          "withIgnore": {
+            "gain": {
+              "full": 0.0006304300148523278,
+              "internal": 0.0006304801585741152,
+              "none": 0.0009186038600786699
+            },
+            "missesProtection": false,
+            "width": 0.0020435639530848983
+          }
+        },
+        "brier": {
+          "both": 0.171347009752469,
+          "full": 0.17136127924293842,
+          "internal": 0.17136132938666018,
+          "none": 0.1716494530881648,
+          "returnOnly": 0.17135220109294746,
+          "withIgnore": 0.17073084922808612
+        },
+        "count": 24576
+      },
+      "change": {
+        "bounds": {
+          "both": {
+            "gain": {
+              "full": 4.318827636112791e-05,
+              "internal": 4.3054209871253885e-05,
+              "none": 0.0010386610041125753
+            },
+            "missesProtection": false,
+            "width": 7.721834081790927e-05
+          },
+          "returnOnly": {
+            "gain": {
+              "full": 1.1448932375684084e-06,
+              "internal": 1.0108267476943856e-06,
+              "none": 0.0009966176209890158
+            },
+            "missesProtection": false,
+            "width": 2.877976970415281e-06
+          },
+          "withIgnore": {
+            "gain": {
+              "full": 0.0016971218205430662,
+              "internal": 0.0016969877540531921,
+              "none": 0.002692594548294514
+            },
+            "missesProtection": false,
+            "width": 0.005059059060378436
+          }
+        },
+        "brier": {
+          "both": 0.23025205516198521,
+          "full": 0.23029524343834631,
+          "internal": 0.23029510937185646,
+          "none": 0.2312907161660978,
+          "returnOnly": 0.23029409854510882,
+          "withIgnore": 0.22859812161780324
+        },
+        "count": 661
+      },
+      "fault": {
+        "bounds": {
+          "both": {
+            "gain": {
+              "full": 2.8765418772906407e-05,
+              "internal": 3.059172888193699e-05,
+              "none": 0.0019767641999134757
+            },
+            "missesProtection": false,
+            "width": 7.310756166573839e-05
+          },
+          "returnOnly": {
+            "gain": {
+              "full": 5.249386406597128e-06,
+              "internal": 7.07569651562771e-06,
+              "none": 0.0019532481675471666
+            },
+            "missesProtection": false,
+            "width": 2.006143956404735e-05
+          },
+          "withIgnore": {
+            "gain": {
+              "full": 0.0033617992322502958,
+              "internal": 0.0033636255423593266,
+              "none": 0.005309798013390866
+            },
+            "missesProtection": false,
+            "width": 0.00928278382541142
+          }
+        },
+        "brier": {
+          "both": 0.2708442783491484,
+          "full": 0.2708730437679213,
+          "internal": 0.2708748700780304,
+          "none": 0.27282104254906187,
+          "returnOnly": 0.2708677943815147,
+          "withIgnore": 0.26751124453567104
+        },
+        "count": 630
+      },
+      "novel": {
+        "bounds": {
+          "both": {
+            "gain": {
+              "full": 1.4045645711402526e-05,
+              "internal": 1.3904588386092686e-05,
+              "none": 0.00031397338972907594
+            },
+            "missesProtection": false,
+            "width": 3.792433203104428e-05
+          },
+          "returnOnly": {
+            "gain": {
+              "full": 6.652623148024734e-06,
+              "internal": 6.5115658227148945e-06,
+              "none": 0.0003065803671656981
+            },
+            "missesProtection": false,
+            "width": 1.8184765338985316e-05
+          },
+          "withIgnore": {
+            "gain": {
+              "full": 0.0006520530096770271,
+              "internal": 0.0006519119523517173,
+              "none": 0.0009519807536947006
+            },
+            "missesProtection": false,
+            "width": 0.0022734126225253085
+          }
+        },
+        "brier": {
+          "both": 0.1359051680177901,
+          "full": 0.1359192136635015,
+          "internal": 0.1359190726061762,
+          "none": 0.13621914140751915,
+          "returnOnly": 0.13591256104035346,
+          "withIgnore": 0.13526716065382446
+        },
+        "count": 12288
+      },
+      "returnedFault": {
+        "bounds": {
+          "both": {
+            "gain": {
+              "full": 1.7361008494328442e-05,
+              "internal": 1.6731472404299797e-05,
+              "none": 0.0003582761077048946
+            },
+            "missesProtection": false,
+            "width": 4.3395175799435814e-05
+          },
+          "returnOnly": {
+            "gain": {
+              "full": 1.5425754330486785e-05,
+              "internal": 1.479621824045814e-05,
+              "none": 0.00035634085354105296
+            },
+            "missesProtection": false,
+            "width": 3.9602291104381504e-05
+          },
+          "withIgnore": {
+            "gain": {
+              "full": 0.0006838208346995663,
+              "internal": 0.0006831912986095375,
+              "none": 0.0010247359339101325
+            },
+            "missesProtection": false,
+            "width": 0.0022196454089844337
+          }
+        },
+        "brier": {
+          "both": 0.16235440416708163,
+          "full": 0.16237176517557597,
+          "internal": 0.16237113563948594,
+          "none": 0.16271268027478653,
+          "returnOnly": 0.1623563394212455,
+          "withIgnore": 0.16168794434087638
+        },
+        "count": 1604
+      },
+      "returnedRule": {
+        "bounds": {
+          "both": {
+            "gain": {
+              "full": 3.306910517711507e-05,
+              "internal": 3.256173950799378e-05,
+              "none": -3.10786363977433e-05
+            },
+            "missesProtection": true,
+            "width": 6.438422705425547e-05
+          },
+          "returnOnly": {
+            "gain": {
+              "full": 3.0521604420371834e-05,
+              "internal": 3.0014238751250535e-05,
+              "none": -3.3626137154486546e-05
+            },
+            "missesProtection": true,
+            "width": 5.71743052369685e-05
+          },
+          "withIgnore": {
+            "gain": {
+              "full": 0.0007041826962703594,
+              "internal": 0.0007036753306012382,
+              "none": 0.0006400349546955012
+            },
+            "missesProtection": false,
+            "width": 0.0018603974754176874
+          }
+        },
+        "brier": {
+          "both": 0.1588196541611507,
+          "full": 0.15885272326632782,
+          "internal": 0.15885221590065868,
+          "none": 0.15878857552475295,
+          "returnOnly": 0.15882220166190744,
+          "withIgnore": 0.15814854057005745
+        },
+        "count": 1423
+      }
+    },
+    "fourth": {
+      "all": {
+        "bounds": {
+          "both": {
+            "gain": {
+              "full": 1.0278432596555487e-05,
+              "internal": 1.0151259423959948e-05,
+              "none": 0.00012607235536163326
+            },
+            "missesProtection": false,
+            "width": 2.7568292222839582e-05
+          },
+          "returnOnly": {
+            "gain": {
+              "full": 6.945787437748523e-06,
+              "internal": 6.818614265152986e-06,
+              "none": 0.00012273971020282628
+            },
+            "missesProtection": false,
+            "width": 1.8219474825737922e-05
+          },
+          "withIgnore": {
+            "gain": {
+              "full": 0.00036792643148267926,
+              "internal": 0.0003677992583100838,
+              "none": 0.00048372035424775703
+            },
+            "missesProtection": false,
+            "width": 0.001128195852098734
+          }
+        },
+        "brier": {
+          "both": 0.17152338073280315,
+          "full": 0.17153365916539967,
+          "internal": 0.1715335319922271,
+          "none": 0.1716494530881648,
+          "returnOnly": 0.1715267133779619,
+          "withIgnore": 0.17116573273391703
+        },
+        "count": 24576
+      },
+      "change": {
+        "bounds": {
+          "both": {
+            "gain": {
+              "full": 2.3377325928363783e-05,
+              "internal": 2.339123925308395e-05,
+              "none": 0.0007940793772715282
+            },
+            "missesProtection": false,
+            "width": 4.3891358821487114e-05
+          },
+          "returnOnly": {
+            "gain": {
+              "full": 3.7108933356900506e-07,
+              "internal": 3.850026582891697e-07,
+              "none": 0.0007710731406767334
+            },
+            "missesProtection": false,
+            "width": 1.0096481565364014e-06
+          },
+          "withIgnore": {
+            "gain": {
+              "full": 0.000983991536957759,
+              "internal": 0.0009840054502824793,
+              "none": 0.0017546935883009235
+            },
+            "missesProtection": false,
+            "width": 0.0029765791551328974
+          }
+        },
+        "brier": {
+          "both": 0.2304966367888263,
+          "full": 0.23052001411475462,
+          "internal": 0.23052002802807933,
+          "none": 0.2312907161660978,
+          "returnOnly": 0.23051964302542105,
+          "withIgnore": 0.2295360225777969
+        },
+        "count": 661
+      },
+      "fault": {
+        "bounds": {
+          "both": {
+            "gain": {
+              "full": 1.961796695008768e-05,
+              "internal": 1.9203355165738103e-05,
+              "none": 0.00021173099129626034
+            },
+            "missesProtection": false,
+            "width": 4.4647229510249836e-05
+          },
+          "returnOnly": {
+            "gain": {
+              "full": 3.1210212695119025e-06,
+              "internal": 2.7064094851623284e-06,
+              "none": 0.00019523404561568465
+            },
+            "missesProtection": false,
+            "width": 8.706633874721991e-06
+          },
+          "withIgnore": {
+            "gain": {
+              "full": 0.0008599088417207935,
+              "internal": 0.0008594942299364439,
+              "none": 0.0010520218660669662
+            },
+            "missesProtection": false,
+            "width": 0.002029223569379942
+          }
+        },
+        "brier": {
+          "both": 0.27260931155776563,
+          "full": 0.27262892952471574,
+          "internal": 0.27262851491293133,
+          "none": 0.27282104254906187,
+          "returnOnly": 0.2726258085034462,
+          "withIgnore": 0.2717690206829949
+        },
+        "count": 630
+      },
+      "novel": {
+        "bounds": {
+          "both": {
+            "gain": {
+              "full": 1.0614106415407726e-05,
+              "internal": 1.044716061532953e-05,
+              "none": 0.00017318195892060984
+            },
+            "missesProtection": false,
+            "width": 2.9743754116507524e-05
+          },
+          "returnOnly": {
+            "gain": {
+              "full": 5.381708076502056e-06,
+              "internal": 5.214762276423859e-06,
+              "none": 0.00016794956058170416
+            },
+            "missesProtection": false,
+            "width": 1.560306081631321e-05
+          },
+          "withIgnore": {
+            "gain": {
+              "full": 0.00041367291970647067,
+              "internal": 0.00041350597390639254,
+              "none": 0.0005762407722116728
+            },
+            "missesProtection": false,
+            "width": 0.001379575947929132
+          }
+        },
+        "brier": {
+          "both": 0.13604595944859854,
+          "full": 0.13605657355501397,
+          "internal": 0.1360564066092139,
+          "none": 0.13621914140751915,
+          "returnOnly": 0.13605119184693745,
+          "withIgnore": 0.13564290063530748
+        },
+        "count": 12288
+      },
+      "returnedFault": {
+        "bounds": {
+          "both": {
+            "gain": {
+              "full": 1.7186947613042964e-05,
+              "internal": 1.6085182674860396e-05,
+              "none": 0.00030579575003094884
+            },
+            "missesProtection": false,
+            "width": 3.8471329626441686e-05
+          },
+          "returnOnly": {
+            "gain": {
+              "full": 1.4543259191071356e-05,
+              "internal": 1.3441494252888788e-05,
+              "none": 0.0003031520616089772
+            },
+            "missesProtection": false,
+            "width": 3.4538404090443134e-05
+          },
+          "withIgnore": {
+            "gain": {
+              "full": 0.0004575660217941845,
+              "internal": 0.00045646425685600187,
+              "none": 0.0007461748242120903
+            },
+            "missesProtection": false,
+            "width": 0.0014617322012139636
+          }
+        },
+        "brier": {
+          "both": 0.1624068845247556,
+          "full": 0.16242407147236862,
+          "internal": 0.16242296970743045,
+          "none": 0.16271268027478653,
+          "returnOnly": 0.16240952821317756,
+          "withIgnore": 0.16196650545057445
+        },
+        "count": 1604
+      },
+      "returnedRule": {
+        "bounds": {
+          "both": {
+            "gain": {
+              "full": 1.970265875488676e-05,
+              "internal": 1.9527558273879072e-05,
+              "none": 3.0273532461980665e-05
+            },
+            "missesProtection": false,
+            "width": 5.3570765482304676e-05
+          },
+          "returnOnly": {
+            "gain": {
+              "full": 1.8030715892127905e-05,
+              "internal": 1.7855615411120218e-05,
+              "none": 2.8601589599221797e-05
+            },
+            "missesProtection": false,
+            "width": 4.854608834623704e-05
+          },
+          "withIgnore": {
+            "gain": {
+              "full": 0.0004991327031641657,
+              "internal": 0.0004989576026831579,
+              "none": 0.0005097035768712597
+            },
+            "missesProtection": false,
+            "width": 0.0014633843701202637
+          }
+        },
+        "brier": {
+          "both": 0.15875830199229096,
+          "full": 0.15877800465104586,
+          "internal": 0.15877782955056488,
+          "none": 0.15878857552475295,
+          "returnOnly": 0.15875997393515373,
+          "withIgnore": 0.1582788719478817
+        },
+        "count": 1423
+      }
+    }
+  },
+  "run": 2800,
+  "source": "63ea82f5d7014c5bdf7be18b4c33d829d2458e968be1bc1a59ad026918598de4"
+}

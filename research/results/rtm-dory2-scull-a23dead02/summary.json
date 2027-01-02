@@ -1,0 +1,302 @@
+{
+  "8": {
+    "effect": {
+      "fallbacks": 62,
+      "full": [
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 0.4511875,
+          "batchP95Ms": 0.459,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 36.194875,
+          "usPerCorrect": 56.5544921875
+        },
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 0.4510205,
+          "batchP95Ms": 0.457,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 36.169208,
+          "usPerCorrect": 56.5143875
+        },
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 0.451792,
+          "batchP95Ms": 0.468041,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 36.355208,
+          "usPerCorrect": 56.8050125
+        }
+      ],
+      "minAbsReference": 9.449102378031315e-06,
+      "n": 128,
+      "oar": [
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 0.364021,
+          "batchP95Ms": 0.448333,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 29.122083,
+          "usPerCorrect": 45.5032546875
+        },
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 0.3637295,
+          "batchP95Ms": 0.447833,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 28.985208,
+          "usPerCorrect": 45.2893875
+        },
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 0.3639795,
+          "batchP95Ms": 0.449333,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 29.03225,
+          "usPerCorrect": 45.362890625
+        }
+      ],
+      "strictAllThree": {
+        "addedPeakBytes": false,
+        "peakBytes": false,
+        "totalMs": true
+      }
+    },
+    "total": {
+      "fallbacks": 4,
+      "full": [
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 0.2261665,
+          "batchP95Ms": 0.262,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 18.362375,
+          "usPerCorrect": 28.6912109375
+        },
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 0.226125,
+          "batchP95Ms": 0.231333,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 18.16175,
+          "usPerCorrect": 28.377734375
+        },
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 0.225875,
+          "batchP95Ms": 0.228666,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 18.14275,
+          "usPerCorrect": 28.348046875
+        }
+      ],
+      "minAbsReference": 0.0007232933575973474,
+      "n": 128,
+      "oar": [
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 0.2532295,
+          "batchP95Ms": 0.282167,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 20.8355,
+          "usPerCorrect": 32.55546875
+        },
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 0.2508955,
+          "batchP95Ms": 0.279542,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 20.681958,
+          "usPerCorrect": 32.315559375
+        },
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 0.251,
+          "batchP95Ms": 0.279584,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 20.70375,
+          "usPerCorrect": 32.349609375
+        }
+      ],
+      "strictAllThree": {
+        "addedPeakBytes": false,
+        "peakBytes": false,
+        "totalMs": false
+      }
+    }
+  },
+  "64": {
+    "effect": {
+      "fallbacks": 128,
+      "full": [
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 3.508396,
+          "batchP95Ms": 3.611416,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 281.667917,
+          "usPerCorrect": 440.1061203125
+        },
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 3.5049585,
+          "batchP95Ms": 3.5355,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 280.761833,
+          "usPerCorrect": 438.6903640625
+        },
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 3.5115205,
+          "batchP95Ms": 3.530542,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 281.096084,
+          "usPerCorrect": 439.21263125
+        }
+      ],
+      "minAbsReference": 1.943395102343981e-07,
+      "n": 128,
+      "oar": [
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 3.702021,
+          "batchP95Ms": 3.722792,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 296.475375,
+          "usPerCorrect": 463.2427734375
+        },
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 3.6978755,
+          "batchP95Ms": 3.718333,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 296.008458,
+          "usPerCorrect": 462.513215625
+        },
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 3.6989995,
+          "batchP95Ms": 3.735,
+          "pageBytes": 16384,
+          "peakBytes": 20463616,
+          "startPeakBytes": 20447232,
+          "totalMs": 296.198292,
+          "usPerCorrect": 462.80983125
+        }
+      ],
+      "strictAllThree": {
+        "addedPeakBytes": false,
+        "peakBytes": false,
+        "totalMs": false
+      }
+    },
+    "total": {
+      "fallbacks": 6,
+      "full": [
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 1.753625,
+          "batchP95Ms": 1.767167,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 140.3755,
+          "usPerCorrect": 219.33671875
+        },
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 1.7544585,
+          "batchP95Ms": 1.767167,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 140.521167,
+          "usPerCorrect": 219.5643234375
+        },
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 1.7534375,
+          "batchP95Ms": 1.782333,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 140.479041,
+          "usPerCorrect": 219.4985015625
+        }
+      ],
+      "minAbsReference": 0.0006465182190219312,
+      "n": 128,
+      "oar": [
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 1.9523745,
+          "batchP95Ms": 2.37825,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 162.580625,
+          "usPerCorrect": 254.0322265625
+        },
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 1.9445,
+          "batchP95Ms": 2.382916,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 162.055625,
+          "usPerCorrect": 253.2119140625
+        },
+        {
+          "addedPeakBytes": 16384,
+          "batchMedianMs": 1.955812,
+          "batchP95Ms": 2.3845,
+          "pageBytes": 16384,
+          "peakBytes": 20480000,
+          "startPeakBytes": 20463616,
+          "totalMs": 163.87425,
+          "usPerCorrect": 256.053515625
+        }
+      ],
+      "strictAllThree": {
+        "addedPeakBytes": false,
+        "peakBytes": false,
+        "totalMs": false
+      }
+    }
+  }
+}

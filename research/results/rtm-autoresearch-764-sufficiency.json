@@ -1,0 +1,45 @@
+{
+  "compressedRisk": "1/4",
+  "contrastRisk": "136/625",
+  "examples": [
+    {
+      "pooled": "1/2",
+      "signal": false,
+      "updatedTrust": "1/5",
+      "worldForecasts": [
+        "8/25",
+        "17/25"
+      ]
+    },
+    {
+      "pooled": "1/2",
+      "signal": true,
+      "updatedTrust": "4/5",
+      "worldForecasts": [
+        "17/25",
+        "8/25"
+      ]
+    }
+  ],
+  "excessRisk": "81/2500",
+  "memory": [
+    "1/16",
+    "1/16",
+    "1/16",
+    "1/16",
+    "1/16",
+    "1/16",
+    "1/16",
+    "1/16",
+    "1/16",
+    "1/16",
+    "1/16",
+    "1/16",
+    "1/16",
+    "1/16",
+    "1/16",
+    "1/16"
+  ],
+  "retractionAndCorrection": true,
+  "run": 764
+}

@@ -1,0 +1,1 @@
+{"cases": [{"a": ["0", "13/1728"], "b": ["13/48", "0"], "frequency": ["1/36", "35/96", "175/288"], "identical": true, "total": 512}, {"a": ["1", "0"], "b": ["5/8", "1"], "frequency": ["1", "0", "0"], "identical": true, "total": 512}], "identified": 896, "singular": 61}

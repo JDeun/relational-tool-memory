@@ -1,0 +1,28 @@
+{
+  "canReachThreshold": false,
+  "cases": 1024,
+  "expected": {
+    "direct": 0.18249827535857724,
+    "external": 0.17557030618615854,
+    "forecastGap": 0.0003743271076630672,
+    "internal": 0.1757499502812761,
+    "matched": 0.17557030618615854,
+    "none": 0.2182334383038136,
+    "optimal": 0.17022663565325702,
+    "rule": 0.17077052083840408,
+    "selectionGap": 0.00016955807748400393
+  },
+  "maximumExpectedGainByPanel": {
+    "familiar/independent": 4.233720242630048e-06,
+    "familiar/inverted": 0.0011715492022066987,
+    "familiar/rebound": 0.001109121825443446,
+    "familiar/retained": 0.0011438971862459868,
+    "novel/independent": 2.2941166363437613e-05,
+    "novel/inverted": 0.0002792774850646929,
+    "novel/rebound": 0.00033764007035267003,
+    "novel/retained": 0.00028242082525701173
+  },
+  "maximumExpectedGainOverRule": 0.0005438851851470583,
+  "policySeal": "5cc56293cee6204485e3f53440136c43091a45b9e98e8dfaee648b6844d8cae9",
+  "run": 687
+}

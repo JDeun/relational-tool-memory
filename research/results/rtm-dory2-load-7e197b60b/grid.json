@@ -1,0 +1,1 @@
+{"bothEndpointsPass": 23104, "cases": 65536, "hiddenFailure": 554, "hiddenFailureDespiteStrictAccuracy": 18, "registration": "7e197b60b0adb59fd7d26715d78ad11c738a856e", "seal": "f6041d8eb61e6bfc33913ee1133fb8cb79c38dd990d72857155f733576cae06d", "successes": [[65536, 27136, 36080, 0], [65536, 26112, 29934, 0], [65536, 9216, 22550, 0]], "verified": true}

@@ -1,0 +1,205 @@
+"""Intervene on a proposed relation and replay histories with suffix invalidation."""
+
+import json
+from time import perf_counter_ns as now
+
+import numpy as np
+import rtm_repair_memodaydory_rosepewee as old
+import rtm_repair_memodaydory_tealsnipe as run
+import torch
+
+core, layer3, world, g, b, z, law = (
+    run.core,
+    run.layer3,
+    run.world,
+    run.g,
+    run.b,
+    run.z,
+    run.c.m.law,
+)
+prior = old.prior
+SEEDS = range(127301001, 127301005)
+RATES = (0.035, 0.115, 0.195, 0.275)
+
+
+def draw(rng, sr, wires, path, rate, shared):
+    past, notes, blocks = world.draw(rng, wires, path, rate, shared)
+    return past, notes, [(*row, world.ranks(sr)) for row in blocks]
+
+
+def resetbits(trace):
+    return np.array([np.array_equal(t[10], run.c.EMPTY) for t in trace])
+
+
+class View(old.View):
+    def features(self, i, x, par):
+        if i in self.views:
+            key, value, s = self.views[i]
+            if torch.equal(x, key):
+                self.c[1] += 1
+                return value, s
+            self.c[2] += 1
+            if self.outputs.pop(i, None) is not None:
+                self.c[5] += 1
+        self.c[0] += 1
+        base, head, d0 = self.system[:3]
+        u, v, row, signs, s, q = layer3.representation(base, head, x)
+        if self.mode == "raw":
+            cue = x[:, -1, :4].sign().numpy()
+        elif self.mode == "adapter":
+            cue = (u @ d0).sign().numpy()
+        else:
+            cue = run.model.cue(v.numpy(), x[:, -1, :4].numpy(), par)
+        value = (
+            cue,
+            row if self.mode in ("memory", "external") else None,
+            signs,
+            q if self.mode == "memory" else None,
+        )
+        self.views[i] = x.clone(), value, s
+        return value, s
+
+
+def chain(view, par, past, notes, blocks, fixed=None, audit=False):
+    base, _head, _, net, _rho, k, _ = view.system
+    mode = view.mode
+    start = now()
+    evidence = g.evidence(net, k, past, notes)
+    ctx = (
+        law.start(evidence, par)
+        if mode in ("raw", "adapter")
+        else run.c.start(layer3.posterior(evidence, par))
+    )
+    clocks = [0, now() - start, 0, 0, 0]
+    trace = []
+    logs = []
+    for i, (dev, obs, event, x, y, future, rank) in enumerate(blocks):
+        t0 = now()
+        first = g.evidence(net, k, event, obs)
+        t1 = now()
+        (cue, row, signs, q), s = view.features(i, x, par)
+        prepared = core.prepare(view.pre, event)
+        _tab, bank = run.build(
+            mode, view.system, par, view.pre, prepared, ctx, cue, first, row, s, q
+        )
+        if audit:
+            assert np.array_equal(cue, obs)
+            state = bank.s.copy()
+        choice = world.best(world.tied(event, bank.score(dev.task, event)), rank)
+        t2 = now()
+        rec = z.execute(dev, event, choice) if fixed is None else fixed[i]
+        logs.append(rec)
+        truth, side, seen = g.c.query(dev, dev.task)
+        t3 = now()
+        val = run.update(mode, bank, rec).round(12)
+        pred = g.c.infer(g.c.take(val, dev.task), side, seen)
+        t4 = now()
+        ctx = run.advance(mode, ctx, first, g.evidence(net, k, rec, obs), par)
+        t5 = now()
+        continued = view.follow(i, x, future, s)
+        t6 = now()
+        clocks[0] += t3 - t2
+        clocks[1] += t1 - t0 + t5 - t4
+        clocks[2] += t2 - t1
+        clocks[3] += t4 - t3
+        clocks[4] += t6 - t5
+        item = (
+            rec.j,
+            rec.z,
+            pred,
+            signs.numpy(),
+            truth == pred,
+            (signs == y).numpy(),
+            choice,
+            continued,
+        )
+        if audit:
+            full = torch.cat((x, future), 1)
+            for j in range(3):
+                full = base.layer(full, j)
+            assert abs(continued - full[:, 8:].numpy()).max() < 1.0e-10
+            item += (*ctx, state, bank.s, val)
+        trace.append(item)
+    return trace, logs, clocks
+
+
+def alter(blocks, prefix=False):
+    changed = blocks.copy()
+    dev, obs, event, x, y, future, rank = blocks[2]
+    if prefix:
+        x = x.clone()
+        x[:, 0] *= -1
+    else:
+        future = future.clone()
+        future[:, 3] *= -1
+    changed[2] = dev, obs, event, x, y, future, rank
+    return changed
+
+
+def verify(system, D, par, past, notes, blocks):
+    view = View(system, "memory_keep", True)
+
+    def read(hist, fixed, seq=blocks, fresh=False):
+        ctx = View(system, "memory_rebuild", False) if fresh else view
+        return chain(ctx, par, past, hist, seq, fixed, True)[:2]
+
+    edit = notes.copy()
+    edit[:31, 1] *= -1
+    first, logs = read(notes, None)
+    assert prior.same(first, read(notes, None, fresh=True)[0])
+    out = []
+    changes = [int(resetbits(first).sum())]
+    for refs in (logs, None):
+        second, _ = read(edit, refs)
+        assert prior.same(second, read(edit, refs, fresh=True)[0])
+        assert prior.same(first, read(notes, refs)[0])
+        assert prior.same(second, read(edit, refs)[0])
+        assert all(
+            np.array_equal(a[7], d[7]) for a, d in zip(first, second, strict=True)
+        )
+        out.extend(prior.difference(first, second))
+        changes.extend(
+            [
+                int(resetbits(second).sum()),
+                int((resetbits(first) != resetbits(second)).sum()),
+                sum(
+                    int(not np.array_equal(t[11], u[11]))
+                    for t, u in zip(first, second, strict=True)
+                ),
+            ]
+        )
+    assert out[3] == out[8] == 0
+    for prefix in (False, True):
+        changed = alter(blocks, prefix)
+        modified, _ = read(notes, None, changed)
+        assert prior.same(modified, read(notes, None, changed, True)[0])
+        assert prior.same(first, read(notes, None)[0])
+        assert not np.array_equal(modified[2][7], first[2][7])
+        if not prefix:
+            assert all(
+                np.array_equal(a, d)
+                for a, d in zip(modified[2][:7], first[2][:7], strict=True)
+            )
+    assert view.c.tolist() == [6, 38, 2, 8, 36, 4]
+    return [*out, *view.c.tolist(), *view.sizes(), *changes]
+
+
+def trial(seed, rate):
+    rng = np.random.default_rng(seed)
+    system, D = world.live.prepare(seed, rng)
+    sr = np.random.default_rng(seed + 10000)
+    par = run.c.train(system, D, np.random.default_rng(seed + 30000), rate)
+    rows = []
+    for j, path in enumerate(world.paths()):
+        args = draw(rng, sr, system[-1], path, rate, j % 2 == 0)
+        rows.append(verify(system, D, par, *args))
+    return rows
+
+
+def study(seeds=SEEDS):
+    torch.set_num_threads(1)
+    return [trial(s, r) for s, r in zip(seeds, RATES, strict=True)]
+
+
+if __name__ == "__main__":
+    print(json.dumps(study(), sort_keys=True, allow_nan=False))

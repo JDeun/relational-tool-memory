@@ -1,0 +1,27 @@
+{
+  "paired": {
+    "beforeAndAfterEqualities": 16384,
+    "complementaryFunctions": 16,
+    "functions": 256,
+    "matchedPairs": 8192,
+    "pairsWithOppositeAnswers": 4096,
+    "rowsWithFewerRequests": 4096
+  },
+  "twoModes": {
+    "agreeOnDifferentCommands": 4,
+    "alsoFailReversalOnEqualCommands": 2,
+    "frames": 16
+  },
+  "unpairedHitsInternalFixed0Fixed1": [
+    [
+      4,
+      2,
+      2
+    ],
+    [
+      4,
+      2,
+      2
+    ]
+  ]
+}

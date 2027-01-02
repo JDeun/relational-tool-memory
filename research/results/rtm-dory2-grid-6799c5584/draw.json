@@ -1,0 +1,137 @@
+{
+  "data": [
+    {
+      "held": [
+        4,
+        3
+      ],
+      "initial": [
+        2,
+        1,
+        6,
+        7
+      ],
+      "remaining": [
+        0,
+        5
+      ]
+    },
+    {
+      "held": [
+        0,
+        7
+      ],
+      "initial": [
+        5,
+        1,
+        2,
+        4
+      ],
+      "remaining": [
+        3,
+        6
+      ]
+    },
+    {
+      "held": [
+        7,
+        0
+      ],
+      "initial": [
+        4,
+        2,
+        1,
+        5
+      ],
+      "remaining": [
+        6,
+        3
+      ]
+    },
+    {
+      "held": [
+        4,
+        3
+      ],
+      "initial": [
+        7,
+        0,
+        2,
+        6
+      ],
+      "remaining": [
+        1,
+        5
+      ]
+    },
+    {
+      "held": [
+        4,
+        3
+      ],
+      "initial": [
+        2,
+        6,
+        7,
+        1
+      ],
+      "remaining": [
+        0,
+        5
+      ]
+    },
+    {
+      "held": [
+        3,
+        4
+      ],
+      "initial": [
+        1,
+        2,
+        7,
+        6
+      ],
+      "remaining": [
+        5,
+        0
+      ]
+    },
+    {
+      "held": [
+        1,
+        6
+      ],
+      "initial": [
+        4,
+        0,
+        5,
+        3
+      ],
+      "remaining": [
+        7,
+        2
+      ]
+    },
+    {
+      "held": [
+        7,
+        0
+      ],
+      "initial": [
+        2,
+        5,
+        1,
+        6
+      ],
+      "remaining": [
+        3,
+        4
+      ]
+    }
+  ],
+  "metadata": {
+    "previous": null,
+    "registration": "6799c5584b41df6bda200183f62d6644d9126258",
+    "stage": "draw"
+  }
+}

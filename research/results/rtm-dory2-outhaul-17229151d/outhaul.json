@@ -1,0 +1,177 @@
+{
+  "byCopyRate": {
+    "0": {
+      "bestAlways": {
+        "calls": "1",
+        "change11": "7693/10880",
+        "changeOther": "1/20",
+        "corrected": "51073/278528",
+        "initial": "41/64",
+        "lost": "8607/278528",
+        "revised": "6497/8192",
+        "withinBudget": true
+      },
+      "bestSelective": {
+        "calls": "1/4",
+        "change11": "7693/10880",
+        "changeOther": "1/20",
+        "corrected": "18591/87040",
+        "initial": "41/64",
+        "lost": "59/87040",
+        "revised": "18573/21760",
+        "withinBudget": true
+      },
+      "confirmationOn11": {
+        "calls": "1/4",
+        "change11": "2401/4096",
+        "changeOther": "33/4096",
+        "corrected": "2499/16384",
+        "initial": "41/64",
+        "lost": "1/16384",
+        "revised": "6497/8192",
+        "withinBudget": true
+      }
+    },
+    "1": {
+      "bestAlways": {
+        "calls": "1",
+        "change11": "49/100",
+        "changeOther": "1/20",
+        "corrected": "63/400",
+        "initial": "41/64",
+        "lost": "1/400",
+        "revised": "1273/1600",
+        "withinBudget": true
+      },
+      "bestSelective": {
+        "calls": "1/4",
+        "change11": "49/100",
+        "changeOther": "1/20",
+        "corrected": "63/400",
+        "initial": "41/64",
+        "lost": "1/400",
+        "revised": "1273/1600",
+        "withinBudget": true
+      },
+      "confirmationOn11": {
+        "calls": "1/4",
+        "change11": "49/64",
+        "changeOther": "5/64",
+        "corrected": "63/256",
+        "initial": "41/64",
+        "lost": "1/256",
+        "revised": "113/128",
+        "withinBudget": false
+      }
+    },
+    "1/2": {
+      "bestAlways": {
+        "calls": "1",
+        "change11": "15141/21760",
+        "changeOther": "1/20",
+        "corrected": "113857/557056",
+        "initial": "41/64",
+        "lost": "3935/557056",
+        "revised": "13729/16384",
+        "withinBudget": true
+      },
+      "bestSelective": {
+        "calls": "1/4",
+        "change11": "15141/21760",
+        "changeOther": "1/20",
+        "corrected": "36447/174080",
+        "initial": "41/64",
+        "lost": "363/174080",
+        "revised": "36901/43520",
+        "withinBudget": true
+      },
+      "confirmationOn11": {
+        "calls": "1/4",
+        "change11": "5537/8192",
+        "changeOther": "353/8192",
+        "corrected": "6531/32768",
+        "initial": "41/64",
+        "lost": "65/32768",
+        "revised": "13729/16384",
+        "withinBudget": true
+      }
+    },
+    "1/4": {
+      "bestAlways": {
+        "calls": "1",
+        "change11": "30527/43520",
+        "changeOther": "1/20",
+        "corrected": "216003/1114112",
+        "initial": "41/64",
+        "lost": "21149/1114112",
+        "revised": "26723/32768",
+        "withinBudget": true
+      },
+      "bestSelective": {
+        "calls": "1/4",
+        "change11": "30527/43520",
+        "changeOther": "1/20",
+        "corrected": "73629/348160",
+        "initial": "41/64",
+        "lost": "481/348160",
+        "revised": "74047/87040",
+        "withinBudget": true
+      },
+      "confirmationOn11": {
+        "calls": "1/4",
+        "change11": "10339/16384",
+        "changeOther": "419/16384",
+        "corrected": "11529/65536",
+        "initial": "41/64",
+        "lost": "67/65536",
+        "revised": "26723/32768",
+        "withinBudget": true
+      }
+    },
+    "3/4": {
+      "bestAlways": {
+        "calls": "1",
+        "change11": "11809/19860",
+        "changeOther": "1/20",
+        "corrected": "973/5296",
+        "initial": "41/64",
+        "lost": "193/79440",
+        "revised": "261173/317760",
+        "withinBudget": true
+      },
+      "bestSelective": {
+        "calls": "1/4",
+        "change11": "11809/19860",
+        "changeOther": "1/20",
+        "corrected": "973/5296",
+        "initial": "41/64",
+        "lost": "193/79440",
+        "revised": "261173/317760",
+        "withinBudget": true
+      },
+      "confirmationOn11": {
+        "calls": "1/4",
+        "change11": "11809/16384",
+        "changeOther": "993/16384",
+        "corrected": "14595/65536",
+        "initial": "41/64",
+        "lost": "193/65536",
+        "revised": "28193/32768",
+        "withinBudget": false
+      }
+    }
+  },
+  "deterministicSinglePower": "0",
+  "maxCopyRateForConfirmation": "859/1435",
+  "maxSpill": "1/20",
+  "single": {
+    "calls": "0",
+    "change11": "49/100",
+    "changeOther": "1/20",
+    "corrected": "63/400",
+    "initial": "41/64",
+    "lost": "1/400",
+    "revised": "1273/1600",
+    "withinBudget": true
+  }
+}

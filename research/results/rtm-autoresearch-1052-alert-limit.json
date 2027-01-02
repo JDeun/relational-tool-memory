@@ -1,0 +1,84 @@
+{
+  "heldTargets": 12288,
+  "newTargets": 0,
+  "panels": {
+    "mixed": {
+      "best": "unconditional",
+      "bestBrier": 0.17113915416693487,
+      "policies": {
+        "current": {
+          "below": true,
+          "certificateGap": 2.439454888092385e-19,
+          "gainUpper": -5.3211106488959384e-05,
+          "hindsightBrier": 0.17119236527442383,
+          "levels": 3
+        },
+        "free": {
+          "below": false,
+          "certificateGap": 0.0,
+          "gainUpper": 0.0011750338225504585,
+          "hindsightBrier": 0.1699641203453844
+        },
+        "interval": {
+          "below": false,
+          "certificateGap": 0.0,
+          "gainUpper": 0.0007742614122775104,
+          "hindsightBrier": 0.17036489275565736
+        },
+        "peak": {
+          "below": true,
+          "certificateGap": 0.0,
+          "gainUpper": -2.336139659714917e-05,
+          "hindsightBrier": 0.17116251556453202,
+          "levels": 2
+        },
+        "switch": {
+          "below": false,
+          "certificateGap": 0.0,
+          "gainUpper": 0.0005552747331179718,
+          "hindsightBrier": 0.1705838794348169
+        }
+      }
+    },
+    "pairs": {
+      "best": "time_linear",
+      "bestBrier": 0.18147982039813043,
+      "policies": {
+        "current": {
+          "below": true,
+          "certificateGap": 2.168404344971009e-19,
+          "gainUpper": -1.5637202190227217e-05,
+          "hindsightBrier": 0.18149545760132066,
+          "levels": 2
+        },
+        "free": {
+          "below": false,
+          "certificateGap": 0.0,
+          "gainUpper": 0.001595499389612781,
+          "hindsightBrier": 0.17988432100951765
+        },
+        "interval": {
+          "below": false,
+          "certificateGap": 0.0,
+          "gainUpper": 0.0010031256324887993,
+          "hindsightBrier": 0.18047669476664163
+        },
+        "peak": {
+          "below": true,
+          "certificateGap": 3.2526065174565133e-19,
+          "gainUpper": -1.579192316942233e-05,
+          "hindsightBrier": 0.18149561232229985,
+          "levels": 2
+        },
+        "switch": {
+          "below": false,
+          "certificateGap": 0.0,
+          "gainUpper": 0.0007099653565648622,
+          "hindsightBrier": 0.18076985504256557
+        }
+      }
+    }
+  },
+  "run": 1052,
+  "source": "47395a7add90bd4e21e99a854f0340e52ed9f5804d72655b263a4a6b8690a6b0"
+}

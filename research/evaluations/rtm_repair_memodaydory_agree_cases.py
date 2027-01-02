@@ -1,0 +1,148 @@
+"""Fictional English and Korean reports with two independent properties per tool."""
+
+ROWS = (
+    (
+        (
+            "Does the parking API show more than 20 available spaces?",
+            "Does the main entrance face east?",
+            "The garage has 28 available spaces and its main entrance faces east.",
+            "The garage has 28 available spaces and its main entrance faces west.",
+            "The garage has 12 available spaces and its main entrance faces east.",
+            "The garage has 12 available spaces and its main entrance faces west.",
+        ),
+        (
+            "주차장 API에 따르면 빈자리가 20개를 넘나요?",
+            "주 출입구가 동쪽을 향하고 있나요?",
+            "주차장에 빈자리가 28개 있고 주 출입구는 동쪽을 향합니다.",
+            "주차장에 빈자리가 28개 있고 주 출입구는 서쪽을 향합니다.",
+            "주차장에 빈자리가 12개 있고 주 출입구는 동쪽을 향합니다.",
+            "주차장에 빈자리가 12개 있고 주 출입구는 서쪽을 향합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the tide API predict the next high tide before noon?",
+            "Will the water level at that high tide exceed two meters?",
+            "The water level at the next high tide will reach 2.6 meters at 9 AM.",
+            "The water level at the next high tide will reach 1.4 meters at 9 AM.",
+            "The water level at the next high tide will reach 2.6 meters at 3 PM.",
+            "The water level at the next high tide will reach 1.4 meters at 3 PM.",
+        ),
+        (
+            "조석 API가 예측한 다음 만조 시각이 정오 전인가요?",
+            "그때 예상 수위가 2미터를 넘나요?",
+            "다음 만조 때의 예상 수위는 2.6미터이고 만조 시각은 오전 9시입니다.",
+            "다음 만조 때의 예상 수위는 1.4미터이고 만조 시각은 오전 9시입니다.",
+            "다음 만조 때의 예상 수위는 2.6미터이고 만조 시각은 오후 3시입니다.",
+            "다음 만조 때의 예상 수위는 1.4미터이고 만조 시각은 오후 3시입니다.",
+        ),
+    ),
+    (
+        (
+            "Is the MCP translation tool's source language set to French?",
+            "Is the target language Japanese?",
+            "The tool is set to translate French into Japanese.",
+            "The tool is set to translate French into Italian.",
+            "The tool is set to translate German into Japanese.",
+            "The tool is set to translate German into Italian.",
+        ),
+        (
+            "MCP 번역 도구의 원문 언어가 프랑스어로 설정돼 있나요?",
+            "번역 결과가 일본어로 나오나요?",
+            "프랑스어를 일본어로 번역하도록 설정돼 있습니다.",
+            "프랑스어를 이탈리아어로 번역하도록 설정돼 있습니다.",
+            "독일어를 일본어로 번역하도록 설정돼 있습니다.",
+            "독일어를 이탈리아어로 번역하도록 설정돼 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Is the MCP query tool's row limit exactly 100?",
+            "Are the results sorted by price?",
+            "The tool sorts by price and returns up to 100 rows.",
+            "The tool sorts by name and returns up to 100 rows.",
+            "The tool sorts by price and returns up to 250 rows.",
+            "The tool sorts by name and returns up to 250 rows.",
+        ),
+        (
+            "MCP 조회 도구가 반환하는 최대 행 수가 정확히 100개인가요?",
+            "결과를 가격순으로 정렬하나요?",
+            "결과를 가격순으로 정렬해 최대 100행까지 반환합니다.",
+            "결과를 이름순으로 정렬해 최대 100행까지 반환합니다.",
+            "결과를 가격순으로 정렬해 최대 250행까지 반환합니다.",
+            "결과를 이름순으로 정렬해 최대 250행까지 반환합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the text library align the text to the right?",
+            "Is the line length limited to 80 characters?",
+            "The text is right-aligned with a limit of 80 characters per line.",
+            "The text is right-aligned with a limit of 120 characters per line.",
+            "The text is left-aligned with a limit of 80 characters per line.",
+            "The text is left-aligned with a limit of 120 characters per line.",
+        ),
+        (
+            "텍스트 라이브러리가 글을 오른쪽으로 정렬하나요?",
+            "한 줄의 최대 길이가 80자인가요?",
+            "글을 오른쪽으로 정렬하고 한 줄에 최대 80자까지 표시합니다.",
+            "글을 오른쪽으로 정렬하고 한 줄에 최대 120자까지 표시합니다.",
+            "글을 왼쪽으로 정렬하고 한 줄에 최대 80자까지 표시합니다.",
+            "글을 왼쪽으로 정렬하고 한 줄에 최대 120자까지 표시합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the spreadsheet library show negative numbers in red?",
+            "Does it display zero as a dash?",
+            "Zero appears as a dash and negative numbers appear in red.",
+            "Zero appears as the digit 0 and negative numbers appear in red.",
+            "Zero appears as a dash and negative numbers appear in blue.",
+            "Zero appears as the digit 0 and negative numbers appear in blue.",
+        ),
+        (
+            "스프레드시트 라이브러리가 음수를 빨간색으로 표시하나요?",
+            "값이 0인 셀에는 대시가 표시되나요?",
+            "값이 0이면 대시를 표시하고 음수는 빨간색으로 표시합니다.",
+            "값이 0이면 숫자 0을 표시하고 음수는 빨간색으로 표시합니다.",
+            "값이 0이면 대시를 표시하고 음수는 파란색으로 표시합니다.",
+            "값이 0이면 숫자 0을 표시하고 음수는 파란색으로 표시합니다.",
+        ),
+    ),
+    (
+        (
+            "Is the game framework's frame rate cap set to 60 fps?",
+            "Is vertical sync enabled?",
+            "The frame rate cap is 60 fps and vertical sync is on.",
+            "The frame rate cap is 60 fps and vertical sync is off.",
+            "The frame rate cap is 90 fps and vertical sync is on.",
+            "The frame rate cap is 90 fps and vertical sync is off.",
+        ),
+        (
+            "게임 프레임워크의 최대 프레임률이 초당 60프레임으로 설정돼 있나요?",
+            "수직 동기화가 켜져 있나요?",
+            "최대 프레임률은 초당 60프레임이고 수직 동기화는 켜져 있습니다.",
+            "최대 프레임률은 초당 60프레임이고 수직 동기화는 꺼져 있습니다.",
+            "최대 프레임률은 초당 90프레임이고 수직 동기화는 켜져 있습니다.",
+            "최대 프레임률은 초당 90프레임이고 수직 동기화는 꺼져 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the web framework allow uploads larger than 10 MB per file?",
+            "Are uploaded files stored in the cloud?",
+            "Uploads go to cloud storage with a limit of 20 MB per file.",
+            "Uploads go to the local disk with a limit of 20 MB per file.",
+            "Uploads go to cloud storage with a limit of 5 MB per file.",
+            "Uploads go to the local disk with a limit of 5 MB per file.",
+        ),
+        (
+            "웹 프레임워크의 파일당 업로드 한도가 10MB를 넘나요?",
+            "업로드한 파일을 클라우드에 저장하나요?",
+            "파일은 클라우드에 저장하며 업로드 한도는 파일당 20MB입니다.",
+            "파일은 로컬 디스크에 저장하며 업로드 한도는 파일당 20MB입니다.",
+            "파일은 클라우드에 저장하며 업로드 한도는 파일당 5MB입니다.",
+            "파일은 로컬 디스크에 저장하며 업로드 한도는 파일당 5MB입니다.",
+        ),
+    ),
+)

@@ -1,0 +1,148 @@
+"""Held-out role and revision phrases for crossed release notices."""
+
+PAIRS = (
+    (
+        "the hatchery console transmitting stock counts",
+        "the conservation office importing stock counts",
+        "switched to the revised record format",
+        "stayed with the previous record format",
+    ),
+    (
+        "the dental scanner exporting jaw measurements",
+        "the milling station loading jaw measurements",
+        "no longer uses the original encoding",
+        "continues to use the original encoding",
+    ),
+    (
+        "the auction house publishing winning bids",
+        "the settlement service collecting winning bids",
+        "received the latest software patch",
+        "missed the latest software patch",
+    ),
+    (
+        "the satellite broadcasting orbital positions",
+        "the ground station decoding orbital positions",
+        "moved beyond the legacy protocol",
+        "remained on the legacy protocol",
+    ),
+    (
+        "the bakery submitting flour orders",
+        "the mill processing incoming flour orders",
+        "did not retain the old field layout",
+        "did not adopt the new field layout",
+    ),
+    (
+        "the dive computer writing depth logs",
+        "the training portal importing depth logs",
+        "now runs the replacement logging software",
+        "still runs the original logging software",
+    ),
+    (
+        "the publisher supplying chapter indexes",
+        "the typesetter parsing chapter indexes",
+        "adopted the updated markup conventions",
+        "kept the established markup conventions",
+    ),
+    (
+        "the quarry weighbridge issuing load records",
+        "the freight terminal scanning load records",
+        "had the format update installed",
+        "had the format update deferred",
+    ),
+    (
+        "the orchestra librarian distributing rehearsal scores",
+        "the digital music stand displaying incoming scores",
+        "abandoned the earlier notation standard",
+        "retained the earlier notation standard",
+    ),
+    (
+        "the courier app uploading delivery receipts",
+        "the merchant dashboard downloading delivery receipts",
+        "has begun using the new schema",
+        "has yet to use the new schema",
+    ),
+    (
+        "the chess clock streaming move times",
+        "the tournament server reading move times",
+        "was upgraded during the protocol rollout",
+        "was excluded from the protocol rollout",
+    ),
+    (
+        "the tasting room submitting wine ratings",
+        "the judging panel importing wine ratings",
+        "replaced the old submission software",
+        "preserved the old submission software",
+    ),
+    (
+        "the seismograph emitting vibration samples",
+        "the monitoring console ingesting vibration samples",
+        "changed the sample packing convention",
+        "left the sample packing convention intact",
+    ),
+    (
+        "the rental agency generating lease documents",
+        "the municipal registry accepting lease documents",
+        "runs the amended document handler",
+        "runs the unmodified document handler",
+    ),
+    (
+        "the kiln controller forwarding temperature traces",
+        "the ceramics workstation receiving temperature traces",
+        "no longer follows the former byte order",
+        "still follows the former byte order",
+    ),
+    (
+        "the translation desk delivering subtitle files",
+        "the cinema projector loading subtitle files",
+        "converted to the newer timing format",
+        "declined the proposed timing format change",
+    ),
+    (
+        "the animal shelter posting adoption listings",
+        "the community directory fetching adoption listings",
+        "went live with the revised feed specification",
+        "went live with the existing feed specification",
+    ),
+    (
+        "the elevator reporting floor arrivals",
+        "the lobby display decoding arrival reports",
+        "underwent the scheduled message format migration",
+        "bypassed the scheduled message format migration",
+    ),
+    (
+        "the fabric cutter producing scrap reports",
+        "the recycling depot importing scrap reports",
+        "stopped using the old column sequence",
+        "carried on using the old column sequence",
+    ),
+    (
+        "the fountain designer exporting spray patterns",
+        "the pump sequencer reading spray patterns",
+        "implemented the latest file format revision",
+        "skipped the latest file format revision",
+    ),
+    (
+        "the polling station submitting ballot totals",
+        "the counting center receiving ballot totals",
+        "migrated to the replacement data standard",
+        "held to the familiar data standard",
+    ),
+    (
+        "the recording collar transmitting wildlife locations",
+        "the tracking base decoding wildlife locations",
+        "received a new telemetry software build",
+        "kept the previous telemetry software build",
+    ),
+    (
+        "the game engine generating replay files",
+        "the spectator client opening replay files",
+        "uses the freshly revised binary layout",
+        "uses the same binary layout as before",
+    ),
+    (
+        "the stage console broadcasting lighting cues",
+        "the spotlight controller interpreting lighting cues",
+        "completed the transition to updated cue software",
+        "postponed the transition to updated cue software",
+    ),
+)

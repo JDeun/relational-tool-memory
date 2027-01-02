@@ -1,0 +1,148 @@
+"""Bilingual questions about fictional kiln and ceramics services."""
+
+ROWS = (
+    (
+        (
+            "Will the kiln take a vase 35 cm tall?",
+            "Does the kiln run on electricity?",
+            "The kiln takes vases up to 40 cm tall. The kiln runs on electricity alone.",
+            "The kiln takes vases up to 40 cm tall. The kiln runs on gas alone.",
+            "The kiln takes vases up to 30 cm tall. The kiln runs on electricity alone.",
+            "The kiln takes vases up to 30 cm tall. The kiln runs on gas alone.",
+        ),
+        (
+            "높이가 35cm인 꽃병도 가마에 넣을 수 있나요?",
+            "가마는 전기로 가열하나요?",
+            "가마에는 높이 40cm 이하의 꽃병을 넣을 수 있습니다. 가마는 전기로만 가열합니다.",
+            "가마에는 높이 40cm 이하의 꽃병을 넣을 수 있습니다. 가마는 가스로만 가열합니다.",
+            "가마에는 높이 30cm 이하의 꽃병을 넣을 수 있습니다. 가마는 전기로만 가열합니다.",
+            "가마에는 높이 30cm 이하의 꽃병을 넣을 수 있습니다. 가마는 가스로만 가열합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I order a set of six custom tiles?",
+            "Does the studio offer hexagonal tiles?",
+            "The studio makes both square and hexagonal tiles. Custom tile orders start at four tiles.",
+            "The studio makes square tiles only. Custom tile orders start at four tiles.",
+            "The studio makes both square and hexagonal tiles. Custom tile orders start at eight tiles.",
+            "The studio makes square tiles only. Custom tile orders start at eight tiles.",
+        ),
+        (
+            "타일 여섯 장을 맞춤 주문할 수 있나요?",
+            "공방에서 육각형 타일도 제작하나요?",
+            "공방에서는 정사각형 타일과 육각형 타일을 제작합니다. 타일은 네 장부터 맞춤 주문을 받습니다.",
+            "공방에서는 정사각형 타일만 제작합니다. 타일은 네 장부터 맞춤 주문을 받습니다.",
+            "공방에서는 정사각형 타일과 육각형 타일을 제작합니다. 타일은 여덟 장부터 맞춤 주문을 받습니다.",
+            "공방에서는 정사각형 타일만 제작합니다. 타일은 여덟 장부터 맞춤 주문을 받습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the repair shop replace broken mug handles?",
+            "Is there a fee for a repair estimate?",
+            "The shop replaces broken mug handles. The shop charges a fee for repair estimates.",
+            "The shop replaces broken mug handles. The shop gives repair estimates free of charge.",
+            "The shop declines all requests to replace broken mug handles. The shop charges a fee for repair estimates.",
+            "The shop declines all requests to replace broken mug handles. The shop gives repair estimates free of charge.",
+        ),
+        (
+            "수선실에서 깨진 머그잔 손잡이를 교체해 주나요?",
+            "수선 견적을 받을 때 비용이 드나요?",
+            "수선실에서는 깨진 머그잔 손잡이를 교체해 드립니다. 수선 견적은 유료입니다.",
+            "수선실에서는 깨진 머그잔 손잡이를 교체해 드립니다. 수선 견적은 무료입니다.",
+            "수선실에서는 깨진 머그잔 손잡이 교체를 맡지 않습니다. 수선 견적은 유료입니다.",
+            "수선실에서는 깨진 머그잔 손잡이 교체를 맡지 않습니다. 수선 견적은 무료입니다.",
+        ),
+    ),
+    (
+        (
+            "Can I buy porcelain clay by the kilogram?",
+            "Does the clay shop deliver to homes?",
+            "The clay shop offers home delivery. The shop sells porcelain clay in one-kilogram portions.",
+            "The clay shop requires in-store pickup for all purchases. The shop sells porcelain clay in one-kilogram portions.",
+            "The clay shop offers home delivery. The shop sells porcelain clay only in sealed ten-kilogram bags.",
+            "The clay shop requires in-store pickup for all purchases. The shop sells porcelain clay only in sealed ten-kilogram bags.",
+        ),
+        (
+            "백자토를 1kg 단위로 살 수 있나요?",
+            "점토 판매점에서 집까지 배송해 주나요?",
+            "점토 판매점에서 가정집까지 배송해 드립니다. 백자토는 1kg 단위로 나눠 팝니다.",
+            "점토 판매점에서 구매한 상품은 모두 매장에서 직접 수령해야 합니다. 백자토는 1kg 단위로 나눠 팝니다.",
+            "점토 판매점에서 가정집까지 배송해 드립니다. 백자토는 10kg짜리 밀봉 포대로만 팝니다.",
+            "점토 판매점에서 구매한 상품은 모두 매장에서 직접 수령해야 합니다. 백자토는 10kg짜리 밀봉 포대로만 팝니다.",
+        ),
+    ),
+    (
+        (
+            "Can I leave my unfinished bowl on the shelf for ten days?",
+            "Do I have to put my name on it?",
+            "The storage limit for works in progress is two weeks. Each piece on the shelf must bear its maker's name.",
+            "The storage limit for works in progress is two weeks. A shelf number alone is sufficient identification for each piece.",
+            "The storage limit for works in progress is one week. Each piece on the shelf must bear its maker's name.",
+            "The storage limit for works in progress is one week. A shelf number alone is sufficient identification for each piece.",
+        ),
+        (
+            "아직 다 못 만든 그릇을 열흘 동안 선반에 둬도 되나요?",
+            "그릇에 제 이름을 꼭 써야 하나요?",
+            "작업 중인 작품의 보관 기한은 최대 2주입니다. 선반에 올리는 작품마다 만든 사람의 성명을 반드시 기재해야 합니다.",
+            "작업 중인 작품의 보관 기한은 최대 2주입니다. 작품에는 보관 칸 번호만 표시해도 됩니다.",
+            "작업 중인 작품의 보관 기한은 최대 1주입니다. 선반에 올리는 작품마다 만든 사람의 성명을 반드시 기재해야 합니다.",
+            "작업 중인 작품의 보관 기한은 최대 1주입니다. 작품에는 보관 칸 번호만 표시해도 됩니다.",
+        ),
+    ),
+    (
+        (
+            "Can I watch the potter work without paying for a ticket?",
+            "May I take pictures during the demonstration?",
+            "Photography is permitted throughout the event. Admission to the wheel demonstration is free.",
+            "Photography is prohibited throughout the event. Admission to the wheel demonstration is free.",
+            "Photography is permitted throughout the event. Every spectator must purchase admission to the wheel demonstration.",
+            "Photography is prohibited throughout the event. Every spectator must purchase admission to the wheel demonstration.",
+        ),
+        (
+            "입장권을 사지 않아도 도예가가 작업하는 모습을 볼 수 있나요?",
+            "시범을 보이는 동안 사진을 찍어도 되나요?",
+            "행사 내내 사진 촬영을 허용합니다. 물레 시연은 누구나 무료로 관람할 수 있습니다.",
+            "행사 내내 사진 촬영을 금지합니다. 물레 시연은 누구나 무료로 관람할 수 있습니다.",
+            "행사 내내 사진 촬영을 허용합니다. 물레 시연을 관람하려면 누구나 입장료를 내야 합니다.",
+            "행사 내내 사진 촬영을 금지합니다. 물레 시연을 관람하려면 누구나 입장료를 내야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Can the studio put an eight-letter name on my cup?",
+            "Will the writing be on the outside?",
+            "The inscription limit is ten letters. All lettering goes on the outer wall of the cup.",
+            "The inscription limit is ten letters. All lettering goes on the inner wall of the cup.",
+            "The inscription limit is six letters. All lettering goes on the outer wall of the cup.",
+            "The inscription limit is six letters. All lettering goes on the inner wall of the cup.",
+        ),
+        (
+            "컵에 영문 여덟 글자로 된 이름을 넣을 수 있나요?",
+            "글씨는 컵 바깥쪽에 들어가나요?",
+            "새길 수 있는 영문 문구는 최대 열 글자입니다. 모든 글자는 컵의 외벽에 새깁니다.",
+            "새길 수 있는 영문 문구는 최대 열 글자입니다. 모든 글자는 컵의 내벽에 새깁니다.",
+            "새길 수 있는 영문 문구는 최대 여섯 글자입니다. 모든 글자는 컵의 외벽에 새깁니다.",
+            "새길 수 있는 영문 문구는 최대 여섯 글자입니다. 모든 글자는 컵의 내벽에 새깁니다.",
+        ),
+    ),
+    (
+        (
+            "Can a friend collect my finished plates for me?",
+            "Will I get a message on my phone when the plates are ready?",
+            "The studio sends a text as soon as an order is complete. The studio allows pickup by a designated representative.",
+            "The studio announces completed orders only on the noticeboard by the entrance. The studio allows pickup by a designated representative.",
+            "The studio sends a text as soon as an order is complete. Only the person who placed the order may collect it.",
+            "The studio announces completed orders only on the noticeboard by the entrance. Only the person who placed the order may collect it.",
+        ),
+        (
+            "완성된 접시를 친구가 저 대신 찾아가도 되나요?",
+            "접시가 다 만들어지면 휴대폰으로 문자가 오나요?",
+            "제작이 끝나면 즉시 문자 메시지를 보냅니다. 미리 지정한 대리인도 작품을 수령할 수 있습니다.",
+            "제작 완료 소식은 출입구 옆 게시판에만 공지합니다. 미리 지정한 대리인도 작품을 수령할 수 있습니다.",
+            "제작이 끝나면 즉시 문자 메시지를 보냅니다. 주문자 본인만 작품을 수령할 수 있습니다.",
+            "제작 완료 소식은 출입구 옆 게시판에만 공지합니다. 주문자 본인만 작품을 수령할 수 있습니다.",
+        ),
+    ),
+)

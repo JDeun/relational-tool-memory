@@ -1,0 +1,74 @@
+{
+  "992421": {
+    "changes": 128,
+    "disagree": 0,
+    "freeze7": 11,
+    "freeze8": 11,
+    "maxError": 7.105427357601002e-15,
+    "passed": true,
+    "restored": true
+  },
+  "992422": {
+    "changes": 128,
+    "disagree": 0,
+    "freeze7": 14,
+    "freeze8": 1,
+    "maxError": 2.7755575615628914e-15,
+    "passed": true,
+    "restored": true
+  },
+  "992423": {
+    "changes": 128,
+    "disagree": 0,
+    "freeze7": 16,
+    "freeze8": 4,
+    "maxError": 7.66053886991358e-15,
+    "passed": true,
+    "restored": true
+  },
+  "992424": {
+    "changes": 128,
+    "disagree": 0,
+    "freeze7": 21,
+    "freeze8": 8,
+    "maxError": 4.440892098500626e-15,
+    "passed": true,
+    "restored": true
+  },
+  "992425": {
+    "changes": 128,
+    "disagree": 0,
+    "freeze7": 8,
+    "freeze8": 8,
+    "maxError": 4.440892098500626e-15,
+    "passed": true,
+    "restored": true
+  },
+  "992426": {
+    "changes": 128,
+    "disagree": 0,
+    "freeze7": 16,
+    "freeze8": 9,
+    "maxError": 3.9968028886505635e-15,
+    "passed": true,
+    "restored": true
+  },
+  "992427": {
+    "changes": 128,
+    "disagree": 0,
+    "freeze7": 36,
+    "freeze8": 9,
+    "maxError": 1.0658141036401503e-14,
+    "passed": true,
+    "restored": true
+  },
+  "992428": {
+    "changes": 128,
+    "disagree": 0,
+    "freeze7": 2,
+    "freeze8": 0,
+    "maxError": 4.440892098500626e-15,
+    "passed": true,
+    "restored": true
+  }
+}

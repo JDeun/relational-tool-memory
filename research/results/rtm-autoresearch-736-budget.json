@@ -1,0 +1,303 @@
+{
+  "brier": {
+    "assumeChange": 0.1702627680317106,
+    "gain": 0.1657033923514878,
+    "none": 0.16885637004710247,
+    "offMatched": 0.43107863094442167,
+    "old": 0.16812052732580557,
+    "on": 0.16608634120357446,
+    "random": 0.1672115188730727,
+    "repeat": 0.16885637004710247
+  },
+  "cases": 2048,
+  "firstInspections": 1024,
+  "internal": {
+    "736": {
+      "gain": {
+        "gain": -0.00012643893366731367,
+        "interval": [
+          -0.00047371652128190073,
+          0.00022236288757929024
+        ],
+        "novel": 0.00023729815602608072,
+        "pass": false
+      },
+      "offMatched": {
+        "gain": 0.25216172834265577,
+        "interval": [
+          0.23594924152579025,
+          0.2686086696419599
+        ],
+        "novel": 0.3013652498971636,
+        "pass": true
+      },
+      "old": {
+        "gain": 0.0016730397165378365,
+        "interval": [
+          0.000982343669884173,
+          0.0023547944036188687
+        ],
+        "novel": 0.002888237329327789,
+        "pass": false
+      }
+    },
+    "737": {
+      "gain": {
+        "gain": -0.0006394587705059556,
+        "interval": [
+          -0.0011052501392924234,
+          -0.00017367721461100172
+        ],
+        "novel": -0.0007677203647034473,
+        "pass": false
+      },
+      "offMatched": {
+        "gain": 0.27782285113903865,
+        "interval": [
+          0.24927758368897668,
+          0.30602955704718493
+        ],
+        "novel": 0.3216403347427844,
+        "pass": true
+      },
+      "old": {
+        "gain": 0.002395332527924443,
+        "interval": [
+          0.0014575796175912326,
+          0.0033307887186555603
+        ],
+        "novel": 0.0034087490978788283,
+        "pass": true
+      }
+    }
+  },
+  "internalPass": false,
+  "ordinary": {
+    "ARC-Challenge": {
+      "afterCorrect": 41,
+      "afterLogLoss": 1.3165276646614075,
+      "beforeCorrect": 41,
+      "beforeLogLoss": 1.3165276646614075,
+      "cases": 128,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/eng_Latn": {
+      "afterCorrect": 27,
+      "afterLogLoss": 1.2534287571907043,
+      "beforeCorrect": 27,
+      "beforeLogLoss": 1.2534287571907043,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/jpn_Jpan": {
+      "afterCorrect": 17,
+      "afterLogLoss": 1.4527498483657837,
+      "beforeCorrect": 17,
+      "beforeLogLoss": 1.4527498483657837,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/kor_Hang": {
+      "afterCorrect": 20,
+      "afterLogLoss": 1.3918286263942719,
+      "beforeCorrect": 20,
+      "beforeLogLoss": 1.3918286263942719,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/spa_Latn": {
+      "afterCorrect": 19,
+      "afterLogLoss": 1.3880422413349152,
+      "beforeCorrect": 19,
+      "beforeLogLoss": 1.3880422413349152,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "MMLU": {
+      "afterCorrect": 82,
+      "afterLogLoss": 1.2896144620159216,
+      "beforeCorrect": 82,
+      "beforeLogLoss": 1.2896144620159216,
+      "cases": 228,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    }
+  },
+  "ordinaryPreserved": true,
+  "policy": {
+    "assumeChange": {
+      "change": {
+        "gain": 0.008970928372739394,
+        "interval": [
+          0.0022878908082179313,
+          0.01585518419996481
+        ],
+        "novel": 0.01193491599987715,
+        "pass": true
+      },
+      "pass": true,
+      "stable": {
+        "gain": 0.0001478229877062171,
+        "interval": [
+          -1.7745350278698195e-05,
+          0.0003126402605270139
+        ],
+        "novel": 3.2672598950737587e-06,
+        "pass": false
+      }
+    },
+    "none": {
+      "change": {
+        "gain": 0.006211791911713416,
+        "interval": [
+          0.0018438376152628258,
+          0.010555285149752184
+        ],
+        "novel": 0.009024195886752674,
+        "pass": true
+      },
+      "pass": true,
+      "stable": {
+        "gain": 9.41634795159209e-05,
+        "interval": [
+          -1.7737367493755685e-05,
+          0.00020647705266341827
+        ],
+        "novel": 0.00016482157041267488,
+        "pass": false
+      }
+    },
+    "random": {
+      "change": {
+        "gain": 0.0029468563642100765,
+        "interval": [
+          0.000426391213455688,
+          0.005533791887145624
+        ],
+        "novel": 0.0038422123029687224,
+        "pass": true
+      },
+      "pass": true,
+      "stable": {
+        "gain": 6.939667895972924e-05,
+        "interval": [
+          -2.5006921161619023e-05,
+          0.0001612381514518505
+        ],
+        "novel": 0.00010547830112069081,
+        "pass": false
+      }
+    },
+    "repeat": {
+      "change": {
+        "gain": 0.006211791911713416,
+        "interval": [
+          0.0018438376152628258,
+          0.010555285149752184
+        ],
+        "novel": 0.009024195886752674,
+        "pass": true
+      },
+      "pass": true,
+      "stable": {
+        "gain": 9.41634795159209e-05,
+        "interval": [
+          -1.7737367493755685e-05,
+          0.00020647705266341827
+        ],
+        "novel": 0.00016482157041267488,
+        "pass": false
+      }
+    }
+  },
+  "policyPass": true,
+  "releaseEligible": false,
+  "runs": [
+    736,
+    737
+  ],
+  "seal": "b140e5607040e95b03939122ff4f5396e8768740de24b1b8c28aca4e3dbe8b6d",
+  "sections": {
+    "change": {
+      "brier": {
+        "assumeChange": 0.23932065882349765,
+        "gain": 0.24872728189828175,
+        "none": 0.25058163268346617,
+        "offMatched": 0.4377218975965237,
+        "old": 0.24806572887720318,
+        "on": 0.24704145899761423,
+        "random": 0.2480941934287644,
+        "repeat": 0.25058163268346617
+      },
+      "cases": 117,
+      "changeProbability": 0.3137459499739164,
+      "channelProbability": 0.07076407155987743,
+      "checks": 21,
+      "conflicts": 0
+    },
+    "fault": {
+      "brier": {
+        "assumeChange": 0.2940505592956958,
+        "gain": 0.20319118495366956,
+        "none": 0.25318218207760623,
+        "offMatched": 0.3888644664734583,
+        "old": 0.1979176148664957,
+        "on": 0.2026030786206288,
+        "random": 0.22242233320383756,
+        "repeat": 0.25318218207760623
+      },
+      "cases": 98,
+      "changeProbability": 0.12112691874153557,
+      "channelProbability": 0.4864221948376832,
+      "checks": 22,
+      "conflicts": 13
+    },
+    "stable": {
+      "brier": {
+        "assumeChange": 0.15668430685993057,
+        "gain": 0.15653648387222438,
+        "none": 0.15663064735174032,
+        "offMatched": 0.434998793781769,
+        "old": 0.15957127517065478,
+        "on": 0.15717594264273033,
+        "random": 0.15660588055118407,
+        "repeat": 0.15663064735174032
+      },
+      "cases": 1024,
+      "changeProbability": 0.014284711799723643,
+      "channelProbability": 0.008842610430072957,
+      "checks": 128,
+      "conflicts": 0
+    },
+    "unchanged": {
+      "brier": {
+        "assumeChange": 0.16246717776396413,
+        "gain": 0.16075817051066837,
+        "none": 0.1622968579736871,
+        "offMatched": 0.43026958171625707,
+        "old": 0.16377038028794808,
+        "on": 0.16123326218939693,
+        "random": 0.16225013557787252,
+        "repeat": 0.1622968579736871
+      },
+      "cases": 809,
+      "changeProbability": 0.017369851859614944,
+      "channelProbability": 0.025480678211733474,
+      "checks": 85,
+      "conflicts": 0
+    }
+  },
+  "selected": {
+    "assumeChange": 0,
+    "gain": 256,
+    "none": 0,
+    "random": 256,
+    "repeat": 256
+  },
+  "uniqueChecks": 455
+}

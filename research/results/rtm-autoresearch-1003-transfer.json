@@ -1,0 +1,476 @@
+{
+  "commit": "91cc32f899dcddeaad498a42687235a39fd68598",
+  "commitment": "a37e00e8c9a7bbabcc3735fa1509e897c127e2297b51c9fdad507086b65a2f85",
+  "heldTargets": 8192,
+  "models": {
+    "gemma-e2b": {
+      "audit": {
+        "after": 2688,
+        "afterChange": {
+          "first": 19,
+          "pairs": 19
+        },
+        "afterReverse": {
+          "first": 0,
+          "pairs": 0
+        },
+        "afterTies": 38,
+        "before": 768,
+        "beforeMax": 2.220446049250313e-16,
+        "beforeNeg": 280,
+        "beforePos": 276,
+        "beforeZero": 212,
+        "reverse": {
+          "first": 7,
+          "pairs": 7
+        },
+        "robust": true,
+        "single": {
+          "first": 19,
+          "pairs": 19
+        }
+      },
+      "brier": {
+        "afterAny": 0.17036583096277946,
+        "afterChange": 0.17036583096277946,
+        "afterFault": 0.17031465527294537,
+        "always": 0.1705691883861381,
+        "beforeOnly": 0.17031419865459177,
+        "bilinear": 0.170233032735071,
+        "cause": 0.17041676551549484,
+        "directAfter": 0.17033489479372993,
+        "directChange": 0.17031280508662133,
+        "directInfo": 0.17029374213138893,
+        "disagreement": 0.17054858401507755,
+        "early": 0.17035093850245034,
+        "first": 0.17074692808664776,
+        "high": 0.17064571773771292,
+        "infoFirst": 0.17091250860381124,
+        "infoOnly": 0.17052626409548458,
+        "informative": 0.1703644973450072,
+        "last": 0.17128980484221942,
+        "linear": 0.17053351012389473,
+        "low": 0.17055020369236304,
+        "lowInfo": 0.1705685686673816,
+        "never": 0.17031465527294537,
+        "random": 0.170969827769211,
+        "scaled": 0.17032586604502942,
+        "split": 0.17060020553914396,
+        "trainingPair": 0.17069410272281915,
+        "uncertainty": 0.17074229707735705,
+        "value": 0.17031465527294537,
+        "whenChange": 0.17036539899270786,
+        "whenFault": 0.1703797023840783,
+        "worst": 0.17058933310907778
+      },
+      "changes": {
+        "directInfo": {
+          "first": 5,
+          "second": 13,
+          "secondOnly": 13
+        },
+        "infoFirst": {
+          "first": 46,
+          "second": 21,
+          "secondOnly": 0
+        },
+        "infoOnly": {
+          "first": 46,
+          "second": 39,
+          "secondOnly": 16
+        },
+        "infoReverse": {
+          "first": 9,
+          "second": 3,
+          "secondOnly": 0
+        },
+        "informative": {
+          "first": 9,
+          "second": 3,
+          "secondOnly": 0
+        },
+        "lowInfo": {
+          "first": 32,
+          "second": 8,
+          "secondOnly": 0
+        }
+      },
+      "margins": {
+        "afterAny": 1.3336177723046785e-06,
+        "afterChange": 1.3336177723046785e-06,
+        "afterFault": -4.984207206179952e-05,
+        "always": 0.0002046910411309433,
+        "beforeOnly": -5.02986904154302e-05,
+        "bilinear": -0.0001314646099361611,
+        "cause": 5.2268170487682845e-05,
+        "directAfter": -2.960255127727331e-05,
+        "directChange": -5.169225838585663e-05,
+        "directInfo": -7.075521361827042e-05,
+        "disagreement": 0.0001840866700704004,
+        "early": -1.3558842556841782e-05,
+        "first": 0.00038243074164060343,
+        "high": 0.00028122039270575696,
+        "infoFirst": 0.0005480112588040589,
+        "infoOnly": 0.00016176675047739587,
+        "last": 0.0009253074972122603,
+        "linear": 0.00016901277888755213,
+        "low": 0.00018570634735586407,
+        "lowInfo": 0.00020407132237442076,
+        "never": -4.984207206179952e-05,
+        "random": 0.0006053304242038038,
+        "scaled": -3.863129997776804e-05,
+        "split": 0.00023570819413675355,
+        "trainingPair": 0.000329605377811966,
+        "uncertainty": 0.00037779973234986506,
+        "value": -4.984207206179952e-05,
+        "whenChange": 9.01647700670985e-07,
+        "whenFault": 1.5205039071118195e-05,
+        "worst": 0.00022483576407061198
+      },
+      "novel": -4.4438270366826847e-07,
+      "pass": false,
+      "phases": {
+        "changedRule": 1.4395302173872738e-05,
+        "inspectionFault": -0.00036608699004420526,
+        "returnedInspection": 7.441533197209501e-05,
+        "returnedRule": -0.00035162025163175306,
+        "stableOrBefore": 1.3105484363526195e-06
+      },
+      "robust": true,
+      "vsAfter": {
+        "bounds": [
+          -2.8854756384526486e-05,
+          3.272281224708962e-05
+        ],
+        "gain": 1.3336177723046785e-06,
+        "pass": false
+      },
+      "vsRemoved": {
+        "bounds": [
+          -0.0001415548938039555,
+          1.8266098543802957e-05
+        ],
+        "gain": -4.984207206179952e-05,
+        "pass": false
+      }
+    },
+    "olmo-1b": {
+      "audit": {
+        "after": 2688,
+        "afterChange": {
+          "first": 51,
+          "pairs": 51
+        },
+        "afterReverse": {
+          "first": 0,
+          "pairs": 0
+        },
+        "afterTies": 38,
+        "before": 768,
+        "beforeMax": 2.220446049250313e-16,
+        "beforeNeg": 280,
+        "beforePos": 276,
+        "beforeZero": 212,
+        "reverse": {
+          "first": 26,
+          "pairs": 26
+        },
+        "robust": true,
+        "single": {
+          "first": 59,
+          "pairs": 59
+        }
+      },
+      "brier": {
+        "afterAny": 0.17054313689609724,
+        "afterChange": 0.1705455696458777,
+        "afterFault": 0.17031222252316494,
+        "always": 0.1704064764330859,
+        "beforeOnly": 0.1704614114444909,
+        "bilinear": 0.170233032735071,
+        "cause": 0.17041676551549484,
+        "directAfter": 0.17033489479372993,
+        "directChange": 0.17031280508662133,
+        "directInfo": 0.17029374213138893,
+        "disagreement": 0.17054858401507755,
+        "early": 0.17035093850245034,
+        "first": 0.17074692808664776,
+        "high": 0.17064571773771292,
+        "infoFirst": 0.17088765209874685,
+        "infoOnly": 0.17052626409548458,
+        "informative": 0.17014891646901165,
+        "last": 0.17128980484221942,
+        "linear": 0.17053351012389473,
+        "low": 0.17055020369236304,
+        "lowInfo": 0.17078307570833587,
+        "never": 0.17031465527294537,
+        "random": 0.170969827769211,
+        "scaled": 0.17026521763907998,
+        "split": 0.17060020553914396,
+        "trainingPair": 0.17069410272281915,
+        "uncertainty": 0.17074229707735705,
+        "value": 0.17031465527294537,
+        "whenChange": 0.17075529230264924,
+        "whenFault": 0.17031809053715574,
+        "worst": 0.17058933310907778
+      },
+      "changes": {
+        "directInfo": {
+          "first": 5,
+          "second": 34,
+          "secondOnly": 34
+        },
+        "infoFirst": {
+          "first": 46,
+          "second": 29,
+          "secondOnly": 0
+        },
+        "infoOnly": {
+          "first": 46,
+          "second": 52,
+          "secondOnly": 24
+        },
+        "infoReverse": {
+          "first": 21,
+          "second": 11,
+          "secondOnly": 0
+        },
+        "informative": {
+          "first": 21,
+          "second": 11,
+          "secondOnly": 0
+        },
+        "lowInfo": {
+          "first": 89,
+          "second": 52,
+          "secondOnly": 0
+        }
+      },
+      "margins": {
+        "afterAny": 0.0003942204270855679,
+        "afterChange": 0.00039665317686601826,
+        "afterFault": 0.00016330605415325726,
+        "always": 0.0002575599640742328,
+        "beforeOnly": 0.00031249497547923625,
+        "bilinear": 8.41162660593461e-05,
+        "cause": 0.00026784904648319,
+        "directAfter": 0.00018597832471823388,
+        "directChange": 0.00016388861760965054,
+        "directInfo": 0.00014482566237723678,
+        "disagreement": 0.00039966754606590753,
+        "early": 0.0002020220334386654,
+        "first": 0.0005980116176361105,
+        "high": 0.0004968012687012641,
+        "infoFirst": 0.0007387356297351674,
+        "infoOnly": 0.00037734762647290317,
+        "last": 0.0011408883732077673,
+        "linear": 0.00038459365488305926,
+        "low": 0.00040128722335137126,
+        "lowInfo": 0.0006341592393241932,
+        "never": 0.00016573880393370765,
+        "random": 0.000820911300199311,
+        "scaled": 0.00011630117006830251,
+        "split": 0.0004512890701322607,
+        "trainingPair": 0.0005451862538074732,
+        "uncertainty": 0.0005933806083453722,
+        "value": 0.00016573880393370765,
+        "whenChange": 0.0006063758336375719,
+        "whenFault": 0.00016917406814405525,
+        "worst": 0.00044041664006611914
+      },
+      "novel": -8.354228516815303e-05,
+      "pass": false,
+      "phases": {
+        "changedRule": 0.0008110259967990401,
+        "inspectionFault": 0.003435521213498367,
+        "returnedInspection": 0.0001451977153691182,
+        "returnedRule": -0.00029858007798645855,
+        "stableOrBefore": -7.75147711624779e-05
+      },
+      "robust": true,
+      "vsAfter": {
+        "bounds": [
+          0.00011002175376673063,
+          0.000738882642097118
+        ],
+        "gain": 0.00039665317686601826,
+        "pass": true
+      },
+      "vsRemoved": {
+        "bounds": [
+          -3.984048028689239e-05,
+          0.00040614717050441754
+        ],
+        "gain": 0.00016573880393370765,
+        "pass": false
+      }
+    },
+    "qwen-2b": {
+      "audit": {
+        "after": 2688,
+        "afterChange": {
+          "first": 42,
+          "pairs": 42
+        },
+        "afterReverse": {
+          "first": 0,
+          "pairs": 0
+        },
+        "afterTies": 38,
+        "before": 768,
+        "beforeMax": 2.220446049250313e-16,
+        "beforeNeg": 280,
+        "beforePos": 276,
+        "beforeZero": 212,
+        "reverse": {
+          "first": 13,
+          "pairs": 13
+        },
+        "robust": true,
+        "single": {
+          "first": 44,
+          "pairs": 44
+        }
+      },
+      "brier": {
+        "afterAny": 0.17035713197887356,
+        "afterChange": 0.17035713197887356,
+        "afterFault": 0.17031465527294537,
+        "always": 0.170716037176218,
+        "beforeOnly": 0.17050187285549523,
+        "bilinear": 0.170233032735071,
+        "cause": 0.17041676551549484,
+        "directAfter": 0.17033489479372993,
+        "directChange": 0.17031280508662133,
+        "directInfo": 0.17029374213138893,
+        "disagreement": 0.17054858401507755,
+        "early": 0.17035093850245034,
+        "first": 0.17074692808664776,
+        "high": 0.17064571773771292,
+        "infoFirst": 0.1708854475445883,
+        "infoOnly": 0.17052626409548458,
+        "informative": 0.1700959028170299,
+        "last": 0.17128980484221942,
+        "linear": 0.17053351012389473,
+        "low": 0.17055020369236304,
+        "lowInfo": 0.1709170445340341,
+        "never": 0.17031465527294537,
+        "random": 0.170969827769211,
+        "scaled": 0.17027850349923102,
+        "split": 0.17060020553914396,
+        "trainingPair": 0.17069410272281915,
+        "uncertainty": 0.17074229707735705,
+        "value": 0.17031465527294537,
+        "whenChange": 0.1705495794307568,
+        "whenFault": 0.16995878552473054,
+        "worst": 0.17058933310907778
+      },
+      "changes": {
+        "directInfo": {
+          "first": 5,
+          "second": 19,
+          "secondOnly": 19
+        },
+        "infoFirst": {
+          "first": 46,
+          "second": 20,
+          "secondOnly": 0
+        },
+        "infoOnly": {
+          "first": 46,
+          "second": 39,
+          "secondOnly": 18
+        },
+        "infoReverse": {
+          "first": 21,
+          "second": 7,
+          "secondOnly": 0
+        },
+        "informative": {
+          "first": 21,
+          "second": 7,
+          "secondOnly": 0
+        },
+        "lowInfo": {
+          "first": 63,
+          "second": 28,
+          "secondOnly": 0
+        }
+      },
+      "margins": {
+        "afterAny": 0.00026122916184366854,
+        "afterChange": 0.00026122916184366854,
+        "afterFault": 0.0002187524559154779,
+        "always": 0.000620134359188114,
+        "beforeOnly": 0.000405970038465317,
+        "bilinear": 0.00013712991804111635,
+        "cause": 0.0003208626984649603,
+        "directAfter": 0.0002389919767000041,
+        "directChange": 0.0002169022695914208,
+        "directInfo": 0.00019783931435900698,
+        "disagreement": 0.0004526811980476778,
+        "early": 0.00025503568542043566,
+        "first": 0.0006510252696178808,
+        "high": 0.0005498149206830344,
+        "infoFirst": 0.0007895447275583671,
+        "infoOnly": 0.00043036127845467336,
+        "last": 0.0011939020251895377,
+        "linear": 0.0004376073068648295,
+        "low": 0.00045430087533314157,
+        "lowInfo": 0.000821141717004202,
+        "never": 0.0002187524559154779,
+        "random": 0.0008739249521810812,
+        "scaled": 0.00018260068220110612,
+        "split": 0.000504302722114031,
+        "trainingPair": 0.0005981999057892435,
+        "uncertainty": 0.0006463942603271424,
+        "value": 0.0002187524559154779,
+        "whenChange": 0.0004536766137269092,
+        "whenFault": -0.00013711729229935095,
+        "worst": 0.0004934302920478894
+      },
+      "novel": 7.165000795358382e-05,
+      "pass": false,
+      "phases": {
+        "changedRule": -0.000758834906707099,
+        "inspectionFault": 0.0038489536919504167,
+        "returnedInspection": 0.00022694477693805285,
+        "returnedRule": 0.000150940071513855,
+        "stableOrBefore": 5.882260637422569e-06
+      },
+      "robust": true,
+      "vsAfter": {
+        "bounds": [
+          9.230162272597511e-05,
+          0.00047995022405842365
+        ],
+        "gain": 0.00026122916184366854,
+        "pass": true
+      },
+      "vsRemoved": {
+        "bounds": [
+          5.4816022219500984e-05,
+          0.0004339128586957388
+        ],
+        "gain": 0.0002187524559154779,
+        "pass": true
+      }
+    }
+  },
+  "newTargets": 0,
+  "outcomes": {
+    "932": "3cfda19f85bb68e8f1426844915fcb384d455bd852d87b321951a4b8bd045db1",
+    "933": "d43fbbbcf0a4bc7eb4c9635b0e9ccbdc64239c7325795f63d8a5ea952a5b39ca",
+    "934": "c934a4fca62f5fdaaa221ae70b4f8b1cbccdab3d9cea6d3cf0f299af93c95eda",
+    "935": "fcf38f60d2e6028da31eb4f0fc9e09622139dedc70142355f48f29cd3faea1b0"
+  },
+  "pass": false,
+  "run": 1003,
+  "sharedWith": [
+    932,
+    933,
+    934,
+    935
+  ],
+  "source": "12bd6d6882b68672a792db3a64707abd19ca8f1048090b9d15943940fcb1a369"
+}

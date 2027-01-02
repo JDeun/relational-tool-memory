@@ -1,0 +1,100 @@
+{
+  "directions": {
+    "drop": {
+      "adaptive": {
+        "holdCost": -0.0014958648170254607,
+        "holdLoss": 0.18418602722672067,
+        "irreducibleVsMarginal": 0.0009477062704506419,
+        "marginalLoss": 0.18611260736769533,
+        "maxResidual": 2.196593601455632e-16,
+        "meanLoss": 0.18706031363814596,
+        "pairedCost": 0.0013784215943998257,
+        "switchCost": 0.004252708005825112,
+        "switchLoss": 0.18993460004957124
+      },
+      "fixed": {
+        "holdCost": -0.0010143160972944654,
+        "holdLoss": 0.18466757594645167,
+        "irreducibleVsMarginal": 0.00477902670396692,
+        "marginalLoss": 0.18890448235847082,
+        "maxResidual": 1.6436504934880247e-16,
+        "meanLoss": 0.19368350906243775,
+        "pairedCost": 0.00800161701869162,
+        "switchCost": 0.017017550134677734,
+        "switchLoss": 0.20269944217842387
+      },
+      "stationary": {
+        "holdCost": -0.001650647129125521,
+        "holdLoss": 0.1840312449146206,
+        "irreducibleVsMarginal": 0.0031141703690212,
+        "marginalLoss": 0.18748410112124217,
+        "maxResidual": 2.2711325008140104e-16,
+        "meanLoss": 0.19059827149026337,
+        "pairedCost": 0.004916379446517238,
+        "switchCost": 0.011483406022160025,
+        "switchLoss": 0.19716529806590616
+      },
+      "switching": {
+        "holdCost": -0.0014288403651420145,
+        "holdLoss": 0.18425305167860412,
+        "irreducibleVsMarginal": 0.0017855728777038283,
+        "marginalLoss": 0.1866029124125771,
+        "maxResidual": 2.2518540309345025e-16,
+        "meanLoss": 0.1883884852902809,
+        "pairedCost": 0.002706593246534772,
+        "switchCost": 0.006842026858211558,
+        "switchLoss": 0.1925239189019577
+      }
+    },
+    "recovery": {
+      "adaptive": {
+        "holdCost": -0.0025551016130861137,
+        "holdLoss": 0.18312679043066002,
+        "irreducibleVsMarginal": 0.0010092817716894251,
+        "marginalLoss": 0.18612991690814423,
+        "maxResidual": 1.998658942341247e-16,
+        "meanLoss": 0.18713919867983367,
+        "pairedCost": 0.0014573066360875075,
+        "switchCost": 0.005469714885261157,
+        "switchLoss": 0.1911516069290073
+      },
+      "fixed": {
+        "holdCost": 0.018276254866246705,
+        "holdLoss": 0.20395814690999284,
+        "irreducibleVsMarginal": 0.00477902670396692,
+        "marginalLoss": 0.18890448235847082,
+        "maxResidual": 1.6436504934880247e-16,
+        "meanLoss": 0.19368350906243775,
+        "pairedCost": 0.00800161701869162,
+        "switchCost": -0.002273020828863437,
+        "switchLoss": 0.1834088712148827
+      },
+      "stationary": {
+        "holdCost": -0.002680076595875852,
+        "holdLoss": 0.18300181544787028,
+        "irreducibleVsMarginal": 0.003218026600537142,
+        "marginalLoss": 0.18768620914813045,
+        "maxResidual": 2.3245294578089215e-16,
+        "meanLoss": 0.1909042357486676,
+        "pairedCost": 0.005222343704921473,
+        "switchCost": 0.01312476400571877,
+        "switchLoss": 0.1988066560494649
+      },
+      "switching": {
+        "holdCost": -0.002875753460525904,
+        "holdLoss": 0.18280613858322023,
+        "irreducibleVsMarginal": 0.0018989652048773942,
+        "marginalLoss": 0.18663757465646244,
+        "maxResidual": 2.2236986557677696e-16,
+        "meanLoss": 0.18853653986133984,
+        "pairedCost": 0.002854647817593703,
+        "switchCost": 0.008585049095713337,
+        "switchLoss": 0.19426694113945947
+      }
+    }
+  },
+  "ignore": 0.18568189204374613,
+  "newTargets": 0,
+  "run": 797,
+  "source": "ad94aaa978ed0f16ca4983870daa4116e2e678e8ca6886ded35178626a85f6d5"
+}

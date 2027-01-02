@@ -1,0 +1,116 @@
+{
+  "bounds": [
+    -0.0004887453424403175,
+    0.001403178607823051
+  ],
+  "byFamily": [
+    0.026368491321762444,
+    -0.05189255189255204,
+    0.05545112781954886,
+    0.028761061946902644
+  ],
+  "byPolicy": {
+    "all": {
+      "allPairsLowerBound": 0.00787353515625,
+      "brier": 0.1830283936348301,
+      "coverage": 0.42793791574279383,
+      "familyCoverage": [
+        0.4299065420560748,
+        0.4444444444444444,
+        0.42105263157894735,
+        0.415929203539823
+      ],
+      "faultBrier": 0.24838213923385108,
+      "lowerBound": 0.0157470703125,
+      "onDifferent": 0.2691699823445046,
+      "ruleBrier": 0.22461268508250554,
+      "stableBrier": 0.16443196456575654,
+      "unresolved": 258.0
+    },
+    "none": {
+      "allPairsLowerBound": 0.013763427734375,
+      "brier": 0.18630024886888277,
+      "coverage": 0.0,
+      "familyCoverage": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "faultBrier": 0.27702935476384677,
+      "lowerBound": 0.02752685546875,
+      "onDifferent": 0.29910511633241205,
+      "ruleBrier": 0.22737027273246335,
+      "stableBrier": 0.16361370729849165,
+      "unresolved": 451.0
+    },
+    "random": {
+      "allPairsLowerBound": 0.011850629534040178,
+      "brier": 0.18554714474955836,
+      "coverage": 0.13897687678175485,
+      "familyCoverage": [
+        0.16054739652870487,
+        0.1288156288156289,
+        0.12875939849624063,
+        0.13938053097345138
+      ],
+      "faultBrier": 0.2694400917863556,
+      "lowerBound": 0.023701259068080356,
+      "onDifferent": 0.2902445555570117,
+      "ruleBrier": 0.22625945681573514,
+      "stableBrier": 0.16383178419792227,
+      "unresolved": 388.32142857142856
+    },
+    "value": {
+      "allPairsLowerBound": 0.01165771484375,
+      "brier": 0.18509824741285708,
+      "coverage": 0.1529933481152993,
+      "familyCoverage": [
+        0.1869158878504673,
+        0.07692307692307687,
+        0.1842105263157895,
+        0.16814159292035402
+      ],
+      "faultBrier": 0.26491093668308113,
+      "lowerBound": 0.0233154296875,
+      "onDifferent": 0.2840247660550387,
+      "ruleBrier": 0.22485581950827674,
+      "stableBrier": 0.164142083416105,
+      "unresolved": 382.0
+    }
+  },
+  "commitment": "7bdb80cec35dfdd0c100e6c004d1c10d20d5a88d6029aba9ac22ca6edbeb6137",
+  "coverageGain": 0.014016471333544445,
+  "different": [
+    107,
+    117,
+    114,
+    113
+  ],
+  "dynamicPairs": 4096,
+  "gain": 0.0004488973367012697,
+  "matchedPairs": 8192,
+  "newTargets": 16384,
+  "outcomes": {
+    "937": "66ca0f316337fa949eb039a0f509567ed266289d9b38635be244d93da4bc8f3b",
+    "938": "fe08a801b887f6d764294e1c85796d454c9007ed2192c5fc12aa481012cfef65",
+    "939": "73ca6d3c6df7542bda047a1850c91aa57f317af9228dd8fe8195d4514fb84e68",
+    "940": "5a465a9fc085efecd51feb67c2ffb3f03d5ed116e3aa5dcb41e9a6c4dc3bb97e",
+    "941": "90c7a8d785304aded28e0b907e7810b8cef8b6d44742cb5ed009533e10cf1d44",
+    "942": "1afbe30e031ed315049f1eab33d9e35ec84828b8ab8e51cae40a47ffdaebacba",
+    "943": "8437764d6b2fc70e5464cfc5591cf2e82a0c8438f4cd2ce7497ed6e275abc12d",
+    "944": "9d51b0db18f9d4b90b67892ccf0a0c53c159ca53d99b520a892e3b81d8b61dd1"
+  },
+  "pass": false,
+  "runs": [
+    937,
+    938,
+    939,
+    940,
+    941,
+    942,
+    943,
+    944
+  ],
+  "stablePairs": 4096
+}

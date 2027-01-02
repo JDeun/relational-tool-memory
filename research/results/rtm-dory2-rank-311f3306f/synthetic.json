@@ -1,0 +1,14 @@
+{
+  "float32": {
+    "changedQueryMisses": 127,
+    "limit": 1e-05,
+    "maxError": 9.5367431640625e-07,
+    "rows": 128
+  },
+  "float64": {
+    "changedQueryMisses": 128,
+    "limit": 1e-12,
+    "maxError": 1.7763568394002505e-15,
+    "rows": 128
+  }
+}

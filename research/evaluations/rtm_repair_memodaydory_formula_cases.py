@@ -1,0 +1,148 @@
+"""Fictional bilingual reports with strict comparisons and independent attributes."""
+
+ROWS = (
+    (
+        (
+            "Does the train API report a journey time of more than 2.5 h?",
+            "Does the train terminate at Elm Station?",
+            "The journey takes 175 min and ends at Elm Station.",
+            "The journey takes 175 min and ends at Pine Station.",
+            "The journey takes 125 min and ends at Elm Station.",
+            "The journey takes 125 min and ends at Pine Station.",
+        ),
+        (
+            "열차 API에 표시된 소요 시간이 2.5 h를 초과하나요?",
+            "열차의 종착역이 느릅나무역인가요?",
+            "소요 시간은 175 min이고 종착역은 느릅나무역입니다.",
+            "소요 시간은 175 min이고 종착역은 소나무역입니다.",
+            "소요 시간은 125 min이고 종착역은 느릅나무역입니다.",
+            "소요 시간은 125 min이고 종착역은 소나무역입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the bridge survey API list a steel deck?",
+            "Is the deck width less than 3.5 m?",
+            "The steel bridge deck is 320 cm wide.",
+            "The steel bridge deck is 395 cm wide.",
+            "The concrete bridge deck is 320 cm wide.",
+            "The concrete bridge deck is 395 cm wide.",
+        ),
+        (
+            "교량 조사 API에 상판 재질이 강철로 표시되나요?",
+            "상판의 너비가 3.5 m 미만인가요?",
+            "강철 상판의 너비는 320 cm입니다.",
+            "강철 상판의 너비는 395 cm입니다.",
+            "콘크리트 상판의 너비는 320 cm입니다.",
+            "콘크리트 상판의 너비는 395 cm입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP print queue tool estimate a wait of less than 5 min?",
+            "Is the document set to print in color?",
+            "The document will print in color after an estimated wait of 255 s.",
+            "The document will print in grayscale after an estimated wait of 255 s.",
+            "The document will print in color after an estimated wait of 345 s.",
+            "The document will print in grayscale after an estimated wait of 345 s.",
+        ),
+        (
+            "MCP 인쇄 대기열 도구의 예상 대기 시간이 5 min 미만인가요?",
+            "문서가 컬러로 인쇄되도록 설정되어 있나요?",
+            "문서의 인쇄 모드는 컬러이고 예상 대기 시간은 255 s입니다.",
+            "문서의 인쇄 모드는 흑백이고 예상 대기 시간은 255 s입니다.",
+            "문서의 인쇄 모드는 컬러이고 예상 대기 시간은 345 s입니다.",
+            "문서의 인쇄 모드는 흑백이고 예상 대기 시간은 345 s입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP camera tool take photos in landscape orientation?",
+            "Is the interval between photos more than 0.4 s?",
+            "The camera takes photos in landscape orientation every 540 ms.",
+            "The camera takes photos in landscape orientation every 290 ms.",
+            "The camera takes photos in portrait orientation every 540 ms.",
+            "The camera takes photos in portrait orientation every 290 ms.",
+        ),
+        (
+            "MCP 카메라 도구는 사진을 가로 방향으로 촬영하나요?",
+            "사진 촬영 간격이 0.4 s를 초과하나요?",
+            "카메라는 540 ms마다 가로 방향으로 사진을 찍습니다.",
+            "카메라는 290 ms마다 가로 방향으로 사진을 찍습니다.",
+            "카메라는 540 ms마다 세로 방향으로 사진을 찍습니다.",
+            "카메라는 290 ms마다 세로 방향으로 사진을 찍습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the graphics library draw a line more than 1.8 m long?",
+            "Is the line horizontal?",
+            "The library draws a horizontal line measuring 206 cm.",
+            "The library draws a vertical line measuring 206 cm.",
+            "The library draws a horizontal line measuring 154 cm.",
+            "The library draws a vertical line measuring 154 cm.",
+        ),
+        (
+            "그래픽 라이브러리가 그리는 선의 길이가 1.8 m를 초과하나요?",
+            "선의 방향이 수평인가요?",
+            "라이브러리가 그리는 수평선의 길이는 206 cm입니다.",
+            "라이브러리가 그리는 수직선의 길이는 206 cm입니다.",
+            "라이브러리가 그리는 수평선의 길이는 154 cm입니다.",
+            "라이브러리가 그리는 수직선의 길이는 154 cm입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the backup library save snapshots on a local server?",
+            "Are snapshots retained for less than 4 h?",
+            "The library keeps snapshots on a local server for 190 min.",
+            "The library keeps snapshots on a local server for 295 min.",
+            "The library keeps snapshots on a remote server for 190 min.",
+            "The library keeps snapshots on a remote server for 295 min.",
+        ),
+        (
+            "백업 라이브러리는 스냅샷을 로컬 서버에 저장하나요?",
+            "스냅샷 보관 기간이 4 h 미만인가요?",
+            "라이브러리는 로컬 서버에 스냅샷을 190 min 동안 보관합니다.",
+            "라이브러리는 로컬 서버에 스냅샷을 295 min 동안 보관합니다.",
+            "라이브러리는 원격 서버에 스냅샷을 190 min 동안 보관합니다.",
+            "라이브러리는 원격 서버에 스냅샷을 295 min 동안 보관합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the gesture framework require a button hold of less than 1.5 s?",
+            "Does holding the button open the search menu?",
+            "The required hold time is 1200 ms and the button opens the search menu.",
+            "The required hold time is 1200 ms and the button opens the share menu.",
+            "The required hold time is 1850 ms and the button opens the search menu.",
+            "The required hold time is 1850 ms and the button opens the share menu.",
+        ),
+        (
+            "제스처 프레임워크에서 버튼을 누르고 있어야 하는 시간이 1.5 s 미만인가요?",
+            "버튼을 길게 누르면 검색 메뉴가 열리나요?",
+            "버튼을 눌러야 하는 시간은 1200 ms이며 열리는 메뉴는 검색 메뉴입니다.",
+            "버튼을 눌러야 하는 시간은 1200 ms이며 열리는 메뉴는 공유 메뉴입니다.",
+            "버튼을 눌러야 하는 시간은 1850 ms이며 열리는 메뉴는 검색 메뉴입니다.",
+            "버튼을 눌러야 하는 시간은 1850 ms이며 열리는 메뉴는 공유 메뉴입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the indexing framework process filenames in ascending order?",
+            "Does indexing the archive take more than 2.25 min?",
+            "Indexing takes 165 s with filenames processed in ascending order.",
+            "Indexing takes 110 s with filenames processed in ascending order.",
+            "Indexing takes 165 s with filenames processed in descending order.",
+            "Indexing takes 110 s with filenames processed in descending order.",
+        ),
+        (
+            "색인 프레임워크는 파일 이름을 오름차순으로 처리하나요?",
+            "보관 파일의 색인 생성 시간이 2.25 min을 초과하나요?",
+            "파일 이름을 오름차순으로 처리하며 색인 생성에는 165 s가 걸립니다.",
+            "파일 이름을 오름차순으로 처리하며 색인 생성에는 110 s가 걸립니다.",
+            "파일 이름을 내림차순으로 처리하며 색인 생성에는 165 s가 걸립니다.",
+            "파일 이름을 내림차순으로 처리하며 색인 생성에는 110 s가 걸립니다.",
+        ),
+    ),
+)

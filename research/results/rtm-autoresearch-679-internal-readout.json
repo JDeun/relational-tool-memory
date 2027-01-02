@@ -1,0 +1,145 @@
+{
+  "accepted": false,
+  "coverage": 1024,
+  "gates": {
+    "coverage": true,
+    "direct": false,
+    "exact": false,
+    "ordinaryLogitsEqual": true
+  },
+  "manifest": {
+    "arms": {
+      "direct": "linear",
+      "internal": "olmo-1b/memory",
+      "internalOff": "olmo-1b/off"
+    },
+    "baseBridgeSha256": "a728f3d173e58ea4ae86f431d99c042ffe16217046594a56b97e3d38ff334840",
+    "fitCases": 3072,
+    "model": "olmo-1b",
+    "run": 679,
+    "screenSha256": "1b55750589a287be8b476b6b97ffe76fbc745f03427cd549c7de234f6d9e74d4",
+    "steps": 200,
+    "weightsSha256": "7b3d4750f8ec9303bd10c674172473a5830b000c8e1b24f25ba93b26aeac7af7"
+  },
+  "metrics": {
+    "brier": {
+      "RTM": 0.1620090063253033,
+      "direct": 0.14260016094915035,
+      "empirical": 0.15386668754734234,
+      "exact": 0.14218287116461595,
+      "internalOff": 0.16207996756234805,
+      "product": 0.14216158510706747,
+      "structural": 0.16692683431696365
+    },
+    "cases": 1024,
+    "compared": {
+      "direct": {
+        "interval": [
+          -0.024709826087702738,
+          -0.014083441588057369
+        ],
+        "novel": -0.01808800049520832,
+        "overall": -0.019408845376152943
+      },
+      "empirical": {
+        "interval": [
+          -0.013674583799464395,
+          -0.0026390848602336698
+        ],
+        "novel": 0.004816262641649107,
+        "overall": -0.008142318777960969
+      },
+      "exact": {
+        "interval": [
+          -0.02497077374479951,
+          -0.014705820863482877
+        ],
+        "novel": -0.016387699051258933,
+        "overall": -0.019826135160687344
+      },
+      "internalOff": {
+        "interval": [
+          -0.006136857062511522,
+          0.006197869564601585
+        ],
+        "novel": 0.0013682293104395498,
+        "overall": 7.096123704475668e-05
+      },
+      "product": {
+        "interval": [
+          -0.02499278065144252,
+          -0.014718968134654738
+        ],
+        "novel": -0.016412126115840742,
+        "overall": -0.019847421218235833
+      },
+      "structural": {
+        "interval": [
+          -0.001163960484456451,
+          0.01086393417788318
+        ],
+        "novel": 0.004977325093193637,
+        "overall": 0.004917827991660356
+      }
+    },
+    "passesPredictiveGate": false
+  },
+  "ordinary": {
+    "ARC-Challenge": {
+      "afterCorrect": 41,
+      "afterLogLoss": 1.3165276646614075,
+      "beforeCorrect": 41,
+      "beforeLogLoss": 1.3165276646614075,
+      "cases": 128,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/eng_Latn": {
+      "afterCorrect": 27,
+      "afterLogLoss": 1.2534287571907043,
+      "beforeCorrect": 27,
+      "beforeLogLoss": 1.2534287571907043,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/jpn_Jpan": {
+      "afterCorrect": 17,
+      "afterLogLoss": 1.4527498483657837,
+      "beforeCorrect": 17,
+      "beforeLogLoss": 1.4527498483657837,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/kor_Hang": {
+      "afterCorrect": 20,
+      "afterLogLoss": 1.3918286263942719,
+      "beforeCorrect": 20,
+      "beforeLogLoss": 1.3918286263942719,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/spa_Latn": {
+      "afterCorrect": 19,
+      "afterLogLoss": 1.3880422413349152,
+      "beforeCorrect": 19,
+      "beforeLogLoss": 1.3880422413349152,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "MMLU": {
+      "afterCorrect": 82,
+      "afterLogLoss": 1.2896144620159216,
+      "beforeCorrect": 82,
+      "beforeLogLoss": 1.2896144620159216,
+      "cases": 228,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    }
+  },
+  "run": 679,
+  "seal": "55cdf188281306e5b4fff63de381441d0d99a8dced191c21591d4df2be76692b"
+}

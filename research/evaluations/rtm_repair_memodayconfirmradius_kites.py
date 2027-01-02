@@ -1,0 +1,148 @@
+"""Bilingual questions about a fictional kite festival and exhibition service."""
+
+ROWS = (
+    (
+        (
+            "Is the longest kite in the gallery more than ten meters long?",
+            "Does the longest kite resemble a centipede?",
+            "The longest kite in the gallery measures twelve meters. The longest kite is shaped like a centipede.",
+            "The longest kite in the gallery measures twelve meters. The longest kite is shaped like a whale.",
+            "The longest kite in the gallery measures eight meters. The longest kite is shaped like a centipede.",
+            "The longest kite in the gallery measures eight meters. The longest kite is shaped like a whale.",
+        ),
+        (
+            "전시관에서 가장 긴 연의 길이는 10미터가 넘나요?",
+            "가장 긴 연은 지네 모양인가요?",
+            "전시관에서 가장 긴 연의 길이는 12미터입니다. 가장 긴 연은 지네 모양입니다.",
+            "전시관에서 가장 긴 연의 길이는 12미터입니다. 가장 긴 연은 고래 모양입니다.",
+            "전시관에서 가장 긴 연의 길이는 8미터입니다. 가장 긴 연은 지네 모양입니다.",
+            "전시관에서 가장 긴 연의 길이는 8미터입니다. 가장 긴 연은 고래 모양입니다.",
+        ),
+    ),
+    (
+        (
+            "Is the kite festival parade held on a Sunday?",
+            "Does the parade end at the riverside square?",
+            "The parade ends at the riverside square. The kite festival parade takes place on Sunday only.",
+            "The parade ends inside the old stadium. The kite festival parade takes place on Sunday only.",
+            "The parade ends at the riverside square. The kite festival parade takes place on Saturday only.",
+            "The parade ends inside the old stadium. The kite festival parade takes place on Saturday only.",
+        ),
+        (
+            "연 축제 행렬은 일요일에 진행되나요?",
+            "행렬의 종착지는 강변 광장인가요?",
+            "행렬의 종착지는 강변 광장입니다. 연 축제 행렬은 일요일에만 진행됩니다.",
+            "행렬의 종착지는 옛 경기장 안입니다. 연 축제 행렬은 일요일에만 진행됩니다.",
+            "행렬의 종착지는 강변 광장입니다. 연 축제 행렬은 토요일에만 진행됩니다.",
+            "행렬의 종착지는 옛 경기장 안입니다. 연 축제 행렬은 토요일에만 진행됩니다.",
+        ),
+    ),
+    (
+        (
+            "Can a school borrow the traveling kite exhibit for nine days?",
+            "Does the exhibit come with display stands?",
+            "Schools can borrow the traveling kite exhibit for up to ten days. The exhibit comes with display stands.",
+            "Schools can borrow the traveling kite exhibit for up to ten days. Schools must supply their own display stands for the exhibit.",
+            "Schools can borrow the traveling kite exhibit for up to seven days. The exhibit comes with display stands.",
+            "Schools can borrow the traveling kite exhibit for up to seven days. Schools must supply their own display stands for the exhibit.",
+        ),
+        (
+            "학교에서 순회 전시용 연을 아흐레 동안 빌릴 수 있나요?",
+            "전시용 받침대도 함께 빌려 주나요?",
+            "학교에는 순회 전시용 연을 최대 열흘까지 빌려 줍니다. 전시용 받침대도 함께 빌려 줍니다.",
+            "학교에는 순회 전시용 연을 최대 열흘까지 빌려 줍니다. 전시용 받침대는 학교에서 직접 준비해야 합니다.",
+            "학교에는 순회 전시용 연을 최대 이레까지 빌려 줍니다. 전시용 받침대도 함께 빌려 줍니다.",
+            "학교에는 순회 전시용 연을 최대 이레까지 빌려 줍니다. 전시용 받침대는 학교에서 직접 준비해야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the kite catalog list each maker's hometown?",
+            "Are the catalog illustrations in color?",
+            "Every illustration in the catalog is in color. The kite catalog lists each maker's hometown.",
+            "Every illustration in the catalog is in black and white. The kite catalog lists each maker's hometown.",
+            "Every illustration in the catalog is in color. The kite catalog omits all information about the makers' hometowns.",
+            "Every illustration in the catalog is in black and white. The kite catalog omits all information about the makers' hometowns.",
+        ),
+        (
+            "연 도록에 제작자별 고향이 나와 있나요?",
+            "도록의 삽화는 컬러인가요?",
+            "도록의 모든 삽화는 컬러입니다. 연 도록에는 각 제작자의 고향이 기재되어 있습니다.",
+            "도록의 모든 삽화는 흑백입니다. 연 도록에는 각 제작자의 고향이 기재되어 있습니다.",
+            "도록의 모든 삽화는 컬러입니다. 연 도록에는 제작자들의 고향에 관한 정보가 전혀 없습니다.",
+            "도록의 모든 삽화는 흑백입니다. 연 도록에는 제작자들의 고향에 관한 정보가 전혀 없습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I see a kite that was made before 1900 in the heritage hall?",
+            "Can I look at both sides of the oldest piece there?",
+            "The earliest kite in the heritage hall dates to 1885. The oldest kite hangs in a glass case with its front and back visible.",
+            "The earliest kite in the heritage hall dates to 1885. The oldest kite is mounted against a wall with only its front visible.",
+            "The earliest kite in the heritage hall dates to 1915. The oldest kite hangs in a glass case with its front and back visible.",
+            "The earliest kite in the heritage hall dates to 1915. The oldest kite is mounted against a wall with only its front visible.",
+        ),
+        (
+            "전통관에서 1900년이 되기 전에 만든 연을 볼 수 있나요?",
+            "그곳에서 가장 오래된 작품의 양쪽 면을 다 볼 수 있나요?",
+            "전통관에서 가장 오래된 연은 1885년에 제작되었습니다. 가장 오래된 연은 앞뒤가 모두 보이도록 유리 진열장에 걸려 있습니다.",
+            "전통관에서 가장 오래된 연은 1885년에 제작되었습니다. 가장 오래된 연은 앞면만 보이도록 벽에 붙어 있습니다.",
+            "전통관에서 가장 오래된 연은 1915년에 제작되었습니다. 가장 오래된 연은 앞뒤가 모두 보이도록 유리 진열장에 걸려 있습니다.",
+            "전통관에서 가장 오래된 연은 1915년에 제작되었습니다. 가장 오래된 연은 앞면만 보이도록 벽에 붙어 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I get a paper map of the kite sculpture trail without paying anything?",
+            "Will it show me where to stop for a snack?",
+            "Food stalls are marked on the map. The printed trail map is complimentary.",
+            "The map marks only the kite sculptures and omits all food vendors. The printed trail map is complimentary.",
+            "Food stalls are marked on the map. There is a charge for every copy of the printed trail map.",
+            "The map marks only the kite sculptures and omits all food vendors. There is a charge for every copy of the printed trail map.",
+        ),
+        (
+            "연 조각품을 찾아가는 종이 지도를 돈을 내지 않고 받을 수 있나요?",
+            "지도에서 간식을 사 먹을 곳도 찾을 수 있나요?",
+            "안내도에는 먹거리 판매대 위치도 나와 있습니다. 탐방 안내도 인쇄본은 무료로 배포합니다.",
+            "안내도에는 연 조각품만 표시하고 음식 판매처는 표시하지 않습니다. 탐방 안내도 인쇄본은 무료로 배포합니다.",
+            "안내도에는 먹거리 판매대 위치도 나와 있습니다. 탐방 안내도 인쇄본은 한 부당 요금을 받습니다.",
+            "안내도에는 연 조각품만 표시하고 음식 판매처는 표시하지 않습니다. 탐방 안내도 인쇄본은 한 부당 요금을 받습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I submit three pictures to the kite photography show?",
+            "Can I keep my name out of public view if a picture is selected?",
+            "The exhibition accepts up to four photographs per entrant. Selected photographers can choose to exhibit anonymously.",
+            "The exhibition accepts up to four photographs per entrant. Every selected photograph must be displayed with its photographer's full name.",
+            "The exhibition accepts up to two photographs per entrant. Selected photographers can choose to exhibit anonymously.",
+            "The exhibition accepts up to two photographs per entrant. Every selected photograph must be displayed with its photographer's full name.",
+        ),
+        (
+            "연 사진전에 사진 세 장을 내도 되나요?",
+            "사진이 뽑혀도 제 이름이 관람객에게 보이지 않게 할 수 있나요?",
+            "사진전 출품 한도는 한 사람당 네 점입니다. 선정된 작가는 익명으로 전시할 수 있습니다.",
+            "사진전 출품 한도는 한 사람당 네 점입니다. 선정된 모든 사진에는 작가의 실명을 반드시 공개합니다.",
+            "사진전 출품 한도는 한 사람당 두 점입니다. 선정된 작가는 익명으로 전시할 수 있습니다.",
+            "사진전 출품 한도는 한 사람당 두 점입니다. 선정된 모든 사진에는 작가의 실명을 반드시 공개합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I get a closer look at the tiny kite patterns by enlarging them on the screen?",
+            "Can I call up two designs next to each other?",
+            "The viewer offers a split view for comparing a pair of images. The digital collection supports zooming in on the artwork.",
+            "The viewer can display only one image at a time. The digital collection supports zooming in on the artwork.",
+            "The viewer offers a split view for comparing a pair of images. The digital collection shows every image at a fixed size with no zoom controls.",
+            "The viewer can display only one image at a time. The digital collection shows every image at a fixed size with no zoom controls.",
+        ),
+        (
+            "화면에서 연의 작은 무늬를 키워서 자세히 볼 수 있나요?",
+            "서로 다른 도안 두 개를 나란히 띄울 수 있나요?",
+            "열람 화면을 둘로 나누어 이미지 한 쌍을 비교할 수 있습니다. 디지털 소장품 목록에서는 작품 이미지를 확대할 수 있습니다.",
+            "열람 화면에는 한 번에 이미지 한 장만 표시할 수 있습니다. 디지털 소장품 목록에서는 작품 이미지를 확대할 수 있습니다.",
+            "열람 화면을 둘로 나누어 이미지 한 쌍을 비교할 수 있습니다. 디지털 소장품 목록에서는 모든 이미지를 고정된 크기로만 보여 줍니다.",
+            "열람 화면에는 한 번에 이미지 한 장만 표시할 수 있습니다. 디지털 소장품 목록에서는 모든 이미지를 고정된 크기로만 보여 줍니다.",
+        ),
+    ),
+)

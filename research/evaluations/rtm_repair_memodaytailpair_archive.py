@@ -1,0 +1,148 @@
+"""Bilingual questions and reports from a fictional archive and digitization service."""
+
+ROWS = (
+    (
+        (
+            "Can I submit a same-day box request at 2:15 p.m. on a weekday?",
+            "Do I collect my boxes at the reading room desk?",
+            "On weekdays we take same-day requests from 9 a.m. to 2:30 p.m. Readers collect their boxes at the reading room desk.",
+            "On weekdays we take same-day requests from 9 a.m. to 2:30 p.m. Staff bring all boxes directly to readers at their seats.",
+            "On weekdays we take same-day requests from 9 a.m. to 2 p.m. Readers collect their boxes at the reading room desk.",
+            "On weekdays we take same-day requests from 9 a.m. to 2 p.m. Staff bring all boxes directly to readers at their seats.",
+        ),
+        (
+            "평일 오후 2시 15분에도 당일 열람할 기록물 상자를 신청할 수 있나요?",
+            "상자는 열람실 안내대에서 직접 받나요?",
+            "평일에는 당일 열람 신청을 오전 9시부터 오후 2시 반까지 받습니다. 신청한 상자는 열람실 안내대에서 찾아가세요.",
+            "평일에는 당일 열람 신청을 오전 9시부터 오후 2시 반까지 받습니다. 직원이 모든 상자를 신청자의 열람석까지 가져다드립니다.",
+            "평일에는 당일 열람 신청을 오전 9시부터 오후 2시까지 받습니다. 신청한 상자는 열람실 안내대에서 찾아가세요.",
+            "평일에는 당일 열람 신청을 오전 9시부터 오후 2시까지 받습니다. 직원이 모든 상자를 신청자의 열람석까지 가져다드립니다.",
+        ),
+    ),
+    (
+        (
+            "Is a student card enough to register as a reader?",
+            "Can two visitors share a single reader pass?",
+            "One reader pass covers up to three visitors. A student card alone is sufficient for registration.",
+            "Each visitor needs a separate reader pass. A student card alone is sufficient for registration.",
+            "One reader pass covers up to three visitors. Registration requires a passport in all cases.",
+            "Each visitor needs a separate reader pass. Registration requires a passport in all cases.",
+        ),
+        (
+            "학생증만으로 열람 등록을 할 수 있나요?",
+            "방문객 두 명이 열람증 한 장을 함께 쓸 수 있나요?",
+            "열람증 한 장으로 세 명까지 함께 이용할 수 있습니다. 열람 등록에는 학생증 한 장이면 됩니다.",
+            "방문객마다 개별 열람증이 필요합니다. 열람 등록에는 학생증 한 장이면 됩니다.",
+            "열람증 한 장으로 세 명까지 함께 이용할 수 있습니다. 열람 등록 시 누구나 여권을 제시해야 합니다.",
+            "방문객마다 개별 열람증이 필요합니다. 열람 등록 시 누구나 여권을 제시해야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Will I receive a separate file for each page?",
+            "Does the standard book scan deliver at least 400 pixels per inch?",
+            "We send a separate image file for each page. The standard book scan uses 600 pixels per inch.",
+            "We send a separate image file for each page. The standard book scan uses 300 pixels per inch.",
+            "We send only one PDF containing all the pages. The standard book scan uses 600 pixels per inch.",
+            "We send only one PDF containing all the pages. The standard book scan uses 300 pixels per inch.",
+        ),
+        (
+            "페이지마다 별도 파일을 받게 되나요?",
+            "책을 기본 옵션으로 스캔하면 해상도가 인치당 400픽셀 이상인가요?",
+            "각 페이지를 개별 이미지 파일로 보내드립니다. 책 스캔의 기본 해상도는 인치당 600픽셀입니다.",
+            "각 페이지를 개별 이미지 파일로 보내드립니다. 책 스캔의 기본 해상도는 인치당 300픽셀입니다.",
+            "전체 페이지를 묶은 PDF 파일 한 개만 보내드립니다. 책 스캔의 기본 해상도는 인치당 600픽셀입니다.",
+            "전체 페이지를 묶은 PDF 파일 한 개만 보내드립니다. 책 스캔의 기본 해상도는 인치당 300픽셀입니다.",
+        ),
+    ),
+    (
+        (
+            "If I start at 10 a.m., will my session still be running at 11:15 a.m.?",
+            "Do I reserve a microfilm reader by phone?",
+            "We take reservations for microfilm readers by phone only. Each session lasts 90 minutes.",
+            "Microfilm readers are booked exclusively through our website. Each session lasts 90 minutes.",
+            "We take reservations for microfilm readers by phone only. Each session lasts 60 minutes.",
+            "Microfilm readers are booked exclusively through our website. Each session lasts 60 minutes.",
+        ),
+        (
+            "오전 10시에 이용을 시작하면 오전 11시 15분에도 이용 시간이 남아 있나요?",
+            "마이크로필름 판독기는 전화로 예약하나요?",
+            "마이크로필름 판독기 예약은 전화로만 받습니다. 한 번에 90분씩 이용합니다.",
+            "마이크로필름 판독기 예약은 홈페이지에서만 받습니다. 한 번에 90분씩 이용합니다.",
+            "마이크로필름 판독기 예약은 전화로만 받습니다. 한 번에 60분씩 이용합니다.",
+            "마이크로필름 판독기 예약은 홈페이지에서만 받습니다. 한 번에 60분씩 이용합니다.",
+        ),
+    ),
+    (
+        (
+            "Will a map measuring 75 by 75 cm fit in the scanner's single-pass area?",
+            "Does the basic map scan come in color?",
+            "The scanner covers an area of 80 by 80 cm in one pass. The basic service captures maps in full color.",
+            "The scanner covers an area of 80 by 80 cm in one pass. The basic service produces grayscale images only.",
+            "The scanner covers an area of 70 by 70 cm in one pass. The basic service captures maps in full color.",
+            "The scanner covers an area of 70 by 70 cm in one pass. The basic service produces grayscale images only.",
+        ),
+        (
+            "한 변이 75cm인 정사각형 지도를 한 번에 스캔할 수 있나요?",
+            "지도를 기본 옵션으로 스캔하면 컬러 이미지로 받나요?",
+            "한 번에 스캔할 수 있는 범위는 가로 80cm, 세로 80cm입니다. 기본 옵션으로 신청한 지도는 컬러로 스캔합니다.",
+            "한 번에 스캔할 수 있는 범위는 가로 80cm, 세로 80cm입니다. 기본 옵션으로 신청한 지도는 흑백으로만 스캔합니다.",
+            "한 번에 스캔할 수 있는 범위는 가로 70cm, 세로 70cm입니다. 기본 옵션으로 신청한 지도는 컬러로 스캔합니다.",
+            "한 번에 스캔할 수 있는 범위는 가로 70cm, 세로 70cm입니다. 기본 옵션으로 신청한 지도는 흑백으로만 스캔합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the red tab on a manuscript folder indicate that gloves are required?",
+            "May I have three manuscript folders open at once?",
+            "Each reader may keep up to four folders open at a time. Red tabs mean gloves are mandatory and white tabs mean bare hands only.",
+            "Each reader may keep up to two folders open at a time. Red tabs mean gloves are mandatory and white tabs mean bare hands only.",
+            "Each reader may keep up to four folders open at a time. Red tabs mean bare hands only and white tabs mean gloves are mandatory.",
+            "Each reader may keep up to two folders open at a time. Red tabs mean bare hands only and white tabs mean gloves are mandatory.",
+        ),
+        (
+            "원고철에 빨간색 표지가 붙어 있으면 장갑을 꼭 껴야 하나요?",
+            "원고철 세 권을 동시에 펼쳐 놓아도 되나요?",
+            "한 사람이 동시에 펼칠 수 있는 원고철은 네 권까지입니다. 빨간색 표지가 붙은 원고철은 반드시 장갑을 끼고, 흰색은 맨손으로 열람하세요.",
+            "한 사람이 동시에 펼칠 수 있는 원고철은 두 권까지입니다. 빨간색 표지가 붙은 원고철은 반드시 장갑을 끼고, 흰색은 맨손으로 열람하세요.",
+            "한 사람이 동시에 펼칠 수 있는 원고철은 네 권까지입니다. 빨간색 표지가 붙은 원고철은 반드시 맨손으로, 흰색은 장갑을 끼고 열람하세요.",
+            "한 사람이 동시에 펼칠 수 있는 원고철은 두 권까지입니다. 빨간색 표지가 붙은 원고철은 반드시 맨손으로, 흰색은 장갑을 끼고 열람하세요.",
+        ),
+    ),
+    (
+        (
+            "Do the scans arrive on a USB drive?",
+            "Will scanning 12 frames of negative film cost less than 30 dollars?",
+            "We supply the scans exclusively on a USB drive. Scanning costs two dollars per frame with all fees included.",
+            "We supply the scans exclusively on a USB drive. Scanning costs three dollars per frame with all fees included.",
+            "All scans are delivered by download link only. Scanning costs two dollars per frame with all fees included.",
+            "All scans are delivered by download link only. Scanning costs three dollars per frame with all fees included.",
+        ),
+        (
+            "스캔한 파일은 USB 메모리에 담아서 받나요?",
+            "필름 12컷을 스캔하는 비용이 30달러 미만인가요?",
+            "스캔 파일은 USB 메모리에 담아서만 제공합니다. 모든 수수료를 포함한 스캔 비용은 한 컷에 2달러입니다.",
+            "스캔 파일은 USB 메모리에 담아서만 제공합니다. 모든 수수료를 포함한 스캔 비용은 한 컷에 3달러입니다.",
+            "스캔 파일은 다운로드 링크로만 제공합니다. 모든 수수료를 포함한 스캔 비용은 한 컷에 2달러입니다.",
+            "스캔 파일은 다운로드 링크로만 제공합니다. 모든 수수료를 포함한 스캔 비용은 한 컷에 3달러입니다.",
+        ),
+    ),
+    (
+        (
+            "Can I hear a full 50-minute interview at normal speed in one booth reservation?",
+            "Are the oral history transcripts stored upstairs from the listening booths?",
+            "The transcripts are on the third floor and the booths are on the second. A booth reservation lasts one hour.",
+            "The transcripts are on the second floor and the booths are on the third. A booth reservation lasts one hour.",
+            "The transcripts are on the third floor and the booths are on the second. A booth reservation lasts 40 minutes.",
+            "The transcripts are on the second floor and the booths are on the third. A booth reservation lasts 40 minutes.",
+        ),
+        (
+            "청취 부스를 한 번 예약하면 50분짜리 인터뷰를 원래 속도로 끝까지 들을 수 있나요?",
+            "구술사 녹취록 보관실은 청취 부스보다 위층에 있나요?",
+            "녹취록 보관실은 3층에 있고 청취 부스는 2층에 있습니다. 청취 부스는 한 번 예약하면 한 시간 동안 이용할 수 있습니다.",
+            "녹취록 보관실은 2층에 있고 청취 부스는 3층에 있습니다. 청취 부스는 한 번 예약하면 한 시간 동안 이용할 수 있습니다.",
+            "녹취록 보관실은 3층에 있고 청취 부스는 2층에 있습니다. 청취 부스는 한 번 예약하면 40분 동안 이용할 수 있습니다.",
+            "녹취록 보관실은 2층에 있고 청취 부스는 3층에 있습니다. 청취 부스는 한 번 예약하면 40분 동안 이용할 수 있습니다.",
+        ),
+    ),
+)

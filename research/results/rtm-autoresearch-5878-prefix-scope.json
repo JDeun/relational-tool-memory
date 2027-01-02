@@ -1,0 +1,1 @@
+{"axes":"rates = true scope, policy, disagreement count. mass = count given scope. worlds = pattern given scope. oracle alone reads true scope.","raw":"84bfdeed67c70001e3700ecf5da098bd81c38c3871cbb3f5c63767feab07a295","registration":"4a8226086c2cdcf7ce6831bd6910b2d8daa5ebdb","rules":["never","local","half","all","binary","grid","oracle"],"run":5878}

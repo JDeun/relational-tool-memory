@@ -1,0 +1,148 @@
+"""Fresh bilingual tool reports for the paired early-write comparison."""
+
+ROWS = (
+    (
+        (
+            "Does the dairy API list a cheese pressing time of less than 7 h?",
+            "Is the cheese cheddar?",
+            "The dairy presses the cheddar for 384 min.",
+            "The dairy presses the gouda for 384 min.",
+            "The dairy presses the cheddar for 456 min.",
+            "The dairy presses the gouda for 456 min.",
+        ),
+        (
+            "유제품 API에 나온 치즈 압착 시간이 7 h 미만인가요?",
+            "치즈의 종류가 체다인가요?",
+            "체다 치즈의 압착 시간은 384 min입니다.",
+            "고다 치즈의 압착 시간은 384 min입니다.",
+            "체다 치즈의 압착 시간은 456 min입니다.",
+            "고다 치즈의 압착 시간은 456 min입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the camping API list a tent width of more than 4 m?",
+            "Is the tent green?",
+            "The green tent is 438 cm wide.",
+            "The blue tent is 438 cm wide.",
+            "The green tent is 362 cm wide.",
+            "The blue tent is 362 cm wide.",
+        ),
+        (
+            "캠핑 API에 나온 텐트의 폭이 4 m를 초과하나요?",
+            "텐트의 색상이 녹색인가요?",
+            "녹색 텐트의 폭은 438 cm입니다.",
+            "파란색 텐트의 폭은 438 cm입니다.",
+            "녹색 텐트의 폭은 362 cm입니다.",
+            "파란색 텐트의 폭은 362 cm입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP fountain tool run the water jet for more than 3 s?",
+            "Is the jet pattern a spiral?",
+            "The fountain sprays water in a spiral for 3280 ms.",
+            "The fountain sprays water in a straight line for 3280 ms.",
+            "The fountain sprays water in a spiral for 2720 ms.",
+            "The fountain sprays water in a straight line for 2720 ms.",
+        ),
+        (
+            "MCP 분수 도구의 물줄기 분사 시간이 3 s를 초과하나요?",
+            "물줄기 모양이 나선형인가요?",
+            "분수에서 나선형 물줄기를 3280 ms 동안 분사합니다.",
+            "분수에서 직선형 물줄기를 3280 ms 동안 분사합니다.",
+            "분수에서 나선형 물줄기를 2720 ms 동안 분사합니다.",
+            "분수에서 직선형 물줄기를 2720 ms 동안 분사합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP chess clock show less than 4 min remaining?",
+            "Is the player using the white pieces?",
+            "The player with the white pieces has 213 s left.",
+            "The player with the black pieces has 213 s left.",
+            "The player with the white pieces has 267 s left.",
+            "The player with the black pieces has 267 s left.",
+        ),
+        (
+            "MCP 체스 시계에 표시된 남은 시간이 4 min 미만인가요?",
+            "선수가 흰색 기물을 사용하나요?",
+            "흰색 기물을 사용하는 선수의 남은 시간은 213 s입니다.",
+            "검은색 기물을 사용하는 선수의 남은 시간은 213 s입니다.",
+            "흰색 기물을 사용하는 선수의 남은 시간은 267 s입니다.",
+            "검은색 기물을 사용하는 선수의 남은 시간은 267 s입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the wiring library specify a cable length of less than 7 m?",
+            "Is the cable conductor made of copper?",
+            "The cable is 654 cm long and has a copper conductor.",
+            "The cable is 654 cm long and has a silver conductor.",
+            "The cable is 746 cm long and has a copper conductor.",
+            "The cable is 746 cm long and has a silver conductor.",
+        ),
+        (
+            "배선 라이브러리에서 지정한 케이블 길이가 7 m 미만인가요?",
+            "케이블의 도체가 구리선인가요?",
+            "케이블 길이는 654 cm이고 도체는 구리선입니다.",
+            "케이블 길이는 654 cm이고 도체는 은선입니다.",
+            "케이블 길이는 746 cm이고 도체는 구리선입니다.",
+            "케이블 길이는 746 cm이고 도체는 은선입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the volcano library predict ashfall lasting more than 3 h?",
+            "Is the ash from the northern vent?",
+            "Ash from the northern vent falls for 205 min.",
+            "Ash from the southern vent falls for 205 min.",
+            "Ash from the northern vent falls for 155 min.",
+            "Ash from the southern vent falls for 155 min.",
+        ),
+        (
+            "화산 라이브러리가 예측한 화산재 낙하 시간이 3 h를 초과하나요?",
+            "화산재가 북쪽 분화구에서 나왔나요?",
+            "북쪽 분화구에서 나온 화산재가 205 min 동안 내립니다.",
+            "남쪽 분화구에서 나온 화산재가 205 min 동안 내립니다.",
+            "북쪽 분화구에서 나온 화산재가 155 min 동안 내립니다.",
+            "남쪽 분화구에서 나온 화산재가 155 min 동안 내립니다.",
+        ),
+    ),
+    (
+        (
+            "Does the tutoring framework schedule a lesson of more than 7 min?",
+            "Is the lesson taught in Italian?",
+            "The lesson is taught in Italian and lasts 451 s.",
+            "The lesson is taught in Portuguese and lasts 451 s.",
+            "The lesson is taught in Italian and lasts 389 s.",
+            "The lesson is taught in Portuguese and lasts 389 s.",
+        ),
+        (
+            "과외 프레임워크에 설정된 수업 시간이 7 min을 초과하나요?",
+            "수업을 이탈리아어로 진행하나요?",
+            "이탈리아어로 진행하는 수업의 길이는 451 s입니다.",
+            "포르투갈어로 진행하는 수업의 길이는 451 s입니다.",
+            "이탈리아어로 진행하는 수업의 길이는 389 s입니다.",
+            "포르투갈어로 진행하는 수업의 길이는 389 s입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the welding framework keep the arc active for less than 5 s?",
+            "Is the weld on a pipe?",
+            "The welding arc stays active on a pipe for 4650 ms.",
+            "The welding arc stays active on a plate for 4650 ms.",
+            "The welding arc stays active on a pipe for 5350 ms.",
+            "The welding arc stays active on a plate for 5350 ms.",
+        ),
+        (
+            "용접 프레임워크의 아크 유지 시간이 5 s 미만인가요?",
+            "용접 대상이 파이프인가요?",
+            "파이프 용접 시 아크 유지 시간은 4650 ms입니다.",
+            "판재 용접 시 아크 유지 시간은 4650 ms입니다.",
+            "파이프 용접 시 아크 유지 시간은 5350 ms입니다.",
+            "판재 용접 시 아크 유지 시간은 5350 ms입니다.",
+        ),
+    ),
+)

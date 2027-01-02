@@ -1,0 +1,1639 @@
+{
+  "lock": "cfcb36a97f290b4e5e8e2b08783fe84b28cf70bcd63cadc9969fd24e6d4c01a3",
+  "oracle": true,
+  "panels": {
+    "fresh_shifted": {
+      "0.01": {
+        "matched": {
+          "direct": {
+            "alwaysCorrect": 0.0005793088093725834,
+            "bestBrier": 0.0987430266971945,
+            "bestGainOverWeight": 0.0010303555482814863,
+            "upper": 0.0011647910822848977,
+            "weighted": 0.0007629957093499423
+          },
+          "internal": {
+            "alwaysCorrect": 7.637855443345942e-06,
+            "bestBrier": 0.09957635629414338,
+            "bestGainOverWeight": 0.00019702595133259948,
+            "upper": 0.0001620209754798271,
+            "weighted": 3.316758418318855e-05
+          },
+          "mixed": {
+            "alwaysCorrect": 0.0001567669206628819,
+            "bestBrier": 0.0994098888001485,
+            "bestGainOverWeight": 0.00036349344532747574,
+            "upper": 0.00039219694914385394,
+            "weighted": 0.0001564696381931019
+          },
+          "nonlinear": {
+            "alwaysCorrect": 0.000499549293414725,
+            "bestBrier": 0.09899014367826586,
+            "bestGainOverWeight": 0.0007832385672101178,
+            "upper": 0.000930142891650172,
+            "weighted": 0.0006462917336648721
+          },
+          "permuted": {
+            "alwaysCorrect": 0.00011612989348741554,
+            "bestBrier": 0.0995919615226403,
+            "bestGainOverWeight": 0.00018142072283568178,
+            "upper": 0.00017615761813357856,
+            "weighted": 0.00012188598217634239
+          },
+          "same_mixed": {
+            "alwaysCorrect": 9.464700774738932e-05,
+            "bestBrier": 0.09946544066760805,
+            "bestGainOverWeight": 0.0003079415778679262,
+            "upper": 0.0003662650944387594,
+            "weighted": 0.00011187882244177716
+          }
+        },
+        "mismatch": {
+          "direct": {
+            "alwaysCorrect": 0.0013265010501756769,
+            "bestBrier": 0.1295304902452678,
+            "bestGainOverWeight": 0.002046869344495661,
+            "upper": 0.0026800969471416024,
+            "weighted": 0.0014299536014955316
+          },
+          "internal": {
+            "alwaysCorrect": 0.00016750269680770868,
+            "bestBrier": 0.13071831625622726,
+            "bestGainOverWeight": 0.0008590433335362024,
+            "upper": 0.0005499043084675121,
+            "weighted": 0.0001313848715958632
+          },
+          "mixed": {
+            "alwaysCorrect": 0.00038399015135820447,
+            "bestBrier": 0.13030429517621936,
+            "bestGainOverWeight": 0.001273064413544106,
+            "upper": 0.0011956257537264227,
+            "weighted": 0.0003845756383694665
+          },
+          "nonlinear": {
+            "alwaysCorrect": 0.0010483102014497425,
+            "bestBrier": 0.12975071302703517,
+            "bestGainOverWeight": 0.0018266465627282957,
+            "upper": 0.002293534939579898,
+            "weighted": 0.0011876310361061404
+          },
+          "permuted": {
+            "alwaysCorrect": 0.0003118458131441404,
+            "bestBrier": 0.13102858632495998,
+            "bestGainOverWeight": 0.0005487732648034871,
+            "upper": 0.0004950581414227135,
+            "weighted": 0.00031156079937649794
+          },
+          "same_mixed": {
+            "alwaysCorrect": 0.00025050580532934297,
+            "bestBrier": 0.13039515813571148,
+            "bestGainOverWeight": 0.0011822014540519843,
+            "upper": 0.0010156493829691976,
+            "weighted": 0.00021604740521971588
+          }
+        }
+      },
+      "0.1": {
+        "matched": {
+          "direct": {
+            "alwaysCorrect": 0.00010026673034595202,
+            "bestBrier": 0.09915586736894699,
+            "bestGainOverWeight": 0.00019133328911558056,
+            "upper": 0.0004165657576226675,
+            "weighted": 0.00023942993614990693
+          },
+          "internal": {
+            "alwaysCorrect": 1.3674351869163992e-06,
+            "bestBrier": 0.09934324435381306,
+            "bestGainOverWeight": 3.956304249513876e-06,
+            "upper": 0.00011775701350375621,
+            "weighted": 2.7901690940551616e-05
+          },
+          "mixed": {
+            "alwaysCorrect": 3.9659206839612327e-05,
+            "bestBrier": 0.09926853945925779,
+            "bestGainOverWeight": 7.866119880478584e-05,
+            "upper": 0.00019670946982326313,
+            "weighted": 5.657703509688583e-05
+          },
+          "nonlinear": {
+            "alwaysCorrect": 9.326797620068383e-05,
+            "bestBrier": 0.09919034390701745,
+            "bestGainOverWeight": 0.00015685675104512575,
+            "upper": 0.0003522285871803722,
+            "weighted": 0.00020920438815444364
+          },
+          "permuted": {
+            "alwaysCorrect": 4.5199238369222905e-05,
+            "bestBrier": 0.09934107484775034,
+            "bestGainOverWeight": 6.125810312229696e-06,
+            "upper": 0.00010388731817205586,
+            "weighted": 5.6229615232161745e-05
+          },
+          "same_mixed": {
+            "alwaysCorrect": 1.739553236417002e-05,
+            "bestBrier": 0.09932100815692649,
+            "bestGainOverWeight": 2.619250113608529e-05,
+            "upper": 0.00019907076801859737,
+            "weighted": 2.635455378162399e-05
+          }
+        },
+        "mismatch": {
+          "direct": {
+            "alwaysCorrect": -4.381182185525523e-05,
+            "bestBrier": 0.12846072096834726,
+            "bestGainOverWeight": 0.0002448298581432251,
+            "upper": 0.0008690946995967195,
+            "weighted": 0.0002256757321035252
+          },
+          "internal": {
+            "alwaysCorrect": 8.66207114172679e-05,
+            "bestBrier": 0.12821232786825887,
+            "bestGainOverWeight": 0.0004932229582316205,
+            "upper": 0.00032879243498669885,
+            "weighted": 5.9727688730276673e-05
+          },
+          "mixed": {
+            "alwaysCorrect": 8.998526559242381e-05,
+            "bestBrier": 0.12825017804452687,
+            "bestGainOverWeight": 0.0004553727819636144,
+            "upper": 0.0005277413430036942,
+            "weighted": 8.415769186617683e-05
+          },
+          "nonlinear": {
+            "alwaysCorrect": -7.064460706185383e-05,
+            "bestBrier": 0.12844338112827217,
+            "bestGainOverWeight": 0.00026216969821832303,
+            "upper": 0.0007735220796163281,
+            "weighted": 0.0001664516623492429
+          },
+          "permuted": {
+            "alwaysCorrect": 0.00014877704827465088,
+            "bestBrier": 0.12834452398204957,
+            "bestGainOverWeight": 0.00036102684444092037,
+            "upper": 0.00030151845001265395,
+            "weighted": 0.00013489853389539452
+          },
+          "same_mixed": {
+            "alwaysCorrect": 6.5599871675176e-05,
+            "bestBrier": 0.12812950058124456,
+            "bestGainOverWeight": 0.0005760502452459293,
+            "upper": 0.0004966837578938982,
+            "weighted": 4.773296304641517e-05
+          }
+        }
+      },
+      "0.25": {
+        "matched": {
+          "direct": {
+            "alwaysCorrect": 4.2945352639642276e-05,
+            "bestBrier": 0.10032103342376276,
+            "bestGainOverWeight": -8.335827079651581e-05,
+            "upper": 0.00023887816241088453,
+            "weighted": 9.094427264684513e-05
+          },
+          "internal": {
+            "alwaysCorrect": -1.5289435971191367e-05,
+            "bestBrier": 0.1002724358156952,
+            "bestGainOverWeight": -3.476066272894984e-05,
+            "upper": 6.855505292883603e-05,
+            "weighted": -1.5242750026886465e-05
+          },
+          "mixed": {
+            "alwaysCorrect": 1.857397732274446e-05,
+            "bestBrier": 0.1002593438150673,
+            "bestGainOverWeight": -2.1668662101057e-05,
+            "upper": 0.00013109185235234797,
+            "weighted": 7.938737927731809e-07
+          },
+          "nonlinear": {
+            "alwaysCorrect": 6.381621461168385e-05,
+            "bestBrier": 0.10026745213189772,
+            "bestGainOverWeight": -2.9776978931472797e-05,
+            "upper": 0.00022385883670369966,
+            "weighted": 9.263538134018923e-05
+          },
+          "permuted": {
+            "alwaysCorrect": 4.986908999554673e-06,
+            "bestBrier": 0.10040887295888941,
+            "bestGainOverWeight": -0.00017119780592315947,
+            "upper": 8.520478104157731e-05,
+            "weighted": 3.868954685624926e-05
+          },
+          "same_mixed": {
+            "alwaysCorrect": 2.4640725196506397e-05,
+            "bestBrier": 0.10023074185282231,
+            "bestGainOverWeight": 6.933300143938115e-06,
+            "upper": 0.00013538867128397696,
+            "weighted": 2.5976220798529237e-06
+          }
+        },
+        "mismatch": {
+          "direct": {
+            "alwaysCorrect": -0.00023490630823527758,
+            "bestBrier": 0.12885788637126233,
+            "bestGainOverWeight": 2.0475758532867427e-06,
+            "upper": 0.0003429110704179033,
+            "weighted": -1.071339074235067e-05
+          },
+          "internal": {
+            "alwaysCorrect": 2.9316216005437212e-05,
+            "bestBrier": 0.12867199387947859,
+            "bestGainOverWeight": 0.00018794006763703242,
+            "upper": 0.00012047934899584018,
+            "weighted": 1.8810995102536143e-05
+          },
+          "mixed": {
+            "alwaysCorrect": 3.4935640885191965e-05,
+            "bestBrier": 0.12868540818452087,
+            "bestGainOverWeight": 0.00017452576259474606,
+            "upper": 0.00022150324284005463,
+            "weighted": 3.89713298717953e-05
+          },
+          "nonlinear": {
+            "alwaysCorrect": -0.00011037671204977562,
+            "bestBrier": 0.128809794110732,
+            "bestGainOverWeight": 5.013983638360586e-05,
+            "upper": 0.0003366399554084383,
+            "weighted": 4.350922649581923e-05
+          },
+          "permuted": {
+            "alwaysCorrect": 7.893844289919016e-05,
+            "bestBrier": 0.1286424544473446,
+            "bestGainOverWeight": 0.00021747949977102277,
+            "upper": 0.00019176104999326293,
+            "weighted": 5.829059942141779e-05
+          },
+          "same_mixed": {
+            "alwaysCorrect": 3.023925174333586e-05,
+            "bestBrier": 0.1286310371514017,
+            "bestGainOverWeight": 0.00022889679571391763,
+            "upper": 0.00021299169358876527,
+            "weighted": 3.432867175251486e-05
+          }
+        }
+      }
+    },
+    "fresh_usual": {
+      "0.01": {
+        "matched": {
+          "direct": {
+            "alwaysCorrect": -0.0011250844617864408,
+            "bestBrier": 0.10649900038651043,
+            "bestGainOverWeight": 0.0014106417067845517,
+            "upper": 0.0022392119682463525,
+            "weighted": -0.0010898309465565414
+          },
+          "internal": {
+            "alwaysCorrect": 3.1903162227703286e-06,
+            "bestBrier": 0.10778683517196544,
+            "bestGainOverWeight": 0.00012280692132954352,
+            "upper": 0.0004578026821432917,
+            "weighted": 2.9573134059102113e-06
+          },
+          "mixed": {
+            "alwaysCorrect": -0.00036296110995427677,
+            "bestBrier": 0.10731565910656822,
+            "bestGainOverWeight": 0.0005939829867267626,
+            "upper": 0.0009744577508243717,
+            "weighted": -0.0003545350253527646
+          },
+          "nonlinear": {
+            "alwaysCorrect": -0.0006464273757436356,
+            "bestBrier": 0.1066207615296991,
+            "bestGainOverWeight": 0.0012888805635958844,
+            "upper": 0.0018995630668640921,
+            "weighted": -0.0006208237849052306
+          },
+          "permuted": {
+            "alwaysCorrect": 0.00014049165249170603,
+            "bestBrier": 0.10752230333724098,
+            "bestGainOverWeight": 0.00038733875605399815,
+            "upper": 0.00044534641627071614,
+            "weighted": 0.00015667056401411084
+          },
+          "same_mixed": {
+            "alwaysCorrect": -0.0001204304763665065,
+            "bestBrier": 0.1069124581647927,
+            "bestGainOverWeight": 0.0009971839285022877,
+            "upper": 0.0010325077624807654,
+            "weighted": -0.0001209117543610333
+          }
+        },
+        "mismatch": {
+          "direct": {
+            "alwaysCorrect": 0.0004065572529456385,
+            "bestBrier": 0.1372997878084373,
+            "bestGainOverWeight": 0.002646261614900808,
+            "upper": 0.0029721723134469545,
+            "weighted": 0.0002724219879446377
+          },
+          "internal": {
+            "alwaysCorrect": 6.5991986131219704e-06,
+            "bestBrier": 0.1393413161679388,
+            "bestGainOverWeight": 0.000604733255399309,
+            "upper": 0.0005471680714763989,
+            "weighted": 0.00011109795526342836
+          },
+          "mixed": {
+            "alwaysCorrect": 1.4820646541957583e-05,
+            "bestBrier": 0.1390760057389866,
+            "bestGainOverWeight": 0.0008700436843515069,
+            "upper": 0.000994798807628702,
+            "weighted": 0.00011537966108299269
+          },
+          "nonlinear": {
+            "alwaysCorrect": 0.000706237752816169,
+            "bestBrier": 0.13754770030515673,
+            "bestGainOverWeight": 0.0023983491181813754,
+            "upper": 0.002522654285198967,
+            "weighted": 0.00027736758512628135
+          },
+          "permuted": {
+            "alwaysCorrect": -1.2260206921022032e-05,
+            "bestBrier": 0.1396550040238827,
+            "bestGainOverWeight": 0.000291045399455403,
+            "upper": 0.0003030374493500732,
+            "weighted": 6.730633131663e-05
+          },
+          "same_mixed": {
+            "alwaysCorrect": 9.393229589149676e-06,
+            "bestBrier": 0.13900221481529784,
+            "bestGainOverWeight": 0.0009438346080402615,
+            "upper": 0.0009744959891253522,
+            "weighted": 0.00014129928095696354
+          }
+        }
+      },
+      "0.1": {
+        "matched": {
+          "direct": {
+            "alwaysCorrect": -0.0007800636919063353,
+            "bestBrier": 0.11162049589613718,
+            "bestGainOverWeight": 0.00026182639309946243,
+            "upper": 0.0010518687827488172,
+            "weighted": -0.0006610536760899566
+          },
+          "internal": {
+            "alwaysCorrect": -6.414394736331541e-05,
+            "bestBrier": 0.11191782811114924,
+            "bestGainOverWeight": -3.5505821912598656e-05,
+            "upper": 0.00032427802536918256,
+            "weighted": -4.586723770069745e-05
+          },
+          "mixed": {
+            "alwaysCorrect": -0.000382324039240281,
+            "bestBrier": 0.11186848032808575,
+            "bestGainOverWeight": 1.3841961150895532e-05,
+            "upper": 0.00048707740029874943,
+            "weighted": -0.00037863187353759375
+          },
+          "nonlinear": {
+            "alwaysCorrect": -0.0005427408228643738,
+            "bestBrier": 0.11155563573078683,
+            "bestGainOverWeight": 0.0003266865584498069,
+            "upper": 0.0009562767325127812,
+            "weighted": -0.00044451411301729693
+          },
+          "permuted": {
+            "alwaysCorrect": -1.6886406104768548e-05,
+            "bestBrier": 0.11156047022280365,
+            "bestGainOverWeight": 0.00032185206643299547,
+            "upper": 0.0003499674497948693,
+            "weighted": -4.1123763916281475e-05
+          },
+          "same_mixed": {
+            "alwaysCorrect": -0.00017636429321575553,
+            "bestBrier": 0.11131445572893116,
+            "bestGainOverWeight": 0.0005678665603054828,
+            "upper": 0.0005995619438210695,
+            "weighted": -0.00017682113407406497
+          }
+        },
+        "mismatch": {
+          "direct": {
+            "alwaysCorrect": 0.0006629187606624898,
+            "bestBrier": 0.1420704446257678,
+            "bestGainOverWeight": 0.0010046921263280884,
+            "upper": 0.00179102158252492,
+            "weighted": 0.000459885134314858
+          },
+          "internal": {
+            "alwaysCorrect": -0.0001034611869307478,
+            "bestBrier": 0.14295469581699574,
+            "bestGainOverWeight": 0.00012044093510013565,
+            "upper": 0.0004216306192878445,
+            "weighted": -7.80281570777197e-05
+          },
+          "mixed": {
+            "alwaysCorrect": -8.886534241922539e-05,
+            "bestBrier": 0.1429083826834311,
+            "bestGainOverWeight": 0.00016675406866478726,
+            "upper": 0.0006591092366139367,
+            "weighted": -0.00010436283853232364
+          },
+          "nonlinear": {
+            "alwaysCorrect": 0.000654527273869554,
+            "bestBrier": 0.14209864264779457,
+            "bestGainOverWeight": 0.000976494104301312,
+            "upper": 0.0016174544881442415,
+            "weighted": 0.0002203534071044122
+          },
+          "permuted": {
+            "alwaysCorrect": 1.63429945197191e-05,
+            "bestBrier": 0.14321700246768027,
+            "bestGainOverWeight": -0.00014186571558438832,
+            "upper": 0.0003319710428766288,
+            "weighted": 5.736193436289838e-05
+          },
+          "same_mixed": {
+            "alwaysCorrect": -2.9243634217329673e-05,
+            "bestBrier": 0.142791917809625,
+            "bestGainOverWeight": 0.00028321894247088086,
+            "upper": 0.0007061084760108906,
+            "weighted": -2.527752922776294e-05
+          }
+        }
+      },
+      "0.25": {
+        "matched": {
+          "direct": {
+            "alwaysCorrect": -0.0003560807461666232,
+            "bestBrier": 0.11487902495135785,
+            "bestGainOverWeight": 2.1541493524152022e-05,
+            "upper": 0.0005493830741116946,
+            "weighted": -0.00026486749640446117
+          },
+          "internal": {
+            "alwaysCorrect": -8.310947711596961e-05,
+            "bestBrier": 0.11503406424126247,
+            "bestGainOverWeight": -0.00013349779638047177,
+            "upper": 0.00014379095381841572,
+            "weighted": -3.9842059799177765e-05
+          },
+          "mixed": {
+            "alwaysCorrect": -0.0001371774461964015,
+            "bestBrier": 0.11479926115419262,
+            "bestGainOverWeight": 0.00010130529068938521,
+            "upper": 0.00025875874793202555,
+            "weighted": -0.00012601490935666704
+          },
+          "nonlinear": {
+            "alwaysCorrect": -0.00029870667334913614,
+            "bestBrier": 0.11482238695766749,
+            "bestGainOverWeight": 7.81794872145164e-05,
+            "upper": 0.0004910459069176954,
+            "weighted": -0.0001758466754430421
+          },
+          "permuted": {
+            "alwaysCorrect": -3.0449913918928484e-05,
+            "bestBrier": 0.1146974703062471,
+            "bestGainOverWeight": 0.00020309613863489506,
+            "upper": 0.0002613859666677714,
+            "weighted": -3.709287857264765e-05
+          },
+          "same_mixed": {
+            "alwaysCorrect": -5.598319596984702e-05,
+            "bestBrier": 0.11458284096289897,
+            "bestGainOverWeight": 0.00031772548198302775,
+            "upper": 0.000293230162112053,
+            "weighted": -5.2377214520921145e-05
+          }
+        },
+        "mismatch": {
+          "direct": {
+            "alwaysCorrect": 0.00017330554783046015,
+            "bestBrier": 0.14506744353165385,
+            "bestGainOverWeight": -0.00013550534249534563,
+            "upper": 0.000965335124251677,
+            "weighted": 0.00024105723698575332
+          },
+          "internal": {
+            "alwaysCorrect": -4.695562173545609e-05,
+            "bestBrier": 0.14490338222513763,
+            "bestGainOverWeight": 2.8555964020876567e-05,
+            "upper": 0.00019973775971807357,
+            "weighted": -3.769619474694452e-05
+          },
+          "mixed": {
+            "alwaysCorrect": -2.313879606644087e-05,
+            "bestBrier": 0.14484547419878097,
+            "bestGainOverWeight": 8.646399037753882e-05,
+            "upper": 0.00038085713045556157,
+            "weighted": -4.11138406094802e-05
+          },
+          "nonlinear": {
+            "alwaysCorrect": 9.576439316621999e-05,
+            "bestBrier": 0.1446854530997468,
+            "bestGainOverWeight": 0.000246485089411691,
+            "upper": 0.000874516051957626,
+            "weighted": 8.601026301358061e-05
+          },
+          "permuted": {
+            "alwaysCorrect": 3.3858124193764105e-05,
+            "bestBrier": 0.14523186059804158,
+            "bestGainOverWeight": -0.0002999224088830743,
+            "upper": 0.00026016204929166985,
+            "weighted": 7.391449736912636e-05
+          },
+          "same_mixed": {
+            "alwaysCorrect": -7.65050025552938e-06,
+            "bestBrier": 0.14478156720855978,
+            "bestGainOverWeight": 0.0001503709805987241,
+            "upper": 0.00037633044199059974,
+            "weighted": -1.5954830101583273e-05
+          }
+        }
+      }
+    },
+    "new_shifted": {
+      "0.01": {
+        "matched": {
+          "direct": {
+            "alwaysCorrect": 0.0008430783876477166,
+            "bestBrier": 0.11492922090388932,
+            "bestGainOverWeight": 0.0035533151519296646,
+            "upper": 0.0024356203608305515,
+            "weighted": 0.00045727381092385
+          },
+          "internal": {
+            "alwaysCorrect": 0.0003857566965949494,
+            "bestBrier": 0.11754995927744313,
+            "bestGainOverWeight": 0.0009325767783758543,
+            "upper": 0.0006318480757738683,
+            "weighted": 0.0003141014643088108
+          },
+          "mixed": {
+            "alwaysCorrect": 0.0007382830945534408,
+            "bestBrier": 0.11646123222686361,
+            "bestGainOverWeight": 0.0020213038289553786,
+            "upper": 0.001317234794996622,
+            "weighted": 0.0005966436371573902
+          },
+          "nonlinear": {
+            "alwaysCorrect": 0.000977371923768136,
+            "bestBrier": 0.1151840852199384,
+            "bestGainOverWeight": 0.0032984508358805814,
+            "upper": 0.0021957534316281464,
+            "weighted": 0.00043909098528525925
+          },
+          "permuted": {
+            "alwaysCorrect": 0.0006027652893016433,
+            "bestBrier": 0.1176052257217136,
+            "bestGainOverWeight": 0.0008773103341053884,
+            "upper": 0.0007741103400877651,
+            "weighted": 0.0005704467050925977
+          },
+          "same_mixed": {
+            "alwaysCorrect": 0.0006715502205039969,
+            "bestBrier": 0.11671815899117259,
+            "bestGainOverWeight": 0.0017643770646463969,
+            "upper": 0.0011975340623437878,
+            "weighted": 0.0005125442618356957
+          }
+        },
+        "mismatch": {
+          "direct": {
+            "alwaysCorrect": 0.0031353870751052726,
+            "bestBrier": 0.10169016230815393,
+            "bestGainOverWeight": 0.006040794217136949,
+            "upper": 0.0042810967690330125,
+            "weighted": 0.0029853025637126135
+          },
+          "internal": {
+            "alwaysCorrect": 0.0007554512393233709,
+            "bestBrier": 0.10589827678673909,
+            "bestGainOverWeight": 0.001832679738551793,
+            "upper": 0.0009388184495199276,
+            "weighted": 0.0006673652826243576
+          },
+          "mixed": {
+            "alwaysCorrect": 0.0013510267385176133,
+            "bestBrier": 0.10373779728229031,
+            "bestGainOverWeight": 0.003993159243000574,
+            "upper": 0.0019037629277291641,
+            "weighted": 0.0011393182160071985
+          },
+          "nonlinear": {
+            "alwaysCorrect": 0.00250583919266216,
+            "bestBrier": 0.10238292177288291,
+            "bestGainOverWeight": 0.005348034752407971,
+            "upper": 0.003592437798528413,
+            "weighted": 0.0024470521763763214
+          },
+          "permuted": {
+            "alwaysCorrect": 0.0009174772385108498,
+            "bestBrier": 0.10658699357765217,
+            "bestGainOverWeight": 0.0011439629476387159,
+            "upper": 0.0010402254326569481,
+            "weighted": 0.000939283991806733
+          },
+          "same_mixed": {
+            "alwaysCorrect": 0.0011847781858285583,
+            "bestBrier": 0.10382036259609623,
+            "bestGainOverWeight": 0.003910593929194656,
+            "upper": 0.0017348882251109277,
+            "weighted": 0.0010466089577625126
+          }
+        }
+      },
+      "0.1": {
+        "matched": {
+          "direct": {
+            "alwaysCorrect": 0.00032899044906131714,
+            "bestBrier": 0.11850676418307365,
+            "bestGainOverWeight": 0.0013023395735713567,
+            "upper": 0.0010871007616870024,
+            "weighted": 0.0001365114523069061
+          },
+          "internal": {
+            "alwaysCorrect": 0.00013171344879510383,
+            "bestBrier": 0.11937781910818492,
+            "bestGainOverWeight": 0.0004312846484600952,
+            "upper": 0.0003630824422432923,
+            "weighted": 8.879733721689487e-05
+          },
+          "mixed": {
+            "alwaysCorrect": 0.0001916058486177985,
+            "bestBrier": 0.11907814860253065,
+            "bestGainOverWeight": 0.0007309551541143655,
+            "upper": 0.0006190898331040075,
+            "weighted": 0.00013246996245733222
+          },
+          "nonlinear": {
+            "alwaysCorrect": 0.00030212499273625515,
+            "bestBrier": 0.11855979405313752,
+            "bestGainOverWeight": 0.0012493097035074924,
+            "upper": 0.0010195602715081307,
+            "weighted": 8.152809790679116e-05
+          },
+          "permuted": {
+            "alwaysCorrect": 0.0003918396306230726,
+            "bestBrier": 0.11933944768896278,
+            "bestGainOverWeight": 0.00046965606768223367,
+            "upper": 0.0005328275837898465,
+            "weighted": 0.00034795179035339296
+          },
+          "same_mixed": {
+            "alwaysCorrect": 0.00020474000301029527,
+            "bestBrier": 0.11909925241230511,
+            "bestGainOverWeight": 0.0007098513443399013,
+            "upper": 0.00060340160429571,
+            "weighted": 0.00013890327668678037
+          }
+        },
+        "mismatch": {
+          "direct": {
+            "alwaysCorrect": 0.001042477888642257,
+            "bestBrier": 0.10501651261987004,
+            "bestGainOverWeight": 0.0018911991129480915,
+            "upper": 0.0016289329405592442,
+            "weighted": 0.0010183563567755377
+          },
+          "internal": {
+            "alwaysCorrect": 0.0003431987770457223,
+            "bestBrier": 0.10646082301767745,
+            "bestGainOverWeight": 0.0004468887151406753,
+            "upper": 0.000511442179599896,
+            "weighted": 0.00032621061695585485
+          },
+          "mixed": {
+            "alwaysCorrect": 0.0005207295372842979,
+            "bestBrier": 0.10559415879650154,
+            "bestGainOverWeight": 0.0013135529363165893,
+            "upper": 0.0009158689320324833,
+            "weighted": 0.0004623082717149368
+          },
+          "nonlinear": {
+            "alwaysCorrect": 0.0008298563627844452,
+            "bestBrier": 0.10521233715419256,
+            "bestGainOverWeight": 0.0016953745786255636,
+            "upper": 0.001422972571242605,
+            "weighted": 0.0008815341777712316
+          },
+          "permuted": {
+            "alwaysCorrect": 0.0005300455120553216,
+            "bestBrier": 0.10679836641524788,
+            "bestGainOverWeight": 0.00010934531757024468,
+            "upper": 0.0006635115252782267,
+            "weighted": 0.0005279303727668272
+          },
+          "same_mixed": {
+            "alwaysCorrect": 0.0003933581777926659,
+            "bestBrier": 0.10552394540249385,
+            "bestGainOverWeight": 0.0013837663303242764,
+            "upper": 0.000832641689726114,
+            "weighted": 0.0003852506116958504
+          }
+        }
+      },
+      "0.25": {
+        "matched": {
+          "direct": {
+            "alwaysCorrect": 2.559641707665372e-05,
+            "bestBrier": 0.12031522054158869,
+            "bestGainOverWeight": 0.0003595765070583262,
+            "upper": 0.00048724801093690494,
+            "weighted": -1.8833542544852144e-05
+          },
+          "internal": {
+            "alwaysCorrect": 2.6674478997151807e-05,
+            "bestBrier": 0.12056974496368605,
+            "bestGainOverWeight": 0.00010505208496096319,
+            "upper": 0.00013910551059992068,
+            "weighted": 1.981149374366553e-05
+          },
+          "mixed": {
+            "alwaysCorrect": 5.327764261624235e-05,
+            "bestBrier": 0.1204918797926002,
+            "bestGainOverWeight": 0.00018291725604681341,
+            "upper": 0.00027855168619554465,
+            "weighted": 3.328073271664789e-05
+          },
+          "nonlinear": {
+            "alwaysCorrect": 3.2495062038964684e-05,
+            "bestBrier": 0.120256442923628,
+            "bestGainOverWeight": 0.0004183541250190187,
+            "upper": 0.0004585110148383109,
+            "weighted": -3.2164738749812516e-06
+          },
+          "permuted": {
+            "alwaysCorrect": 0.00019813217278752404,
+            "bestBrier": 0.12055099142673092,
+            "bestGainOverWeight": 0.00012380562191609268,
+            "upper": 0.00034193397961420935,
+            "weighted": 0.0002008128419066224
+          },
+          "same_mixed": {
+            "alwaysCorrect": 5.321089671583845e-05,
+            "bestBrier": 0.12047968971122046,
+            "bestGainOverWeight": 0.00019510733742655884,
+            "upper": 0.00026770987598662886,
+            "weighted": 3.9044766763418615e-05
+          }
+        },
+        "mismatch": {
+          "direct": {
+            "alwaysCorrect": 0.0002769272778519599,
+            "bestBrier": 0.10634961261599632,
+            "bestGainOverWeight": -0.00022775352808365734,
+            "upper": 0.0006349203898632407,
+            "weighted": 0.00037606085826362434
+          },
+          "internal": {
+            "alwaysCorrect": 1.5760582699281267e-05,
+            "bestBrier": 0.10626832486860308,
+            "bestGainOverWeight": -0.0001464657806904135,
+            "upper": 0.00017239467977674854,
+            "weighted": 8.518844621731303e-05
+          },
+          "mixed": {
+            "alwaysCorrect": 9.214686477415635e-05,
+            "bestBrier": 0.1060540906439911,
+            "bestGainOverWeight": 6.7768443921562e-05,
+            "upper": 0.00035195840868958975,
+            "weighted": 0.0001138375603027264
+          },
+          "nonlinear": {
+            "alwaysCorrect": 0.00017330958655591144,
+            "bestBrier": 0.10625493480445007,
+            "bestGainOverWeight": -0.00013307571653740913,
+            "upper": 0.000555924674726092,
+            "weighted": 0.00029533679154093717
+          },
+          "permuted": {
+            "alwaysCorrect": 0.0002263109867285118,
+            "bestBrier": 0.10655669471139868,
+            "bestGainOverWeight": -0.00043483562348602123,
+            "upper": 0.0004107713578385483,
+            "weighted": 0.0002738757143178894
+          },
+          "same_mixed": {
+            "alwaysCorrect": 9.792910164549418e-05,
+            "bestBrier": 0.1059087788763792,
+            "bestGainOverWeight": 0.0002130802115334618,
+            "upper": 0.00034110535608401055,
+            "weighted": 0.00012157125053638418
+          }
+        }
+      }
+    },
+    "new_usual": {
+      "0.01": {
+        "matched": {
+          "direct": {
+            "alwaysCorrect": 0.0007105137359085661,
+            "bestBrier": 0.10919806172119643,
+            "bestGainOverWeight": 0.0025225570400348174,
+            "upper": 0.0024946323159445675,
+            "weighted": 0.0008836864526174937
+          },
+          "internal": {
+            "alwaysCorrect": 2.492227790139301e-05,
+            "bestBrier": 0.11146576349425136,
+            "bestGainOverWeight": 0.0002548552669798948,
+            "upper": 0.0004269309331657563,
+            "weighted": -2.3582276508671285e-05
+          },
+          "mixed": {
+            "alwaysCorrect": 0.0001270102494584785,
+            "bestBrier": 0.11092730019603986,
+            "bestGainOverWeight": 0.0007933185651913949,
+            "upper": 0.0009947039552931727,
+            "weighted": 0.00014829625282182513
+          },
+          "nonlinear": {
+            "alwaysCorrect": 0.0005541724781522317,
+            "bestBrier": 0.10925064934809477,
+            "bestGainOverWeight": 0.0024699694131364858,
+            "upper": 0.0021564952413202928,
+            "weighted": 0.0006617655668263306
+          },
+          "permuted": {
+            "alwaysCorrect": 0.00039809211255675825,
+            "bestBrier": 0.11111013188541512,
+            "bestGainOverWeight": 0.0006104868758161353,
+            "upper": 0.0005713377432597481,
+            "weighted": 0.0003318879712458367
+          },
+          "same_mixed": {
+            "alwaysCorrect": 8.535863922277953e-05,
+            "bestBrier": 0.11107505075657796,
+            "bestGainOverWeight": 0.0006455680046532908,
+            "upper": 0.0009591331095582777,
+            "weighted": 5.590650474256165e-05
+          }
+        },
+        "mismatch": {
+          "direct": {
+            "alwaysCorrect": 0.0007004924947172919,
+            "bestBrier": 0.11874022133040579,
+            "bestGainOverWeight": 0.0027528418282224687,
+            "upper": 0.0027857771157097553,
+            "weighted": 0.0008064396668215762
+          },
+          "internal": {
+            "alwaysCorrect": 0.0003397117219051671,
+            "bestBrier": 0.12029341415181774,
+            "bestGainOverWeight": 0.0011996490068105214,
+            "upper": 0.0006930801174731501,
+            "weighted": 0.0003312869721650291
+          },
+          "mixed": {
+            "alwaysCorrect": 0.0005565448722075622,
+            "bestBrier": 0.1190838829739868,
+            "bestGainOverWeight": 0.0024091801846414657,
+            "upper": 0.001230344128615711,
+            "weighted": 0.0005959010668127873
+          },
+          "nonlinear": {
+            "alwaysCorrect": 0.00030906427150134697,
+            "bestBrier": 0.11938712869067265,
+            "bestGainOverWeight": 0.0021059344679556086,
+            "upper": 0.0020341065454150915,
+            "weighted": 0.0004743134187105563
+          },
+          "permuted": {
+            "alwaysCorrect": 0.0001787137000981709,
+            "bestBrier": 0.12101360952260955,
+            "bestGainOverWeight": 0.0004794536360187146,
+            "upper": 0.00043033177671247764,
+            "weighted": 0.00024326967241752873
+          },
+          "same_mixed": {
+            "alwaysCorrect": 0.0005727603161954226,
+            "bestBrier": 0.11933020167097605,
+            "bestGainOverWeight": 0.0021628614876522123,
+            "upper": 0.001267564185693841,
+            "weighted": 0.0006066339863459308
+          }
+        }
+      },
+      "0.1": {
+        "matched": {
+          "direct": {
+            "alwaysCorrect": -3.845977260948097e-05,
+            "bestBrier": 0.11102219132937295,
+            "bestGainOverWeight": 0.0007901756541981858,
+            "upper": 0.0010980263028395948,
+            "weighted": 0.00010578738554321843
+          },
+          "internal": {
+            "alwaysCorrect": 4.9903032764545e-05,
+            "bestBrier": 0.11171678625845541,
+            "bestGainOverWeight": 9.558072511572924e-05,
+            "upper": 0.00035239570034855565,
+            "weighted": 3.4373208801230515e-05
+          },
+          "mixed": {
+            "alwaysCorrect": 3.954909687815811e-05,
+            "bestBrier": 0.11161078473758539,
+            "bestGainOverWeight": 0.00020158224598575136,
+            "upper": 0.0005834146532371497,
+            "weighted": 8.434703149838574e-05
+          },
+          "nonlinear": {
+            "alwaysCorrect": -8.206826664702849e-05,
+            "bestBrier": 0.11092105853604789,
+            "bestGainOverWeight": 0.000891308447523248,
+            "upper": 0.0009826427460328463,
+            "weighted": 8.514977576845606e-05
+          },
+          "permuted": {
+            "alwaysCorrect": 0.000251886788541017,
+            "bestBrier": 0.11153101156899957,
+            "bestGainOverWeight": 0.00028135541457156854,
+            "upper": 0.00045962859899358283,
+            "weighted": 0.00022941410683502417
+          },
+          "same_mixed": {
+            "alwaysCorrect": 3.144256924217381e-05,
+            "bestBrier": 0.11160919103664736,
+            "bestGainOverWeight": 0.00020317594692377539,
+            "upper": 0.0005961000097331052,
+            "weighted": 6.549075286323147e-05
+          }
+        },
+        "mismatch": {
+          "direct": {
+            "alwaysCorrect": 0.0010900496908051727,
+            "bestBrier": 0.11987756052467456,
+            "bestGainOverWeight": 0.0015513490213183712,
+            "upper": 0.0020173242659901076,
+            "weighted": 0.001073496171975316
+          },
+          "internal": {
+            "alwaysCorrect": 0.0003537183244007175,
+            "bestBrier": 0.12074722350152495,
+            "bestGainOverWeight": 0.0006816860444679856,
+            "upper": 0.0005686026874095649,
+            "weighted": 0.00032773408736377907
+          },
+          "mixed": {
+            "alwaysCorrect": 0.0005359702781623232,
+            "bestBrier": 0.12009347969351665,
+            "bestGainOverWeight": 0.001335429852476283,
+            "upper": 0.0008451366246985297,
+            "weighted": 0.0005420349837690491
+          },
+          "nonlinear": {
+            "alwaysCorrect": 0.0007492063298615154,
+            "bestBrier": 0.12018611580209179,
+            "bestGainOverWeight": 0.001242793743901141,
+            "upper": 0.0015895698828175407,
+            "weighted": 0.0007998264125860105
+          },
+          "permuted": {
+            "alwaysCorrect": 0.00039193244127133653,
+            "bestBrier": 0.12122314879732429,
+            "bestGainOverWeight": 0.00020576074866864025,
+            "upper": 0.0005813522362427767,
+            "weighted": 0.0004447748059449447
+          },
+          "same_mixed": {
+            "alwaysCorrect": 0.0005708903627666129,
+            "bestBrier": 0.12017414997409487,
+            "bestGainOverWeight": 0.0012547595718980648,
+            "upper": 0.0009191036282357138,
+            "weighted": 0.000577021940389541
+          }
+        }
+      },
+      "0.25": {
+        "matched": {
+          "direct": {
+            "alwaysCorrect": -5.342965474061656e-05,
+            "bestBrier": 0.11309723182543226,
+            "bestGainOverWeight": 0.00016362651426986285,
+            "upper": 0.0005384217757981426,
+            "weighted": 3.076653569575316e-05
+          },
+          "internal": {
+            "alwaysCorrect": 4.736205974062435e-05,
+            "bestBrier": 0.1131924567608312,
+            "bestGainOverWeight": 6.840157887091913e-05,
+            "upper": 0.0001693801655226118,
+            "weighted": 4.446377399296153e-05
+          },
+          "mixed": {
+            "alwaysCorrect": 8.240086784452871e-05,
+            "bestBrier": 0.11316927399273813,
+            "bestGainOverWeight": 9.158434696399098e-05,
+            "upper": 0.00032046304434854914,
+            "weighted": 9.73508333869666e-05
+          },
+          "nonlinear": {
+            "alwaysCorrect": -1.3167816724432568e-05,
+            "bestBrier": 0.11300806963056867,
+            "bestGainOverWeight": 0.0002527887091334502,
+            "upper": 0.0005044037823469018,
+            "weighted": -3.028739077315379e-07
+          },
+          "permuted": {
+            "alwaysCorrect": 0.00015603578676733065,
+            "bestBrier": 0.11320728391922813,
+            "bestGainOverWeight": 5.357442047398964e-05,
+            "upper": 0.00032280186900285725,
+            "weighted": 0.00012503719763984344
+          },
+          "same_mixed": {
+            "alwaysCorrect": 7.771079603502429e-05,
+            "bestBrier": 0.11314979816859673,
+            "bestGainOverWeight": 0.0001110601711053899,
+            "upper": 0.000318534661940731,
+            "weighted": 9.264954247058255e-05
+          }
+        },
+        "mismatch": {
+          "direct": {
+            "alwaysCorrect": 0.0007318718194451318,
+            "bestBrier": 0.12127266766956579,
+            "bestGainOverWeight": 0.0004934212461882442,
+            "upper": 0.0011760369750391567,
+            "weighted": 0.0007554809365719894
+          },
+          "internal": {
+            "alwaysCorrect": 0.0001463918749502885,
+            "bestBrier": 0.12153800744699335,
+            "bestGainOverWeight": 0.00022808146876068802,
+            "upper": 0.00022380232295295482,
+            "weighted": 0.00013446082644226476
+          },
+          "mixed": {
+            "alwaysCorrect": 0.00030919173922103194,
+            "bestBrier": 0.12129470482094833,
+            "bestGainOverWeight": 0.0004713840948057102,
+            "upper": 0.00042715011989668595,
+            "weighted": 0.00029021977501818286
+          },
+          "nonlinear": {
+            "alwaysCorrect": 0.0004994720861057622,
+            "bestBrier": 0.12135773912932214,
+            "bestGainOverWeight": 0.0004083497864318941,
+            "upper": 0.0008691639168886065,
+            "weighted": 0.0005242149195090196
+          },
+          "permuted": {
+            "alwaysCorrect": 0.00036699300986309247,
+            "bestBrier": 0.12170504939392968,
+            "bestGainOverWeight": 6.103952182436034e-05,
+            "upper": 0.0004635453074879262,
+            "weighted": 0.00036828427760422777
+          },
+          "same_mixed": {
+            "alwaysCorrect": 0.0003094646153014857,
+            "bestBrier": 0.1213244272470678,
+            "bestGainOverWeight": 0.00044166166868624124,
+            "upper": 0.0004415044996433696,
+            "weighted": 0.0002955304773992473
+          }
+        }
+      }
+    },
+    "old_shifted": {
+      "0.01": {
+        "matched": {
+          "direct": {
+            "alwaysCorrect": 0.00035792414774794834,
+            "bestBrier": 0.10993186228872108,
+            "bestGainOverWeight": 0.002079032651031751,
+            "upper": 0.0021926547856240936,
+            "weighted": 0.00067212580905604
+          },
+          "internal": {
+            "alwaysCorrect": 8.700629842223195e-05,
+            "bestBrier": 0.11145269639682463,
+            "bestGainOverWeight": 0.0005581985429281983,
+            "upper": 0.0003896739975448763,
+            "weighted": 0.00011471511969533832
+          },
+          "mixed": {
+            "alwaysCorrect": -1.7065024231890935e-05,
+            "bestBrier": 0.11104452487151736,
+            "bestGainOverWeight": 0.000966370068235467,
+            "upper": 0.0008869170123085236,
+            "weighted": 2.7925390293212504e-05
+          },
+          "nonlinear": {
+            "alwaysCorrect": 0.00043081789062929254,
+            "bestBrier": 0.11027394841251399,
+            "bestGainOverWeight": 0.001736946527238839,
+            "upper": 0.0017967226306636465,
+            "weighted": 0.0006158591203286601
+          },
+          "permuted": {
+            "alwaysCorrect": 0.0002508864001753708,
+            "bestBrier": 0.11165015743032579,
+            "bestGainOverWeight": 0.0003607375094270421,
+            "upper": 0.00041229094515360154,
+            "weighted": 0.0002583553709072789
+          },
+          "same_mixed": {
+            "alwaysCorrect": 3.065985733669008e-05,
+            "bestBrier": 0.1112355181239007,
+            "bestGainOverWeight": 0.0007753768158521301,
+            "upper": 0.0008035235732399029,
+            "weighted": 0.00010368193771487233
+          }
+        },
+        "mismatch": {
+          "direct": {
+            "alwaysCorrect": -0.001427510804929255,
+            "bestBrier": 0.10615289915455543,
+            "bestGainOverWeight": 0.0014001339776974625,
+            "upper": 0.0017877365603319608,
+            "weighted": -0.0013195236659557935
+          },
+          "internal": {
+            "alwaysCorrect": -0.000307877507245799,
+            "bestBrier": 0.10709400949435191,
+            "bestGainOverWeight": 0.0004590236379009849,
+            "upper": 0.0003578977784835611,
+            "weighted": -0.000300739661574595
+          },
+          "mixed": {
+            "alwaysCorrect": -0.0006664344758214868,
+            "bestBrier": 0.1073254291322249,
+            "bestGainOverWeight": 0.00022760400002799774,
+            "upper": 0.0006696709115174296,
+            "weighted": -0.0006591582751749314
+          },
+          "nonlinear": {
+            "alwaysCorrect": -0.0008020475505090413,
+            "bestBrier": 0.1064609524744612,
+            "bestGainOverWeight": 0.0010920806577916914,
+            "upper": 0.001509066878760275,
+            "weighted": -0.0006895676797838424
+          },
+          "permuted": {
+            "alwaysCorrect": -0.00016957188258667766,
+            "bestBrier": 0.10726541211595546,
+            "bestGainOverWeight": 0.0002876210162974374,
+            "upper": 0.0002883576666199307,
+            "weighted": -0.0001691008262999505
+          },
+          "same_mixed": {
+            "alwaysCorrect": -0.0006618833538366009,
+            "bestBrier": 0.10737186955853702,
+            "bestGainOverWeight": 0.00018116357371587843,
+            "upper": 0.0005908505836339387,
+            "weighted": -0.0006204290147936997
+          }
+        }
+      },
+      "0.1": {
+        "matched": {
+          "direct": {
+            "alwaysCorrect": -5.8746438273693524e-05,
+            "bestBrier": 0.11202708647641502,
+            "bestGainOverWeight": 0.0006469102111019698,
+            "upper": 0.0007395469291305071,
+            "weighted": 0.00015394350779683597
+          },
+          "internal": {
+            "alwaysCorrect": 0.00017896911334178145,
+            "bestBrier": 0.11223186928403295,
+            "bestGainOverWeight": 0.00044212740348403834,
+            "upper": 0.00037989822158828156,
+            "weighted": 0.0001674315243520852
+          },
+          "mixed": {
+            "alwaysCorrect": 0.0001505649509693785,
+            "bestBrier": 0.11213987107664757,
+            "bestGainOverWeight": 0.0005341256108694209,
+            "upper": 0.0005584808415288044,
+            "weighted": 0.0001884740521997802
+          },
+          "nonlinear": {
+            "alwaysCorrect": 3.551553650188444e-05,
+            "bestBrier": 0.11207688650738085,
+            "bestGainOverWeight": 0.00059711018013614,
+            "upper": 0.0006643180599939017,
+            "weighted": 0.00020004774436142847
+          },
+          "permuted": {
+            "alwaysCorrect": 0.0001977259441390683,
+            "bestBrier": 0.11252658860506365,
+            "bestGainOverWeight": 0.00014740808245333747,
+            "upper": 0.0003341054551808426,
+            "weighted": 0.00021521592565486303
+          },
+          "same_mixed": {
+            "alwaysCorrect": 0.00024070526030389727,
+            "bestBrier": 0.11213194385232836,
+            "bestGainOverWeight": 0.0005420528351886278,
+            "upper": 0.0006139026718675035,
+            "weighted": 0.00027940033542060705
+          }
+        },
+        "mismatch": {
+          "direct": {
+            "alwaysCorrect": -0.0009353324154017795,
+            "bestBrier": 0.10838797993571844,
+            "bestGainOverWeight": 0.0003320512569995465,
+            "upper": 0.0006538581615424832,
+            "weighted": -0.000790069070105856
+          },
+          "internal": {
+            "alwaysCorrect": -0.00010311678349593512,
+            "bestBrier": 0.10858301388095547,
+            "bestGainOverWeight": 0.00013701731176252174,
+            "upper": 0.0002498570379110479,
+            "weighted": -8.946743949522773e-05
+          },
+          "mixed": {
+            "alwaysCorrect": -0.00030965336923563513,
+            "bestBrier": 0.1087249637787495,
+            "bestGainOverWeight": -4.932586031514141e-06,
+            "upper": 0.00036242395517763947,
+            "weighted": -0.0003056335032241425
+          },
+          "nonlinear": {
+            "alwaysCorrect": -0.0006061915291821762,
+            "bestBrier": 0.10849471565162794,
+            "bestGainOverWeight": 0.00022531554109005147,
+            "upper": 0.0006032344162335886,
+            "weighted": -0.00047933033024905036
+          },
+          "permuted": {
+            "alwaysCorrect": -0.0001884900498547587,
+            "bestBrier": 0.10853376149034266,
+            "bestGainOverWeight": 0.00018626970237532736,
+            "upper": 0.00020264815415017316,
+            "weighted": -0.00017462435347616323
+          },
+          "same_mixed": {
+            "alwaysCorrect": -0.00030208049612062693,
+            "bestBrier": 0.10875591943855314,
+            "bestGainOverWeight": -3.58882458351556e-05,
+            "upper": 0.00033055402555019634,
+            "weighted": -0.00027435395867674017
+          }
+        }
+      },
+      "0.25": {
+        "matched": {
+          "direct": {
+            "alwaysCorrect": 0.00016336836367017438,
+            "bestBrier": 0.11374197124450831,
+            "bestGainOverWeight": 0.00027530790683188977,
+            "upper": 0.0005168348389926862,
+            "weighted": 0.00024527703482757346
+          },
+          "internal": {
+            "alwaysCorrect": 0.00011052915999229529,
+            "bestBrier": 0.1137808796390764,
+            "bestGainOverWeight": 0.00023639951226379907,
+            "upper": 0.00018767977181719008,
+            "weighted": 8.66079831412514e-05
+          },
+          "mixed": {
+            "alwaysCorrect": 0.00015445622230204903,
+            "bestBrier": 0.11374319611797822,
+            "bestGainOverWeight": 0.00027408303336198814,
+            "upper": 0.0003167522722728095,
+            "weighted": 0.0001527525394197926
+          },
+          "nonlinear": {
+            "alwaysCorrect": 9.375162561212069e-05,
+            "bestBrier": 0.11374840412397932,
+            "bestGainOverWeight": 0.0002688750273608792,
+            "upper": 0.0004025880549869156,
+            "weighted": 0.00013662458483384987
+          },
+          "permuted": {
+            "alwaysCorrect": 0.00020188986592360736,
+            "bestBrier": 0.11390974035293754,
+            "bestGainOverWeight": 0.00010753879840266767,
+            "upper": 0.00028183916179914725,
+            "weighted": 0.0002070881086282117
+          },
+          "same_mixed": {
+            "alwaysCorrect": 0.00017617729215799183,
+            "bestBrier": 0.11375868047406217,
+            "bestGainOverWeight": 0.000258598677278038,
+            "upper": 0.0003295641634070604,
+            "weighted": 0.00017240333232972083
+          }
+        },
+        "mismatch": {
+          "direct": {
+            "alwaysCorrect": -0.0003238013689100261,
+            "bestBrier": 0.11021578485192547,
+            "bestGainOverWeight": 7.93282311098431e-05,
+            "upper": 0.0004034292563405555,
+            "weighted": -0.00023162942338597614
+          },
+          "internal": {
+            "alwaysCorrect": -2.2751226435094307e-05,
+            "bestBrier": 0.11026945087222312,
+            "bestGainOverWeight": 2.5662210812196773e-05,
+            "upper": 0.00011308099373079245,
+            "weighted": -1.864595203950048e-05
+          },
+          "mixed": {
+            "alwaysCorrect": -5.159547162680855e-05,
+            "bestBrier": 0.11023419532761476,
+            "bestGainOverWeight": 6.091775542055311e-05,
+            "upper": 0.00022775250233741606,
+            "weighted": -5.380974957007456e-05
+          },
+          "nonlinear": {
+            "alwaysCorrect": -0.00013943214479536503,
+            "bestBrier": 0.11018266587967993,
+            "bestGainOverWeight": 0.00011244720335538971,
+            "upper": 0.00041710778407180667,
+            "weighted": -0.00016005639533921145
+          },
+          "permuted": {
+            "alwaysCorrect": 1.6808049467270658e-05,
+            "bestBrier": 0.110257286642299,
+            "bestGainOverWeight": 3.782644073631325e-05,
+            "upper": 0.00023692921396598624,
+            "weighted": 1.955765371849938e-05
+          },
+          "same_mixed": {
+            "alwaysCorrect": -5.307842005085328e-05,
+            "bestBrier": 0.11024776656591823,
+            "bestGainOverWeight": 4.7346517117088927e-05,
+            "upper": 0.00020829117890545446,
+            "weighted": -4.5081872789301536e-05
+          }
+        }
+      }
+    },
+    "old_usual": {
+      "0.01": {
+        "matched": {
+          "direct": {
+            "alwaysCorrect": -0.0010805329811597736,
+            "bestBrier": 0.11681173091877661,
+            "bestGainOverWeight": 0.0011704381136020958,
+            "upper": 0.0015453595609669615,
+            "weighted": -0.00027954387230710864
+          },
+          "internal": {
+            "alwaysCorrect": -0.00011841278066487826,
+            "bestBrier": 0.11747290057470373,
+            "bestGainOverWeight": 0.0005092684576749745,
+            "upper": 0.00037666796486809023,
+            "weighted": -8.393152411366456e-05
+          },
+          "mixed": {
+            "alwaysCorrect": -0.0001848145998814693,
+            "bestBrier": 0.11752371286017428,
+            "bestGainOverWeight": 0.00045845617220442725,
+            "upper": 0.0007086553073903779,
+            "weighted": -9.576884745610137e-05
+          },
+          "nonlinear": {
+            "alwaysCorrect": -0.0007917360538378382,
+            "bestBrier": 0.11686050445974758,
+            "bestGainOverWeight": 0.0011216645726311314,
+            "upper": 0.001329586970937275,
+            "weighted": -7.039134324232643e-05
+          },
+          "permuted": {
+            "alwaysCorrect": -6.054027384044813e-05,
+            "bestBrier": 0.11776502715866984,
+            "bestGainOverWeight": 0.00021714187370887317,
+            "upper": 0.0002121945839256923,
+            "weighted": -8.676964339066062e-06
+          },
+          "same_mixed": {
+            "alwaysCorrect": -0.0002855212802967688,
+            "bestBrier": 0.1176190255291935,
+            "bestGainOverWeight": 0.00036314350318521205,
+            "upper": 0.0007522990369294896,
+            "weighted": -0.00019563094758887067
+          }
+        },
+        "mismatch": {
+          "direct": {
+            "alwaysCorrect": -0.0001561996349729311,
+            "bestBrier": 0.10675381091807469,
+            "bestGainOverWeight": 0.0028643984873247957,
+            "upper": 0.002670714475963446,
+            "weighted": -0.0004503678962452934
+          },
+          "internal": {
+            "alwaysCorrect": 5.776182915126493e-05,
+            "bestBrier": 0.10893160888727631,
+            "bestGainOverWeight": 0.0006866005181231788,
+            "upper": 0.000530550854735559,
+            "weighted": 2.461249107327257e-05
+          },
+          "mixed": {
+            "alwaysCorrect": 0.00030645450622331094,
+            "bestBrier": 0.10820013815143753,
+            "bestGainOverWeight": 0.0014180712539619555,
+            "upper": 0.0011468821485461451,
+            "weighted": 0.0003161015878650336
+          },
+          "nonlinear": {
+            "alwaysCorrect": 0.00017340167481155744,
+            "bestBrier": 0.10713002654626778,
+            "bestGainOverWeight": 0.002488182859131702,
+            "upper": 0.0021886447083844375,
+            "weighted": 7.788968843522315e-05
+          },
+          "permuted": {
+            "alwaysCorrect": 0.00035133522642175063,
+            "bestBrier": 0.10896770312201932,
+            "bestGainOverWeight": 0.0006505062833801617,
+            "upper": 0.0006014096969735119,
+            "weighted": 0.00032093768572948045
+          },
+          "same_mixed": {
+            "alwaysCorrect": 0.00023140925473508211,
+            "bestBrier": 0.10884392646652959,
+            "bestGainOverWeight": 0.0007742829388698996,
+            "upper": 0.0011112582711302725,
+            "weighted": 0.00020807183748430824
+          }
+        }
+      },
+      "0.1": {
+        "matched": {
+          "direct": {
+            "alwaysCorrect": -0.0007597647767750709,
+            "bestBrier": 0.118773831390197,
+            "bestGainOverWeight": 0.0003054251188274043,
+            "upper": 0.0008715078953126156,
+            "weighted": -0.00043785286816633295
+          },
+          "internal": {
+            "alwaysCorrect": -4.4186707157389815e-06,
+            "bestBrier": 0.11884744970513587,
+            "bestGainOverWeight": 0.00023180680388852626,
+            "upper": 0.0003319946957282065,
+            "weighted": -2.5145935344986214e-05
+          },
+          "mixed": {
+            "alwaysCorrect": -0.000176145784408957,
+            "bestBrier": 0.11899789346296535,
+            "bestGainOverWeight": 8.136304605904643e-05,
+            "upper": 0.00044711186696485113,
+            "weighted": -0.00014282921535559157
+          },
+          "nonlinear": {
+            "alwaysCorrect": -0.0005409704348116329,
+            "bestBrier": 0.11867382761543357,
+            "bestGainOverWeight": 0.0004054288935908257,
+            "upper": 0.0008168409020877086,
+            "weighted": -0.00024422014462056885
+          },
+          "permuted": {
+            "alwaysCorrect": -4.226702345344613e-05,
+            "bestBrier": 0.11913710544548095,
+            "bestGainOverWeight": -5.7848936456550426e-05,
+            "upper": 0.0002244111836133852,
+            "weighted": -4.744112748270024e-06
+          },
+          "same_mixed": {
+            "alwaysCorrect": -0.00019864332499738846,
+            "bestBrier": 0.11907374299796715,
+            "bestGainOverWeight": 5.513511057250731e-06,
+            "upper": 0.000494198685781287,
+            "weighted": -0.00016133702858528443
+          }
+        },
+        "mismatch": {
+          "direct": {
+            "alwaysCorrect": -0.00027518169159343464,
+            "bestBrier": 0.10866110392083313,
+            "bestGainOverWeight": 0.0010465194015327611,
+            "upper": 0.001155045094217139,
+            "weighted": -0.00040088024931848876
+          },
+          "internal": {
+            "alwaysCorrect": -3.581864239361743e-05,
+            "bestBrier": 0.10948640722495956,
+            "bestGainOverWeight": 0.0002212160974063293,
+            "upper": 0.00029034165325800135,
+            "weighted": -7.561463942701296e-05
+          },
+          "mixed": {
+            "alwaysCorrect": -4.1044160618564085e-06,
+            "bestBrier": 0.10933870750186797,
+            "bestGainOverWeight": 0.00036891582049791705,
+            "upper": 0.0005278723737251701,
+            "weighted": 1.9306790231377047e-05
+          },
+          "nonlinear": {
+            "alwaysCorrect": -0.00013103669701053366,
+            "bestBrier": 0.10876796310488983,
+            "bestGainOverWeight": 0.0009396602174760599,
+            "upper": 0.0009674206289120564,
+            "weighted": -0.00015515917154168557
+          },
+          "permuted": {
+            "alwaysCorrect": 0.00010829212226169671,
+            "bestBrier": 0.10930801116498423,
+            "bestGainOverWeight": 0.0003996121573816569,
+            "upper": 0.00035434308131350483,
+            "weighted": 9.51077368640807e-05
+          },
+          "same_mixed": {
+            "alwaysCorrect": -4.8959332818343526e-05,
+            "bestBrier": 0.10966789273867872,
+            "bestGainOverWeight": 3.973058368716975e-05,
+            "upper": 0.0005400978910192454,
+            "weighted": 3.1547568943440796e-06
+          }
+        }
+      },
+      "0.25": {
+        "matched": {
+          "direct": {
+            "alwaysCorrect": -0.0002411667520206967,
+            "bestBrier": 0.12047211628233027,
+            "bestGainOverWeight": -0.00014317788862408531,
+            "upper": 0.0004844889974934812,
+            "weighted": -0.00020644149223160435
+          },
+          "internal": {
+            "alwaysCorrect": -1.420171201865772e-05,
+            "bestBrier": 0.12031615522689759,
+            "bestGainOverWeight": 1.2783166808597035e-05,
+            "upper": 0.00013491602254495132,
+            "weighted": 9.6324276019355e-07
+          },
+          "mixed": {
+            "alwaysCorrect": -1.863262186951875e-05,
+            "bestBrier": 0.12034319032802938,
+            "bestGainOverWeight": -1.4251934323195048e-05,
+            "upper": 0.0002462752264123011,
+            "weighted": -1.133075285970897e-05
+          },
+          "nonlinear": {
+            "alwaysCorrect": -0.00014097473364046986,
+            "bestBrier": 0.1203639364069017,
+            "bestGainOverWeight": -3.499801319550855e-05,
+            "upper": 0.00045665104931168584,
+            "weighted": -0.00010650116292562628
+          },
+          "permuted": {
+            "alwaysCorrect": 5.7070951510765355e-05,
+            "bestBrier": 0.12057526732739456,
+            "bestGainOverWeight": -0.0002463289336883667,
+            "upper": 0.0002619387954688574,
+            "weighted": 6.737554352054254e-05
+          },
+          "same_mixed": {
+            "alwaysCorrect": -2.108081390772565e-05,
+            "bestBrier": 0.12036389661594855,
+            "bestGainOverWeight": -3.4958222242365e-05,
+            "upper": 0.0002564889288121564,
+            "weighted": -2.1092288420843097e-06
+          }
+        },
+        "mismatch": {
+          "direct": {
+            "alwaysCorrect": -4.44728026451624e-05,
+            "bestBrier": 0.11124328199608571,
+            "bestGainOverWeight": 0.0004892523026830131,
+            "upper": 0.0006441798357810825,
+            "weighted": -6.586636991895434e-05
+          },
+          "internal": {
+            "alwaysCorrect": -2.739686321917567e-06,
+            "bestBrier": 0.11164321003899114,
+            "bestGainOverWeight": 8.932425977759006e-05,
+            "upper": 0.0001237465393501787,
+            "weighted": -2.6535172670150153e-05
+          },
+          "mixed": {
+            "alwaysCorrect": 3.077884129795705e-05,
+            "bestBrier": 0.11160648644977013,
+            "bestGainOverWeight": 0.00012604784899859778,
+            "upper": 0.0002487308525789396,
+            "weighted": 3.7170454434604094e-05
+          },
+          "nonlinear": {
+            "alwaysCorrect": 3.5182510630574204e-05,
+            "bestBrier": 0.1113147387002993,
+            "bestGainOverWeight": 0.0004177955984694254,
+            "upper": 0.0005104769714856,
+            "weighted": -3.613642942314199e-05
+          },
+          "permuted": {
+            "alwaysCorrect": 0.0001003976135033613,
+            "bestBrier": 0.11153464361522535,
+            "bestGainOverWeight": 0.0001978906835433808,
+            "upper": 0.00024404705106696414,
+            "weighted": 9.59891481175923e-05
+          },
+          "same_mixed": {
+            "alwaysCorrect": -4.30620103472612e-06,
+            "bestBrier": 0.11174323843359575,
+            "bestGainOverWeight": -1.0704134827024814e-05,
+            "upper": 0.00023689223929694063,
+            "weighted": 1.585504945589289e-05
+          }
+        }
+      }
+    }
+  },
+  "run": 1829
+}

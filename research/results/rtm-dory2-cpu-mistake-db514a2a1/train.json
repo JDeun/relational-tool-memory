@@ -1,0 +1,1 @@
+{"backend":"cpu","checkpoint":"d6a003a0790b0bf3b9b03a3b3f9e452b4b50d5be","loops":1,"raw":"fef392402aa93b823f86ef8dd7b0fd5838b5b1dde279ab2522dcfd4b1aa44b23","registration":"db514a2a152e19db47778d2baf1ddfccb2740a78","source":"ad51a417e418c3f5a6b5703cb92165a0a780d1b868ca0c6e004a2c33481b5461","threads":6,"torch":"2.15.0+cu132"}

@@ -1,0 +1,86 @@
+{
+  "heads": [
+    "off",
+    "internal",
+    "explicit"
+  ],
+  "layout": "Post hoc counts per head. Joint requires both instructions correct. Flips count changed answers when switching instructions. Bytes include the centering mean and weights. Each fitSeconds entry times one CPU fit of all three heads on preloaded arrays, excluding state extraction, loading, prediction and checks.",
+  "models": {
+    "gemma": {
+      "bytesPerHead": [
+        110592,
+        110592,
+        110592
+      ],
+      "fitSeconds": [
+        0.19020633213222027,
+        0.15028841607272625,
+        0.1496196687221527
+      ],
+      "nativeTestFlips": [
+        0,
+        106,
+        125
+      ],
+      "nativeTestJoint": [
+        0,
+        106,
+        125
+      ],
+      "testFlips": [
+        0,
+        37,
+        30
+      ],
+      "testJoint": [
+        0,
+        36,
+        26
+      ],
+      "trainJoint": [
+        0,
+        883,
+        895
+      ]
+    },
+    "qwen": {
+      "bytesPerHead": [
+        73728,
+        73728,
+        73728
+      ],
+      "fitSeconds": [
+        0.07667091675102711,
+        0.06442166678607464,
+        0.0657561644911766
+      ],
+      "nativeTestFlips": [
+        0,
+        93,
+        101
+      ],
+      "nativeTestJoint": [
+        0,
+        92,
+        99
+      ],
+      "testFlips": [
+        0,
+        10,
+        19
+      ],
+      "testJoint": [
+        0,
+        10,
+        19
+      ],
+      "trainJoint": [
+        0,
+        693,
+        717
+      ]
+    }
+  },
+  "testOrders": 256,
+  "trainOrders": 1024
+}

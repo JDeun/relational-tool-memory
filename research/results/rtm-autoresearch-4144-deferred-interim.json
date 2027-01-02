@@ -1,0 +1,323 @@
+{
+  "complete": false,
+  "panelCount": 2,
+  "panels": {
+    "1": {
+      "modes": {
+        "exact": {
+          "eagerUnique": 2397,
+          "lazyUnique": 2397,
+          "qualifies": false,
+          "rows": {
+            "alarm": {
+              "callMismatch": 0.0,
+              "maxBrier": [
+                0.0,
+                0.0
+              ],
+              "maxPrediction": 0.0,
+              "prefixComparisons": 94027,
+              "prefixError": 1.607047828144914e-14
+            },
+            "fourth": {
+              "callMismatch": 0.0,
+              "maxBrier": [
+                0.0,
+                0.0
+              ],
+              "maxPrediction": 0.0,
+              "prefixComparisons": 94027,
+              "prefixError": 1.3300471835009375e-13
+            },
+            "shifted/alarm": {
+              "eager": 0.6629845403855847,
+              "lazy": 0.6629845403855847,
+              "saved": 0.0
+            },
+            "shifted/fourth": {
+              "eager": 0.6631558325982864,
+              "lazy": 0.6631558325982864,
+              "saved": 0.0
+            },
+            "usual/alarm": {
+              "eager": 0.6840288715977824,
+              "lazy": 0.6840288715977824,
+              "saved": 0.0
+            },
+            "usual/fourth": {
+              "eager": 0.6837335401965725,
+              "lazy": 0.6837335401965725,
+              "saved": 0.0
+            }
+          }
+        },
+        "small": {
+          "eagerUnique": 2397,
+          "lazyUnique": 2397,
+          "qualifies": false,
+          "rows": {
+            "alarm": {
+              "callMismatch": 0.0,
+              "maxBrier": [
+                0.0,
+                0.0
+              ],
+              "maxPrediction": 0.0,
+              "prefixComparisons": 94027,
+              "prefixError": 1.607047828144914e-14
+            },
+            "fourth": {
+              "callMismatch": 0.0,
+              "maxBrier": [
+                0.0,
+                0.0
+              ],
+              "maxPrediction": 0.0,
+              "prefixComparisons": 94027,
+              "prefixError": 1.3300471835009375e-13
+            },
+            "shifted/alarm": {
+              "eager": 0.6629845403855847,
+              "lazy": 0.6629845403855847,
+              "saved": 0.0
+            },
+            "shifted/fourth": {
+              "eager": 0.6631558325982864,
+              "lazy": 0.6631558325982864,
+              "saved": 0.0
+            },
+            "usual/alarm": {
+              "eager": 0.6840288715977824,
+              "lazy": 0.6840288715977824,
+              "saved": 0.0
+            },
+            "usual/fourth": {
+              "eager": 0.6837335401965725,
+              "lazy": 0.6837335401965725,
+              "saved": 0.0
+            }
+          }
+        }
+      },
+      "source": {
+        "cross": "64e423dadced0614f7a7b537d95272bc94e6d94f25b3eb3a61c7c03ee82028b7",
+        "input": "49a5b6026ce6f9af7f247cca28eb278237c4dd9d120e3993942232112b3963d0",
+        "scores": "b400db69edd6e1dcd638ac96c60f9c75309bdf1e03b956325d5e2a81150d40fa"
+      }
+    },
+    "2": {
+      "modes": {
+        "exact": {
+          "eagerUnique": 2363,
+          "lazyUnique": 2363,
+          "qualifies": false,
+          "rows": {
+            "alarm": {
+              "callMismatch": 0.0,
+              "maxBrier": [
+                0.0,
+                0.0
+              ],
+              "maxPrediction": 0.0,
+              "prefixComparisons": 95044,
+              "prefixError": 1.2545520178264269e-14
+            },
+            "fourth": {
+              "callMismatch": 0.0,
+              "maxBrier": [
+                0.0,
+                0.0
+              ],
+              "maxPrediction": 0.0,
+              "prefixComparisons": 95044,
+              "prefixError": 1.199040866595169e-14
+            },
+            "shifted/alarm": {
+              "eager": 0.6697328629032258,
+              "lazy": 0.6697328629032258,
+              "saved": 0.0
+            },
+            "shifted/fourth": {
+              "eager": 0.670502693422379,
+              "lazy": 0.670502693422379,
+              "saved": 0.0
+            },
+            "usual/alarm": {
+              "eager": 0.7195011261970767,
+              "lazy": 0.7195011261970767,
+              "saved": 0.0
+            },
+            "usual/fourth": {
+              "eager": 0.7197718466481855,
+              "lazy": 0.7197718466481855,
+              "saved": 0.0
+            }
+          }
+        },
+        "small": {
+          "eagerUnique": 2363,
+          "lazyUnique": 2363,
+          "qualifies": false,
+          "rows": {
+            "alarm": {
+              "callMismatch": 0.0,
+              "maxBrier": [
+                0.0,
+                0.0
+              ],
+              "maxPrediction": 0.0,
+              "prefixComparisons": 95044,
+              "prefixError": 1.2545520178264269e-14
+            },
+            "fourth": {
+              "callMismatch": 0.0,
+              "maxBrier": [
+                0.0,
+                0.0
+              ],
+              "maxPrediction": 0.0,
+              "prefixComparisons": 95044,
+              "prefixError": 1.199040866595169e-14
+            },
+            "shifted/alarm": {
+              "eager": 0.6697328629032258,
+              "lazy": 0.6697328629032258,
+              "saved": 0.0
+            },
+            "shifted/fourth": {
+              "eager": 0.670502693422379,
+              "lazy": 0.670502693422379,
+              "saved": 0.0
+            },
+            "usual/alarm": {
+              "eager": 0.7195011261970767,
+              "lazy": 0.7195011261970767,
+              "saved": 0.0
+            },
+            "usual/fourth": {
+              "eager": 0.7197718466481855,
+              "lazy": 0.7197718466481855,
+              "saved": 0.0
+            }
+          }
+        }
+      },
+      "source": {
+        "cross": "f4d02bc39e76c3ad52431432e97b3f55a035ce4839a0ca547aa0ce1906a2b401",
+        "input": "1608aa77d04e44836affd00dc8947348e39ce0f7c060920617cbe3e84a6285df",
+        "scores": "0a58da6d12c04876a8d7d5ae32f0ea988e4ffd6aeb769341a362a2c66ce397b7"
+      }
+    },
+    "dev": {
+      "modes": {
+        "exact": {
+          "eagerUnique": 2379,
+          "lazyUnique": 2379,
+          "qualifies": false,
+          "rows": {
+            "alarm": {
+              "callMismatch": 0.0,
+              "maxBrier": [
+                0.0,
+                0.0
+              ],
+              "maxPrediction": 0.0,
+              "prefixComparisons": 95458,
+              "prefixError": 6.5503158452884236e-15
+            },
+            "fourth": {
+              "callMismatch": 0.0,
+              "maxBrier": [
+                0.0,
+                0.0
+              ],
+              "maxPrediction": 0.0,
+              "prefixComparisons": 95458,
+              "prefixError": 7.782663402622347e-14
+            },
+            "shifted/alarm": {
+              "eager": 0.7074703093497984,
+              "lazy": 0.7074703093497984,
+              "saved": 0.0
+            },
+            "shifted/fourth": {
+              "eager": 0.7074693249117944,
+              "lazy": 0.7074693249117944,
+              "saved": 0.0
+            },
+            "usual/alarm": {
+              "eager": 0.6817528509324596,
+              "lazy": 0.6817528509324596,
+              "saved": 0.0
+            },
+            "usual/fourth": {
+              "eager": 0.6808944209929435,
+              "lazy": 0.6808944209929435,
+              "saved": 0.0
+            }
+          }
+        },
+        "small": {
+          "eagerUnique": 2379,
+          "lazyUnique": 2379,
+          "qualifies": false,
+          "rows": {
+            "alarm": {
+              "callMismatch": 0.0,
+              "maxBrier": [
+                0.0,
+                0.0
+              ],
+              "maxPrediction": 0.0,
+              "prefixComparisons": 95458,
+              "prefixError": 6.5503158452884236e-15
+            },
+            "fourth": {
+              "callMismatch": 0.0,
+              "maxBrier": [
+                0.0,
+                0.0
+              ],
+              "maxPrediction": 0.0,
+              "prefixComparisons": 95458,
+              "prefixError": 7.782663402622347e-14
+            },
+            "shifted/alarm": {
+              "eager": 0.7074703093497984,
+              "lazy": 0.7074703093497984,
+              "saved": 0.0
+            },
+            "shifted/fourth": {
+              "eager": 0.7074693249117944,
+              "lazy": 0.7074693249117944,
+              "saved": 0.0
+            },
+            "usual/alarm": {
+              "eager": 0.6817528509324596,
+              "lazy": 0.6817528509324596,
+              "saved": 0.0
+            },
+            "usual/fourth": {
+              "eager": 0.6808944209929435,
+              "lazy": 0.6808944209929435,
+              "saved": 0.0
+            }
+          }
+        }
+      },
+      "source": {
+        "development": 3456
+      }
+    }
+  },
+  "registration": "e7fda26748d59c3fc3f4fcf867518022536ba298",
+  "run": 4144,
+  "thresholds": {
+    "exact": 0.0,
+    "small": 1e-12
+  },
+  "timingCandidate": {
+    "exact": null,
+    "small": null
+  }
+}

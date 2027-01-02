@@ -1,0 +1,1470 @@
+{
+  "arms": [
+    "Qwen4388",
+    "Gemma4388",
+    "Qwen4476"
+  ],
+  "keys": [
+    "shifted/alarm/all",
+    "shifted/alarm/change",
+    "shifted/alarm/fault",
+    "shifted/alarm/matchedReturn",
+    "shifted/alarm/novel",
+    "shifted/alarm/returnedFault",
+    "shifted/fourth/all",
+    "shifted/fourth/change",
+    "shifted/fourth/fault",
+    "shifted/fourth/matchedReturn",
+    "shifted/fourth/novel",
+    "shifted/fourth/returnedFault",
+    "usual/alarm/all",
+    "usual/alarm/change",
+    "usual/alarm/fault",
+    "usual/alarm/matchedReturn",
+    "usual/alarm/novel",
+    "usual/alarm/returnedFault",
+    "usual/fourth/all",
+    "usual/fourth/change",
+    "usual/fourth/fault",
+    "usual/fourth/matchedReturn",
+    "usual/fourth/novel",
+    "usual/fourth/returnedFault"
+  ],
+  "methods": [
+    "internal",
+    "direct",
+    "relationOff",
+    "linearized",
+    "mlp",
+    "untied",
+    "off",
+    "initial",
+    "current"
+  ],
+  "panels": [
+    {
+      "checks": [
+        1.6263032587282567e-19,
+        3.697298814765021e-19,
+        1.3552527156068805e-19
+      ],
+      "digests": {
+        "Gemma4388_current": [
+          "719269c32cf42a3076b7156ea3f7b1cedfeab84ef87f46fb64541c033d619155",
+          "cb19db115b83403768872840bd85d47c8cc9321f96d9605ccff8af1a6924aa3e"
+        ],
+        "Gemma4388_direct": [
+          "f1dc27eb4eb45a9960d62ad08c047558f7adfc40921ed88fdd18a39a6b300eef",
+          "06c8f2079c7123df654a9ee1d8bd935d15c6411fcda58712cb4eadfa175f3447"
+        ],
+        "Gemma4388_initial": [
+          "c1777be7cee6d35df1e586b7e7b0b2f49334f7e3deec7ee82c88afe1abd21efa",
+          "3a8f0cd5df009c3afd310cada27231073a45262334260c914d312fb88c2368ca"
+        ],
+        "Gemma4388_internal": [
+          "1f84f48a1631e7c688a21099ba638cbbce5d3cd3172284b93494af7003110af3",
+          "50e5a51cc350ee46f775a8e609c7142d216a6164a83e62c0bc809414ae382d4e"
+        ],
+        "Gemma4388_linearized": [
+          "9671fb40b5585937f3f33865f857ceaa30f57167f0f2e7fb2833119cfecd6e10",
+          "d5de2cd802885015ae4c3c14272d1ae3bfc3596419140e115863e15197d0a708"
+        ],
+        "Gemma4388_mlp": [
+          "c48cf4cf181d12f514e4e6df7b547b21541cf315d50936de89cdb05306fc5a99",
+          "038f5d112be76c1c5ff80495381a298ef11032e035a5d7636e66d36e71441804"
+        ],
+        "Gemma4388_off": [
+          "c00a5277bb1f2dc0f88efba7df444d6a47e77933b8bd31112393db60e8ef327a",
+          "6c02709baeef77cfb53c593420f1ddfb95586967d2ed8d98488426f4ac2abc55"
+        ],
+        "Gemma4388_relationOff": [
+          "c00a5277bb1f2dc0f88efba7df444d6a47e77933b8bd31112393db60e8ef327a",
+          "6c02709baeef77cfb53c593420f1ddfb95586967d2ed8d98488426f4ac2abc55"
+        ],
+        "Gemma4388_untied": [
+          "19f6d135e0780b71d393e7678bb3a6e66e6f26d0e7931e169c45851728dfa99b",
+          "6e8d6870d6810a7449c102fbe0a8b6bc9b44565d6f321026b99b28e5f04785fc"
+        ],
+        "Qwen4388_current": [
+          "c9c16aec075ba8fdcbe81c7eceaf9f3f0917e0f0f8aaf3d872f7be4a69a9aef7",
+          "a9279252ad71108a7d456795183f090d27c4144ce0d2f8eab72fb348a158793b"
+        ],
+        "Qwen4388_direct": [
+          "f1dc27eb4eb45a9960d62ad08c047558f7adfc40921ed88fdd18a39a6b300eef",
+          "06c8f2079c7123df654a9ee1d8bd935d15c6411fcda58712cb4eadfa175f3447"
+        ],
+        "Qwen4388_initial": [
+          "66112d0816f934dea9b535b4fb4383cb4ec6f741235f2bf32fa6cc08202aece4",
+          "f76853d96eb50fd8bc0933870ef5eac50232bfd3b596cc35d905b97b9bf7a892"
+        ],
+        "Qwen4388_internal": [
+          "3de53907053c7910eaf0448216a4b785a195cef5319b800123fcb32fe72f1a56",
+          "c7c977e80b6fbb740b4fbf4d6de2ed6450a16bd7069d9d27e597ce0c51014e3a"
+        ],
+        "Qwen4388_linearized": [
+          "aa560c3e1204bd1c6799eab6be4903ac0b5f67c7a1549074851afb19c3c6b33a",
+          "6b917d92781df2acc51413b7defbb768fa27c778178506750ae6343a9fb77076"
+        ],
+        "Qwen4388_mlp": [
+          "c48cf4cf181d12f514e4e6df7b547b21541cf315d50936de89cdb05306fc5a99",
+          "038f5d112be76c1c5ff80495381a298ef11032e035a5d7636e66d36e71441804"
+        ],
+        "Qwen4388_off": [
+          "c00a5277bb1f2dc0f88efba7df444d6a47e77933b8bd31112393db60e8ef327a",
+          "6c02709baeef77cfb53c593420f1ddfb95586967d2ed8d98488426f4ac2abc55"
+        ],
+        "Qwen4388_relationOff": [
+          "c00a5277bb1f2dc0f88efba7df444d6a47e77933b8bd31112393db60e8ef327a",
+          "6c02709baeef77cfb53c593420f1ddfb95586967d2ed8d98488426f4ac2abc55"
+        ],
+        "Qwen4388_untied": [
+          "19f6d135e0780b71d393e7678bb3a6e66e6f26d0e7931e169c45851728dfa99b",
+          "6e8d6870d6810a7449c102fbe0a8b6bc9b44565d6f321026b99b28e5f04785fc"
+        ],
+        "Qwen4476_current": [
+          "831af996dec9c9321b023ed103cdf60d3d134bf01c0b065387d1ad84a3a92078",
+          "84209117cd02d6d9248a2294cd7ef17855155728bb76be48a120ef2b9475bb7a"
+        ],
+        "Qwen4476_direct": [
+          "92698e13ad62186c3cf1e4d803f0ef2ced6ac5ba0ae42313d0172797c533813c",
+          "c9ab7dd9f75c2beaaf2d5510dbd44a0b7ca62f477c143eb8baf7dab6a5f821b5"
+        ],
+        "Qwen4476_initial": [
+          "113c02e4347281acbcc3bf19d8ae30f2045bbf127191837d8410982358b041e2",
+          "4fd4ed65698a2f9f0dfd1eeddd26d8022393024a16c6858d12914de6d7901b1b"
+        ],
+        "Qwen4476_internal": [
+          "f5bb33c63c281c2cde9352021ecdc7b467da70e42e5670506ba50ee577c59aa1",
+          "e7d05720eb6f183ca489fd0270eee7a34bd31860a2867f3c4bdcae6b557b6c4d"
+        ],
+        "Qwen4476_linearized": [
+          "6d3b3eafe0d36ee0d2c719d285a75c871c85a45536bcfca434e90dbfe00dd6ff",
+          "e441a975d7dcfc854221c6069825bcedad20fbf34dc8969232dd1127a2148996"
+        ],
+        "Qwen4476_mlp": [
+          "715f3f43e611e49ab74c2472b69cd9b0f5f5143a649f1fc425b18e4a1792494b",
+          "d1a5ca79713387a0a9add1ad695672b136c83e4eeb423e5b4c1f222103dd52be"
+        ],
+        "Qwen4476_off": [
+          "c00a5277bb1f2dc0f88efba7df444d6a47e77933b8bd31112393db60e8ef327a",
+          "6c02709baeef77cfb53c593420f1ddfb95586967d2ed8d98488426f4ac2abc55"
+        ],
+        "Qwen4476_relationOff": [
+          "c00a5277bb1f2dc0f88efba7df444d6a47e77933b8bd31112393db60e8ef327a",
+          "6c02709baeef77cfb53c593420f1ddfb95586967d2ed8d98488426f4ac2abc55"
+        ],
+        "Qwen4476_untied": [
+          "e06d8f1204ab05b1cc3302665223947a09cecd0f7c87c7d3ae11fccb5eff8d07",
+          "6aca0187aa412092dc00ba3c09b1d86855db38c66d770d8b49d5ccb8928036cf"
+        ]
+      },
+      "panel": 0
+    },
+    {
+      "checks": [
+        5.421010862427522e-19,
+        3.4558944247975454e-18,
+        6.505213034913027e-19
+      ],
+      "digests": {
+        "Gemma4388_current": [
+          "8f520ece9e585f714ca4a37e49864e3647f4e2f45edc12cbcbcc63a0445b6681",
+          "f533289ecf684d68937f020a4408fd3f5a91406a64445632fc8e4f8ae6b3cbad"
+        ],
+        "Gemma4388_direct": [
+          "fecf4592106990611bba5340f1235e95b7f536f842fd089369bd1c903eb7e7b3",
+          "a43a78079f2eaf91cb16b97e83e8edfd294a47804f0c29715d6e50744c62e5ee"
+        ],
+        "Gemma4388_initial": [
+          "b5fcf1aa644ec50928d8fcd3b5789e22e851ea7f024db357933b7e400302c108",
+          "d6fcf8c1eb1cf54acb663ac65df2341dcbd4e845190ed6c06c94f0c5490c3d1d"
+        ],
+        "Gemma4388_internal": [
+          "42f1e5d888501ec94b5e309a2f7c2a737bd790fc568e7deed202e95c2b318fbf",
+          "f4f1b69d900f95e4ab9cac2af4cd6090e451387ea32754f4db8920b3c7af3593"
+        ],
+        "Gemma4388_linearized": [
+          "23fd4a67f32a7ffa1109b8c175f59afe78b9db4f9872943b465598cb238c737e",
+          "bc8bb84ebba0d40ce5206ca1d949f4e4f02195f5c633e9e2287a8c5adfc4f467"
+        ],
+        "Gemma4388_mlp": [
+          "8190379a753bd059fb8279cb922d9ac8a6697ebb128419f438a34a31edc22fa8",
+          "b758d7cc908a815e0bbeeb3727982f2d69a3d5d7847471c8f8d34c0a584c0e52"
+        ],
+        "Gemma4388_off": [
+          "e73bd5c32b986512d53d8a14991c6fb5d2c61d6f5b2e1144e9f2c52549cec187",
+          "d65b4488d8985acbeb9f7fa3c27d728d5bb3e56dac42d950a5aa9c81cfcfe0aa"
+        ],
+        "Gemma4388_relationOff": [
+          "e73bd5c32b986512d53d8a14991c6fb5d2c61d6f5b2e1144e9f2c52549cec187",
+          "d65b4488d8985acbeb9f7fa3c27d728d5bb3e56dac42d950a5aa9c81cfcfe0aa"
+        ],
+        "Gemma4388_untied": [
+          "4afa059dcc971dc9f770bc0f8635f69738bc96f8bdb47dd299ad4b5f2faf7e5c",
+          "2a36501e1c8eb3b270726141067cb9e9ef37c8a15aec1fa3d3fe73370a638c9e"
+        ],
+        "Qwen4388_current": [
+          "49953ec8b29cc719a6f326e5cf7b0a21e17f05d2dc0699af1d9264e9708c277c",
+          "e72b42299d0678acb7d5fd14c7df60e7f7508283e35ff48ea57623a660b3416d"
+        ],
+        "Qwen4388_direct": [
+          "fecf4592106990611bba5340f1235e95b7f536f842fd089369bd1c903eb7e7b3",
+          "a43a78079f2eaf91cb16b97e83e8edfd294a47804f0c29715d6e50744c62e5ee"
+        ],
+        "Qwen4388_initial": [
+          "409306fa78a6147425e9270c4b9ee7cf0942b3512c72aac5f4e24ee12be45d08",
+          "3f263e038b3d644d22ab446d2bb4d9dd1f3f795256e058f9aeaab0eb7ffd3124"
+        ],
+        "Qwen4388_internal": [
+          "bc9c55d3d3b3a2575996436bf6d4485d67a640e5d8fe9f23529252b34c6c0887",
+          "9fdd9c16bca93c74054540093ad339e991f9f185bf48d8f7c7329cba38d301af"
+        ],
+        "Qwen4388_linearized": [
+          "d24362705ddb7c40d2c699df786ef87fef6d9681e211262b416d48ee9b1bbe7d",
+          "930fb696a5f3283e1739132b93ad900792872f0ea82f2c7f56be340b4b10910e"
+        ],
+        "Qwen4388_mlp": [
+          "8190379a753bd059fb8279cb922d9ac8a6697ebb128419f438a34a31edc22fa8",
+          "b758d7cc908a815e0bbeeb3727982f2d69a3d5d7847471c8f8d34c0a584c0e52"
+        ],
+        "Qwen4388_off": [
+          "e73bd5c32b986512d53d8a14991c6fb5d2c61d6f5b2e1144e9f2c52549cec187",
+          "d65b4488d8985acbeb9f7fa3c27d728d5bb3e56dac42d950a5aa9c81cfcfe0aa"
+        ],
+        "Qwen4388_relationOff": [
+          "e73bd5c32b986512d53d8a14991c6fb5d2c61d6f5b2e1144e9f2c52549cec187",
+          "d65b4488d8985acbeb9f7fa3c27d728d5bb3e56dac42d950a5aa9c81cfcfe0aa"
+        ],
+        "Qwen4388_untied": [
+          "4afa059dcc971dc9f770bc0f8635f69738bc96f8bdb47dd299ad4b5f2faf7e5c",
+          "2a36501e1c8eb3b270726141067cb9e9ef37c8a15aec1fa3d3fe73370a638c9e"
+        ],
+        "Qwen4476_current": [
+          "77a56292cebef85191f944741eb8bb9a33a0f22a6691e293b039ae7afa95cb25",
+          "caf7a4e08254c0ed0852da507d3bda2e67c393b72fbf40ada88f914854be8e62"
+        ],
+        "Qwen4476_direct": [
+          "225390296218e73782e237f98e415607b6d6ee001c657c0d3b202304202fa084",
+          "09f965dce8c79f6e0f2167335daf0011c2ede68502ef83c00700c1308b0f11db"
+        ],
+        "Qwen4476_initial": [
+          "83bb0adaeb92f63174886782a81e3061bb1e05c4cfaf9670b746bc25e07a1a76",
+          "6592d9aa30d0916391330ee83edae69c45d7e1846e8927061a4aee3bd783f96e"
+        ],
+        "Qwen4476_internal": [
+          "a174c3a0b97b6f80eb3486cc1cbf566a19b8050d63173b4ff31f33cac1f065bc",
+          "75aaa06ebac0ade1ced039b0baf6d7a6129fb0d1c158049fbcd5bd18ac7ce98f"
+        ],
+        "Qwen4476_linearized": [
+          "649bd8098444564cb7356e87fd98e3d5bbf54b46c99eff44671effc387f7e84c",
+          "3eaf8cef9b610bb04194460c14f2e44248c71801749c5854e9448c0610ce7c9e"
+        ],
+        "Qwen4476_mlp": [
+          "c6f6d104418a47d54c54da7435c06dce6bd329b8a453f941ffa75d3909de4b6e",
+          "969548174fd1b965a14ef9586097fd20ffc0695c6eb5631ba1914eb3fcf46de8"
+        ],
+        "Qwen4476_off": [
+          "e73bd5c32b986512d53d8a14991c6fb5d2c61d6f5b2e1144e9f2c52549cec187",
+          "d65b4488d8985acbeb9f7fa3c27d728d5bb3e56dac42d950a5aa9c81cfcfe0aa"
+        ],
+        "Qwen4476_relationOff": [
+          "e73bd5c32b986512d53d8a14991c6fb5d2c61d6f5b2e1144e9f2c52549cec187",
+          "d65b4488d8985acbeb9f7fa3c27d728d5bb3e56dac42d950a5aa9c81cfcfe0aa"
+        ],
+        "Qwen4476_untied": [
+          "793be3f532810fed1d7bfc6afbccd43f22b22714f8712aeae5497ae887bf5497",
+          "9a64eac237a3afd5fb701ce3e6722482267a91d91bf599fa4cc3ca16441ec889"
+        ]
+      },
+      "panel": 1
+    },
+    {
+      "checks": [
+        4.336808689942018e-19,
+        2.693564772268675e-19,
+        4.336808689942018e-19
+      ],
+      "digests": {
+        "Gemma4388_current": [
+          "764f927f00fb4481141a1d6f7f131596528593758a6cc5b439b7a55a2bfe08c7",
+          "b402eeca969d5c3a26b252086e04513452f007579f633dfbb54f41a4b41068b1"
+        ],
+        "Gemma4388_direct": [
+          "0e6f77bfaad32390181111703f7ba8b86586d30ac8c6c83e82bcfa4e89ada0ab",
+          "770eca7ab6ba314f433be7d6935e265a98c3e390e0b2c76b044b683598498fb6"
+        ],
+        "Gemma4388_initial": [
+          "dcd7d6cf2342b7724360c6b3071f9c5317a45a2c84685ab4e8b858157a0f8f1d",
+          "d3fad2f29842df17cd870e2f435e1bf3305c967155e18dbcdc88e38bbf7da5ac"
+        ],
+        "Gemma4388_internal": [
+          "37a95a940eab30a6cd84b2360275980b196de570f51dc495e13e8a0e6733ea2d",
+          "950d611a04c67d65154d2a35118604b19aeda95ccaf18a5d29e2a8e7ffb82795"
+        ],
+        "Gemma4388_linearized": [
+          "f050a30d62d72490670e0611f64328bd23f1cc088445815f3c390b9a11ace1b3",
+          "3dccab68dae0d44e6f201ff79287ebe76820509f1629c6a06528cfb983aa014f"
+        ],
+        "Gemma4388_mlp": [
+          "c03b332275624c3a355905e69d8b7540776a469b3b49d076a641808ac61128cb",
+          "aff36b4287b84f357633f0721c3504c6de29c6b981f99e26dce5e48d4fbb34eb"
+        ],
+        "Gemma4388_off": [
+          "ddf87a8f9a4f5de5315e216444fb4254814d2beaed346a0d7acc96205bbb9f27",
+          "2cf1eab5419b6516a1f4e15c4a5c8e1e1885e103316e0041bda57390fdcb17cf"
+        ],
+        "Gemma4388_relationOff": [
+          "ddf87a8f9a4f5de5315e216444fb4254814d2beaed346a0d7acc96205bbb9f27",
+          "2cf1eab5419b6516a1f4e15c4a5c8e1e1885e103316e0041bda57390fdcb17cf"
+        ],
+        "Gemma4388_untied": [
+          "9419688522f51f57b022a83a241e8484e73c08ad8092e1c3678484915f12ffb9",
+          "c99fe11784342292a9bdcd2e2db16a70100a8f8989993c2b061deca728a283d1"
+        ],
+        "Qwen4388_current": [
+          "6ca6b8b06367f94f0d5b0dd0893ef21aaefb0a1ae50bc25301446cfe8130ab7a",
+          "b49d9ae13cdabfa2fc0ca0a1bc493f54522342579975843ede598883e4c3b644"
+        ],
+        "Qwen4388_direct": [
+          "0e6f77bfaad32390181111703f7ba8b86586d30ac8c6c83e82bcfa4e89ada0ab",
+          "770eca7ab6ba314f433be7d6935e265a98c3e390e0b2c76b044b683598498fb6"
+        ],
+        "Qwen4388_initial": [
+          "17c23b57618311f72936bfcd7bf9842501c3510377ecb5b583809200983931ed",
+          "908337633f6609c22c645d0792f2a447cde9347d4522c2f52aa3c97aadab8d24"
+        ],
+        "Qwen4388_internal": [
+          "79161677a02620c283dc77ca97c70a1deacfc0488b219c17dc10b300d79b53ec",
+          "8bf24eb02f1e2a04a4fd8a3dfab1fbf9aa56a1e1aa0cc6935643a53d3e56a724"
+        ],
+        "Qwen4388_linearized": [
+          "f4cbff6c1d333103a8ca010c393371b7438e1c6ada4092dc74a36559047ee340",
+          "a504f56817157be6eae8fd58225761ac296c0bae434a93ca31d5c35e5cfb4c16"
+        ],
+        "Qwen4388_mlp": [
+          "c03b332275624c3a355905e69d8b7540776a469b3b49d076a641808ac61128cb",
+          "aff36b4287b84f357633f0721c3504c6de29c6b981f99e26dce5e48d4fbb34eb"
+        ],
+        "Qwen4388_off": [
+          "ddf87a8f9a4f5de5315e216444fb4254814d2beaed346a0d7acc96205bbb9f27",
+          "2cf1eab5419b6516a1f4e15c4a5c8e1e1885e103316e0041bda57390fdcb17cf"
+        ],
+        "Qwen4388_relationOff": [
+          "ddf87a8f9a4f5de5315e216444fb4254814d2beaed346a0d7acc96205bbb9f27",
+          "2cf1eab5419b6516a1f4e15c4a5c8e1e1885e103316e0041bda57390fdcb17cf"
+        ],
+        "Qwen4388_untied": [
+          "9419688522f51f57b022a83a241e8484e73c08ad8092e1c3678484915f12ffb9",
+          "c99fe11784342292a9bdcd2e2db16a70100a8f8989993c2b061deca728a283d1"
+        ],
+        "Qwen4476_current": [
+          "6c27eda7aed14d0fa1c22c9449d14cae56166be3a45a482c695114dd330bf4df",
+          "e2f3b7729db294bef4b3cfff81014f871a65494ac9e234477123839b62202112"
+        ],
+        "Qwen4476_direct": [
+          "2c041bf41b40862413a94fb4c5f786aa15e95a667ad2c81c752493d3a1153681",
+          "4f34bfecb8e2146012041600b55457cfba5562972dac4dd9f14b650354dea121"
+        ],
+        "Qwen4476_initial": [
+          "658b4d4c9b883c0fab8d8ab7c08e05ab2f4589fa6b7df6444e3f00053e09cae1",
+          "fdaa9bf6a3695bfad010a12645de3fc390c60da95a5170fb9dcd05aad86ab8e1"
+        ],
+        "Qwen4476_internal": [
+          "f276edcc8e95a6417985a3b61716b423a94092c972388ecbf1e46c37aec32cd7",
+          "622127daddc62597102d5b748f0971d62c4616912a044b955f4f343d66f30a19"
+        ],
+        "Qwen4476_linearized": [
+          "8eef7d8db5001d7a53b5d45cb3f448c855a1014ce1670f54a36b5fd7efb0559d",
+          "00ed3509dcc6f065f690a1000dffc8ad14549c132f6183ef35dd8ac61ff1c5f1"
+        ],
+        "Qwen4476_mlp": [
+          "188f4c96fd9a3173037849c9cc0b4fac8a104f1dad0cf3f867a8e5db31e47bb3",
+          "e2c0252f2928b3f68b01c64e6de8157efd9743a80afd18e34f7982711b17068b"
+        ],
+        "Qwen4476_off": [
+          "ddf87a8f9a4f5de5315e216444fb4254814d2beaed346a0d7acc96205bbb9f27",
+          "2cf1eab5419b6516a1f4e15c4a5c8e1e1885e103316e0041bda57390fdcb17cf"
+        ],
+        "Qwen4476_relationOff": [
+          "ddf87a8f9a4f5de5315e216444fb4254814d2beaed346a0d7acc96205bbb9f27",
+          "2cf1eab5419b6516a1f4e15c4a5c8e1e1885e103316e0041bda57390fdcb17cf"
+        ],
+        "Qwen4476_untied": [
+          "bc3ff82a3ff953461b322c99c248d73bf12743254d7a0a629030de8b8312c0a8",
+          "7a53b453e43d7ea2f3c99163d9704fd73be47cf49912430498eb24e416dff3b9"
+        ]
+      },
+      "panel": 2
+    },
+    {
+      "checks": [
+        1.6263032587282567e-19,
+        3.3203691532368573e-19,
+        1.3552527156068805e-19
+      ],
+      "digests": {
+        "Gemma4388_current": [
+          "fe93f7e2691de097c215c221519df8028b81e37de6a0b189c28a72d23521ff46",
+          "61a0f7e797a60c17651718273c8c0a572905e5a2260a09a0fca4f30e2eff2d4d"
+        ],
+        "Gemma4388_direct": [
+          "fd39677b3542f3c9c27f193440854b6f445bea5c4c0e227ec935bef608d6dc1d",
+          "5e1af413e4f219e80e07419bde95e533a8d143e623848597d0b22773f86b1aa2"
+        ],
+        "Gemma4388_initial": [
+          "202ce315b168a20a19ced41ff14f1c2c4f5945cf3b640807aa91969aad670cae",
+          "7e337a186a588fd9b07eac57d7865948be8fc10ef1b07af2d9358f23f2ea487f"
+        ],
+        "Gemma4388_internal": [
+          "363f36d88187cc514a3f4930a3b35d65e788662a2ca2d86d857b5a885dfc46b9",
+          "27e2a4a0cb9412322eb3d79220644762d9f71b22ba7af68e7ae73bcd96e7ae0b"
+        ],
+        "Gemma4388_linearized": [
+          "79d12df795c4e6bc7d4057b766c87e241f887e95840f84ba2a35420939f60300",
+          "d942b66e0cc04c8872f7fd7eb0dbdfacfc0292eb7f9092f63397bf5a561a9b9a"
+        ],
+        "Gemma4388_mlp": [
+          "8a12277253c187360f1b24da7ae43ae0c77e3425161a7b463c6b64c70d304b80",
+          "d915a12a0efd2a48df7c694c436f115fdd7c849ab9aef344951e2cbeeb6e28f3"
+        ],
+        "Gemma4388_off": [
+          "4cf792b2a71dee597dab9c1ffbcdccec027c99470ca40e4fe2062ff0e9e69078",
+          "9ff07b4eeb44e33581beef053b6fa561c826a6c9561594007cd8cd8b29b8c4d8"
+        ],
+        "Gemma4388_relationOff": [
+          "4cf792b2a71dee597dab9c1ffbcdccec027c99470ca40e4fe2062ff0e9e69078",
+          "9ff07b4eeb44e33581beef053b6fa561c826a6c9561594007cd8cd8b29b8c4d8"
+        ],
+        "Gemma4388_untied": [
+          "8a005d4bf8836621cdab2261e263798c5eefd1ec5e925128493b684c66870dc5",
+          "2fdb0bd546790f609a6a27b81552f078bddd5b5c5cf6dfa0f4fd2728056b617d"
+        ],
+        "Qwen4388_current": [
+          "2d92e4bd9d6ca02e6a1c9a677fb90703bcc04a4a8112168eb7f49d30b5ae44ab",
+          "f53c38a160040cf859556564de147aba35c1d6a0a76bafbb6d4d3366aa64a56e"
+        ],
+        "Qwen4388_direct": [
+          "fd39677b3542f3c9c27f193440854b6f445bea5c4c0e227ec935bef608d6dc1d",
+          "5e1af413e4f219e80e07419bde95e533a8d143e623848597d0b22773f86b1aa2"
+        ],
+        "Qwen4388_initial": [
+          "28dfc731f9dbf46d1c322782d6a5a1267733f5a427fb13b9255b3de84e61c87a",
+          "9249a6490e692daea6c42df1620627b5911dbeaa590ecfeb9cc09114abcf533b"
+        ],
+        "Qwen4388_internal": [
+          "40ca893e7dd8c8deefba85b09762bf28494ddbc6ba25d2b2fa5b6cac7aa11d0f",
+          "a7ad19bb4e287508aefd4cbd084bf683a4e0d35d32ff66c08be27708305f374c"
+        ],
+        "Qwen4388_linearized": [
+          "aa4303ced92ae741e20e2704ca755a58666a547b6c4742a13bf00db7564b6898",
+          "a940d37ba7d93edb7ec9ca05c5a60fa256b38fc8ea9c12b3c6b1f047ee58b341"
+        ],
+        "Qwen4388_mlp": [
+          "8a12277253c187360f1b24da7ae43ae0c77e3425161a7b463c6b64c70d304b80",
+          "d915a12a0efd2a48df7c694c436f115fdd7c849ab9aef344951e2cbeeb6e28f3"
+        ],
+        "Qwen4388_off": [
+          "4cf792b2a71dee597dab9c1ffbcdccec027c99470ca40e4fe2062ff0e9e69078",
+          "9ff07b4eeb44e33581beef053b6fa561c826a6c9561594007cd8cd8b29b8c4d8"
+        ],
+        "Qwen4388_relationOff": [
+          "4cf792b2a71dee597dab9c1ffbcdccec027c99470ca40e4fe2062ff0e9e69078",
+          "9ff07b4eeb44e33581beef053b6fa561c826a6c9561594007cd8cd8b29b8c4d8"
+        ],
+        "Qwen4388_untied": [
+          "8a005d4bf8836621cdab2261e263798c5eefd1ec5e925128493b684c66870dc5",
+          "2fdb0bd546790f609a6a27b81552f078bddd5b5c5cf6dfa0f4fd2728056b617d"
+        ],
+        "Qwen4476_current": [
+          "3a13ae21d148052f9e6ceabe0277ea9663bf4fad0bd1ecff787905eb9d73c00a",
+          "75b9ee7d1e83b5bab832978b07234b9581e7eba7b9b222119dfe9829e6604311"
+        ],
+        "Qwen4476_direct": [
+          "3bfaa9346e08a4b62aea1e7fa3285d19a4bfa7ded4b6117c2ac1526b456125b2",
+          "a9096b42e389fece44a847bc373a0c1697556be558283cd13c248a23e4ac5804"
+        ],
+        "Qwen4476_initial": [
+          "842dc54dc2bd0603b9771bb5fe34cb27c41b925b32bdb0531cc6ac851c293b46",
+          "ef29e82001c98c941d2b1a9abfb5b97cbdeb05af502854e234ee45f82e885e7f"
+        ],
+        "Qwen4476_internal": [
+          "e33d9a2bc3fb445079161d75198f53f8acd6fd36b45fe7f9a1272022bd14ce0c",
+          "734eafcaefe1b20ef7cfc1b096fcd29a090c038ce9ff2c1edb629060aa5163ac"
+        ],
+        "Qwen4476_linearized": [
+          "ff9ce70b7c611c058a3f552109cd19fac9d079ab71c25bd3f2291aa2e07caa0e",
+          "1fd64c94d9055c38ee6e48b3ab019f0ee09007475efb079041ff137a91edf647"
+        ],
+        "Qwen4476_mlp": [
+          "32b4399579f1771f31b3395488a0397c2c2678feb214b745fb3f391c9977352d",
+          "e1076127332eba835491723efe3423b491f556f8b944c6739b905d314b065328"
+        ],
+        "Qwen4476_off": [
+          "4cf792b2a71dee597dab9c1ffbcdccec027c99470ca40e4fe2062ff0e9e69078",
+          "9ff07b4eeb44e33581beef053b6fa561c826a6c9561594007cd8cd8b29b8c4d8"
+        ],
+        "Qwen4476_relationOff": [
+          "4cf792b2a71dee597dab9c1ffbcdccec027c99470ca40e4fe2062ff0e9e69078",
+          "9ff07b4eeb44e33581beef053b6fa561c826a6c9561594007cd8cd8b29b8c4d8"
+        ],
+        "Qwen4476_untied": [
+          "1b33764b0c536390fc07f74efdf6e27dd647afa443f86cb244c8ce90b94fd916",
+          "bbac297de5367a51c7ed5f5b40e4d512d0adcea8eeb0ec023b8a02e3dd678e47"
+        ]
+      },
+      "panel": 3
+    },
+    {
+      "checks": [
+        4.0657581468206416e-19,
+        3.4304834363799164e-19,
+        2.168404344971009e-19
+      ],
+      "digests": {
+        "Gemma4388_current": [
+          "ca210e39ec03db36747c6ba71a943378bcf59232272fd4149452866b1bfa3034",
+          "1ab3b84e4381a4fa54efe15956f023dabfae7e9c1402420ccee939d4cee2b4aa"
+        ],
+        "Gemma4388_direct": [
+          "aa37bd16376b8c525635c37b44bca4f75c7f896436a8def544765a07fb5e870f",
+          "c0113eb181e76a4ff0dcb120bc98475a24b050699bed3ba3b5bc39254032b4e2"
+        ],
+        "Gemma4388_initial": [
+          "6f2661386628b53890bc42ea11576aefe79b99f2d5ff162e659227df80c47abd",
+          "f54aa623f6272e97349a376cecd7ff7414d20d1bffc78a6e16c398c1c4f1803c"
+        ],
+        "Gemma4388_internal": [
+          "7dd6c1cf89d702d65ae5427e1746be9095c5ef86ca0ab5ed60794992e4373c59",
+          "8122603be93b1a5ddc96b32cd4b1ecde44044327280a0336519a6c57f3c5efc8"
+        ],
+        "Gemma4388_linearized": [
+          "661b1ff8c870147ed208197a8b71c666529ad448b26d850ad9565c8f164aecf5",
+          "ec450eccd920ba87994eecb9efb2accd73cf774b51effd473fe58cc187d984c6"
+        ],
+        "Gemma4388_mlp": [
+          "50aaf9baadfc2ec4f9c92f12d57a628a0cbf5e77f4eb8b2f831128d0834db194",
+          "fe270b9b8daaaac598362b50598f37a3a13e254952d643074e4120153651e68a"
+        ],
+        "Gemma4388_off": [
+          "4612c5440e3f95b6ba92ada201a74f89ccaf16a85771350a43ffa94aaccef4db",
+          "0979a27c89c977eed958634385c3ff59f6e2e176fbaa5f77e641c89ac3442bb8"
+        ],
+        "Gemma4388_relationOff": [
+          "4612c5440e3f95b6ba92ada201a74f89ccaf16a85771350a43ffa94aaccef4db",
+          "0979a27c89c977eed958634385c3ff59f6e2e176fbaa5f77e641c89ac3442bb8"
+        ],
+        "Gemma4388_untied": [
+          "fb27400aa1cc610a3c7b727bdeff0cd745ca50e873d2c5e927635baf31850887",
+          "0942209bf4ca46e9dda9c0aa9bb0b71c456985579da3fc022ea1120e6e555de0"
+        ],
+        "Qwen4388_current": [
+          "4e803bd03f22179c6791428a19962c0f8cefc6f2f8b1f1a99af3d9de2c9a36a1",
+          "456ed249f97e0f5dea64f986700e99e3de411afe198d6cf0651017e8f36ba301"
+        ],
+        "Qwen4388_direct": [
+          "aa37bd16376b8c525635c37b44bca4f75c7f896436a8def544765a07fb5e870f",
+          "c0113eb181e76a4ff0dcb120bc98475a24b050699bed3ba3b5bc39254032b4e2"
+        ],
+        "Qwen4388_initial": [
+          "2722f130396f9dcb317d7eab2cfa93610f67f79c037692e0cdee081b463e1382",
+          "0e8720fb2dfecc5efb6ff4aeae2f99d3de099192f70135e16a293eabae4b33b2"
+        ],
+        "Qwen4388_internal": [
+          "3cc866b164a12a570bb0ef5ab77e35fa4e293e7c48eff780fa0f1c8c96d02ea7",
+          "6c4303bf50c02def432b6337e027f8efde74bc9bb7e36d8008fae4eb58643c31"
+        ],
+        "Qwen4388_linearized": [
+          "625cec78f96d2610d1105ace7f2caebcea742ed5c961e3c78f6d8862a4cdb8cf",
+          "8f77faab5cc672e343a6115aee12548a4b9a0cdf9b7096b9f1b23db4895931d5"
+        ],
+        "Qwen4388_mlp": [
+          "50aaf9baadfc2ec4f9c92f12d57a628a0cbf5e77f4eb8b2f831128d0834db194",
+          "fe270b9b8daaaac598362b50598f37a3a13e254952d643074e4120153651e68a"
+        ],
+        "Qwen4388_off": [
+          "4612c5440e3f95b6ba92ada201a74f89ccaf16a85771350a43ffa94aaccef4db",
+          "0979a27c89c977eed958634385c3ff59f6e2e176fbaa5f77e641c89ac3442bb8"
+        ],
+        "Qwen4388_relationOff": [
+          "4612c5440e3f95b6ba92ada201a74f89ccaf16a85771350a43ffa94aaccef4db",
+          "0979a27c89c977eed958634385c3ff59f6e2e176fbaa5f77e641c89ac3442bb8"
+        ],
+        "Qwen4388_untied": [
+          "fb27400aa1cc610a3c7b727bdeff0cd745ca50e873d2c5e927635baf31850887",
+          "0942209bf4ca46e9dda9c0aa9bb0b71c456985579da3fc022ea1120e6e555de0"
+        ],
+        "Qwen4476_current": [
+          "d73267b7767c2e327a06609c1044b93b813e7649123eae648d626452a2cf3003",
+          "a9839a661d93c298f8f7648006c3171e5a99a81514cc5cc4b0c249915db76979"
+        ],
+        "Qwen4476_direct": [
+          "9e41dede12465454786715ff0c50b895cc671197c1b7ed58e18f6f1a6716731b",
+          "8a8d2c67a7b88a9a4448195188422b50b85e83313cef61f773f561fb1cc93822"
+        ],
+        "Qwen4476_initial": [
+          "05b685036a570ffcee361458ca82ccacfb6556baf096c258be2105de16d5e8cb",
+          "7247d41682e68b409bcf93220e06f497df97994858ea8c0491adb64bd6410580"
+        ],
+        "Qwen4476_internal": [
+          "686b031e58341bf3955894a1f0adb31a5cb12643911b4d0cde9130ae865f5cc2",
+          "1d9e350228a52fe797c1d2072016c061ceb20a5433947b3fabc8bebc8e4aea6b"
+        ],
+        "Qwen4476_linearized": [
+          "0fc0c5a9df9f99a2bc67271b0394a615abf236ba8e082215d13b5cb764e6088e",
+          "7886be7fb16307c59bad162cbd6fb73d3d048a1880192f8a6ae9ce635d115b9b"
+        ],
+        "Qwen4476_mlp": [
+          "54f3785342e35302db9ea5393d9898e71d03bd0b6422f8f75251a2730e96ac73",
+          "c1ac1410c3e4939e5bb80b416d3a861b043927c5190687ecced633af931631b5"
+        ],
+        "Qwen4476_off": [
+          "4612c5440e3f95b6ba92ada201a74f89ccaf16a85771350a43ffa94aaccef4db",
+          "0979a27c89c977eed958634385c3ff59f6e2e176fbaa5f77e641c89ac3442bb8"
+        ],
+        "Qwen4476_relationOff": [
+          "4612c5440e3f95b6ba92ada201a74f89ccaf16a85771350a43ffa94aaccef4db",
+          "0979a27c89c977eed958634385c3ff59f6e2e176fbaa5f77e641c89ac3442bb8"
+        ],
+        "Qwen4476_untied": [
+          "75dd376f10c842480315317f0998fdafd1e3f638de47f47e6fd875ebe9d94ba1",
+          "460023dced4b4162decca2bb5f6f5da285ebe9bbcbf43625c08062ae9e679009"
+        ]
+      },
+      "panel": 4
+    },
+    {
+      "checks": [
+        3.5236570605778894e-19,
+        5.454892180317694e-19,
+        4.87890977618477e-19
+      ],
+      "digests": {
+        "Gemma4388_current": [
+          "963fdcb8a78d7b145ad330f1b896b3b656284c990b0505b4c30c50431de0486c",
+          "f8c44077b7eaeadb2fb0c54ebcb7edf4306105b9e7bfc449fc7d24142fdbcf62"
+        ],
+        "Gemma4388_direct": [
+          "8d96bf45f4ddace15f3986fb35de8f4a4b79149e50c17457459e8be1ef34768d",
+          "efb4b90c044587178b98e5b0e1f6b96cd2e2641afc54840fca671e84274be837"
+        ],
+        "Gemma4388_initial": [
+          "3437fc83d3cb37a47f08c7a9cadb3f07e57aa2fafa684c0ec0ae5fe49ed3cf8d",
+          "00d94a8a6ed4636b02a5781f45cd5bbfd9aaebeb8c4aeba77d189591b6b82291"
+        ],
+        "Gemma4388_internal": [
+          "4b1c0ae71b54e61a61dddabeeea286c2edebd90311555efbcf3749bf432ba5b7",
+          "d6f75dc0b0c1db503517b02521e3283212f82129de18c9eac9037e9b298dc8d7"
+        ],
+        "Gemma4388_linearized": [
+          "1dabd4ddea268359e3a30b7e774e5ae2b6d7d91c91b01be08f6f9496d0fab1b5",
+          "1267c86305eb729d52413ba47bb5058d5c4dc70e8f357066ccfbec6b07b9259d"
+        ],
+        "Gemma4388_mlp": [
+          "e8445be800cbea20e9ed2ae48b5bbc109f2c26f1499e2d0dd55f260c0e5caf68",
+          "a8bf20c20b2069bd825a79eb6a1dbb48ae2a62dccef4b4033a4819249964d6c6"
+        ],
+        "Gemma4388_off": [
+          "7c6ff949ab83f55d749f70f421098c42c7025635f3886bc171c630d363803d73",
+          "75a8297f64ef8c623722c2a7972c52a79b59661853d2f66438f54fa80a1c0392"
+        ],
+        "Gemma4388_relationOff": [
+          "7c6ff949ab83f55d749f70f421098c42c7025635f3886bc171c630d363803d73",
+          "75a8297f64ef8c623722c2a7972c52a79b59661853d2f66438f54fa80a1c0392"
+        ],
+        "Gemma4388_untied": [
+          "5ffec4ed320023acc85c56c14a02b7bc0e760c2f5480a8a208b1f1e2424c9d4a",
+          "a66e9d892309240b3f008f0665a99ae08b77cef6530b31ac22577aed8c9fb66c"
+        ],
+        "Qwen4388_current": [
+          "f839e37f52887ab37967b04b8bd3ae9544a48005ce32d7b341e8206769f2fc43",
+          "f297be6936b059507abded838c1bced66c86b9024875e89749c73f73ec54b9aa"
+        ],
+        "Qwen4388_direct": [
+          "8d96bf45f4ddace15f3986fb35de8f4a4b79149e50c17457459e8be1ef34768d",
+          "efb4b90c044587178b98e5b0e1f6b96cd2e2641afc54840fca671e84274be837"
+        ],
+        "Qwen4388_initial": [
+          "5f54cac2a6b53fd590923d402d4e37b342af614d57dc4a6e094ec15bc79c5dce",
+          "cbab974b9c831d65ead7c370e0fe943a26ba046419dbfb163d1a52b0a7079ce5"
+        ],
+        "Qwen4388_internal": [
+          "331ed6e13d137716df7bca65a63cd60ea210349ba8ceeefc0b448f7d99223364",
+          "f5254ac785c366973e79e2a3a28cc742b2c67a158f0c4d69b844c3d4945a4269"
+        ],
+        "Qwen4388_linearized": [
+          "bfc76958f19ef378901845a845e41b82b0196e967dbbcc1ec5525bb8d9d7fd9f",
+          "42c4e68b3c3a333e45727a308f0e3f8ec6724337e963e64e666bd5b578e1e216"
+        ],
+        "Qwen4388_mlp": [
+          "e8445be800cbea20e9ed2ae48b5bbc109f2c26f1499e2d0dd55f260c0e5caf68",
+          "a8bf20c20b2069bd825a79eb6a1dbb48ae2a62dccef4b4033a4819249964d6c6"
+        ],
+        "Qwen4388_off": [
+          "7c6ff949ab83f55d749f70f421098c42c7025635f3886bc171c630d363803d73",
+          "75a8297f64ef8c623722c2a7972c52a79b59661853d2f66438f54fa80a1c0392"
+        ],
+        "Qwen4388_relationOff": [
+          "7c6ff949ab83f55d749f70f421098c42c7025635f3886bc171c630d363803d73",
+          "75a8297f64ef8c623722c2a7972c52a79b59661853d2f66438f54fa80a1c0392"
+        ],
+        "Qwen4388_untied": [
+          "5ffec4ed320023acc85c56c14a02b7bc0e760c2f5480a8a208b1f1e2424c9d4a",
+          "a66e9d892309240b3f008f0665a99ae08b77cef6530b31ac22577aed8c9fb66c"
+        ],
+        "Qwen4476_current": [
+          "a8af248fed1f208c388cbfaeac1037840c72e7abaeee97980e7ed2d9bad4baed",
+          "c13296d47fdab4b4937d0a5797ab1c592a2353685234818face85fa1a7542697"
+        ],
+        "Qwen4476_direct": [
+          "c2dc0cd8fb5b42c0c3cb1e6088c84556e92b61e2e243190c0b2cf0dcd9dd5b09",
+          "55d1b46862569bcfa5612cc84db44e7dc4a71d773ca78b26468224ef73999744"
+        ],
+        "Qwen4476_initial": [
+          "bf463b9808e95dfa0d9da694104a3563a7c225ef29a3dbcc2c36fa0371a99329",
+          "b8e0d4f51a7d428cde4fb05b191a808aeab8cc14a1bfb83643826a16d91f9ab2"
+        ],
+        "Qwen4476_internal": [
+          "ac922d9bee7da718afbde9e6294edc644a334dbc14ed75f79a75a7cee2679137",
+          "f61a833711641f63c8e29829c29dd5d4237977a31971e7134b8b4f3c2e7364b1"
+        ],
+        "Qwen4476_linearized": [
+          "0cdea559ceaafc75ca19ffc192b62df269dc65cffd06b28216719aec2c424bb5",
+          "f8d41cd851c5f2702b8f6b1c3e5dc4620d929cf1fea03f551a808550d1497680"
+        ],
+        "Qwen4476_mlp": [
+          "841e6be3d19a9e1216e5200d983be235da03a05800a8d01bbc1e806e7cfa285a",
+          "612ef26280b1de4589459b4826183370328eb9761b0a8e1e2980d00e207e8ccc"
+        ],
+        "Qwen4476_off": [
+          "7c6ff949ab83f55d749f70f421098c42c7025635f3886bc171c630d363803d73",
+          "75a8297f64ef8c623722c2a7972c52a79b59661853d2f66438f54fa80a1c0392"
+        ],
+        "Qwen4476_relationOff": [
+          "7c6ff949ab83f55d749f70f421098c42c7025635f3886bc171c630d363803d73",
+          "75a8297f64ef8c623722c2a7972c52a79b59661853d2f66438f54fa80a1c0392"
+        ],
+        "Qwen4476_untied": [
+          "bacdb66d520b455676870acf63e7afc3d6f95be776a8bab8d5a6255a1076d1f6",
+          "ad0d1a0eb922201ff5cb55784949dcb09b42db24c87f905ea6555d601f1cf062"
+        ]
+      },
+      "panel": 5
+    },
+    {
+      "checks": [
+        1.6263032587282567e-19,
+        7.335305323222241e-19,
+        1.1180834903756764e-19
+      ],
+      "digests": {
+        "Gemma4388_current": [
+          "469dbc3c0f59720a80023d6e0aafd19c76b17c50647d4cb099481ea0212efad3",
+          "ba5d594eed6428ebe6a6bbfd8ded57234b0c93dea565387d5741889458b3fb5f"
+        ],
+        "Gemma4388_direct": [
+          "d292fe4581d59d31d7994deef44b8af1f0d20ee8b7f4278041193c93fd986408",
+          "00e25a25400e67eb54fdad92ed8c08044bd58f40a725b32e5c25fb941811a2ae"
+        ],
+        "Gemma4388_initial": [
+          "2322ee8a48a5e96c468afe4bd078dac63bbc679a498c06b6f6a11412f1005d84",
+          "5b2c948b8e5ae242ad2a8cfd71201f7bbe60f940d80254be757a220c039949f5"
+        ],
+        "Gemma4388_internal": [
+          "96437d4acf2abf0da1a28ac097187b1e1e1525a00e98cd0d524ee6ad4e586865",
+          "1db8e954fa3ad1ebc302d9ae58a6340145bb308966ebdaee0a011609918a4948"
+        ],
+        "Gemma4388_linearized": [
+          "f463b19923e1a4e0cf847dafcf2c6435f5a168085f0c16a8264e9c9265193c94",
+          "eb1f2684deff943ecd6f556625a0924e41e7a389f1abf58d2e6c43555b5eb5b0"
+        ],
+        "Gemma4388_mlp": [
+          "d9f3e1c937b702b3196ea1c7309920c9f3290b8959ecec258bd81c321d9d54f2",
+          "165a84283701c2fda577e2bc60518f804c41afccc3e340b3c9bf8fefe18d768a"
+        ],
+        "Gemma4388_off": [
+          "b7f97163799e13f3ffcb2358c9e5a6abf2aca09f838cfa5ced9b5f454f150bab",
+          "0a7aa5b6747af4feaca9a5b99d76eb87270575eaa85c3b1872b4e38795a3b833"
+        ],
+        "Gemma4388_relationOff": [
+          "b7f97163799e13f3ffcb2358c9e5a6abf2aca09f838cfa5ced9b5f454f150bab",
+          "0a7aa5b6747af4feaca9a5b99d76eb87270575eaa85c3b1872b4e38795a3b833"
+        ],
+        "Gemma4388_untied": [
+          "a522361d714fd48749cd3a99a6c0fffeb191489cece6ea61d9c50b24bd94f77a",
+          "62f4a7cd1f0af43dbce4e7b55231243fe813a18427942320fc7f39ee60c6ce72"
+        ],
+        "Qwen4388_current": [
+          "f8f8dfe07c42bf78c395f0ca77ea9a3020cd0f16742c8bd6208b9636dbc1b2f6",
+          "6173002a3bf35c9ec10350227d1263494a059bdfb3a4034a49b4d23a919f3579"
+        ],
+        "Qwen4388_direct": [
+          "d292fe4581d59d31d7994deef44b8af1f0d20ee8b7f4278041193c93fd986408",
+          "00e25a25400e67eb54fdad92ed8c08044bd58f40a725b32e5c25fb941811a2ae"
+        ],
+        "Qwen4388_initial": [
+          "54ba9b427ea55aa20e95b6e0cbfe1c706b867a694b8ab3c025fe1a7ff1342f2b",
+          "847d7e744a15458f605269cf1b990f2e34dd083358494657ed20dc1f15dded34"
+        ],
+        "Qwen4388_internal": [
+          "5c11888a61947a642edc1fccd6f9d63eeb2f278a249dd4b22b5347b3b058df71",
+          "c28c6f96e77235d462a51e04196f98a9892f71e724b98c8f91b28b6b335672dc"
+        ],
+        "Qwen4388_linearized": [
+          "f2383e008ecaf1f32d10331b98c64fee96e749896a8666781c61f18b85d65495",
+          "979c893908a0005d5704138e33b3a95d174feaad6b7decb49a5471e87cda1f52"
+        ],
+        "Qwen4388_mlp": [
+          "d9f3e1c937b702b3196ea1c7309920c9f3290b8959ecec258bd81c321d9d54f2",
+          "165a84283701c2fda577e2bc60518f804c41afccc3e340b3c9bf8fefe18d768a"
+        ],
+        "Qwen4388_off": [
+          "b7f97163799e13f3ffcb2358c9e5a6abf2aca09f838cfa5ced9b5f454f150bab",
+          "0a7aa5b6747af4feaca9a5b99d76eb87270575eaa85c3b1872b4e38795a3b833"
+        ],
+        "Qwen4388_relationOff": [
+          "b7f97163799e13f3ffcb2358c9e5a6abf2aca09f838cfa5ced9b5f454f150bab",
+          "0a7aa5b6747af4feaca9a5b99d76eb87270575eaa85c3b1872b4e38795a3b833"
+        ],
+        "Qwen4388_untied": [
+          "a522361d714fd48749cd3a99a6c0fffeb191489cece6ea61d9c50b24bd94f77a",
+          "62f4a7cd1f0af43dbce4e7b55231243fe813a18427942320fc7f39ee60c6ce72"
+        ],
+        "Qwen4476_current": [
+          "0bdd70f94e2759422fd2f231895a7bf11e01b2d02fe730ef1c5429f26f705c7c",
+          "f0104012259c8a772fe7523427a6935b34adea81dcda096e12fca677912016f1"
+        ],
+        "Qwen4476_direct": [
+          "3d3753e4b0d1d26c8ce9742859eff8610e02caf9bceb037a6ccf45eabd2c89f5",
+          "e1e3f3f85c51a0571177bb7f7690c330b321db42ad19e9016163a34715b7f714"
+        ],
+        "Qwen4476_initial": [
+          "a28e967413a6ae85cba1bc571d0862b4bad7fb38e07b686bb7d383435614f1c8",
+          "638ea3c6c97947919e13da769972c13998795eca71928e0f959b59afe27e58ed"
+        ],
+        "Qwen4476_internal": [
+          "198c0aac92d95fb59d2d489ceaa62bde63fbf351f5a09d2b63456d6c1a4a6c5d",
+          "4ad629cf749d998365df184955383855c0042893b16f08af96d2b1ada4016fbc"
+        ],
+        "Qwen4476_linearized": [
+          "b452a61b9f29fd6e2507b48def8fc48785cc5c784516c9376c560a0d7f4bb421",
+          "4eec1a8c58aebc95d02d289b979765c2a122855adfd9938b0c4ca057b94a4e88"
+        ],
+        "Qwen4476_mlp": [
+          "480380353e041a790c19e7fa2f0e2dd626a88c1d46dc7d86d37cef96f28fb8c1",
+          "795e67c46a6c5cbda7fed800768990cf64ede83bf963781563a26af63217d4db"
+        ],
+        "Qwen4476_off": [
+          "b7f97163799e13f3ffcb2358c9e5a6abf2aca09f838cfa5ced9b5f454f150bab",
+          "0a7aa5b6747af4feaca9a5b99d76eb87270575eaa85c3b1872b4e38795a3b833"
+        ],
+        "Qwen4476_relationOff": [
+          "b7f97163799e13f3ffcb2358c9e5a6abf2aca09f838cfa5ced9b5f454f150bab",
+          "0a7aa5b6747af4feaca9a5b99d76eb87270575eaa85c3b1872b4e38795a3b833"
+        ],
+        "Qwen4476_untied": [
+          "bd5e943ce2a09794b084ad9e70c591750f2eed2c0711ea8099c54cb39f5ba557",
+          "a5ce27dab56dd672ecc4cf53cf508e2602b84756204a09e3deef23a4146e3a85"
+        ]
+      },
+      "panel": 6
+    },
+    {
+      "checks": [
+        2.168404344971009e-19,
+        4.2012834183813297e-19,
+        3.2526065174565133e-19
+      ],
+      "digests": {
+        "Gemma4388_current": [
+          "ef1a6393e723bdb16336b399f6be27ea4f78b8966beb62de58b49bdd7c673039",
+          "672300066824bc911eb1ff2be3915fde174d02b582d3947b78673ceb27f0c858"
+        ],
+        "Gemma4388_direct": [
+          "b6b3801809b5f5ce6b8bca7a59c26a103829405abc5b1258a676491d7059016e",
+          "4706b5d8a0af95805faae5bd11c8a23bf311b2128f2d2011d58b8bac7be936da"
+        ],
+        "Gemma4388_initial": [
+          "0017ab3d003a558c9011ebe68db896eb70226169e40698b9998dca7becdf33a3",
+          "148b621a26afb18c6c8beaf3a2116ca224b07b76fc6a3ad28258d85886171a59"
+        ],
+        "Gemma4388_internal": [
+          "712fe7f8da90c9f29afd6a78ce00ade8693e98e31f56511cbe64eeeb67f58907",
+          "d296c4c2dc790af3c36c5f97069ab6697dd6d51277b2a2908e9e97d66823743a"
+        ],
+        "Gemma4388_linearized": [
+          "027b84522c18b7ce7a986d7ccc0901ca3869954247d0745dadb96c16cb1d5926",
+          "cee488870c7084dec8387bf0b20a81a82e2f6d39123b6f1aa606ea79bb5f36dc"
+        ],
+        "Gemma4388_mlp": [
+          "699a7e073d225dadc9839570e1609caa01575fb2e7a787ccf6471fd494292238",
+          "12cd900708128b0900cdc12e4024aef30096193b3c9ddf7e6a52b9747e8e0e32"
+        ],
+        "Gemma4388_off": [
+          "67316cd4111135a345b4d75bbfe3d2e57a8a0ffb96bd04671093d38b1a9b739f",
+          "57cde5640f36ec30b0b23b4f9f84aad3dbee14c32913b864b459b7354349b2eb"
+        ],
+        "Gemma4388_relationOff": [
+          "67316cd4111135a345b4d75bbfe3d2e57a8a0ffb96bd04671093d38b1a9b739f",
+          "57cde5640f36ec30b0b23b4f9f84aad3dbee14c32913b864b459b7354349b2eb"
+        ],
+        "Gemma4388_untied": [
+          "a2bca194010bc86a2233798d717d3d4d3c8c64ff0d6aff39d88c3ccd54c42f23",
+          "2d8e3a13bdac642fe7220e45fce2bd4fc5aab48cc287b2bd5f1c6655208f90b2"
+        ],
+        "Qwen4388_current": [
+          "c4d2e87436d57e309841df442811fb085bda7fe547f668e9b902179ac8c71755",
+          "6a11c969bb45cf1c39792ca66d5391f93ca11b54f81979dd6c02ddd6088b9b93"
+        ],
+        "Qwen4388_direct": [
+          "b6b3801809b5f5ce6b8bca7a59c26a103829405abc5b1258a676491d7059016e",
+          "4706b5d8a0af95805faae5bd11c8a23bf311b2128f2d2011d58b8bac7be936da"
+        ],
+        "Qwen4388_initial": [
+          "0f708e017b0678fd2422380b47ed64e8cf482d021c4d0942dcf90de35b3fb099",
+          "489581b49fa834a2378a6876004d9741560cf109cb288894eacfbccbcc84e979"
+        ],
+        "Qwen4388_internal": [
+          "38a524be0dc566282590426279d658d197803be2c1dbba348298a6ca818a04dc",
+          "99c5f7ce93623a81e0801499743d19f599e68eb9bc800b233702408aa338034f"
+        ],
+        "Qwen4388_linearized": [
+          "16786db600012a3f56c2b3709174c1c0a92b17a69fe26e4600f250830ef94ace",
+          "5b09069c264467bb65ce9da08c729370b3699e591c6a9561f597d1805a3b7221"
+        ],
+        "Qwen4388_mlp": [
+          "699a7e073d225dadc9839570e1609caa01575fb2e7a787ccf6471fd494292238",
+          "12cd900708128b0900cdc12e4024aef30096193b3c9ddf7e6a52b9747e8e0e32"
+        ],
+        "Qwen4388_off": [
+          "67316cd4111135a345b4d75bbfe3d2e57a8a0ffb96bd04671093d38b1a9b739f",
+          "57cde5640f36ec30b0b23b4f9f84aad3dbee14c32913b864b459b7354349b2eb"
+        ],
+        "Qwen4388_relationOff": [
+          "67316cd4111135a345b4d75bbfe3d2e57a8a0ffb96bd04671093d38b1a9b739f",
+          "57cde5640f36ec30b0b23b4f9f84aad3dbee14c32913b864b459b7354349b2eb"
+        ],
+        "Qwen4388_untied": [
+          "a2bca194010bc86a2233798d717d3d4d3c8c64ff0d6aff39d88c3ccd54c42f23",
+          "2d8e3a13bdac642fe7220e45fce2bd4fc5aab48cc287b2bd5f1c6655208f90b2"
+        ],
+        "Qwen4476_current": [
+          "b575f23814976b1bdc736f9e70e04aac1aafbc45d3ca3236429b2e24a414590f",
+          "1dba3348b4751b155dfeea45c67630878772499e587e9c3fc72a293ab0c49be4"
+        ],
+        "Qwen4476_direct": [
+          "675f6759d3f2220bdceb86c0287fb6c38b3a134d46537f3dc95d63cfafecfee1",
+          "0799730ca8bec6b11a9b384afcfee1750a19b008c945724e774055fd1cf573dd"
+        ],
+        "Qwen4476_initial": [
+          "089bffca8a8600ba154eaa3b9630a6dd0d4a4ff8f29d7459cc4c05b417d2df8f",
+          "8ade3634f91e56d0c6f9e898f5b60bccaa48a07f3af261f68691441ad50ddbeb"
+        ],
+        "Qwen4476_internal": [
+          "c3daaf9e396c2cab587a7c70dcd43260e5b8f38fd3a5e1f5bf811709ddaa1bfd",
+          "bd83afc375cf2e5338f65d945c6b9c33a19a5fa8715c3d807f311a888519e09b"
+        ],
+        "Qwen4476_linearized": [
+          "8379b42bbabf05c03862990a24d0302cb06306c70300f0ae2402841bb056fc11",
+          "fd8f6dad92f1b965b029e3ff3950db3fcf809e06a097e7e05340800c25f68209"
+        ],
+        "Qwen4476_mlp": [
+          "37db185f977d121189730d380593230a2d62bf95d414eec9ac5b65ef19362186",
+          "643ef525d729ad56b5a1b793eb8dcbfb6bdde8d12054f3e13d2b402531a7b786"
+        ],
+        "Qwen4476_off": [
+          "67316cd4111135a345b4d75bbfe3d2e57a8a0ffb96bd04671093d38b1a9b739f",
+          "57cde5640f36ec30b0b23b4f9f84aad3dbee14c32913b864b459b7354349b2eb"
+        ],
+        "Qwen4476_relationOff": [
+          "67316cd4111135a345b4d75bbfe3d2e57a8a0ffb96bd04671093d38b1a9b739f",
+          "57cde5640f36ec30b0b23b4f9f84aad3dbee14c32913b864b459b7354349b2eb"
+        ],
+        "Qwen4476_untied": [
+          "73f11bd56eaddffdc00d63fdfc7f169b872043487243e81994e41ed725250b92",
+          "8e1e842e8befc70b667c884571b7dbc1d7e55b087e1124cdad53c02dfe20cd9b"
+        ]
+      },
+      "panel": 7
+    },
+    {
+      "checks": [
+        5.421010862427522e-19,
+        2.5682038960750386e-18,
+        5.421010862427522e-19
+      ],
+      "digests": {
+        "Gemma4388_current": [
+          "145d79f706c8d8a31e77074c1fee1e7bd9a3b4cfb9db5b0d3c3cee37bb3f84ee",
+          "644d20066e21b65f41e76bc4f9398174775c233540a2a78f5d3f2af8ba354826"
+        ],
+        "Gemma4388_direct": [
+          "16b0b01d93ca44a94d80b40bbf870fa0b5ff445b3cd37a21e6f5d298c1aac535",
+          "6e2dd321fa18ed9468936c41a5a770f240bf1ea07767a0d4caf0cadf2bfc83ba"
+        ],
+        "Gemma4388_initial": [
+          "cdc7410918037552855d422b2a6209a95840ba7d054af0090c32f77de2b23fc1",
+          "e3e1afbd82fd3b989d9af0b3e144e1f3656d4977573710987a212307cb5f1867"
+        ],
+        "Gemma4388_internal": [
+          "0db3fbdb90168c5b55cce51c34fdebfc0d876d17abdd8c62a62cac315949bb5c",
+          "492b69db6d3a2edcf2943fc32cb953ff42c4cad13c30afb056c002cddf2d2ceb"
+        ],
+        "Gemma4388_linearized": [
+          "96b435301362587ab340ba094764b02ba3f12e7446fe92141c3bec9e9f262fbb",
+          "70a7a0b3bfcf6b22ef9d09406968a316de13c4e3e8afc0cc28daf4ebde3e085c"
+        ],
+        "Gemma4388_mlp": [
+          "7c62b7d52a036a2977824148fd2987d8172fe73922a29a380857ccf7c6e55779",
+          "40f16ab5a81316c0e01941c509f0b9ef350589e9367f6d6bbf93e5fc75113693"
+        ],
+        "Gemma4388_off": [
+          "b1b60ffa9db36981637662486b904639987f1478dd025c4d742dceb2abc53d59",
+          "966b6c47d6eb982442e058f268cb806a61e9597c66c75e67bb29dc4d8d932c57"
+        ],
+        "Gemma4388_relationOff": [
+          "b1b60ffa9db36981637662486b904639987f1478dd025c4d742dceb2abc53d59",
+          "966b6c47d6eb982442e058f268cb806a61e9597c66c75e67bb29dc4d8d932c57"
+        ],
+        "Gemma4388_untied": [
+          "d5b9a722ecfab315a290efed070f25f1d4f071713953f1ef9c45d906d129eb4b",
+          "b3e033c28ebd72ae041d53f93c7ca35bad0afd63ab395776aa15aaf173265b87"
+        ],
+        "Qwen4388_current": [
+          "4a3f5ceb369e9c7f7ebfed328039746d0c31b330cc8bff563fb73b76afb058ba",
+          "8819af1c5926f72746ae8b493dbfadb586fb72f9fd2e145d1e9a614e1fb9ce30"
+        ],
+        "Qwen4388_direct": [
+          "16b0b01d93ca44a94d80b40bbf870fa0b5ff445b3cd37a21e6f5d298c1aac535",
+          "6e2dd321fa18ed9468936c41a5a770f240bf1ea07767a0d4caf0cadf2bfc83ba"
+        ],
+        "Qwen4388_initial": [
+          "10b47e2340526af16b263030fb8996d7bddd8a79ab950b8dd55b6f8a322ff606",
+          "16dc0efaa1d81fce2e14a81d6d969ffdbc3cc0ea2915b8ec16b97fcbd0f8ad9e"
+        ],
+        "Qwen4388_internal": [
+          "42a886e0fa667c9e5dcf0c59d6e0bfcbafe0ff55b128c9d73ecabb06296eb06d",
+          "e970ea9b33b484f484cc5d875e2680c7070ba00b943d5ae7c0145798e9214a67"
+        ],
+        "Qwen4388_linearized": [
+          "5b823dc092a12f9bf21229d1e018caaf90c350e609347523b5790d27b8297ce4",
+          "1cc7d7ee0d92499deb4b94213fa0690e36c4d770510c98cba9ebe86555805d9f"
+        ],
+        "Qwen4388_mlp": [
+          "7c62b7d52a036a2977824148fd2987d8172fe73922a29a380857ccf7c6e55779",
+          "40f16ab5a81316c0e01941c509f0b9ef350589e9367f6d6bbf93e5fc75113693"
+        ],
+        "Qwen4388_off": [
+          "b1b60ffa9db36981637662486b904639987f1478dd025c4d742dceb2abc53d59",
+          "966b6c47d6eb982442e058f268cb806a61e9597c66c75e67bb29dc4d8d932c57"
+        ],
+        "Qwen4388_relationOff": [
+          "b1b60ffa9db36981637662486b904639987f1478dd025c4d742dceb2abc53d59",
+          "966b6c47d6eb982442e058f268cb806a61e9597c66c75e67bb29dc4d8d932c57"
+        ],
+        "Qwen4388_untied": [
+          "d5b9a722ecfab315a290efed070f25f1d4f071713953f1ef9c45d906d129eb4b",
+          "b3e033c28ebd72ae041d53f93c7ca35bad0afd63ab395776aa15aaf173265b87"
+        ],
+        "Qwen4476_current": [
+          "69d00aa28fbe3165c91914429634da79a9ca4b37d4758090b4cfc59d401366a6",
+          "46dd3b2f69f0e7c6b3fdf3d9efc38e5967b2e22a157d4bff5ce0d20de87d08d1"
+        ],
+        "Qwen4476_direct": [
+          "382bbe850dc30b26c89fdb31de4ef73d4fe6f75b5748b1159797f34a33eb5a5f",
+          "068b89a27ec6cc13303b87bc02eb560cafd1d3e805e5dc1c806b6b04fd5ea783"
+        ],
+        "Qwen4476_initial": [
+          "d3f39b116e88954351ccfce88aa91dee700ebdb7ad665b7285a0af83460fc310",
+          "0a1ccf627386e8f114caeec9ebd3ba08338c72ab2e5230f1de2af65b556de087"
+        ],
+        "Qwen4476_internal": [
+          "2f2e50039d8f1aee10d7ed7a192403a473c5ae8c79d485c99ddad773ea773f21",
+          "ce5c02de118a382f6cc6794a164f6af2af2545663b1e0c143958d4dc66239795"
+        ],
+        "Qwen4476_linearized": [
+          "dfaea4c155ff05c7883c7ff7c1a5aeebddffc7c793c4957989a745f183acc5fc",
+          "8b5e975a199a327835c500d7ab697858ef8d96ef3a8421ea002ae48aa2de0201"
+        ],
+        "Qwen4476_mlp": [
+          "0ac55e20a59d2a239d5e9d699241b195f4df2d4fa99bc248eed433df6fa1cb0e",
+          "d5329077fe9af99da73a602db8b77ebbda6a973c436f2c8ffb722c53fadb8003"
+        ],
+        "Qwen4476_off": [
+          "b1b60ffa9db36981637662486b904639987f1478dd025c4d742dceb2abc53d59",
+          "966b6c47d6eb982442e058f268cb806a61e9597c66c75e67bb29dc4d8d932c57"
+        ],
+        "Qwen4476_relationOff": [
+          "b1b60ffa9db36981637662486b904639987f1478dd025c4d742dceb2abc53d59",
+          "966b6c47d6eb982442e058f268cb806a61e9597c66c75e67bb29dc4d8d932c57"
+        ],
+        "Qwen4476_untied": [
+          "0ad63511ddf4ca48f4736b7866415731ee58e4a070cd1f95875af12df158572f",
+          "08a3139421b77545e1920b594b5074cf950672085154cf64b6ffde911f0625df"
+        ]
+      },
+      "panel": 8
+    },
+    {
+      "checks": [
+        2.168404344971009e-19,
+        1.3417001884508117e-18,
+        1.4907779871675686e-19
+      ],
+      "digests": {
+        "Gemma4388_current": [
+          "d2244ebddef9c6f22f6d749647517272fed191d6aee5746b7dcd1b1995063b50",
+          "66320c1233c8d4922672d460f11b0d7ee0ba1dcf4485bf5540a537296be5d5af"
+        ],
+        "Gemma4388_direct": [
+          "fd86c750ceb55a2ba0d67b66ffb0c433109dd84bb5baba608b4d87314c0905bd",
+          "045b57a2fc53299dca83f9d54c87737b9596ac3782ac39c4b31f9e1e1e53ab9c"
+        ],
+        "Gemma4388_initial": [
+          "9102146793e53434b236bd7720e02295238bf572730c814b2c4d13d9301a17e6",
+          "2e1b3090b9a1755768d794a2deb2cbbbc09175866630751425249b2659880d1e"
+        ],
+        "Gemma4388_internal": [
+          "a69f6b9cf5b6e3f46d3e647ef4c4ab65de7e9c95186a877376276fccfbc87d93",
+          "f5f8861ac96001183f0e71d69a16d50e70b58872f071ef6759ed31ca9a1a14e1"
+        ],
+        "Gemma4388_linearized": [
+          "da982e56d12fb4b502fc36f2f81d8b096751337349e32db6183c1b4303422a96",
+          "f9ae68ada036349429e8dabeaae52a75ca70ff6d4decd0a2963c0933cd1574cd"
+        ],
+        "Gemma4388_mlp": [
+          "1797dd68f21a893c6a1a4748155969233d8e81042c786f5b137c84ad9013517d",
+          "d7d9ce5f1824b103e57dd8b3645e180aa1f54c705a031f3adf51868808e667fb"
+        ],
+        "Gemma4388_off": [
+          "649021fdf3513d3bfa0b62955471926a218b505392d9575d6ce7fa6ecdd9ef9e",
+          "a23d3c94072ce8a5e755a03b2dd2e310fedbb58739f143a6b7fcd2048c900fe5"
+        ],
+        "Gemma4388_relationOff": [
+          "649021fdf3513d3bfa0b62955471926a218b505392d9575d6ce7fa6ecdd9ef9e",
+          "a23d3c94072ce8a5e755a03b2dd2e310fedbb58739f143a6b7fcd2048c900fe5"
+        ],
+        "Gemma4388_untied": [
+          "d9ff969d3548a12014d4fc5eb0d5ec86cecd67d38e58519475c538b84e438f3c",
+          "8d3e3bbec481404c429f23dd42ff3cbcbcffc17276a678bc33906f83ba3b8162"
+        ],
+        "Qwen4388_current": [
+          "50e979ab03060aa6fa88bccfe6c94bce37b152cf9ee3ac972c220f1340d0bebe",
+          "91d0a966cdf0bd4c687dc5cd62e91195c2bd07416186d0d56a1c5d660f3b22d6"
+        ],
+        "Qwen4388_direct": [
+          "fd86c750ceb55a2ba0d67b66ffb0c433109dd84bb5baba608b4d87314c0905bd",
+          "045b57a2fc53299dca83f9d54c87737b9596ac3782ac39c4b31f9e1e1e53ab9c"
+        ],
+        "Qwen4388_initial": [
+          "a731386455ff77b00dba58f5704f6ed9ee3d15d9944b354a6fc9bbe378dc750b",
+          "fdde9bb80c46edef255fdacdef3f01e57220bc8dc1fdf3d8c9b9d735c4959912"
+        ],
+        "Qwen4388_internal": [
+          "104f323461eac911b128e5b7bc0fa30a71cac6a6af1b85725218d6cec278b09a",
+          "e72eb9428424fa2cb889f2926eb77a1e405667e8d2f64afa8fbda4378bfd5e7f"
+        ],
+        "Qwen4388_linearized": [
+          "22170b7c6c4f3fddb95acb797c636a66bfc55ae81e8f4cda1e0c7c3b01a93059",
+          "d4cce48ed0a4644040d5d4e9dffa4d51a0ddfd3bbd76961a70485f520a74aa06"
+        ],
+        "Qwen4388_mlp": [
+          "1797dd68f21a893c6a1a4748155969233d8e81042c786f5b137c84ad9013517d",
+          "d7d9ce5f1824b103e57dd8b3645e180aa1f54c705a031f3adf51868808e667fb"
+        ],
+        "Qwen4388_off": [
+          "649021fdf3513d3bfa0b62955471926a218b505392d9575d6ce7fa6ecdd9ef9e",
+          "a23d3c94072ce8a5e755a03b2dd2e310fedbb58739f143a6b7fcd2048c900fe5"
+        ],
+        "Qwen4388_relationOff": [
+          "649021fdf3513d3bfa0b62955471926a218b505392d9575d6ce7fa6ecdd9ef9e",
+          "a23d3c94072ce8a5e755a03b2dd2e310fedbb58739f143a6b7fcd2048c900fe5"
+        ],
+        "Qwen4388_untied": [
+          "d9ff969d3548a12014d4fc5eb0d5ec86cecd67d38e58519475c538b84e438f3c",
+          "8d3e3bbec481404c429f23dd42ff3cbcbcffc17276a678bc33906f83ba3b8162"
+        ],
+        "Qwen4476_current": [
+          "b0202776e9c92b1ef5119e8c3818f2936021139b48223d5c073db0b2b0579019",
+          "365703df205cc6605755615559176fcafd1a09c44e85f82abce4438e066e03a3"
+        ],
+        "Qwen4476_direct": [
+          "0c0c521c460a5dc0b31991e861079542e6f5b5983e7d7ce2d17dfe60bfa7e580",
+          "637a939e74e1c65dc048d0561e32b2d176bf2647483d36f8db7912b89ddcf8ad"
+        ],
+        "Qwen4476_initial": [
+          "b073e789d25b0ab58933fba45856ad13a37ad37d2432ebcad4fec8fb544e41ff",
+          "5ff6468b20389b61cf46778a693d57ff7483d1c01714576ed91c2568da08cbb9"
+        ],
+        "Qwen4476_internal": [
+          "d5636f2ebad6ac362e70a7f6d9d22ca5bc22c68756e135a98b5ed05c01cc9edd",
+          "5c09a90546a3eb8bd640b5c6398b11f72d843b5f955b94f18438f99f06940cee"
+        ],
+        "Qwen4476_linearized": [
+          "6216497f478df266a45e7dde0442456661638dad89842a358061a4a4345e41e5",
+          "65fad64ce7ee0173a51a429e5ba09484d294a3653516a620593fdd5c31228663"
+        ],
+        "Qwen4476_mlp": [
+          "efca2ff1fb96dd04b26c7d14c8872442b2df6a6d5a2e260bb67996d0b69149ab",
+          "6d05c2c77ed8bc9d18914d92195a46a9385fa7affe1a72f57358302d7b079a08"
+        ],
+        "Qwen4476_off": [
+          "649021fdf3513d3bfa0b62955471926a218b505392d9575d6ce7fa6ecdd9ef9e",
+          "a23d3c94072ce8a5e755a03b2dd2e310fedbb58739f143a6b7fcd2048c900fe5"
+        ],
+        "Qwen4476_relationOff": [
+          "649021fdf3513d3bfa0b62955471926a218b505392d9575d6ce7fa6ecdd9ef9e",
+          "a23d3c94072ce8a5e755a03b2dd2e310fedbb58739f143a6b7fcd2048c900fe5"
+        ],
+        "Qwen4476_untied": [
+          "3aeb431689f626f04ec1cc455549b09fd5c65578f6be94157ad0aac213179b0b",
+          "73f6c62cec1c2c98ec4e575bc4f9336bf066a58e0183aea0578ad378d1653030"
+        ]
+      },
+      "panel": 9
+    },
+    {
+      "checks": [
+        3.5236570605778894e-19,
+        9.283481101907132e-19,
+        2.168404344971009e-19
+      ],
+      "digests": {
+        "Gemma4388_current": [
+          "5e84c301da8fefd5ec1cebb33a3487092a95cd5f981dbe0e630fed00e9bd6c3e",
+          "7e85b4e3f51b36c5d1cb09c12754ed7bd89cd4c3f51ff42bf690bfe81c246e11"
+        ],
+        "Gemma4388_direct": [
+          "0c78388e9991ecc79d54a1939a7322e705d7e86068a43823af1c83b5035558c9",
+          "6c2bced93794cc18d8a2e4cc97691cedbcc7e92129f9e80b071a740d92cb637f"
+        ],
+        "Gemma4388_initial": [
+          "598481465f54733374ad9f51e8b5dc2e26f00fa522df454280af8ad660e8f23c",
+          "a7eb58310e9db46f62e60188d5f0468b9f1dde580ee94ef6d34d74a55675b363"
+        ],
+        "Gemma4388_internal": [
+          "dae6065eaba22624e0cc093e1f3c9857a605edc20353da708cc88d13f7c9183a",
+          "ad2358bae4d778ad0a1964e0c92e727dec684095407219d3d2b24a29aebdd014"
+        ],
+        "Gemma4388_linearized": [
+          "f6be8c62f6f7865399637b2c6984fac3afc95f94f70b1b3a1979d39a28bd78cc",
+          "9fbbcc6775714b7d5da11f7abb53f10b9c06d5703c82f4c264f1204a95a0b68b"
+        ],
+        "Gemma4388_mlp": [
+          "fe532f18125be4fabfeca913a7f5220dcfafab71e69dabfe99d85eeaf3f3248f",
+          "65acb754dd368e620e695300c09ad6066c713d0e121357f906bbe78e72260eab"
+        ],
+        "Gemma4388_off": [
+          "1886833568c26bad42e12b6b6c44e482714d2135aa40866bfc3d43ae41d0fa58",
+          "a6d9ea6e0c92ffaa1b6ed29b7f13716fdddffa1196c55a1644cab38e57e1f793"
+        ],
+        "Gemma4388_relationOff": [
+          "1886833568c26bad42e12b6b6c44e482714d2135aa40866bfc3d43ae41d0fa58",
+          "a6d9ea6e0c92ffaa1b6ed29b7f13716fdddffa1196c55a1644cab38e57e1f793"
+        ],
+        "Gemma4388_untied": [
+          "35f6aaedc6dd1a69540b0916d57511db963711dbb9dd4f60e073a89b4a899b00",
+          "cbf6f13fba7c9d535a7d13b209c2a92802cfea8c5056d654443fe939e100fb42"
+        ],
+        "Qwen4388_current": [
+          "e28f1972878fc861c5dab468de5d1c0349da5934fd74121bff8ea1642919a502",
+          "918c94cd84594178a229ad2e51586de7d2280ba57807846b039510e2e9634f01"
+        ],
+        "Qwen4388_direct": [
+          "0c78388e9991ecc79d54a1939a7322e705d7e86068a43823af1c83b5035558c9",
+          "6c2bced93794cc18d8a2e4cc97691cedbcc7e92129f9e80b071a740d92cb637f"
+        ],
+        "Qwen4388_initial": [
+          "98fac6600233b63754c26f63c52059235b8f1affefc69f4232b45ffeb59327e5",
+          "4b3fbe6f834b06f8b710a24b579e3738f32ccda39a0fc3d46903b3a3e59b3b20"
+        ],
+        "Qwen4388_internal": [
+          "b9782a05b13be63c7c37e712a2b61a06a460b5009646bf27c4f9d4f17479aed1",
+          "a9dc1c199d0cbae552a0446734935630d3ff4a743d54cd05168cbb908540f356"
+        ],
+        "Qwen4388_linearized": [
+          "b80989bd55b306246c66bc3bc5dca7ab890225f671781833f03c57625795f915",
+          "e00ed0ea3a428113a6e0f732452321ce7dc225e982d6316c85c494346fd75e24"
+        ],
+        "Qwen4388_mlp": [
+          "fe532f18125be4fabfeca913a7f5220dcfafab71e69dabfe99d85eeaf3f3248f",
+          "65acb754dd368e620e695300c09ad6066c713d0e121357f906bbe78e72260eab"
+        ],
+        "Qwen4388_off": [
+          "1886833568c26bad42e12b6b6c44e482714d2135aa40866bfc3d43ae41d0fa58",
+          "a6d9ea6e0c92ffaa1b6ed29b7f13716fdddffa1196c55a1644cab38e57e1f793"
+        ],
+        "Qwen4388_relationOff": [
+          "1886833568c26bad42e12b6b6c44e482714d2135aa40866bfc3d43ae41d0fa58",
+          "a6d9ea6e0c92ffaa1b6ed29b7f13716fdddffa1196c55a1644cab38e57e1f793"
+        ],
+        "Qwen4388_untied": [
+          "35f6aaedc6dd1a69540b0916d57511db963711dbb9dd4f60e073a89b4a899b00",
+          "cbf6f13fba7c9d535a7d13b209c2a92802cfea8c5056d654443fe939e100fb42"
+        ],
+        "Qwen4476_current": [
+          "d419e18ad77ec55f782cd80a11461c1ad95b44d1851bc0f5a1846a0175debf84",
+          "6b72569d8557789fe63261006ef643c153a5e786890c18f856b5e6a962467a72"
+        ],
+        "Qwen4476_direct": [
+          "00990370211e31078588b8dc45253a07d3a5a83d01ae21c04eb317401e33a3e4",
+          "b32d485350d7df9de598d4f05067844d1bb3925bbf54c5f5d590f6e6e4e71aef"
+        ],
+        "Qwen4476_initial": [
+          "3d7523efcb515f727002ad2dd18d5e7d14a61df3a0965464aee868ae71ee64ec",
+          "b84b455b5646dfe14af46f8ab0ff4809a1982b36b6f3b2e118dc1e9d1a687323"
+        ],
+        "Qwen4476_internal": [
+          "06cc0607b144ab65f550cea3ba28808da69d37b679bf535c1221b3bb18f133a0",
+          "47037e7d7f4bf5d6b5de805c0c9c609b1408d198e9234ac177091e0030cd8293"
+        ],
+        "Qwen4476_linearized": [
+          "aa4e597f9b02b5e3597d5750798696bdf2d64f3abf2b1fa0f08bd219e653395e",
+          "a55182adc90245abda1835dff6888f923a06b119eb95f00541b6017c53324a40"
+        ],
+        "Qwen4476_mlp": [
+          "cb499189aeb21c60d9bcaeb0da9a2a2f6e35c0476bc699d9eca997ec9cac0b78",
+          "eb3eb8ec37259894183c46e89054c5e1982ab65ab2f9b4ca6c2b223a97f501ca"
+        ],
+        "Qwen4476_off": [
+          "1886833568c26bad42e12b6b6c44e482714d2135aa40866bfc3d43ae41d0fa58",
+          "a6d9ea6e0c92ffaa1b6ed29b7f13716fdddffa1196c55a1644cab38e57e1f793"
+        ],
+        "Qwen4476_relationOff": [
+          "1886833568c26bad42e12b6b6c44e482714d2135aa40866bfc3d43ae41d0fa58",
+          "a6d9ea6e0c92ffaa1b6ed29b7f13716fdddffa1196c55a1644cab38e57e1f793"
+        ],
+        "Qwen4476_untied": [
+          "3acee27cfdf68a0b5918bd58e61400254955ab32f2e0f18e7a4119405cfd1134",
+          "be0e0f4a016acf6e4788441dcb0ff35339ab33edd814f1b40324a984424c2fc4"
+        ]
+      },
+      "panel": 10
+    },
+    {
+      "checks": [
+        3.2526065174565133e-19,
+        4.1165801236558996e-19,
+        2.168404344971009e-19
+      ],
+      "digests": {
+        "Gemma4388_current": [
+          "ee35461bb828f7638ffe68227fa19a8f9e19bac523862f01be1fcb3d4e8b4835",
+          "f1624aeb07c7decb34f2a993d8382105dbe92bb18004a92021ce13d2216aeb3b"
+        ],
+        "Gemma4388_direct": [
+          "3d70b98a70378f3edb4a051ad169aa2d20a666208a1d8b650060476ed71cc37a",
+          "2631455794dc12f28bfe2fd0979c30b1ffc9c4b5cd710e193a06917c786d506b"
+        ],
+        "Gemma4388_initial": [
+          "584415c35f7c7394ae7e31cd4ad1453d73189759455a493337ac17bf3c1a570b",
+          "2ac29c023cee6d47478c0a2cce0903dd5e1d46d4ef2060b3b32bfa25ef72c731"
+        ],
+        "Gemma4388_internal": [
+          "b345a3d58e8807823381fb1775b3a3c3167bd54073658b32a9de7ae63c19d9ae",
+          "8816c7e7033bc8fe9c034902d413bfede6437ad5d4b597800582ffa47a1fc443"
+        ],
+        "Gemma4388_linearized": [
+          "13dc6af202b3721609f9e4e847104208c7fb64777ee906e3db8064ae138e2e78",
+          "5ab694485222d1d136ba9f47668497d74d058467f9f965c8dac6c5dcf1212387"
+        ],
+        "Gemma4388_mlp": [
+          "3e66f8bb1423f838d34d68a312f6d86f6ec715b8a63ec4051e000829382ecb49",
+          "bcbf31c32204698cfe7d5ba9092a39445668807b08a8d07b9dfef306fe26d98a"
+        ],
+        "Gemma4388_off": [
+          "afb590bad353fc804fa6798de95857097cd133820c3378e8656bceb116023861",
+          "ca0007191ae960583f4a4bce0fa58e0bc6b045d97abeb0ec8b17e3198af404ae"
+        ],
+        "Gemma4388_relationOff": [
+          "afb590bad353fc804fa6798de95857097cd133820c3378e8656bceb116023861",
+          "ca0007191ae960583f4a4bce0fa58e0bc6b045d97abeb0ec8b17e3198af404ae"
+        ],
+        "Gemma4388_untied": [
+          "82684b1fbeee4c007f0b7347251f1196769725caa65e86e260cafcbd8c3f4652",
+          "48877dd86699cd4f569ccce32e994d18a5e1884233ca99edbe3e72d80f640d86"
+        ],
+        "Qwen4388_current": [
+          "7191ef4abbcde728177fd20350fa69c04f03f8b19edf1f1a98e198d6f3a4c377",
+          "a6deb069aa73eee0cea69bc39ba710bb8d4cc492a4cab2cb0b309cba5de26ce6"
+        ],
+        "Qwen4388_direct": [
+          "3d70b98a70378f3edb4a051ad169aa2d20a666208a1d8b650060476ed71cc37a",
+          "2631455794dc12f28bfe2fd0979c30b1ffc9c4b5cd710e193a06917c786d506b"
+        ],
+        "Qwen4388_initial": [
+          "0daced74324345967fc3bc224c8a8beaf8c042226c57300c48f266e41e99f720",
+          "280a5684361849358e6f49df348fec632278e3d69d6e6cbe0fabd9adf45fd0b2"
+        ],
+        "Qwen4388_internal": [
+          "1417f63b056ec57bc920f74c14caa967425633cbbf55e4a6933dddedda7265f0",
+          "dc85161f01702b3e5cbc17dfe3c5e98113b5a5b63d73128e8579d3967eeeab66"
+        ],
+        "Qwen4388_linearized": [
+          "79eeb083afc3922d217dd88c493ae29a0e94bff870e6bd901fe3264ead17e131",
+          "1497e09b912d580f924537e102e74502e1b0d1b028edd911d2e9682f18cd2cd5"
+        ],
+        "Qwen4388_mlp": [
+          "3e66f8bb1423f838d34d68a312f6d86f6ec715b8a63ec4051e000829382ecb49",
+          "bcbf31c32204698cfe7d5ba9092a39445668807b08a8d07b9dfef306fe26d98a"
+        ],
+        "Qwen4388_off": [
+          "afb590bad353fc804fa6798de95857097cd133820c3378e8656bceb116023861",
+          "ca0007191ae960583f4a4bce0fa58e0bc6b045d97abeb0ec8b17e3198af404ae"
+        ],
+        "Qwen4388_relationOff": [
+          "afb590bad353fc804fa6798de95857097cd133820c3378e8656bceb116023861",
+          "ca0007191ae960583f4a4bce0fa58e0bc6b045d97abeb0ec8b17e3198af404ae"
+        ],
+        "Qwen4388_untied": [
+          "82684b1fbeee4c007f0b7347251f1196769725caa65e86e260cafcbd8c3f4652",
+          "48877dd86699cd4f569ccce32e994d18a5e1884233ca99edbe3e72d80f640d86"
+        ],
+        "Qwen4476_current": [
+          "9ee18bbaf5abbf67c1cd76d7da618430a7f84221baae96bf2b448e3c9aa4499d",
+          "7dfe1755167fee3f9ea28ce8a5620992f1d7d57ad8f7c5720137abf2de4606c8"
+        ],
+        "Qwen4476_direct": [
+          "ebdf34709461a5033954384f245238be18c8515c1c2a79f129a7bf2b720a922c",
+          "d9089e5ebd8a286f49377bad0381a9619663e0d1de70191df2d1780b9fb8e8ed"
+        ],
+        "Qwen4476_initial": [
+          "b8a88db0dfd2ddb572d4b9e7de1b0e5863539b4e13ed0bcee6614b0923e17822",
+          "d2883fa3f1f947559d89b2b9942b565e43858f67d446cefea26ee901d0ed1918"
+        ],
+        "Qwen4476_internal": [
+          "cce86dd749d0dc1f0b9368ef6ddba27a882acedfb5acb1b136a4e4d273822ff3",
+          "c9156a20747e1078f68058d47b124456eab5efb7d4096a85ab3061351a44939d"
+        ],
+        "Qwen4476_linearized": [
+          "af06220dcbb283e3a5edc765fb1b1ec543e1aaaacf882793485e0783dbffd14f",
+          "6abfbd6786c891d70803af1c99f02c26d2a0fcd81f2a2ed832c06bd9d5858b88"
+        ],
+        "Qwen4476_mlp": [
+          "392aad6e9bc238ef5155f803b9a5e48964b7389349837ea5d327b12c2842f193",
+          "3eb208e6801236a94d8afcaff366d1a39d237b0b4e97402794bda26ac47633be"
+        ],
+        "Qwen4476_off": [
+          "afb590bad353fc804fa6798de95857097cd133820c3378e8656bceb116023861",
+          "ca0007191ae960583f4a4bce0fa58e0bc6b045d97abeb0ec8b17e3198af404ae"
+        ],
+        "Qwen4476_relationOff": [
+          "afb590bad353fc804fa6798de95857097cd133820c3378e8656bceb116023861",
+          "ca0007191ae960583f4a4bce0fa58e0bc6b045d97abeb0ec8b17e3198af404ae"
+        ],
+        "Qwen4476_untied": [
+          "3f04b6c82b691eb9dd18320918500f07e2273d7c48eda65e1e1d3a5d68548178",
+          "338dee3effe5dae0f4b4b7521954dac4ca988a57ed506251fd83e1439b5452b3"
+        ]
+      },
+      "panel": 11
+    }
+  ],
+  "registration": "8621fb575dd2547c7ede1d34cdd87010d6e3bf06",
+  "run": 5145,
+  "series": [
+    4540,
+    4920,
+    5124
+  ],
+  "source": "a9805c1d31a92953cd9b96f6aa96f662b692d97a9617422ba24ec7a83021147d"
+}

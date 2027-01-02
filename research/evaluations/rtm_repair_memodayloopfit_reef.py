@@ -1,0 +1,148 @@
+"""Bilingual questions about a fictional coral reef survey app and rental desk."""
+
+ROWS = (
+    (
+        (
+            "Can I attach five photos to one coral observation?",
+            "Can I record the depth of each observation?",
+            "Each coral observation accepts up to six photos. The observation form includes a depth field.",
+            "Each coral observation accepts up to six photos. The observation form has no way to record depth.",
+            "Each coral observation accepts up to three photos. The observation form includes a depth field.",
+            "Each coral observation accepts up to three photos. The observation form has no way to record depth.",
+        ),
+        (
+            "산호 관찰 기록 한 건에 사진 다섯 장을 첨부할 수 있나요?",
+            "관찰할 때마다 수심을 기록할 수 있나요?",
+            "산호 관찰 기록 한 건에 사진을 여섯 장까지 첨부할 수 있습니다. 관찰 양식에 수심 입력란이 있습니다.",
+            "산호 관찰 기록 한 건에 사진을 여섯 장까지 첨부할 수 있습니다. 관찰 양식에는 수심을 기록할 방법이 없습니다.",
+            "산호 관찰 기록 한 건에 사진을 세 장까지 첨부할 수 있습니다. 관찰 양식에 수심 입력란이 있습니다.",
+            "산호 관찰 기록 한 건에 사진을 세 장까지 첨부할 수 있습니다. 관찰 양식에는 수심을 기록할 방법이 없습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I enter reef coordinates by hand?",
+            "Does the reef map show survey boundaries?",
+            "The reef map displays the boundaries of each survey area. The app accepts typed coordinates and GPS readings.",
+            "The reef map omits all survey boundaries. The app accepts typed coordinates and GPS readings.",
+            "The reef map displays the boundaries of each survey area. The app accepts coordinates only from the GPS receiver.",
+            "The reef map omits all survey boundaries. The app accepts coordinates only from the GPS receiver.",
+        ),
+        (
+            "산호초 좌표를 직접 입력할 수 있나요?",
+            "산호초 지도에 조사 구역의 경계가 표시되나요?",
+            "산호초 지도에 각 조사 구역의 경계가 표시됩니다. 앱에서 좌표를 직접 입력하거나 GPS로 받아올 수 있습니다.",
+            "산호초 지도에는 조사 구역의 경계가 전혀 표시되지 않습니다. 앱에서 좌표를 직접 입력하거나 GPS로 받아올 수 있습니다.",
+            "산호초 지도에 각 조사 구역의 경계가 표시됩니다. 앱은 GPS 수신기에서만 좌표를 받아옵니다.",
+            "산호초 지도에는 조사 구역의 경계가 전혀 표시되지 않습니다. 앱은 GPS 수신기에서만 좌표를 받아옵니다.",
+        ),
+    ),
+    (
+        (
+            "Does the reef survey kit include a measuring tape?",
+            "Is the sampling frame made of aluminum?",
+            "A measuring tape comes with the reef survey kit. The sampling frame is made of aluminum.",
+            "A measuring tape comes with the reef survey kit. The sampling frame is made of plastic.",
+            "A measuring tape must be rented separately from the reef survey kit. The sampling frame is made of aluminum.",
+            "A measuring tape must be rented separately from the reef survey kit. The sampling frame is made of plastic.",
+        ),
+        (
+            "산호초 조사 장비 세트에 줄자가 들어 있나요?",
+            "표본 조사용 틀은 알루미늄으로 만들었나요?",
+            "산호초 조사 장비 세트에는 줄자가 포함됩니다. 표본 조사용 틀은 알루미늄으로 만듭니다.",
+            "산호초 조사 장비 세트에는 줄자가 포함됩니다. 표본 조사용 틀은 플라스틱으로 만듭니다.",
+            "줄자는 산호초 조사 장비 세트와 별도로 빌려야 합니다. 표본 조사용 틀은 알루미늄으로 만듭니다.",
+            "줄자는 산호초 조사 장비 세트와 별도로 빌려야 합니다. 표본 조사용 틀은 플라스틱으로 만듭니다.",
+        ),
+    ),
+    (
+        (
+            "Can I filter coral records by species?",
+            "Can I export the records as a CSV file?",
+            "Records can be exported as CSV or PDF files. The coral database offers filters for species and location.",
+            "Records can be exported only as PDF files. The coral database offers filters for species and location.",
+            "Records can be exported as CSV or PDF files. Location is the only filter in the coral database.",
+            "Records can be exported only as PDF files. Location is the only filter in the coral database.",
+        ),
+        (
+            "산호 기록을 종별로 걸러 볼 수 있나요?",
+            "기록을 CSV 파일로 내보낼 수 있나요?",
+            "기록은 CSV 또는 PDF 파일로 내보낼 수 있습니다. 산호 자료에는 종과 위치에 따른 필터가 있습니다.",
+            "기록은 PDF 파일로만 내보낼 수 있습니다. 산호 자료에는 종과 위치에 따른 필터가 있습니다.",
+            "기록은 CSV 또는 PDF 파일로 내보낼 수 있습니다. 산호 자료에는 위치 필터만 있습니다.",
+            "기록은 PDF 파일로만 내보낼 수 있습니다. 산호 자료에는 위치 필터만 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I add new sightings when my phone has no signal?",
+            "Will my teammates see my field notes as soon as I upload them?",
+            "New coral sightings can be saved offline. Uploaded notes are immediately visible to the whole survey team.",
+            "New coral sightings can be saved offline. Uploaded notes remain private until the author shares them manually.",
+            "Adding a coral sighting requires an internet connection. Uploaded notes are immediately visible to the whole survey team.",
+            "Adding a coral sighting requires an internet connection. Uploaded notes remain private until the author shares them manually.",
+        ),
+        (
+            "휴대폰이 안 터지는 곳에서도 새로 발견한 산호를 등록해 둘 수 있나요?",
+            "현장 메모를 올리면 바로 팀원들도 볼 수 있나요?",
+            "새로 관찰한 산호는 오프라인에서도 저장할 수 있습니다. 업로드한 메모는 조사팀 전체에 즉시 공개됩니다.",
+            "새로 관찰한 산호는 오프라인에서도 저장할 수 있습니다. 업로드한 메모는 작성자가 직접 공유할 때까지 비공개로 유지됩니다.",
+            "새로 관찰한 산호를 추가하려면 인터넷에 연결해야 합니다. 업로드한 메모는 조사팀 전체에 즉시 공개됩니다.",
+            "새로 관찰한 산호를 추가하려면 인터넷에 연결해야 합니다. 업로드한 메모는 작성자가 직접 공유할 때까지 비공개로 유지됩니다.",
+        ),
+    ),
+    (
+        (
+            "Can the sensor keep taking readings for a whole week on one charge?",
+            "Does it record the water temperature twice an hour at regular intervals?",
+            "Water temperature is logged every thirty minutes. The sensor runs continuously for ten days on a full battery.",
+            "Water temperature is logged only once an hour. The sensor runs continuously for ten days on a full battery.",
+            "Water temperature is logged every thirty minutes. The sensor runs for at most four days on a full battery.",
+            "Water temperature is logged only once an hour. The sensor runs for at most four days on a full battery.",
+        ),
+        (
+            "센서를 한 번 충전해서 일주일 내내 측정할 수 있나요?",
+            "한 시간에 두 번씩 일정한 간격으로 수온을 기록하나요?",
+            "수온은 30분마다 한 번씩 기록됩니다. 센서는 완전히 충전하면 열흘 동안 연속으로 작동합니다.",
+            "수온은 한 시간에 한 번씩만 기록됩니다. 센서는 완전히 충전하면 열흘 동안 연속으로 작동합니다.",
+            "수온은 30분마다 한 번씩 기록됩니다. 센서는 완전히 충전해도 최대 나흘 동안만 작동합니다.",
+            "수온은 한 시간에 한 번씩만 기록됩니다. 센서는 완전히 충전해도 최대 나흘 동안만 작동합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I put last year's reef image next to this year's on the same screen?",
+            "Can I draw a line around a patch of pale coral on a photo?",
+            "The viewer shows images from two different years side by side. A freehand tool lets users outline regions on photos.",
+            "The viewer shows images from two different years side by side. Photo annotations are limited to individual dots.",
+            "The viewer shows only one image at a time. A freehand tool lets users outline regions on photos.",
+            "The viewer shows only one image at a time. Photo annotations are limited to individual dots.",
+        ),
+        (
+            "지난해와 올해 찍은 산호초 사진을 한 화면에 나란히 띄울 수 있나요?",
+            "사진에서 색이 옅어진 산호 무리의 테두리를 따라 선을 그릴 수 있나요?",
+            "뷰어에서 서로 다른 두 해의 사진을 좌우로 함께 보여 줍니다. 사진 위에 자유롭게 영역의 윤곽선을 그리는 기능이 있습니다.",
+            "뷰어에서 서로 다른 두 해의 사진을 좌우로 함께 보여 줍니다. 사진 위에는 개별 점만 찍을 수 있습니다.",
+            "뷰어에서 한 번에 사진 한 장만 보여 줍니다. 사진 위에 자유롭게 영역의 윤곽선을 그리는 기능이 있습니다.",
+            "뷰어에서 한 번에 사진 한 장만 보여 줍니다. 사진 위에는 개별 점만 찍을 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I reserve a waterproof slate for each of seven people in one booking?",
+            "Will the shop bring the slates to our boat at the marina?",
+            "The shop delivers equipment directly to boats at the marina. One reservation covers up to eight waterproof writing slates.",
+            "All equipment must be picked up at the rental counter. One reservation covers up to eight waterproof writing slates.",
+            "The shop delivers equipment directly to boats at the marina. One reservation covers up to four waterproof writing slates.",
+            "All equipment must be picked up at the rental counter. One reservation covers up to four waterproof writing slates.",
+        ),
+        (
+            "일곱 명이 한 번에 예약해서 방수 필기판을 한 명당 한 개씩 빌릴 수 있나요?",
+            "대여점에서 마리나에 정박한 우리 배까지 필기판을 가져다줄 수 있나요?",
+            "대여점은 마리나에 정박한 배까지 장비를 직접 배달합니다. 한 번에 방수 필기판을 최대 여덟 개까지 예약할 수 있습니다.",
+            "모든 장비는 대여 창구에서 직접 수령해야 합니다. 한 번에 방수 필기판을 최대 여덟 개까지 예약할 수 있습니다.",
+            "대여점은 마리나에 정박한 배까지 장비를 직접 배달합니다. 한 번에 방수 필기판을 최대 네 개까지 예약할 수 있습니다.",
+            "모든 장비는 대여 창구에서 직접 수령해야 합니다. 한 번에 방수 필기판을 최대 네 개까지 예약할 수 있습니다.",
+        ),
+    ),
+)

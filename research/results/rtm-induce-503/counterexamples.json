@@ -1,0 +1,429 @@
+[
+  {
+    "counts": {
+      "memory": {
+        "agrees": 130,
+        "agrees_valid": 110,
+        "conflict_but_valid": 0,
+        "lost_even_if_agrees": 7,
+        "lost_with_conflict": 10,
+        "pair": 127,
+        "two_but_conflict": 10,
+        "two_but_probe_conflict": 6
+      },
+      "no_check": {
+        "agrees": 149,
+        "agrees_valid": 70,
+        "conflict_but_valid": 0,
+        "lost_even_if_agrees": 20,
+        "lost_with_conflict": 4,
+        "pair": 94,
+        "two_but_conflict": 4,
+        "two_but_probe_conflict": 0
+      },
+      "solo": {
+        "agrees": 136,
+        "agrees_valid": 118,
+        "conflict_but_valid": 0,
+        "lost_even_if_agrees": 7,
+        "lost_with_conflict": 7,
+        "pair": 132,
+        "two_but_conflict": 7,
+        "two_but_probe_conflict": 4
+      }
+    },
+    "example": {
+      "case": 19,
+      "exact_code_generated": false,
+      "example": {
+        "input": [
+          [
+            -3,
+            6,
+            6
+          ],
+          [
+            -3,
+            -6,
+            -5,
+            -1
+          ]
+        ],
+        "selected": [
+          1,
+          0
+        ],
+        "truth": [
+          0,
+          1
+        ]
+      },
+      "observed": [
+        {
+          "input": [
+            [
+              0,
+              -2
+            ],
+            [
+              2
+            ]
+          ],
+          "selected": [],
+          "truth": []
+        },
+        {
+          "input": [
+            [
+              -1,
+              -2,
+              -1,
+              -1
+            ],
+            [
+              0,
+              0,
+              -2
+            ]
+          ],
+          "selected": [
+            -3,
+            -2
+          ],
+          "truth": [
+            -3,
+            -2
+          ]
+        },
+        {
+          "input": [
+            [
+              1,
+              1,
+              1,
+              -2
+            ],
+            [
+              1,
+              -2,
+              -2
+            ]
+          ],
+          "selected": [
+            -1,
+            -1
+          ],
+          "truth": [
+            -1,
+            -1
+          ]
+        }
+      ],
+      "probe": {
+        "input": [
+          [
+            6,
+            5,
+            3,
+            -4,
+            -4,
+            5,
+            -5
+          ],
+          [
+            4,
+            4,
+            0,
+            -4,
+            -3
+          ]
+        ],
+        "selected": [
+          -7,
+          -8,
+          3,
+          9
+        ],
+        "truth": [
+          -8,
+          -7,
+          3,
+          9
+        ]
+      },
+      "selected_ops": [
+        "add",
+        "drop",
+        "reverse"
+      ],
+      "targets": [
+        {
+          "input": [
+            [
+              1,
+              3,
+              -5,
+              -6
+            ],
+            [
+              5,
+              6,
+              -2,
+              -3,
+              0,
+              6,
+              4
+            ]
+          ],
+          "selected": [
+            -9,
+            -7,
+            9
+          ],
+          "truth": [
+            -9,
+            -7,
+            9
+          ]
+        },
+        {
+          "input": [
+            [
+              6,
+              1,
+              -5,
+              2,
+              1,
+              -3
+            ],
+            [
+              -6,
+              -4,
+              -4
+            ]
+          ],
+          "selected": [
+            -9,
+            -3
+          ],
+          "truth": [
+            -9,
+            -3
+          ]
+        }
+      ],
+      "true_ops": [
+        "add",
+        "drop",
+        "sort"
+      ]
+    },
+    "sha256": "755abb30d5daff0857d51d8df0d5dc332e071aa617ec50405edd3445480bc052"
+  },
+  {
+    "counts": {
+      "memory": {
+        "agrees": 122,
+        "agrees_valid": 107,
+        "conflict_but_valid": 0,
+        "lost_even_if_agrees": 3,
+        "lost_with_conflict": 8,
+        "pair": 118,
+        "two_but_conflict": 8,
+        "two_but_probe_conflict": 2
+      },
+      "no_check": {
+        "agrees": 144,
+        "agrees_valid": 66,
+        "conflict_but_valid": 0,
+        "lost_even_if_agrees": 13,
+        "lost_with_conflict": 3,
+        "pair": 82,
+        "two_but_conflict": 3,
+        "two_but_probe_conflict": 0
+      },
+      "solo": {
+        "agrees": 132,
+        "agrees_valid": 119,
+        "conflict_but_valid": 0,
+        "lost_even_if_agrees": 1,
+        "lost_with_conflict": 8,
+        "pair": 128,
+        "two_but_conflict": 8,
+        "two_but_probe_conflict": 3
+      }
+    },
+    "example": {
+      "case": 11,
+      "exact_code_generated": false,
+      "example": {
+        "input": [
+          [
+            -2,
+            -2,
+            -1,
+            0,
+            1,
+            2,
+            0
+          ],
+          [
+            -2,
+            -4,
+            -6,
+            -6,
+            0,
+            4,
+            3
+          ]
+        ],
+        "selected": [
+          0,
+          2,
+          0,
+          -2
+        ],
+        "truth": [
+          -2,
+          0,
+          0,
+          2
+        ]
+      },
+      "observed": [
+        {
+          "input": [
+            [
+              -2,
+              2,
+              -2
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "selected": [
+            -2,
+            2
+          ],
+          "truth": [
+            -2,
+            2
+          ]
+        },
+        {
+          "input": [
+            [
+              2,
+              1
+            ],
+            [
+              2,
+              1,
+              -2
+            ]
+          ],
+          "selected": [],
+          "truth": []
+        },
+        {
+          "input": [
+            [
+              0,
+              -2,
+              1
+            ],
+            [
+              0,
+              0,
+              0,
+              -2
+            ]
+          ],
+          "selected": [
+            -2
+          ],
+          "truth": [
+            -2
+          ]
+        }
+      ],
+      "probe": {
+        "input": [
+          [
+            -1,
+            2,
+            6,
+            5,
+            -3,
+            3
+          ],
+          [
+            2,
+            -5,
+            -2,
+            -1,
+            -1,
+            1,
+            -2
+          ]
+        ],
+        "selected": [
+          6
+        ],
+        "truth": [
+          6
+        ]
+      },
+      "selected_ops": [
+        "even",
+        "drop",
+        "reverse"
+      ],
+      "targets": [
+        {
+          "input": [
+            [
+              0
+            ],
+            [
+              3,
+              -2,
+              2,
+              3,
+              1
+            ]
+          ],
+          "selected": [],
+          "truth": []
+        },
+        {
+          "input": [
+            [
+              -1,
+              4,
+              -1,
+              4
+            ],
+            [
+              5
+            ]
+          ],
+          "selected": [
+            4
+          ],
+          "truth": [
+            4
+          ]
+        }
+      ],
+      "true_ops": [
+        "even",
+        "drop",
+        "sort"
+      ]
+    },
+    "sha256": "195614c77bcc526fb847907e78e7254764ad79b3f9478fddbf91a2a6f5f5f520"
+  }
+]

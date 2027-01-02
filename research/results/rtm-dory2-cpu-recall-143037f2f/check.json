@@ -1,0 +1,1 @@
+{"reproduced": true, "seal": "24c68f9ef06fa5ead0509b16adbdd5de61aa38f53f3160a3c98c6e5f9359e909", "tokens": 2808, "trace": {"abstainedPairs": 4, "activePairs": 28, "maxDirectionError": 6.81810402802796e-07, "maxRelationError": 1.6400895443968722e-06, "maxWriteFraction": 1.0000000593769707, "negativePairs": 16, "positivePairs": 12, "unchangedPairs": 4}, "withPadding": 3104}

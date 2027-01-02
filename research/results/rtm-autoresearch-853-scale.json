@@ -1,0 +1,137 @@
+{
+  "commonPolicyNotExcluded": {
+    "olmo-1b": false,
+    "qwen-2b": false
+  },
+  "hindsight": true,
+  "newTargets": 0,
+  "run": 853,
+  "sets": {
+    "843": {
+      "direct": {
+        "base": 0.18976601808249685,
+        "bilinear": 0.18963470632367352,
+        "linear": 0.1901232615570766
+      },
+      "models": {
+        "olmo-1b": {
+          "bound": {
+            "common": {
+              "brier": 0.1894521625586154,
+              "gain": 0.0003138555238814198,
+              "groups": 1
+            },
+            "individual": {
+              "brier": 0.1817746430919816,
+              "gain": 0.007991374990515257,
+              "groups": 1024
+            },
+            "origin": {
+              "brier": 0.18937534112864754,
+              "gain": 0.000390676953849328,
+              "groups": 2
+            },
+            "originTime": {
+              "brier": 0.1886714218625416,
+              "gain": 0.001094596219955221,
+              "groups": 16
+            }
+          },
+          "maxVsBestDirect": 0.0009632844611319191,
+          "possible": false,
+          "unscaled": 0.1895286933259978
+        },
+        "qwen-2b": {
+          "bound": {
+            "common": {
+              "brier": 0.1895217482996913,
+              "gain": 0.0002442697828055556,
+              "groups": 1
+            },
+            "individual": {
+              "brier": 0.18280742290555135,
+              "gain": 0.00695859517694546,
+              "groups": 1024
+            },
+            "origin": {
+              "brier": 0.1894660293269964,
+              "gain": 0.00029998875550040687,
+              "groups": 2
+            },
+            "originTime": {
+              "brier": 0.1888580042888214,
+              "gain": 0.0009080137936754282,
+              "groups": 16
+            }
+          },
+          "maxVsBestDirect": 0.0007767020348521114,
+          "possible": false,
+          "unscaled": 0.18965150295428992
+        }
+      }
+    },
+    "848": {
+      "direct": {
+        "base": 0.19484078900892435,
+        "bilinear": 0.19488111291446317,
+        "linear": 0.1952604084937077
+      },
+      "models": {
+        "olmo-1b": {
+          "bound": {
+            "common": {
+              "brier": 0.19472577189232154,
+              "gain": 0.00011501711660277689,
+              "groups": 1
+            },
+            "individual": {
+              "brier": 0.1871003857153673,
+              "gain": 0.0077404032935570275,
+              "groups": 1024
+            },
+            "origin": {
+              "brier": 0.1947023217188561,
+              "gain": 0.00013846729006825306,
+              "groups": 2
+            },
+            "originTime": {
+              "brier": 0.19410968522036035,
+              "gain": 0.0007311037885639714,
+              "groups": 16
+            }
+          },
+          "maxVsBestDirect": 0.0007311037885640026,
+          "possible": false,
+          "unscaled": 0.194963406031838
+        },
+        "qwen-2b": {
+          "bound": {
+            "common": {
+              "brier": 0.1945355766881005,
+              "gain": 0.00030521232082380884,
+              "groups": 1
+            },
+            "individual": {
+              "brier": 0.1879071195994997,
+              "gain": 0.0069336694094246105,
+              "groups": 1024
+            },
+            "origin": {
+              "brier": 0.19438119053589975,
+              "gain": 0.0004595984730245811,
+              "groups": 2
+            },
+            "originTime": {
+              "brier": 0.19385150293488937,
+              "gain": 0.0009892860740349555,
+              "groups": 16
+            }
+          },
+          "maxVsBestDirect": 0.0009892860740349785,
+          "possible": false,
+          "unscaled": 0.1946099695719316
+        }
+      }
+    }
+  }
+}

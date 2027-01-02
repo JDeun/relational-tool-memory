@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "equal": {
+      "brierOrGain": 0.0,
+      "metrics": 200,
+      "probability": 0.0
+    },
+    "weighted": {
+      "brierOrGain": 0.0,
+      "metrics": 200,
+      "probability": 0.0
+    }
+  },
+  "reads": "dfd06fa6783412c1ceee9e05aeed691a37f1c493f7e83e8c1ff62e2843d34f90",
+  "run": 2868,
+  "source": "2c94b1544cf528732be5fdd6a118b320255b4b33449e28d6553e4e6a37d5e7f7",
+  "timing": "63769047695dae55ffd131661d55c1a958500f0d24a37e8f1d7cb6b71b2b8cb1"
+}

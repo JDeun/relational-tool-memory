@@ -1,0 +1,230 @@
+{
+  "992501": {
+    "answers": {
+      "certain-linear": {
+        "draws": 16777216,
+        "high": 68,
+        "low": -92,
+        "negative": 9285619,
+        "observed": -8,
+        "positive": 7182896,
+        "zero": 308701
+      },
+      "internal-direct": {
+        "draws": 16777216,
+        "high": 52,
+        "low": -40,
+        "negative": 5799788,
+        "observed": 8,
+        "positive": 10466760,
+        "zero": 510668
+      },
+      "internal-folded": {
+        "draws": 16777216,
+        "high": 0,
+        "low": 0,
+        "negative": 0,
+        "observed": 0,
+        "positive": 0,
+        "zero": 16777216
+      },
+      "internal-joint": {
+        "draws": 16777216,
+        "high": 110,
+        "low": -44,
+        "negative": 2764172,
+        "observed": 38,
+        "positive": 13813151,
+        "zero": 199893
+      },
+      "internal-late": {
+        "draws": 16777216,
+        "high": 88,
+        "low": -116,
+        "negative": 9355182,
+        "observed": -10,
+        "positive": 7162054,
+        "zero": 259980
+      },
+      "internal-linear": {
+        "draws": 16777216,
+        "high": -18,
+        "low": -68,
+        "negative": 16773239,
+        "observed": -44,
+        "positive": 1597,
+        "zero": 2380
+      }
+    },
+    "checks": {
+      "certain-linear": {
+        "draws": 16777216,
+        "high": 58,
+        "low": -146,
+        "negative": 13047952,
+        "observed": -42,
+        "positive": 3515918,
+        "zero": 213346
+      },
+      "internal-direct": {
+        "draws": 16777216,
+        "high": 132,
+        "low": 10,
+        "negative": 18207,
+        "observed": 64,
+        "positive": 16737056,
+        "zero": 21953
+      },
+      "internal-folded": {
+        "draws": 16777216,
+        "high": 0,
+        "low": 0,
+        "negative": 0,
+        "observed": 0,
+        "positive": 0,
+        "zero": 16777216
+      },
+      "internal-joint": {
+        "draws": 16777216,
+        "high": 270,
+        "low": -8,
+        "negative": 518822,
+        "observed": 148,
+        "positive": 16235462,
+        "zero": 22932
+      },
+      "internal-late": {
+        "draws": 16777216,
+        "high": 310,
+        "low": 80,
+        "negative": 7309,
+        "observed": 200,
+        "positive": 16768367,
+        "zero": 1540
+      },
+      "internal-linear": {
+        "draws": 16777216,
+        "high": 38,
+        "low": -156,
+        "negative": 14581469,
+        "observed": -58,
+        "positive": 2055005,
+        "zero": 140742
+      }
+    }
+  },
+  "992502": {
+    "answers": {
+      "certain-linear": {
+        "draws": 16777216,
+        "high": 118,
+        "low": -86,
+        "negative": 5412623,
+        "observed": 22,
+        "positive": 11147200,
+        "zero": 217393
+      },
+      "internal-direct": {
+        "draws": 16777216,
+        "high": 58,
+        "low": -24,
+        "negative": 2369180,
+        "observed": 22,
+        "positive": 14027108,
+        "zero": 380928
+      },
+      "internal-folded": {
+        "draws": 16777216,
+        "high": 0,
+        "low": 0,
+        "negative": 0,
+        "observed": 0,
+        "positive": 0,
+        "zero": 16777216
+      },
+      "internal-joint": {
+        "draws": 16777216,
+        "high": 138,
+        "low": -16,
+        "negative": 842596,
+        "observed": 66,
+        "positive": 15848646,
+        "zero": 85974
+      },
+      "internal-late": {
+        "draws": 16777216,
+        "high": 126,
+        "low": -64,
+        "negative": 5340773,
+        "observed": 24,
+        "positive": 11163793,
+        "zero": 272650
+      },
+      "internal-linear": {
+        "draws": 16777216,
+        "high": -2,
+        "low": -56,
+        "negative": 16417504,
+        "observed": -30,
+        "positive": 257119,
+        "zero": 102593
+      }
+    },
+    "checks": {
+      "certain-linear": {
+        "draws": 16777216,
+        "high": 66,
+        "low": -124,
+        "negative": 10894084,
+        "observed": -22,
+        "positive": 5629605,
+        "zero": 253527
+      },
+      "internal-direct": {
+        "draws": 16777216,
+        "high": 162,
+        "low": 16,
+        "negative": 15104,
+        "observed": 82,
+        "positive": 16739488,
+        "zero": 22624
+      },
+      "internal-folded": {
+        "draws": 16777216,
+        "high": 0,
+        "low": 0,
+        "negative": 0,
+        "observed": 0,
+        "positive": 0,
+        "zero": 16777216
+      },
+      "internal-joint": {
+        "draws": 16777216,
+        "high": 422,
+        "low": 66,
+        "negative": 76757,
+        "observed": 254,
+        "positive": 16694733,
+        "zero": 5726
+      },
+      "internal-late": {
+        "draws": 16777216,
+        "high": 306,
+        "low": -2,
+        "negative": 446882,
+        "observed": 140,
+        "positive": 16300458,
+        "zero": 29876
+      },
+      "internal-linear": {
+        "draws": 16777216,
+        "high": 48,
+        "low": -130,
+        "negative": 13490244,
+        "observed": -40,
+        "positive": 3077304,
+        "zero": 209668
+      }
+    }
+  }
+}

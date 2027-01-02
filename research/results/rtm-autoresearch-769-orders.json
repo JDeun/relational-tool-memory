@@ -1,0 +1,60 @@
+{
+  "conditions": {
+    "fall": {
+      "earlyGainQuantiles": [
+        0.0011701200920691795,
+        0.0024883677484920375,
+        0.00438688174182384
+      ],
+      "passRate": 0.650390625,
+      "passed": 666
+    },
+    "mixed": {
+      "passRate": 0.994140625,
+      "passed": 1018
+    },
+    "original": {
+      "passRate": 1.0,
+      "passed": 1024
+    },
+    "partialFall": {
+      "earlyGainQuantiles": [
+        0.00010700960959377508,
+        0.0013661510884843964,
+        0.0029256643383788
+      ],
+      "passRate": 0.916015625,
+      "passed": 938
+    },
+    "partialRise": {
+      "earlyGainQuantiles": [
+        -0.00014580538178831084,
+        0.001709915480831714,
+        0.0036931198589890586
+      ],
+      "passRate": 0.8876953125,
+      "passed": 909
+    },
+    "rise": {
+      "earlyGainQuantiles": [
+        -0.00014580538178831084,
+        0.001709915480831714,
+        0.0036931198589890586
+      ],
+      "passRate": 0.41796875,
+      "passed": 428
+    },
+    "swapped": {
+      "passRate": 1.0,
+      "passed": 1024
+    }
+  },
+  "observedTargets": 2048,
+  "passAll": 322,
+  "permutations": 1024,
+  "rateAll": 0.314453125,
+  "run": 769,
+  "scopes": 32,
+  "source": "cf2b19cad81d10b99423631961d0b48319ce2e77077b3ef2af7d56c5b0e5f63c",
+  "stable": false
+}

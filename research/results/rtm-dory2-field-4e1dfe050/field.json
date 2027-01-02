@@ -1,0 +1,1 @@
+{"cases":64,"dtypes":["float32","float64"],"fields":[2,3],"groups":[1,2],"numpy":"2.5.5","policy":["other","balanced","target","mixed"],"raw":"6a6a7bb95f87c8f4b6041274833367794d4f1756e12df81d81193043e7b2b6e0","registration":"4e1dfe050e4d7b462cbe1ff40278ac4a7e1c707f","seed":977801,"synthetic":true,"torch":"2.15.0","width":[3,8]}

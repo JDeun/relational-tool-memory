@@ -1,0 +1,10 @@
+{
+  "cases": 2048,
+  "data": "0416bea816b664d294aee99f85aa11efdf1528304f55336fa79d8d90bf7b156d",
+  "probabilities": "a25b96d872d7d3e8922c230d52f7f4c57f5bfad8dfb7d5eac4f450b461a36b30",
+  "run": 749,
+  "thresholds": [
+    0.2,
+    0.8
+  ]
+}

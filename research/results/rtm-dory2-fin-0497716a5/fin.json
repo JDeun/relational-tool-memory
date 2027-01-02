@@ -1,0 +1,980 @@
+{
+  "byToken": {
+    "1": {
+      "auditReplay": {
+        "columnsIncludingRestoration": 576,
+        "endpoints": 3,
+        "maxEffectError": 3.577867169202165e-18,
+        "maxInterventionStateError": 0.0,
+        "maxRestoredReadError": 0.0,
+        "maxRestoredStateError": 0.0,
+        "maxTotalError": 0.0,
+        "tokensIncludingRestoration": 6
+      },
+      "count": 32,
+      "effect": {
+        "array": {
+          "certified": 30,
+          "fallback": 2,
+          "hybridColumns": 288,
+          "hybridColumnsWithRestore": 480,
+          "maxAbsError": 1.674340905484517e-06,
+          "meanAbsError": 3.0558271302251706e-07,
+          "meanBound": 0.0002826694246830267,
+          "replayColumns": 192,
+          "replayKeyValueScalars": 576,
+          "replayTokens": 2,
+          "replayTokensWithRestore": 4,
+          "wrongIfForced": 0
+        },
+        "fin": {
+          "certified": 30,
+          "fallback": 2,
+          "hybridColumns": 288,
+          "hybridColumnsWithRestore": 480,
+          "maxAbsError": 1.674340905484517e-06,
+          "meanAbsError": 3.055827130232188e-07,
+          "meanBound": 0.000282669424683027,
+          "replayColumns": 192,
+          "replayKeyValueScalars": 576,
+          "replayTokens": 2,
+          "replayTokensWithRestore": 4,
+          "wrongIfForced": 0
+        },
+        "oar": {
+          "certified": 30,
+          "fallback": 2,
+          "hybridColumns": 288,
+          "hybridColumnsWithRestore": 480,
+          "maxAbsError": 1.4967937921710195e-06,
+          "meanAbsError": 2.880639465326661e-07,
+          "meanBound": 0.0002915497794777062,
+          "replayColumns": 192,
+          "replayKeyValueScalars": 576,
+          "replayTokens": 2,
+          "replayTokensWithRestore": 4,
+          "wrongIfForced": 0
+        }
+      },
+      "fullColumns": 3072,
+      "improved": false,
+      "maxPathDiscrepancy": 2.2898349882893854e-16,
+      "sketchColumns": 96,
+      "total": {
+        "array": {
+          "certified": 31,
+          "fallback": 1,
+          "hybridColumns": 192,
+          "hybridColumnsWithRestore": 288,
+          "maxAbsError": 1.674340905484517e-06,
+          "meanAbsError": 3.0558271302144895e-07,
+          "meanBound": 0.0002826694246830267,
+          "replayColumns": 96,
+          "replayKeyValueScalars": 288,
+          "replayTokens": 1,
+          "replayTokensWithRestore": 2,
+          "wrongIfForced": 0
+        },
+        "fin": {
+          "certified": 31,
+          "fallback": 1,
+          "hybridColumns": 192,
+          "hybridColumnsWithRestore": 288,
+          "maxAbsError": 1.674340905484517e-06,
+          "meanAbsError": 3.055827130220588e-07,
+          "meanBound": 0.000282669424683027,
+          "replayColumns": 96,
+          "replayKeyValueScalars": 288,
+          "replayTokens": 1,
+          "replayTokensWithRestore": 2,
+          "wrongIfForced": 0
+        },
+        "oar": {
+          "certified": 31,
+          "fallback": 1,
+          "hybridColumns": 192,
+          "hybridColumnsWithRestore": 288,
+          "maxAbsError": 1.4967937921710195e-06,
+          "meanAbsError": 2.8806394653139387e-07,
+          "meanBound": 0.0002915497794777062,
+          "replayColumns": 96,
+          "replayKeyValueScalars": 288,
+          "replayTokens": 1,
+          "replayTokensWithRestore": 2,
+          "wrongIfForced": 0
+        }
+      }
+    },
+    "2": {
+      "auditReplay": {
+        "columnsIncludingRestoration": 1920,
+        "endpoints": 5,
+        "maxEffectError": 1.0191500421363742e-17,
+        "maxInterventionStateError": 0.0,
+        "maxRestoredReadError": 0.0,
+        "maxRestoredStateError": 0.0,
+        "maxTotalError": 0.0,
+        "tokensIncludingRestoration": 20
+      },
+      "count": 32,
+      "effect": {
+        "array": {
+          "certified": 27,
+          "fallback": 5,
+          "hybridColumns": 1152,
+          "hybridColumnsWithRestore": 2112,
+          "maxAbsError": 1.041602335556148e-05,
+          "meanAbsError": 1.6990237456058448e-06,
+          "meanBound": 0.0010138807369045838,
+          "replayColumns": 960,
+          "replayKeyValueScalars": 2880,
+          "replayTokens": 10,
+          "replayTokensWithRestore": 20,
+          "wrongIfForced": 0
+        },
+        "fin": {
+          "certified": 27,
+          "fallback": 5,
+          "hybridColumns": 1152,
+          "hybridColumnsWithRestore": 2112,
+          "maxAbsError": 1.0416023355563214e-05,
+          "meanAbsError": 1.6990237456057347e-06,
+          "meanBound": 0.0010138807369045812,
+          "replayColumns": 960,
+          "replayKeyValueScalars": 2880,
+          "replayTokens": 10,
+          "replayTokensWithRestore": 20,
+          "wrongIfForced": 0
+        },
+        "oar": {
+          "certified": 27,
+          "fallback": 5,
+          "hybridColumns": 1152,
+          "hybridColumnsWithRestore": 2112,
+          "maxAbsError": 1.1920585681956392e-05,
+          "meanAbsError": 1.8290800233418126e-06,
+          "meanBound": 0.0010500361546483157,
+          "replayColumns": 960,
+          "replayKeyValueScalars": 2880,
+          "replayTokens": 10,
+          "replayTokensWithRestore": 20,
+          "wrongIfForced": 0
+        }
+      },
+      "fullColumns": 6144,
+      "improved": false,
+      "maxPathDiscrepancy": 2.2898349882893854e-16,
+      "sketchColumns": 192,
+      "total": {
+        "array": {
+          "certified": 32,
+          "fallback": 0,
+          "hybridColumns": 192,
+          "hybridColumnsWithRestore": 192,
+          "maxAbsError": 1.0416023355549336e-05,
+          "meanAbsError": 1.6990237456076108e-06,
+          "meanBound": 0.0010138807369045838,
+          "replayColumns": 0,
+          "replayKeyValueScalars": 0,
+          "replayTokens": 0,
+          "replayTokensWithRestore": 0,
+          "wrongIfForced": 0
+        },
+        "fin": {
+          "certified": 32,
+          "fallback": 0,
+          "hybridColumns": 192,
+          "hybridColumnsWithRestore": 192,
+          "maxAbsError": 1.0416023355549336e-05,
+          "meanAbsError": 1.699023745607516e-06,
+          "meanBound": 0.0010138807369045812,
+          "replayColumns": 0,
+          "replayKeyValueScalars": 0,
+          "replayTokens": 0,
+          "replayTokensWithRestore": 0,
+          "wrongIfForced": 0
+        },
+        "oar": {
+          "certified": 32,
+          "fallback": 0,
+          "hybridColumns": 192,
+          "hybridColumnsWithRestore": 192,
+          "maxAbsError": 1.1920585681942514e-05,
+          "meanAbsError": 1.829080023343555e-06,
+          "meanBound": 0.0010500361546483157,
+          "replayColumns": 0,
+          "replayKeyValueScalars": 0,
+          "replayTokens": 0,
+          "replayTokensWithRestore": 0,
+          "wrongIfForced": 0
+        }
+      }
+    },
+    "4": {
+      "auditReplay": {
+        "columnsIncludingRestoration": 7680,
+        "endpoints": 10,
+        "maxEffectError": 3.4206578541917665e-17,
+        "maxInterventionStateError": 0.0,
+        "maxRestoredReadError": 0.0,
+        "maxRestoredStateError": 0.0,
+        "maxTotalError": 0.0,
+        "tokensIncludingRestoration": 80
+      },
+      "count": 32,
+      "effect": {
+        "array": {
+          "certified": 23,
+          "fallback": 9,
+          "hybridColumns": 3840,
+          "hybridColumnsWithRestore": 7296,
+          "maxAbsError": 2.5423118035780914e-05,
+          "meanAbsError": 4.644086120877372e-06,
+          "meanBound": 0.002358871655788803,
+          "replayColumns": 3456,
+          "replayKeyValueScalars": 10368,
+          "replayTokens": 36,
+          "replayTokensWithRestore": 72,
+          "wrongIfForced": 0
+        },
+        "fin": {
+          "certified": 23,
+          "fallback": 9,
+          "hybridColumns": 3840,
+          "hybridColumnsWithRestore": 7296,
+          "maxAbsError": 2.5423118035785685e-05,
+          "meanAbsError": 4.644086120876484e-06,
+          "meanBound": 0.0023588716557888002,
+          "replayColumns": 3456,
+          "replayKeyValueScalars": 10368,
+          "replayTokens": 36,
+          "replayTokensWithRestore": 72,
+          "wrongIfForced": 0
+        },
+        "oar": {
+          "certified": 23,
+          "fallback": 9,
+          "hybridColumns": 3840,
+          "hybridColumnsWithRestore": 7296,
+          "maxAbsError": 2.8557727019506464e-05,
+          "meanAbsError": 5.376926831851956e-06,
+          "meanBound": 0.002414555297395951,
+          "replayColumns": 3456,
+          "replayKeyValueScalars": 10368,
+          "replayTokens": 36,
+          "replayTokensWithRestore": 72,
+          "wrongIfForced": 0
+        }
+      },
+      "fullColumns": 12288,
+      "improved": false,
+      "maxPathDiscrepancy": 3.3306690738754696e-16,
+      "sketchColumns": 384,
+      "total": {
+        "array": {
+          "certified": 31,
+          "fallback": 1,
+          "hybridColumns": 768,
+          "hybridColumnsWithRestore": 1152,
+          "maxAbsError": 2.5423118035758363e-05,
+          "meanAbsError": 4.644086120875505e-06,
+          "meanBound": 0.002358871655788803,
+          "replayColumns": 384,
+          "replayKeyValueScalars": 1152,
+          "replayTokens": 4,
+          "replayTokensWithRestore": 8,
+          "wrongIfForced": 0
+        },
+        "fin": {
+          "certified": 31,
+          "fallback": 1,
+          "hybridColumns": 768,
+          "hybridColumnsWithRestore": 1152,
+          "maxAbsError": 2.542311803577224e-05,
+          "meanAbsError": 4.644086120874854e-06,
+          "meanBound": 0.0023588716557888002,
+          "replayColumns": 384,
+          "replayKeyValueScalars": 1152,
+          "replayTokens": 4,
+          "replayTokensWithRestore": 8,
+          "wrongIfForced": 0
+        },
+        "oar": {
+          "certified": 31,
+          "fallback": 1,
+          "hybridColumns": 768,
+          "hybridColumnsWithRestore": 1152,
+          "maxAbsError": 2.855772701948478e-05,
+          "meanAbsError": 5.376926831849194e-06,
+          "meanBound": 0.002414555297395951,
+          "replayColumns": 384,
+          "replayKeyValueScalars": 1152,
+          "replayTokens": 4,
+          "replayTokensWithRestore": 8,
+          "wrongIfForced": 0
+        }
+      }
+    },
+    "8": {
+      "auditReplay": {
+        "columnsIncludingRestoration": 21504,
+        "endpoints": 14,
+        "maxEffectError": 2.6454533008646308e-17,
+        "maxInterventionStateError": 0.0,
+        "maxRestoredReadError": 0.0,
+        "maxRestoredStateError": 0.0,
+        "maxTotalError": 0.0,
+        "tokensIncludingRestoration": 224
+      },
+      "count": 32,
+      "effect": {
+        "array": {
+          "certified": 18,
+          "fallback": 14,
+          "hybridColumns": 11520,
+          "hybridColumnsWithRestore": 22272,
+          "maxAbsError": 2.9498322444357437e-05,
+          "meanAbsError": 5.030936893284197e-06,
+          "meanBound": 0.004558860134095367,
+          "replayColumns": 10752,
+          "replayKeyValueScalars": 32256,
+          "replayTokens": 112,
+          "replayTokensWithRestore": 224,
+          "wrongIfForced": 0
+        },
+        "fin": {
+          "certified": 18,
+          "fallback": 14,
+          "hybridColumns": 11520,
+          "hybridColumnsWithRestore": 22272,
+          "maxAbsError": 2.9498322444353967e-05,
+          "meanAbsError": 5.030936893283485e-06,
+          "meanBound": 0.004558860134095363,
+          "replayColumns": 10752,
+          "replayKeyValueScalars": 32256,
+          "replayTokens": 112,
+          "replayTokensWithRestore": 224,
+          "wrongIfForced": 0
+        },
+        "oar": {
+          "certified": 18,
+          "fallback": 14,
+          "hybridColumns": 11520,
+          "hybridColumnsWithRestore": 22272,
+          "maxAbsError": 2.2601301900561106e-05,
+          "meanAbsError": 4.876985844749353e-06,
+          "meanBound": 0.0046407573477525435,
+          "replayColumns": 10752,
+          "replayKeyValueScalars": 32256,
+          "replayTokens": 112,
+          "replayTokensWithRestore": 224,
+          "wrongIfForced": 0
+        }
+      },
+      "fullColumns": 24576,
+      "improved": false,
+      "maxPathDiscrepancy": 2.2898349882893854e-16,
+      "sketchColumns": 768,
+      "total": {
+        "array": {
+          "certified": 32,
+          "fallback": 0,
+          "hybridColumns": 768,
+          "hybridColumnsWithRestore": 768,
+          "maxAbsError": 2.94983224443518e-05,
+          "meanAbsError": 5.030936893282218e-06,
+          "meanBound": 0.004558860134095367,
+          "replayColumns": 0,
+          "replayKeyValueScalars": 0,
+          "replayTokens": 0,
+          "replayTokensWithRestore": 0,
+          "wrongIfForced": 0
+        },
+        "fin": {
+          "certified": 32,
+          "fallback": 0,
+          "hybridColumns": 768,
+          "hybridColumnsWithRestore": 768,
+          "maxAbsError": 2.94983224443518e-05,
+          "meanAbsError": 5.030936893282137e-06,
+          "meanBound": 0.004558860134095363,
+          "replayColumns": 0,
+          "replayKeyValueScalars": 0,
+          "replayTokens": 0,
+          "replayTokensWithRestore": 0,
+          "wrongIfForced": 0
+        },
+        "oar": {
+          "certified": 32,
+          "fallback": 0,
+          "hybridColumns": 768,
+          "hybridColumnsWithRestore": 768,
+          "maxAbsError": 2.2601301900557202e-05,
+          "meanAbsError": 4.876985844746995e-06,
+          "meanBound": 0.0046407573477525435,
+          "replayColumns": 0,
+          "replayKeyValueScalars": 0,
+          "replayTokens": 0,
+          "replayTokensWithRestore": 0,
+          "wrongIfForced": 0
+        }
+      }
+    },
+    "16": {
+      "auditReplay": {
+        "columnsIncludingRestoration": 79872,
+        "endpoints": 26,
+        "maxEffectError": 2.7972416050126014e-17,
+        "maxInterventionStateError": 0.0,
+        "maxRestoredReadError": 0.0,
+        "maxRestoredStateError": 0.0,
+        "maxTotalError": 0.0,
+        "tokensIncludingRestoration": 832
+      },
+      "count": 32,
+      "effect": {
+        "array": {
+          "certified": 8,
+          "fallback": 24,
+          "hybridColumns": 38400,
+          "hybridColumnsWithRestore": 75264,
+          "maxAbsError": 2.6493544795069563e-05,
+          "meanAbsError": 6.70378220518184e-06,
+          "meanBound": 0.006499197738917609,
+          "replayColumns": 36864,
+          "replayKeyValueScalars": 110592,
+          "replayTokens": 384,
+          "replayTokensWithRestore": 768,
+          "wrongIfForced": 0
+        },
+        "fin": {
+          "certified": 8,
+          "fallback": 24,
+          "hybridColumns": 38400,
+          "hybridColumnsWithRestore": 75264,
+          "maxAbsError": 2.649354479507043e-05,
+          "meanAbsError": 6.7037822051825295e-06,
+          "meanBound": 0.006499197738917608,
+          "replayColumns": 36864,
+          "replayKeyValueScalars": 110592,
+          "replayTokens": 384,
+          "replayTokensWithRestore": 768,
+          "wrongIfForced": 0
+        },
+        "oar": {
+          "certified": 8,
+          "fallback": 24,
+          "hybridColumns": 38400,
+          "hybridColumnsWithRestore": 75264,
+          "maxAbsError": 2.6708540068697082e-05,
+          "meanAbsError": 6.964145793827279e-06,
+          "meanBound": 0.0065613153327231605,
+          "replayColumns": 36864,
+          "replayKeyValueScalars": 110592,
+          "replayTokens": 384,
+          "replayTokensWithRestore": 768,
+          "wrongIfForced": 0
+        }
+      },
+      "fullColumns": 49152,
+      "improved": false,
+      "maxPathDiscrepancy": 3.3306690738754696e-16,
+      "sketchColumns": 1536,
+      "total": {
+        "array": {
+          "certified": 29,
+          "fallback": 3,
+          "hybridColumns": 6144,
+          "hybridColumnsWithRestore": 10752,
+          "maxAbsError": 2.649354479505872e-05,
+          "meanAbsError": 6.703782205179284e-06,
+          "meanBound": 0.006499197738917609,
+          "replayColumns": 4608,
+          "replayKeyValueScalars": 13824,
+          "replayTokens": 48,
+          "replayTokensWithRestore": 96,
+          "wrongIfForced": 0
+        },
+        "fin": {
+          "certified": 29,
+          "fallback": 3,
+          "hybridColumns": 6144,
+          "hybridColumnsWithRestore": 10752,
+          "maxAbsError": 2.649354479505872e-05,
+          "meanAbsError": 6.703782205180476e-06,
+          "meanBound": 0.006499197738917608,
+          "replayColumns": 4608,
+          "replayKeyValueScalars": 13824,
+          "replayTokens": 48,
+          "replayTokensWithRestore": 96,
+          "wrongIfForced": 0
+        },
+        "oar": {
+          "certified": 29,
+          "fallback": 3,
+          "hybridColumns": 6144,
+          "hybridColumnsWithRestore": 10752,
+          "maxAbsError": 2.6708540068684505e-05,
+          "meanAbsError": 6.964145793826728e-06,
+          "meanBound": 0.0065613153327231605,
+          "replayColumns": 4608,
+          "replayKeyValueScalars": 13824,
+          "replayTokens": 48,
+          "replayTokensWithRestore": 96,
+          "wrongIfForced": 0
+        }
+      }
+    },
+    "32": {
+      "auditReplay": {
+        "columnsIncludingRestoration": 184320,
+        "endpoints": 30,
+        "maxEffectError": 3.2282119685755895e-17,
+        "maxInterventionStateError": 0.0,
+        "maxRestoredReadError": 0.0,
+        "maxRestoredStateError": 0.0,
+        "maxTotalError": 0.0,
+        "tokensIncludingRestoration": 1920
+      },
+      "count": 32,
+      "effect": {
+        "array": {
+          "certified": 2,
+          "fallback": 30,
+          "hybridColumns": 95232,
+          "hybridColumnsWithRestore": 187392,
+          "maxAbsError": 9.845877166600976e-06,
+          "meanAbsError": 3.846904600739805e-06,
+          "meanBound": 0.005501555861835482,
+          "replayColumns": 92160,
+          "replayKeyValueScalars": 276480,
+          "replayTokens": 960,
+          "replayTokensWithRestore": 1920,
+          "wrongIfForced": 0
+        },
+        "fin": {
+          "certified": 2,
+          "fallback": 30,
+          "hybridColumns": 95232,
+          "hybridColumnsWithRestore": 187392,
+          "maxAbsError": 9.845877166608186e-06,
+          "meanAbsError": 3.846904600737874e-06,
+          "meanBound": 0.005501555861835482,
+          "replayColumns": 92160,
+          "replayKeyValueScalars": 276480,
+          "replayTokens": 960,
+          "replayTokensWithRestore": 1920,
+          "wrongIfForced": 0
+        },
+        "oar": {
+          "certified": 2,
+          "fallback": 30,
+          "hybridColumns": 95232,
+          "hybridColumnsWithRestore": 187392,
+          "maxAbsError": 9.998724260631972e-06,
+          "meanAbsError": 3.795773281338959e-06,
+          "meanBound": 0.005526334557796396,
+          "replayColumns": 92160,
+          "replayKeyValueScalars": 276480,
+          "replayTokens": 960,
+          "replayTokensWithRestore": 1920,
+          "wrongIfForced": 0
+        }
+      },
+      "fullColumns": 98304,
+      "improved": false,
+      "maxPathDiscrepancy": 3.3306690738754696e-16,
+      "sketchColumns": 3072,
+      "total": {
+        "array": {
+          "certified": 30,
+          "fallback": 2,
+          "hybridColumns": 9216,
+          "hybridColumnsWithRestore": 15360,
+          "maxAbsError": 9.845877166583805e-06,
+          "meanAbsError": 3.846904600741194e-06,
+          "meanBound": 0.005501555861835482,
+          "replayColumns": 6144,
+          "replayKeyValueScalars": 18432,
+          "replayTokens": 64,
+          "replayTokensWithRestore": 128,
+          "wrongIfForced": 0
+        },
+        "fin": {
+          "certified": 30,
+          "fallback": 2,
+          "hybridColumns": 9216,
+          "hybridColumnsWithRestore": 15360,
+          "maxAbsError": 9.845877166597683e-06,
+          "meanAbsError": 3.846904600739412e-06,
+          "meanBound": 0.005501555861835482,
+          "replayColumns": 6144,
+          "replayKeyValueScalars": 18432,
+          "replayTokens": 64,
+          "replayTokensWithRestore": 128,
+          "wrongIfForced": 0
+        },
+        "oar": {
+          "certified": 30,
+          "fallback": 2,
+          "hybridColumns": 9216,
+          "hybridColumnsWithRestore": 15360,
+          "maxAbsError": 9.998724260620873e-06,
+          "meanAbsError": 3.7957732813404836e-06,
+          "meanBound": 0.005526334557796396,
+          "replayColumns": 6144,
+          "replayKeyValueScalars": 18432,
+          "replayTokens": 64,
+          "replayTokensWithRestore": 128,
+          "wrongIfForced": 0
+        }
+      }
+    },
+    "64": {
+      "auditReplay": {
+        "columnsIncludingRestoration": 393216,
+        "endpoints": 32,
+        "maxEffectError": 3.682899254661698e-17,
+        "maxInterventionStateError": 0.0,
+        "maxRestoredReadError": 0.0,
+        "maxRestoredStateError": 0.0,
+        "maxTotalError": 0.0,
+        "tokensIncludingRestoration": 4096
+      },
+      "count": 32,
+      "effect": {
+        "array": {
+          "certified": 0,
+          "fallback": 32,
+          "hybridColumns": 202752,
+          "hybridColumnsWithRestore": 399360,
+          "maxAbsError": 2.4589619924567183e-06,
+          "meanAbsError": 9.70945151182141e-07,
+          "meanBound": 0.0018210185774499871,
+          "replayColumns": 196608,
+          "replayKeyValueScalars": 589824,
+          "replayTokens": 2048,
+          "replayTokensWithRestore": 4096,
+          "wrongIfForced": 0
+        },
+        "fin": {
+          "certified": 0,
+          "fallback": 32,
+          "hybridColumns": 202752,
+          "hybridColumnsWithRestore": 399360,
+          "maxAbsError": 2.458961992459429e-06,
+          "meanAbsError": 9.709451511829971e-07,
+          "meanBound": 0.0018210185774499878,
+          "replayColumns": 196608,
+          "replayKeyValueScalars": 589824,
+          "replayTokens": 2048,
+          "replayTokensWithRestore": 4096,
+          "wrongIfForced": 0
+        },
+        "oar": {
+          "certified": 0,
+          "fallback": 32,
+          "hybridColumns": 202752,
+          "hybridColumnsWithRestore": 399360,
+          "maxAbsError": 2.46297901342868e-06,
+          "meanAbsError": 9.664183653042534e-07,
+          "meanBound": 0.0018246546585607246,
+          "replayColumns": 196608,
+          "replayKeyValueScalars": 589824,
+          "replayTokens": 2048,
+          "replayTokensWithRestore": 4096,
+          "wrongIfForced": 0
+        }
+      },
+      "fullColumns": 196608,
+      "improved": false,
+      "maxPathDiscrepancy": 3.3306690738754696e-16,
+      "sketchColumns": 6144,
+      "total": {
+        "array": {
+          "certified": 32,
+          "fallback": 0,
+          "hybridColumns": 6144,
+          "hybridColumnsWithRestore": 6144,
+          "maxAbsError": 2.4589619924547668e-06,
+          "meanAbsError": 9.709451511828629e-07,
+          "meanBound": 0.0018210185774499871,
+          "replayColumns": 0,
+          "replayKeyValueScalars": 0,
+          "replayTokens": 0,
+          "replayTokensWithRestore": 0,
+          "wrongIfForced": 0
+        },
+        "fin": {
+          "certified": 32,
+          "fallback": 0,
+          "hybridColumns": 6144,
+          "hybridColumnsWithRestore": 6144,
+          "maxAbsError": 2.4589619924582362e-06,
+          "meanAbsError": 9.70945151184557e-07,
+          "meanBound": 0.0018210185774499878,
+          "replayColumns": 0,
+          "replayKeyValueScalars": 0,
+          "replayTokens": 0,
+          "replayTokensWithRestore": 0,
+          "wrongIfForced": 0
+        },
+        "oar": {
+          "certified": 32,
+          "fallback": 0,
+          "hybridColumns": 6144,
+          "hybridColumnsWithRestore": 6144,
+          "maxAbsError": 2.4629790134154256e-06,
+          "meanAbsError": 9.664183653059443e-07,
+          "meanBound": 0.0018246546585607246,
+          "replayColumns": 0,
+          "replayKeyValueScalars": 0,
+          "replayTokens": 0,
+          "replayTokensWithRestore": 0,
+          "wrongIfForced": 0
+        }
+      }
+    }
+  },
+  "pooled": {
+    "auditReplay": {
+      "columnsIncludingRestoration": 689088,
+      "endpoints": 120,
+      "maxEffectError": 3.682899254661698e-17,
+      "maxInterventionStateError": 0.0,
+      "maxRestoredReadError": 0.0,
+      "maxRestoredStateError": 0.0,
+      "maxTotalError": 0.0,
+      "tokensIncludingRestoration": 7178
+    },
+    "count": 224,
+    "effect": {
+      "array": {
+        "certified": 108,
+        "fallback": 116,
+        "hybridColumns": 353184,
+        "hybridColumnsWithRestore": 694176,
+        "maxAbsError": 2.9498322444357437e-05,
+        "meanAbsError": 3.314465918556245e-06,
+        "meanBound": 0.0031480077328106945,
+        "replayColumns": 340992,
+        "replayKeyValueScalars": 1022976,
+        "replayTokens": 3552,
+        "replayTokensWithRestore": 7104,
+        "wrongIfForced": 0
+      },
+      "fin": {
+        "certified": 108,
+        "fallback": 116,
+        "hybridColumns": 353184,
+        "hybridColumnsWithRestore": 694176,
+        "maxAbsError": 2.9498322444353967e-05,
+        "meanAbsError": 3.3144659185560467e-06,
+        "meanBound": 0.0031480077328106927,
+        "replayColumns": 340992,
+        "replayKeyValueScalars": 1022976,
+        "replayTokens": 3552,
+        "replayTokensWithRestore": 7104,
+        "wrongIfForced": 0
+      },
+      "oar": {
+        "certified": 108,
+        "fallback": 116,
+        "hybridColumns": 353184,
+        "hybridColumnsWithRestore": 694176,
+        "maxAbsError": 2.8557727019506464e-05,
+        "meanAbsError": 3.4424848695637544e-06,
+        "meanBound": 0.0031870290183363993,
+        "replayColumns": 340992,
+        "replayKeyValueScalars": 1022976,
+        "replayTokens": 3552,
+        "replayTokensWithRestore": 7104,
+        "wrongIfForced": 0
+      }
+    },
+    "fullColumns": 390144,
+    "improved": false,
+    "maxPathDiscrepancy": 3.3306690738754696e-16,
+    "sketchColumns": 12192,
+    "total": {
+      "array": {
+        "certified": 217,
+        "fallback": 7,
+        "hybridColumns": 23424,
+        "hybridColumnsWithRestore": 34656,
+        "maxAbsError": 2.94983224443518e-05,
+        "meanAbsError": 3.314465918555732e-06,
+        "meanBound": 0.0031480077328106945,
+        "replayColumns": 11232,
+        "replayKeyValueScalars": 33696,
+        "replayTokens": 117,
+        "replayTokensWithRestore": 234,
+        "wrongIfForced": 0
+      },
+      "fin": {
+        "certified": 217,
+        "fallback": 7,
+        "hybridColumns": 23424,
+        "hybridColumnsWithRestore": 34656,
+        "maxAbsError": 2.94983224443518e-05,
+        "meanAbsError": 3.3144659185558586e-06,
+        "meanBound": 0.0031480077328106927,
+        "replayColumns": 11232,
+        "replayKeyValueScalars": 33696,
+        "replayTokens": 117,
+        "replayTokensWithRestore": 234,
+        "wrongIfForced": 0
+      },
+      "oar": {
+        "certified": 217,
+        "fallback": 7,
+        "hybridColumns": 23424,
+        "hybridColumnsWithRestore": 34656,
+        "maxAbsError": 2.855772701948478e-05,
+        "meanAbsError": 3.4424848695634706e-06,
+        "meanBound": 0.0031870290183363993,
+        "replayColumns": 11232,
+        "replayKeyValueScalars": 33696,
+        "replayTokens": 117,
+        "replayTokensWithRestore": 234,
+        "wrongIfForced": 0
+      }
+    }
+  },
+  "seeds": 32,
+  "storageScalars": {
+    "1": {
+      "base": 2048,
+      "extraStateForReplay": 0,
+      "fin": 131,
+      "fullDifference": 2048,
+      "initialWriteForReplay": 64,
+      "oar": 131,
+      "optionalReplayKeysAndValues": 288,
+      "queryAndDirection": 96,
+      "savedBaseRead": 1,
+      "scratch": {
+        "arrayOnlyDropped": 32,
+        "arrayOnlyShifted": 32,
+        "keyUpdate": 64,
+        "replayResponse": 32,
+        "replayRow": 32,
+        "residual": 32
+      }
+    },
+    "2": {
+      "base": 2048,
+      "extraStateForReplay": 0,
+      "fin": 131,
+      "fullDifference": 2048,
+      "initialWriteForReplay": 64,
+      "oar": 131,
+      "optionalReplayKeysAndValues": 576,
+      "queryAndDirection": 96,
+      "savedBaseRead": 1,
+      "scratch": {
+        "arrayOnlyDropped": 32,
+        "arrayOnlyShifted": 32,
+        "keyUpdate": 64,
+        "replayResponse": 32,
+        "replayRow": 32,
+        "residual": 32
+      }
+    },
+    "4": {
+      "base": 2048,
+      "extraStateForReplay": 0,
+      "fin": 131,
+      "fullDifference": 2048,
+      "initialWriteForReplay": 64,
+      "oar": 131,
+      "optionalReplayKeysAndValues": 1152,
+      "queryAndDirection": 96,
+      "savedBaseRead": 1,
+      "scratch": {
+        "arrayOnlyDropped": 32,
+        "arrayOnlyShifted": 32,
+        "keyUpdate": 64,
+        "replayResponse": 32,
+        "replayRow": 32,
+        "residual": 32
+      }
+    },
+    "8": {
+      "base": 2048,
+      "extraStateForReplay": 0,
+      "fin": 131,
+      "fullDifference": 2048,
+      "initialWriteForReplay": 64,
+      "oar": 131,
+      "optionalReplayKeysAndValues": 2304,
+      "queryAndDirection": 96,
+      "savedBaseRead": 1,
+      "scratch": {
+        "arrayOnlyDropped": 32,
+        "arrayOnlyShifted": 32,
+        "keyUpdate": 64,
+        "replayResponse": 32,
+        "replayRow": 32,
+        "residual": 32
+      }
+    },
+    "16": {
+      "base": 2048,
+      "extraStateForReplay": 0,
+      "fin": 131,
+      "fullDifference": 2048,
+      "initialWriteForReplay": 64,
+      "oar": 131,
+      "optionalReplayKeysAndValues": 4608,
+      "queryAndDirection": 96,
+      "savedBaseRead": 1,
+      "scratch": {
+        "arrayOnlyDropped": 32,
+        "arrayOnlyShifted": 32,
+        "keyUpdate": 64,
+        "replayResponse": 32,
+        "replayRow": 32,
+        "residual": 32
+      }
+    },
+    "32": {
+      "base": 2048,
+      "extraStateForReplay": 0,
+      "fin": 131,
+      "fullDifference": 2048,
+      "initialWriteForReplay": 64,
+      "oar": 131,
+      "optionalReplayKeysAndValues": 9216,
+      "queryAndDirection": 96,
+      "savedBaseRead": 1,
+      "scratch": {
+        "arrayOnlyDropped": 32,
+        "arrayOnlyShifted": 32,
+        "keyUpdate": 64,
+        "replayResponse": 32,
+        "replayRow": 32,
+        "residual": 32
+      }
+    },
+    "64": {
+      "base": 2048,
+      "extraStateForReplay": 0,
+      "fin": 131,
+      "fullDifference": 2048,
+      "initialWriteForReplay": 64,
+      "oar": 131,
+      "optionalReplayKeysAndValues": 18432,
+      "queryAndDirection": 96,
+      "savedBaseRead": 1,
+      "scratch": {
+        "arrayOnlyDropped": 32,
+        "arrayOnlyShifted": 32,
+        "keyUpdate": 64,
+        "replayResponse": 32,
+        "replayRow": 32,
+        "residual": 32
+      }
+    }
+  }
+}

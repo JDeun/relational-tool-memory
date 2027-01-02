@@ -1,0 +1,148 @@
+"""Paired release clauses with explicit negation in both format predicates."""
+
+PAIRS = (
+    (
+        "the bowling alley console reporting lane availability",
+        "the booking kiosk receiving lane availability reports",
+        "did not keep the old lane status format",
+        "did not adopt the revised lane status format",
+    ),
+    (
+        "the karaoke tablet submitting song requests",
+        "the karaoke host application importing song requests",
+        "does not use the original request encoding",
+        "does not use the replacement request encoding",
+    ),
+    (
+        "the escape room controller transmitting puzzle progress",
+        "the game master console reading puzzle progress",
+        "has not retained the previous progress schema",
+        "has not switched to the updated progress schema",
+    ),
+    (
+        "the indoor climbing gym publishing route grades",
+        "the route guide importing climbing grades",
+        "did not stay with the earlier grading notation",
+        "did not move to the revised grading notation",
+    ),
+    (
+        "the arcade cabinet uploading session logs",
+        "the arcade dashboard collecting session logs",
+        "is not using the legacy log layout",
+        "is not using the replacement log layout",
+    ),
+    (
+        "the bingo caller application broadcasting drawn numbers",
+        "the bingo hall display decoding drawn numbers",
+        "does not follow the original number encoding",
+        "does not follow the new number encoding",
+    ),
+    (
+        "the pottery studio exporting workshop rosters",
+        "the studio attendance tablet loading workshop rosters",
+        "did not preserve the existing roster structure",
+        "did not introduce the revised roster structure",
+    ),
+    (
+        "the planetarium scheduler distributing show playlists",
+        "the projection system importing show playlists",
+        "has not kept the former playlist specification",
+        "has not implemented the new playlist specification",
+    ),
+    (
+        "the library sorter transmitting shelving assignments",
+        "the shelving cart terminal accepting book assignments",
+        "does not use the former shelf code format",
+        "does not use the revised shelf code format",
+    ),
+    (
+        "the reading room monitor reporting occupied desks",
+        "the library entrance display receiving desk counts",
+        "did not continue with the old occupancy encoding",
+        "did not begin using the new occupancy encoding",
+    ),
+    (
+        "the library scanner exporting digitized newspaper pages",
+        "the newspaper viewer opening digitized pages",
+        "is not configured for the original image format",
+        "is not configured for the replacement image format",
+    ),
+    (
+        "the media library exporting listening booth reservations",
+        "the library calendar importing booth reservations",
+        "has not stayed on the previous reservation schema",
+        "has not migrated to the newer reservation schema",
+    ),
+    (
+        "the convention portal issuing exhibitor badge records",
+        "the badge printer reading exhibitor records",
+        "did not retain the old badge field sequence",
+        "did not switch to the new badge field sequence",
+    ),
+    (
+        "the conference polling service sending audience responses",
+        "the moderator console receiving audience responses",
+        "does not follow the earlier response specification",
+        "does not follow the revised response specification",
+    ),
+    (
+        "the exhibition planner exporting booth maps",
+        "the visitor guide loading exhibition maps",
+        "has not preserved the original map encoding",
+        "has not adopted the replacement map encoding",
+    ),
+    (
+        "the gala organizer distributing table assignments",
+        "the seating kiosk importing table assignments",
+        "did not keep using the former seating chart layout",
+        "did not start using the updated seating chart layout",
+    ),
+    (
+        "the festival desk uploading workshop waiting lists",
+        "the workshop coordinator downloading waiting lists",
+        "is not using the previous list format",
+        "is not using the updated list format",
+    ),
+    (
+        "the interpretation desk broadcasting language channel listings",
+        "the conference headset decoding channel listings",
+        "did not maintain the original channel numbering scheme",
+        "did not adopt the revised channel numbering scheme",
+    ),
+    (
+        "the hotel reservation system forwarding arrival dates",
+        "the reception terminal importing guest arrival dates",
+        "has not retained the earlier date notation",
+        "has not moved to the replacement date notation",
+    ),
+    (
+        "the housekeeping tablet sending room readiness updates",
+        "the hotel reception dashboard collecting room updates",
+        "does not use the old room status codes",
+        "does not use the revised room status codes",
+    ),
+    (
+        "the concierge application posting morning call requests",
+        "the hotel switchboard accepting morning call requests",
+        "did not stick with the original time format",
+        "did not change to the revised time format",
+    ),
+    (
+        "the banquet planner submitting menu selections",
+        "the catering system receiving banquet menu selections",
+        "is not configured to use the previous menu schema",
+        "is not configured to use the new menu schema",
+    ),
+    (
+        "the hotel laundry station issuing linen counts",
+        "the linen inventory service importing laundry counts",
+        "has not kept the original inventory record layout",
+        "has not introduced the replacement inventory record layout",
+    ),
+    (
+        "the resort directory transmitting room service menus",
+        "the guest room television loading service menus",
+        "did not retain the previous menu markup",
+        "did not implement the new menu markup",
+    ),
+)

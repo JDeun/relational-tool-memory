@@ -1,0 +1,178 @@
+{
+  "bitOrder": [
+    "rotateKey",
+    "halveDecay",
+    "flipGate"
+  ],
+  "families": [
+    {
+      "distinctDeltaTables": 16,
+      "distinctOldReads": 16,
+      "keys": 1,
+      "oldReadCollision": null,
+      "states": 16
+    },
+    {
+      "distinctDeltaTables": 64,
+      "distinctOldReads": 36,
+      "keys": 2,
+      "oldReadCollision": {
+        "deltaLeft": [
+          "0",
+          "0"
+        ],
+        "deltaRight": [
+          "0",
+          "-1/6"
+        ],
+        "editIndex": 4,
+        "left": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "old": [
+          "0",
+          "1/2"
+        ],
+        "right": [
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "states": 64
+    },
+    {
+      "distinctDeltaTables": 256,
+      "distinctOldReads": 64,
+      "keys": 3,
+      "oldReadCollision": {
+        "deltaLeft": [
+          "0",
+          "0"
+        ],
+        "deltaRight": [
+          "0",
+          "-1/6"
+        ],
+        "editIndex": 8,
+        "left": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "old": [
+          "0",
+          "1/2"
+        ],
+        "right": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "states": 256
+    },
+    {
+      "distinctDeltaTables": 256,
+      "distinctOldReads": 64,
+      "keys": 4,
+      "oldReadCollision": {
+        "deltaLeft": [
+          "0",
+          "0"
+        ],
+        "deltaRight": [
+          "0",
+          "-1/6"
+        ],
+        "editIndex": 8,
+        "left": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          1
+        ],
+        "old": [
+          "0",
+          "1/2"
+        ],
+        "right": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          1,
+          0,
+          0
+        ]
+      },
+      "states": 256
+    }
+  ],
+  "groups": {
+    "000": {
+      "cases": 1024,
+      "mismatch": 0,
+      "omitErrors": 1024
+    },
+    "001": {
+      "cases": 1024,
+      "mismatch": 0,
+      "omitErrors": 1024
+    },
+    "010": {
+      "cases": 1024,
+      "mismatch": 0,
+      "omitErrors": 1024
+    },
+    "011": {
+      "cases": 1024,
+      "mismatch": 0,
+      "omitErrors": 1024
+    },
+    "100": {
+      "cases": 1024,
+      "mismatch": 0,
+      "omitErrors": 1024
+    },
+    "101": {
+      "cases": 1024,
+      "mismatch": 0,
+      "omitErrors": 1024
+    },
+    "110": {
+      "cases": 1024,
+      "mismatch": 0,
+      "omitErrors": 1024
+    },
+    "111": {
+      "cases": 1024,
+      "mismatch": 0,
+      "omitErrors": 1024
+    }
+  },
+  "passed": true
+}

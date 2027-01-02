@@ -1,0 +1,235 @@
+{
+  "conditions": {
+    "696": {
+      "brier": {
+        "off": 0.2501567679195003,
+        "on": 0.1740996870169979,
+        "online": 0.1760914755014788,
+        "recall32": 0.16993312088772544,
+        "retain32-8": 0.17033466987686607
+      },
+      "cases": 1024,
+      "comparisons": {
+        "on": {
+          "off": {
+            "gain": 0.07605708090250239,
+            "interval": [
+              0.06976255310185335,
+              0.0824191507977409
+            ],
+            "novel": 0.12745559928294023,
+            "pass": true,
+            "sectionGains": {
+              "before": 0.08276173781987643,
+              "during": 0.03836611763574528,
+              "return": 0.09659278594783298
+            }
+          },
+          "retain32-8": {
+            "gain": -0.0037650171401318305,
+            "interval": [
+              -0.004417161543218062,
+              -0.0030961960344053946
+            ],
+            "novel": -0.003576427161283196,
+            "pass": false,
+            "sectionGains": {
+              "before": -0.0031565155765586315,
+              "during": -0.005053444572182913,
+              "return": -0.003365920176891847
+            }
+          }
+        },
+        "retain32-8": {
+          "online": {
+            "gain": 0.0057568056246127194,
+            "interval": [
+              0.0031808560839306083,
+              0.008340277093246699
+            ],
+            "novel": 0.009955371884537531,
+            "pass": true,
+            "sectionGains": {
+              "before": -0.0003844830592463282,
+              "during": 0.019371908194860475,
+              "return": 0.001308771521723183
+            }
+          },
+          "recall32": {
+            "gain": -0.00040154898914061425,
+            "interval": [
+              -0.0015219199198268116,
+              0.0007172649643413109
+            ],
+            "novel": 0.0014499816670488497,
+            "pass": false,
+            "sectionGains": {
+              "before": -0.0001384427986222623,
+              "during": -0.00665069023124519,
+              "return": 0.0036808418721095246
+            }
+          }
+        }
+      },
+      "meanChangeProbability": 0.14307714115873507,
+      "sections": {
+        "before": {
+          "brier": {
+            "off": 0.24974962612301346,
+            "on": 0.16698788830313704,
+            "online": 0.1634468896673321,
+            "recall32": 0.16369292992795617,
+            "retain32-8": 0.1638313727265784
+          },
+          "cases": 329,
+          "meanChangeProbability": 0.0761022704713951
+        },
+        "during": {
+          "brier": {
+            "off": 0.250346010947014,
+            "on": 0.2119798933112687,
+            "online": 0.2262983569339463,
+            "recall32": 0.20027575850784063,
+            "retain32-8": 0.2069264487390858
+          },
+          "cases": 283,
+          "meanChangeProbability": 0.3282628213353873
+        },
+        "return": {
+          "brier": {
+            "off": 0.2503518986822619,
+            "on": 0.1537591127344289,
+            "online": 0.15170196407926026,
+            "recall32": 0.1540740344296466,
+            "retain32-8": 0.15039319255753705
+          },
+          "cases": 412,
+          "meanChangeProbability": 0.06935671631927456
+        }
+      }
+    },
+    "697": {
+      "brier": {
+        "off": 0.2493256903617127,
+        "on": 0.1576573687160029,
+        "online": 0.15520868192344334,
+        "recall32": 0.15670674715376082,
+        "retain32-8": 0.15623985408169846
+      },
+      "cases": 1024,
+      "comparisons": {
+        "on": {
+          "off": {
+            "gain": 0.09166832164570982,
+            "interval": [
+              0.08394876850728247,
+              0.09934509480292876
+            ],
+            "novel": 0.1338992421286752,
+            "pass": true,
+            "sectionGains": {}
+          },
+          "retain32-8": {
+            "gain": -0.0014175146343044388,
+            "interval": [
+              -0.002242614691152685,
+              -0.0006046726279288972
+            ],
+            "novel": -0.0023549028139619385,
+            "pass": false,
+            "sectionGains": {}
+          }
+        },
+        "retain32-8": {
+          "online": {
+            "gain": -0.0010311721582551084,
+            "interval": [
+              -0.0014772168851285125,
+              -0.0005647941093342281
+            ],
+            "novel": -0.00024280907131317355,
+            "pass": false,
+            "sectionGains": {}
+          },
+          "recall32": {
+            "gain": 0.0004668930720623986,
+            "interval": [
+              -0.00011546577076579824,
+              0.001046311981281852
+            ],
+            "novel": 0.00011700240211283561,
+            "pass": false,
+            "sectionGains": {}
+          }
+        }
+      },
+      "meanChangeProbability": 0.0692916173672127,
+      "sections": {}
+    }
+  },
+  "internalPass": false,
+  "ordinary": {
+    "ARC-Challenge": {
+      "afterCorrect": 105,
+      "afterLogLoss": 0.4251844398677349,
+      "beforeCorrect": 105,
+      "beforeLogLoss": 0.4251844398677349,
+      "cases": 128,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/eng_Latn": {
+      "afterCorrect": 53,
+      "afterLogLoss": 0.4906788617372513,
+      "beforeCorrect": 53,
+      "beforeLogLoss": 0.4906788617372513,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/jpn_Jpan": {
+      "afterCorrect": 46,
+      "afterLogLoss": 0.7825009226799011,
+      "beforeCorrect": 46,
+      "beforeLogLoss": 0.7825009226799011,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/kor_Hang": {
+      "afterCorrect": 44,
+      "afterLogLoss": 0.8326774090528488,
+      "beforeCorrect": 44,
+      "beforeLogLoss": 0.8326774090528488,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/spa_Latn": {
+      "afterCorrect": 44,
+      "afterLogLoss": 0.8280662894248962,
+      "beforeCorrect": 44,
+      "beforeLogLoss": 0.8280662894248962,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "MMLU": {
+      "afterCorrect": 153,
+      "afterLogLoss": 0.7899706290479291,
+      "beforeCorrect": 153,
+      "beforeLogLoss": 0.7899706290479291,
+      "cases": 228,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    }
+  },
+  "ordinaryPreserved": true,
+  "releaseEligible": false,
+  "retentionPass": true,
+  "runs": [
+    696,
+    697
+  ],
+  "seal": "1849c3560eb2a03c76277747fccf22b9e1aa46001cc7af1b1deeff1c76ee2171"
+}

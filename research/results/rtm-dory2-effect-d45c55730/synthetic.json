@@ -1,0 +1,20 @@
+{
+  "quadratic": {
+    "accuracy": 1.0,
+    "conditioningGroups": 172032,
+    "correct": 688128,
+    "directedChecks": 688128,
+    "equalIndividualCounts": 172032,
+    "nonAbstentions": 688128,
+    "tables": 2048
+  },
+  "uniform": {
+    "accuracy": 0.5,
+    "conditioningGroups": 344064,
+    "correct": 5505024,
+    "directedChecks": 22020096,
+    "equalIndividualCounts": 344064,
+    "nonAbstentions": 11010048,
+    "tables": 65536
+  }
+}

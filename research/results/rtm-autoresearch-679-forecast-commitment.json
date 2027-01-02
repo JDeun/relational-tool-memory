@@ -1,0 +1,30 @@
+{
+  "archiveSha256": "c0b28cf1c60d16eab7b0455dda859efde35e9d755b343b45d9e6e437bb931953",
+  "commitment": "55cdf188281306e5b4fff63de381441d0d99a8dced191c21591d4df2be76692b",
+  "coverage": 1024,
+  "evidenceSeal": "1b95c92d5a5fa5ac56d7ae09181d57baf3027abb1b1f9885c8e8d177f8d0137a",
+  "forecasts": {
+    "direct": "1eab3c79f01e4c52df38dea69e6d25b5a38edb75a6f4502a35bdde6318ebf968",
+    "internal": "0274b0a92e74bbd1091fa500fb39557e9b04f943ba5ee5f5671c2a9b99996307",
+    "internalOff": "58b60cda513301eda71116d091910f064b9468db9d0c9952328592626b2153be"
+  },
+  "manifest": {
+    "arms": {
+      "direct": "linear",
+      "internal": "olmo-1b/memory",
+      "internalOff": "olmo-1b/off"
+    },
+    "baseBridgeSha256": "a728f3d173e58ea4ae86f431d99c042ffe16217046594a56b97e3d38ff334840",
+    "fitCases": 3072,
+    "model": "olmo-1b",
+    "run": 679,
+    "screenSha256": "1b55750589a287be8b476b6b97ffe76fbc745f03427cd549c7de234f6d9e74d4",
+    "steps": 200,
+    "weightsSha256": "7b3d4750f8ec9303bd10c674172473a5830b000c8e1b24f25ba93b26aeac7af7"
+  },
+  "ordinaryLogitsEqual": true,
+  "predictorSha256": "5924c9ae0881c4ed5deebcc20ed3502d3f3ec7db38b1b4f8c9086c745eca683a",
+  "publicCases": 612,
+  "run": 679,
+  "scopes": 16
+}

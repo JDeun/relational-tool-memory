@@ -1,0 +1,147 @@
+{
+  "auditMax": 2.220446049250313e-15,
+  "auditPaths": 216,
+  "decisions": "3ad249ac31f0e2b20441cb1c6ebfb5984f87f53bffe0184040a69975c6c59a7b",
+  "price": 0.0001,
+  "rows": {
+    "all": {
+      "histories": 384,
+      "requests": 24576,
+      "slot1": {
+        "gain": 0.00015729419761561115,
+        "histories": 384,
+        "net": 0.00015573169761561118,
+        "rate": 1.0,
+        "weightedRequests": 16249.0625
+      },
+      "slot2": {
+        "gain": 0.00016239646422631826,
+        "histories": 384,
+        "net": 0.00016083396422631832,
+        "rate": 1.0,
+        "weightedRequests": 13428.4375
+      },
+      "slot3": {
+        "gain": 8.285536619239542e-05,
+        "histories": 384,
+        "net": 8.129286619239545e-05,
+        "rate": 1.0,
+        "weightedRequests": 10974.6875
+      },
+      "slot4": {
+        "gain": 0.00010958891824258312,
+        "histories": 384,
+        "net": 0.00010802641824258314,
+        "rate": 1.0,
+        "weightedRequests": 8375.8125
+      },
+      "slot5": {
+        "gain": 1.8036455869669516e-05,
+        "histories": 384,
+        "net": 1.6473955869669556e-05,
+        "rate": 1.0,
+        "weightedRequests": 5702.0625
+      },
+      "slot6": {
+        "gain": 3.038211340377977e-05,
+        "histories": 384,
+        "net": 2.8819613403779816e-05,
+        "rate": 1.0,
+        "weightedRequests": 3669.75
+      },
+      "slot7": {
+        "gain": -1.2063467923225372e-05,
+        "histories": 155,
+        "net": -1.3625967923225319e-05,
+        "rate": 1.0,
+        "weightedRequests": 1435.125
+      },
+      "slot8": {
+        "gain": 3.2371411380675777e-07,
+        "histories": 49,
+        "net": -1.2387858861931791e-06,
+        "rate": 1.0,
+        "weightedRequests": 432.1875
+      },
+      "threshold": {
+        "gain": 0.0002319637747395184,
+        "histories": 138,
+        "net": 0.0002311611624348309,
+        "rate": 0.513671875,
+        "weightedRequests": 3970.75
+      },
+      "uniformExpectation": {
+        "gain": 6.860172021761733e-05,
+        "histories": 313.5,
+        "net": 6.703922021761737e-05,
+        "rate": 1.0,
+        "weightedRequests": 7533.390625
+      },
+      "union": {
+        "histories": 384,
+        "weightedRequests": 17355.5
+      }
+    },
+    "returnedRule": {
+      "histories": 48,
+      "requests": 1423,
+      "slot1": {
+        "gain": -7.656420926297516e-05,
+        "histories": 48,
+        "weightedRequests": 1272.4375
+      },
+      "slot2": {
+        "gain": -0.00012397850946553233,
+        "histories": 48,
+        "weightedRequests": 1199.4375
+      },
+      "slot3": {
+        "gain": -0.0003305720078132835,
+        "histories": 48,
+        "weightedRequests": 1129.0625
+      },
+      "slot4": {
+        "gain": 0.0001494134813495148,
+        "histories": 48,
+        "weightedRequests": 905.375
+      },
+      "slot5": {
+        "gain": -9.242885591639366e-05,
+        "histories": 48,
+        "weightedRequests": 648.6875
+      },
+      "slot6": {
+        "gain": -0.00010512471742637409,
+        "histories": 48,
+        "weightedRequests": 448.9375
+      },
+      "slot7": {
+        "gain": -1.2563503268463412e-05,
+        "histories": 18,
+        "weightedRequests": 245.5
+      },
+      "slot8": {
+        "gain": 1.0599063232912746e-05,
+        "histories": 8,
+        "weightedRequests": 139.75
+      },
+      "threshold": {
+        "gain": -0.00011732168599605998,
+        "histories": 20,
+        "weightedRequests": 365.9375
+      },
+      "uniformExpectation": {
+        "gain": -7.265240732132433e-05,
+        "histories": 39.25,
+        "weightedRequests": 748.6484375
+      },
+      "union": {
+        "histories": 48,
+        "weightedRequests": 1361.8125
+      }
+    }
+  },
+  "run": 2259,
+  "source": "6c4420997a313e229b58b5f3ac0106350ea53df6665ec9bc0f47af2104cbd005",
+  "threshold": 0.19274377285446515
+}

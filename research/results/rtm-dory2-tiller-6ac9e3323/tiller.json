@@ -1,0 +1,220 @@
+{
+  "betterThanAxis": true,
+  "byDrift": {
+    "0": {
+      "axis": {
+        "always": {
+          "accuracy": "18/25",
+          "asks": "1",
+          "correctionChanged": "0",
+          "requestChanged": "0"
+        },
+        "never": {
+          "accuracy": "1/2",
+          "asks": "0",
+          "correctionChanged": "0",
+          "requestChanged": "0"
+        },
+        "selective": {
+          "accuracy": "18/25",
+          "asks": "1",
+          "correctionChanged": "0",
+          "requestChanged": "0"
+        }
+      },
+      "signed": {
+        "always": {
+          "accuracy": "243/250",
+          "asks": "1",
+          "correctionChanged": "9/50",
+          "requestChanged": "0"
+        },
+        "never": {
+          "accuracy": "243/250",
+          "asks": "0",
+          "correctionChanged": "9/50",
+          "requestChanged": "0"
+        },
+        "selective": {
+          "accuracy": "243/250",
+          "asks": "0",
+          "correctionChanged": "9/50",
+          "requestChanged": "0"
+        }
+      }
+    },
+    "1": {
+      "axis": {
+        "always": {
+          "accuracy": "18/25",
+          "asks": "1",
+          "correctionChanged": "0",
+          "requestChanged": "0"
+        },
+        "never": {
+          "accuracy": "1/2",
+          "asks": "0",
+          "correctionChanged": "0",
+          "requestChanged": "0"
+        },
+        "selective": {
+          "accuracy": "18/25",
+          "asks": "1",
+          "correctionChanged": "0",
+          "requestChanged": "0"
+        }
+      },
+      "signed": {
+        "always": {
+          "accuracy": "243/250",
+          "asks": "1",
+          "correctionChanged": "9/50",
+          "requestChanged": "0"
+        },
+        "never": {
+          "accuracy": "243/250",
+          "asks": "0",
+          "correctionChanged": "9/50",
+          "requestChanged": "0"
+        },
+        "selective": {
+          "accuracy": "243/250",
+          "asks": "0",
+          "correctionChanged": "9/50",
+          "requestChanged": "0"
+        }
+      }
+    },
+    "1/2": {
+      "axis": {
+        "always": {
+          "accuracy": "18/25",
+          "asks": "1",
+          "correctionChanged": "0",
+          "requestChanged": "0"
+        },
+        "never": {
+          "accuracy": "1/2",
+          "asks": "0",
+          "correctionChanged": "0",
+          "requestChanged": "0"
+        },
+        "selective": {
+          "accuracy": "18/25",
+          "asks": "1",
+          "correctionChanged": "0",
+          "requestChanged": "0"
+        }
+      },
+      "signed": {
+        "always": {
+          "accuracy": "18/25",
+          "asks": "1",
+          "correctionChanged": "0",
+          "requestChanged": "0"
+        },
+        "never": {
+          "accuracy": "1/2",
+          "asks": "0",
+          "correctionChanged": "0",
+          "requestChanged": "0"
+        },
+        "selective": {
+          "accuracy": "18/25",
+          "asks": "1",
+          "correctionChanged": "0",
+          "requestChanged": "0"
+        }
+      }
+    },
+    "1/4": {
+      "axis": {
+        "always": {
+          "accuracy": "18/25",
+          "asks": "1",
+          "correctionChanged": "0",
+          "requestChanged": "0"
+        },
+        "never": {
+          "accuracy": "1/2",
+          "asks": "0",
+          "correctionChanged": "0",
+          "requestChanged": "0"
+        },
+        "selective": {
+          "accuracy": "18/25",
+          "asks": "1",
+          "correctionChanged": "0",
+          "requestChanged": "0"
+        }
+      },
+      "signed": {
+        "always": {
+          "accuracy": "3707/5000",
+          "asks": "1",
+          "correctionChanged": "161/500",
+          "requestChanged": "0"
+        },
+        "never": {
+          "accuracy": "92/125",
+          "asks": "0",
+          "correctionChanged": "9/50",
+          "requestChanged": "0"
+        },
+        "selective": {
+          "accuracy": "3707/5000",
+          "asks": "27/100",
+          "correctionChanged": "161/500",
+          "requestChanged": "41/50"
+        }
+      }
+    },
+    "3/4": {
+      "axis": {
+        "always": {
+          "accuracy": "18/25",
+          "asks": "1",
+          "correctionChanged": "0",
+          "requestChanged": "0"
+        },
+        "never": {
+          "accuracy": "1/2",
+          "asks": "0",
+          "correctionChanged": "0",
+          "requestChanged": "0"
+        },
+        "selective": {
+          "accuracy": "18/25",
+          "asks": "1",
+          "correctionChanged": "0",
+          "requestChanged": "0"
+        }
+      },
+      "signed": {
+        "always": {
+          "accuracy": "3707/5000",
+          "asks": "1",
+          "correctionChanged": "161/500",
+          "requestChanged": "0"
+        },
+        "never": {
+          "accuracy": "92/125",
+          "asks": "0",
+          "correctionChanged": "9/50",
+          "requestChanged": "0"
+        },
+        "selective": {
+          "accuracy": "3707/5000",
+          "asks": "27/100",
+          "correctionChanged": "161/500",
+          "requestChanged": "41/50"
+        }
+      }
+    }
+  },
+  "directSame": true,
+  "noSignGainAtHalf": true,
+  "reapplied": true,
+  "restored": true,
+  "sameAsAlwaysWithLess": true
+}

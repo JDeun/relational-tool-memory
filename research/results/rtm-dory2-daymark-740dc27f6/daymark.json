@@ -1,0 +1,1192 @@
+{
+  "budget": 2,
+  "cost": "1/32",
+  "experiment": "DAYMARK",
+  "results": [
+    {
+      "adaptive": {
+        "H": "5/8",
+        "J": "5/8",
+        "checks": "0",
+        "net": "5/8"
+      },
+      "adaptiveFirst": {
+        "C0": "0",
+        "D": "0",
+        "stop": "1"
+      },
+      "adaptiveNetGain": {
+        "bestFixed": "0",
+        "bestUnconditional": "0",
+        "greedy": "0"
+      },
+      "adaptiveStrictlyBetter": {
+        "bestFixed": false,
+        "bestUnconditional": false,
+        "greedy": false
+      },
+      "bestFixed": {
+        "H": "5/8",
+        "J": "5/8",
+        "checks": "0",
+        "net": "5/8"
+      },
+      "fixed": {
+        "C0": {
+          "H": "81/128",
+          "J": "81/128",
+          "checks": "1",
+          "net": "77/128"
+        },
+        "C0+D": {
+          "H": "165/256",
+          "J": "165/256",
+          "checks": "2",
+          "net": "149/256"
+        },
+        "D": {
+          "H": "81/128",
+          "J": "81/128",
+          "checks": "1",
+          "net": "77/128"
+        },
+        "none": {
+          "H": "5/8",
+          "J": "5/8",
+          "checks": "0",
+          "net": "5/8"
+        }
+      },
+      "greedy": {
+        "H": "5/8",
+        "J": "5/8",
+        "checks": "0",
+        "net": "5/8"
+      },
+      "objective": "hit",
+      "recoveryBySXorC": {
+        "R0": "5/8"
+      },
+      "request": "solo0",
+      "rho": "0"
+    },
+    {
+      "adaptive": {
+        "H": "325/512",
+        "J": "325/512",
+        "checks": "1/4",
+        "net": "321/512"
+      },
+      "adaptiveFirst": {
+        "C0": "1/4",
+        "D": "0",
+        "stop": "3/4"
+      },
+      "adaptiveNetGain": {
+        "bestFixed": "0",
+        "bestUnconditional": "1/512",
+        "greedy": "0"
+      },
+      "adaptiveStrictlyBetter": {
+        "bestFixed": false,
+        "bestUnconditional": true,
+        "greedy": false
+      },
+      "bestFixed": {
+        "H": "325/512",
+        "J": "325/512",
+        "checks": "1/4",
+        "net": "321/512"
+      },
+      "fixed": {
+        "C0": {
+          "H": "325/512",
+          "J": "325/512",
+          "checks": "1",
+          "net": "309/512"
+        },
+        "C0+D": {
+          "H": "2659/4096",
+          "J": "2659/4096",
+          "checks": "2",
+          "net": "2403/4096"
+        },
+        "D": {
+          "H": "81/128",
+          "J": "81/128",
+          "checks": "1",
+          "net": "77/128"
+        },
+        "none": {
+          "H": "5/8",
+          "J": "5/8",
+          "checks": "0",
+          "net": "5/8"
+        }
+      },
+      "greedy": {
+        "H": "325/512",
+        "J": "325/512",
+        "checks": "1/4",
+        "net": "321/512"
+      },
+      "objective": "hit",
+      "recoveryBySXorC": {
+        "R0": "13/16"
+      },
+      "request": "solo0",
+      "rho": "1/2"
+    },
+    {
+      "adaptive": {
+        "H": "21/32",
+        "J": "21/32",
+        "checks": "1/2",
+        "net": "41/64"
+      },
+      "adaptiveFirst": {
+        "C0": "1/2",
+        "D": "0",
+        "stop": "1/2"
+      },
+      "adaptiveNetGain": {
+        "bestFixed": "0",
+        "bestUnconditional": "1/64",
+        "greedy": "0"
+      },
+      "adaptiveStrictlyBetter": {
+        "bestFixed": false,
+        "bestUnconditional": true,
+        "greedy": false
+      },
+      "bestFixed": {
+        "H": "21/32",
+        "J": "21/32",
+        "checks": "1/2",
+        "net": "41/64"
+      },
+      "fixed": {
+        "C0": {
+          "H": "21/32",
+          "J": "21/32",
+          "checks": "1",
+          "net": "5/8"
+        },
+        "C0+D": {
+          "H": "169/256",
+          "J": "169/256",
+          "checks": "2",
+          "net": "153/256"
+        },
+        "D": {
+          "H": "81/128",
+          "J": "81/128",
+          "checks": "1",
+          "net": "77/128"
+        },
+        "none": {
+          "H": "5/8",
+          "J": "5/8",
+          "checks": "0",
+          "net": "5/8"
+        }
+      },
+      "greedy": {
+        "H": "21/32",
+        "J": "21/32",
+        "checks": "1/2",
+        "net": "41/64"
+      },
+      "objective": "hit",
+      "recoveryBySXorC": {
+        "R0": "1"
+      },
+      "request": "solo0",
+      "rho": "1"
+    },
+    {
+      "adaptive": {
+        "H": "1329/2048",
+        "J": "1329/2048",
+        "checks": "3/8",
+        "net": "1305/2048"
+      },
+      "adaptiveFirst": {
+        "C1": "1/4",
+        "D": "0",
+        "stop": "3/4"
+      },
+      "adaptiveNetGain": {
+        "bestFixed": "1/2048",
+        "bestUnconditional": "25/2048",
+        "greedy": "0"
+      },
+      "adaptiveStrictlyBetter": {
+        "bestFixed": true,
+        "bestUnconditional": true,
+        "greedy": false
+      },
+      "bestFixed": {
+        "H": "165/256",
+        "J": "165/256",
+        "checks": "1/4",
+        "net": "163/256"
+      },
+      "fixed": {
+        "C1": {
+          "H": "83/128",
+          "J": "83/128",
+          "checks": "1",
+          "net": "79/128"
+        },
+        "C1+D": {
+          "H": "1371/2048",
+          "J": "1371/2048",
+          "checks": "2",
+          "net": "1243/2048"
+        },
+        "D": {
+          "H": "83/128",
+          "J": "83/128",
+          "checks": "1",
+          "net": "79/128"
+        },
+        "none": {
+          "H": "5/8",
+          "J": "5/8",
+          "checks": "0",
+          "net": "5/8"
+        }
+      },
+      "greedy": {
+        "H": "1329/2048",
+        "J": "1329/2048",
+        "checks": "3/8",
+        "net": "1305/2048"
+      },
+      "objective": "hit",
+      "recoveryBySXorC": {
+        "R1": "5/8"
+      },
+      "request": "solo1",
+      "rho": "0"
+    },
+    {
+      "adaptive": {
+        "H": "2747/4096",
+        "J": "2747/4096",
+        "checks": "5/8",
+        "net": "2667/4096"
+      },
+      "adaptiveFirst": {
+        "C1": "1/2",
+        "D": "0",
+        "stop": "1/2"
+      },
+      "adaptiveNetGain": {
+        "bestFixed": "11/4096",
+        "bestUnconditional": "75/4096",
+        "greedy": "0"
+      },
+      "adaptiveStrictlyBetter": {
+        "bestFixed": true,
+        "bestUnconditional": true,
+        "greedy": false
+      },
+      "bestFixed": {
+        "H": "85/128",
+        "J": "85/128",
+        "checks": "1/2",
+        "net": "83/128"
+      },
+      "fixed": {
+        "C1": {
+          "H": "85/128",
+          "J": "85/128",
+          "checks": "1",
+          "net": "81/128"
+        },
+        "C1+D": {
+          "H": "2787/4096",
+          "J": "2787/4096",
+          "checks": "2",
+          "net": "2531/4096"
+        },
+        "D": {
+          "H": "83/128",
+          "J": "83/128",
+          "checks": "1",
+          "net": "79/128"
+        },
+        "none": {
+          "H": "5/8",
+          "J": "5/8",
+          "checks": "0",
+          "net": "5/8"
+        }
+      },
+      "greedy": {
+        "H": "2747/4096",
+        "J": "2747/4096",
+        "checks": "5/8",
+        "net": "2667/4096"
+      },
+      "objective": "hit",
+      "recoveryBySXorC": {
+        "R1": "13/16"
+      },
+      "request": "solo1",
+      "rho": "1/2"
+    },
+    {
+      "adaptive": {
+        "H": "11/16",
+        "J": "11/16",
+        "checks": "1/2",
+        "net": "43/64"
+      },
+      "adaptiveFirst": {
+        "C1": "1/2",
+        "D": "0",
+        "stop": "1/2"
+      },
+      "adaptiveNetGain": {
+        "bestFixed": "0",
+        "bestUnconditional": "1/64",
+        "greedy": "0"
+      },
+      "adaptiveStrictlyBetter": {
+        "bestFixed": false,
+        "bestUnconditional": true,
+        "greedy": false
+      },
+      "bestFixed": {
+        "H": "11/16",
+        "J": "11/16",
+        "checks": "1/2",
+        "net": "43/64"
+      },
+      "fixed": {
+        "C1": {
+          "H": "11/16",
+          "J": "11/16",
+          "checks": "1",
+          "net": "21/32"
+        },
+        "C1+D": {
+          "H": "177/256",
+          "J": "177/256",
+          "checks": "2",
+          "net": "161/256"
+        },
+        "D": {
+          "H": "83/128",
+          "J": "83/128",
+          "checks": "1",
+          "net": "79/128"
+        },
+        "none": {
+          "H": "5/8",
+          "J": "5/8",
+          "checks": "0",
+          "net": "5/8"
+        }
+      },
+      "greedy": {
+        "H": "11/16",
+        "J": "11/16",
+        "checks": "1/2",
+        "net": "43/64"
+      },
+      "objective": "hit",
+      "recoveryBySXorC": {
+        "R1": "1"
+      },
+      "request": "solo1",
+      "rho": "1"
+    },
+    {
+      "adaptive": {
+        "H": "163/256",
+        "J": "103/256",
+        "checks": "1/4",
+        "net": "161/256"
+      },
+      "adaptiveFirst": {
+        "C0": "1/4",
+        "C1": "0",
+        "D": "0",
+        "stop": "3/4"
+      },
+      "adaptiveNetGain": {
+        "bestFixed": "0",
+        "bestUnconditional": "1/256",
+        "greedy": "0"
+      },
+      "adaptiveStrictlyBetter": {
+        "bestFixed": false,
+        "bestUnconditional": true,
+        "greedy": false
+      },
+      "bestFixed": {
+        "H": "163/256",
+        "J": "103/256",
+        "checks": "1/4",
+        "net": "161/256"
+      },
+      "fixed": {
+        "C0": {
+          "H": "41/64",
+          "J": "31/64",
+          "checks": "1",
+          "net": "39/64"
+        },
+        "C0+C1": {
+          "H": "2691/4096",
+          "J": "1815/4096",
+          "checks": "2",
+          "net": "2435/4096"
+        },
+        "C0+D": {
+          "H": "2691/4096",
+          "J": "1815/4096",
+          "checks": "2",
+          "net": "2435/4096"
+        },
+        "C1": {
+          "H": "41/64",
+          "J": "31/64",
+          "checks": "1",
+          "net": "39/64"
+        },
+        "C1+D": {
+          "H": "2691/4096",
+          "J": "1815/4096",
+          "checks": "2",
+          "net": "2435/4096"
+        },
+        "D": {
+          "H": "41/64",
+          "J": "31/64",
+          "checks": "1",
+          "net": "39/64"
+        },
+        "none": {
+          "H": "5/8",
+          "J": "5/16",
+          "checks": "0",
+          "net": "5/8"
+        }
+      },
+      "greedy": {
+        "H": "163/256",
+        "J": "103/256",
+        "checks": "1/4",
+        "net": "161/256"
+      },
+      "objective": "H",
+      "recoveryBySXorC": {
+        "R0": "5/8",
+        "R1": "5/8"
+      },
+      "request": "joint",
+      "rho": "0"
+    },
+    {
+      "adaptive": {
+        "H": "41/64",
+        "J": "31/64",
+        "checks": "1/2",
+        "net": "15/32"
+      },
+      "adaptiveFirst": {
+        "C0": "1/2",
+        "C1": "0",
+        "D": "0",
+        "stop": "1/2"
+      },
+      "adaptiveNetGain": {
+        "bestFixed": "0",
+        "bestUnconditional": "57/4096",
+        "greedy": "0"
+      },
+      "adaptiveStrictlyBetter": {
+        "bestFixed": false,
+        "bestUnconditional": true,
+        "greedy": false
+      },
+      "bestFixed": {
+        "H": "41/64",
+        "J": "31/64",
+        "checks": "1/2",
+        "net": "15/32"
+      },
+      "fixed": {
+        "C0": {
+          "H": "655/1024",
+          "J": "1991/4096",
+          "checks": "1",
+          "net": "1863/4096"
+        },
+        "C0+C1": {
+          "H": "659/1024",
+          "J": "2021/4096",
+          "checks": "2",
+          "net": "1765/4096"
+        },
+        "C0+D": {
+          "H": "659/1024",
+          "J": "2021/4096",
+          "checks": "2",
+          "net": "1765/4096"
+        },
+        "C1": {
+          "H": "655/1024",
+          "J": "1991/4096",
+          "checks": "1",
+          "net": "1863/4096"
+        },
+        "C1+D": {
+          "H": "659/1024",
+          "J": "2021/4096",
+          "checks": "2",
+          "net": "1765/4096"
+        },
+        "D": {
+          "H": "655/1024",
+          "J": "1991/4096",
+          "checks": "1",
+          "net": "1863/4096"
+        },
+        "none": {
+          "H": "153/256",
+          "J": "113/256",
+          "checks": "0",
+          "net": "113/256"
+        }
+      },
+      "greedy": {
+        "H": "41/64",
+        "J": "31/64",
+        "checks": "1/2",
+        "net": "15/32"
+      },
+      "objective": "J",
+      "recoveryBySXorC": {
+        "R0": "5/8",
+        "R1": "5/8"
+      },
+      "request": "joint",
+      "rho": "0"
+    },
+    {
+      "adaptive": {
+        "H": "41/64",
+        "J": "31/64",
+        "checks": "1/2",
+        "net": "35/64"
+      },
+      "adaptiveFirst": {
+        "C0": "1/2",
+        "C1": "0",
+        "D": "0",
+        "stop": "1/2"
+      },
+      "adaptiveNetGain": {
+        "bestFixed": "0",
+        "bestUnconditional": "125/8192",
+        "greedy": "0"
+      },
+      "adaptiveStrictlyBetter": {
+        "bestFixed": false,
+        "bestUnconditional": true,
+        "greedy": false
+      },
+      "bestFixed": {
+        "H": "41/64",
+        "J": "31/64",
+        "checks": "1/2",
+        "net": "35/64"
+      },
+      "fixed": {
+        "C0": {
+          "H": "655/1024",
+          "J": "1991/4096",
+          "checks": "1",
+          "net": "4355/8192"
+        },
+        "C0+C1": {
+          "H": "2649/4096",
+          "J": "2013/4096",
+          "checks": "2",
+          "net": "2075/4096"
+        },
+        "C0+D": {
+          "H": "2649/4096",
+          "J": "2013/4096",
+          "checks": "2",
+          "net": "2075/4096"
+        },
+        "C1": {
+          "H": "655/1024",
+          "J": "1991/4096",
+          "checks": "1",
+          "net": "4355/8192"
+        },
+        "C1+D": {
+          "H": "2649/4096",
+          "J": "2013/4096",
+          "checks": "2",
+          "net": "2075/4096"
+        },
+        "D": {
+          "H": "655/1024",
+          "J": "1991/4096",
+          "checks": "1",
+          "net": "4355/8192"
+        },
+        "none": {
+          "H": "153/256",
+          "J": "113/256",
+          "checks": "0",
+          "net": "133/256"
+        }
+      },
+      "greedy": {
+        "H": "41/64",
+        "J": "31/64",
+        "checks": "1/2",
+        "net": "35/64"
+      },
+      "objective": "balanced",
+      "recoveryBySXorC": {
+        "R0": "5/8",
+        "R1": "5/8"
+      },
+      "request": "joint",
+      "rho": "0"
+    },
+    {
+      "adaptive": {
+        "H": "10621/16384",
+        "J": "13331/32768",
+        "checks": "1/2",
+        "net": "10365/16384"
+      },
+      "adaptiveFirst": {
+        "C0": "1/8",
+        "C1": "1/4",
+        "D": "0",
+        "stop": "5/8"
+      },
+      "adaptiveNetGain": {
+        "bestFixed": "13/16384",
+        "bestUnconditional": "125/16384",
+        "greedy": "3/4096"
+      },
+      "adaptiveStrictlyBetter": {
+        "bestFixed": true,
+        "bestUnconditional": true,
+        "greedy": true
+      },
+      "bestFixed": {
+        "H": "655/1024",
+        "J": "415/1024",
+        "checks": "1/4",
+        "net": "647/1024"
+      },
+      "fixed": {
+        "C0": {
+          "H": "657/1024",
+          "J": "459/1024",
+          "checks": "1",
+          "net": "625/1024"
+        },
+        "C0+C1": {
+          "H": "2723/4096",
+          "J": "7571/16384",
+          "checks": "2",
+          "net": "2467/4096"
+        },
+        "C0+D": {
+          "H": "5401/8192",
+          "J": "3709/8192",
+          "checks": "2",
+          "net": "4889/8192"
+        },
+        "C1": {
+          "H": "83/128",
+          "J": "115/256",
+          "checks": "1",
+          "net": "79/128"
+        },
+        "C1+D": {
+          "H": "5427/8192",
+          "J": "3675/8192",
+          "checks": "2",
+          "net": "4915/8192"
+        },
+        "D": {
+          "H": "41/64",
+          "J": "31/64",
+          "checks": "1",
+          "net": "39/64"
+        },
+        "none": {
+          "H": "5/8",
+          "J": "5/16",
+          "checks": "0",
+          "net": "5/8"
+        }
+      },
+      "greedy": {
+        "H": "10513/16384",
+        "J": "13115/32768",
+        "checks": "5/16",
+        "net": "10353/16384"
+      },
+      "objective": "H",
+      "recoveryBySXorC": {
+        "R0": "13/16",
+        "R1": "13/16"
+      },
+      "request": "joint",
+      "rho": "1/2"
+    },
+    {
+      "adaptive": {
+        "H": "2693/4096",
+        "J": "8411/16384",
+        "checks": "17/16",
+        "net": "7867/16384"
+      },
+      "adaptiveFirst": {
+        "C0": "5/8",
+        "C1": "1/8",
+        "D": "1/8",
+        "stop": "1/8"
+      },
+      "adaptiveNetGain": {
+        "bestFixed": "121/32768",
+        "bestUnconditional": "325/16384",
+        "greedy": "57/32768"
+      },
+      "adaptiveStrictlyBetter": {
+        "bestFixed": true,
+        "bestUnconditional": true,
+        "greedy": true
+      },
+      "bestFixed": {
+        "H": "10651/16384",
+        "J": "16381/32768",
+        "checks": "3/4",
+        "net": "15613/32768"
+      },
+      "fixed": {
+        "C0": {
+          "H": "1309/2048",
+          "J": "2009/4096",
+          "checks": "1",
+          "net": "1881/4096"
+        },
+        "C0+C1": {
+          "H": "1345/2048",
+          "J": "8399/16384",
+          "checks": "2",
+          "net": "7375/16384"
+        },
+        "C0+D": {
+          "H": "5329/8192",
+          "J": "4117/8192",
+          "checks": "2",
+          "net": "3605/8192"
+        },
+        "C1": {
+          "H": "1319/2048",
+          "J": "4027/8192",
+          "checks": "1",
+          "net": "3771/8192"
+        },
+        "C1+D": {
+          "H": "5329/8192",
+          "J": "4117/8192",
+          "checks": "2",
+          "net": "3605/8192"
+        },
+        "D": {
+          "H": "655/1024",
+          "J": "1991/4096",
+          "checks": "1",
+          "net": "1863/4096"
+        },
+        "none": {
+          "H": "153/256",
+          "J": "113/256",
+          "checks": "0",
+          "net": "113/256"
+        }
+      },
+      "greedy": {
+        "H": "10651/16384",
+        "J": "16381/32768",
+        "checks": "11/16",
+        "net": "15677/32768"
+      },
+      "objective": "J",
+      "recoveryBySXorC": {
+        "R0": "13/16",
+        "R1": "13/16"
+      },
+      "request": "joint",
+      "rho": "1/2"
+    },
+    {
+      "adaptive": {
+        "H": "10753/16384",
+        "J": "16585/32768",
+        "checks": "7/8",
+        "net": "36299/65536"
+      },
+      "adaptiveFirst": {
+        "C0": "1/2",
+        "C1": "1/8",
+        "D": "1/8",
+        "stop": "1/4"
+      },
+      "adaptiveNetGain": {
+        "bestFixed": "79/65536",
+        "bestUnconditional": "1099/65536",
+        "greedy": "3/8192"
+      },
+      "adaptiveStrictlyBetter": {
+        "bestFixed": true,
+        "bestUnconditional": true,
+        "greedy": true
+      },
+      "bestFixed": {
+        "H": "83/128",
+        "J": "4063/8192",
+        "checks": "5/8",
+        "net": "9055/16384"
+      },
+      "fixed": {
+        "C0": {
+          "H": "1309/2048",
+          "J": "2009/4096",
+          "checks": "1",
+          "net": "4371/8192"
+        },
+        "C0+C1": {
+          "H": "1345/2048",
+          "J": "8399/16384",
+          "checks": "2",
+          "net": "17111/32768"
+        },
+        "C0+D": {
+          "H": "5329/8192",
+          "J": "4117/8192",
+          "checks": "2",
+          "net": "4211/8192"
+        },
+        "C1": {
+          "H": "663/1024",
+          "J": "501/1024",
+          "checks": "1",
+          "net": "275/512"
+        },
+        "C1+D": {
+          "H": "2671/4096",
+          "J": "513/1024",
+          "checks": "2",
+          "net": "4211/8192"
+        },
+        "D": {
+          "H": "655/1024",
+          "J": "1991/4096",
+          "checks": "1",
+          "net": "4355/8192"
+        },
+        "none": {
+          "H": "153/256",
+          "J": "113/256",
+          "checks": "0",
+          "net": "133/256"
+        }
+      },
+      "greedy": {
+        "H": "10651/16384",
+        "J": "16381/32768",
+        "checks": "11/16",
+        "net": "36275/65536"
+      },
+      "objective": "balanced",
+      "recoveryBySXorC": {
+        "R0": "13/16",
+        "R1": "13/16"
+      },
+      "request": "joint",
+      "rho": "1/2"
+    },
+    {
+      "adaptive": {
+        "H": "343/512",
+        "J": "243/512",
+        "checks": "3/4",
+        "net": "331/512"
+      },
+      "adaptiveFirst": {
+        "C0": "3/8",
+        "C1": "1/4",
+        "D": "0",
+        "stop": "3/8"
+      },
+      "adaptiveNetGain": {
+        "bestFixed": "3/1024",
+        "bestUnconditional": "9/512",
+        "greedy": "0"
+      },
+      "adaptiveStrictlyBetter": {
+        "bestFixed": true,
+        "bestUnconditional": true,
+        "greedy": false
+      },
+      "bestFixed": {
+        "H": "679/1024",
+        "J": "475/1024",
+        "checks": "5/8",
+        "net": "659/1024"
+      },
+      "fixed": {
+        "C0": {
+          "H": "167/256",
+          "J": "117/256",
+          "checks": "1",
+          "net": "159/256"
+        },
+        "C0+C1": {
+          "H": "173/256",
+          "J": "277/512",
+          "checks": "2",
+          "net": "157/256"
+        },
+        "C0+D": {
+          "H": "2723/4096",
+          "J": "1003/2048",
+          "checks": "2",
+          "net": "2467/4096"
+        },
+        "C1": {
+          "H": "169/256",
+          "J": "59/128",
+          "checks": "1",
+          "net": "161/256"
+        },
+        "C1+D": {
+          "H": "171/256",
+          "J": "495/1024",
+          "checks": "2",
+          "net": "155/256"
+        },
+        "D": {
+          "H": "41/64",
+          "J": "31/64",
+          "checks": "1",
+          "net": "39/64"
+        },
+        "none": {
+          "H": "5/8",
+          "J": "5/16",
+          "checks": "0",
+          "net": "5/8"
+        }
+      },
+      "greedy": {
+        "H": "343/512",
+        "J": "243/512",
+        "checks": "3/4",
+        "net": "331/512"
+      },
+      "objective": "H",
+      "recoveryBySXorC": {
+        "R0": "1",
+        "R1": "1"
+      },
+      "request": "joint",
+      "rho": "1"
+    },
+    {
+      "adaptive": {
+        "H": "689/1024",
+        "J": "557/1024",
+        "checks": "9/8",
+        "net": "521/1024"
+      },
+      "adaptiveFirst": {
+        "C0": "5/8",
+        "C1": "1/8",
+        "D": "1/8",
+        "stop": "1/8"
+      },
+      "adaptiveNetGain": {
+        "bestFixed": "1/256",
+        "bestUnconditional": "25/1024",
+        "greedy": "5/512"
+      },
+      "adaptiveStrictlyBetter": {
+        "bestFixed": true,
+        "bestUnconditional": true,
+        "greedy": true
+      },
+      "bestFixed": {
+        "H": "689/1024",
+        "J": "557/1024",
+        "checks": "5/4",
+        "net": "517/1024"
+      },
+      "fixed": {
+        "C0": {
+          "H": "331/512",
+          "J": "1/2",
+          "checks": "1",
+          "net": "15/32"
+        },
+        "C0+C1": {
+          "H": "343/512",
+          "J": "35/64",
+          "checks": "2",
+          "net": "31/64"
+        },
+        "C0+D": {
+          "H": "2699/4096",
+          "J": "1051/2048",
+          "checks": "2",
+          "net": "923/2048"
+        },
+        "C1": {
+          "H": "667/1024",
+          "J": "1/2",
+          "checks": "1",
+          "net": "15/32"
+        },
+        "C1+D": {
+          "H": "2699/4096",
+          "J": "1051/2048",
+          "checks": "2",
+          "net": "923/2048"
+        },
+        "D": {
+          "H": "655/1024",
+          "J": "1991/4096",
+          "checks": "1",
+          "net": "1863/4096"
+        },
+        "none": {
+          "H": "153/256",
+          "J": "113/256",
+          "checks": "0",
+          "net": "113/256"
+        }
+      },
+      "greedy": {
+        "H": "677/1024",
+        "J": "539/1024",
+        "checks": "7/8",
+        "net": "511/1024"
+      },
+      "objective": "J",
+      "recoveryBySXorC": {
+        "R0": "1",
+        "R1": "1"
+      },
+      "request": "joint",
+      "rho": "1"
+    },
+    {
+      "adaptive": {
+        "H": "689/1024",
+        "J": "277/512",
+        "checks": "17/16",
+        "net": "1175/2048"
+      },
+      "adaptiveFirst": {
+        "C0": "5/8",
+        "C1": "1/8",
+        "D": "1/8",
+        "stop": "1/8"
+      },
+      "adaptiveNetGain": {
+        "bestFixed": "5/2048",
+        "bestUnconditional": "57/2048",
+        "greedy": "0"
+      },
+      "adaptiveStrictlyBetter": {
+        "bestFixed": true,
+        "bestUnconditional": true,
+        "greedy": false
+      },
+      "bestFixed": {
+        "H": "689/1024",
+        "J": "545/1024",
+        "checks": "1",
+        "net": "585/1024"
+      },
+      "fixed": {
+        "C0": {
+          "H": "331/512",
+          "J": "1/2",
+          "checks": "1",
+          "net": "555/1024"
+        },
+        "C0+C1": {
+          "H": "173/256",
+          "J": "277/512",
+          "checks": "2",
+          "net": "559/1024"
+        },
+        "C0+D": {
+          "H": "2699/4096",
+          "J": "1051/2048",
+          "checks": "2",
+          "net": "4289/8192"
+        },
+        "C1": {
+          "H": "21/32",
+          "J": "255/512",
+          "checks": "1",
+          "net": "559/1024"
+        },
+        "C1+D": {
+          "H": "2699/4096",
+          "J": "1051/2048",
+          "checks": "2",
+          "net": "4289/8192"
+        },
+        "D": {
+          "H": "655/1024",
+          "J": "1991/4096",
+          "checks": "1",
+          "net": "4355/8192"
+        },
+        "none": {
+          "H": "153/256",
+          "J": "113/256",
+          "checks": "0",
+          "net": "133/256"
+        }
+      },
+      "greedy": {
+        "H": "689/1024",
+        "J": "277/512",
+        "checks": "17/16",
+        "net": "1175/2048"
+      },
+      "objective": "balanced",
+      "recoveryBySXorC": {
+        "R0": "1",
+        "R1": "1"
+      },
+      "request": "joint",
+      "rho": "1"
+    }
+  ]
+}

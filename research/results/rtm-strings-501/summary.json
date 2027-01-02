@@ -1,0 +1,2846 @@
+{
+  "06": {
+    "arity": {
+      "1": {
+        "base": [
+          14,
+          17,
+          12
+        ],
+        "first": [
+          13,
+          13,
+          10
+        ],
+        "fixed_query": [
+          13,
+          16,
+          11
+        ],
+        "matched": [
+          13,
+          16,
+          11
+        ],
+        "memory": [
+          13,
+          16,
+          11
+        ],
+        "n": 32,
+        "no_probe": [
+          14,
+          14,
+          10
+        ],
+        "no_write": [
+          13,
+          16,
+          11
+        ],
+        "off": [
+          13,
+          16,
+          11
+        ],
+        "outside": [
+          13,
+          16,
+          11
+        ],
+        "post": [
+          13,
+          16,
+          11
+        ],
+        "retrieval": [
+          6,
+          4,
+          3
+        ],
+        "reverse": [
+          13,
+          16,
+          11
+        ]
+      },
+      "2": {
+        "base": [
+          7,
+          5,
+          3
+        ],
+        "first": [
+          4,
+          8,
+          3
+        ],
+        "fixed_query": [
+          7,
+          4,
+          3
+        ],
+        "matched": [
+          7,
+          4,
+          3
+        ],
+        "memory": [
+          7,
+          4,
+          3
+        ],
+        "n": 17,
+        "no_probe": [
+          5,
+          5,
+          3
+        ],
+        "no_write": [
+          7,
+          4,
+          3
+        ],
+        "off": [
+          7,
+          4,
+          3
+        ],
+        "outside": [
+          7,
+          4,
+          3
+        ],
+        "post": [
+          8,
+          4,
+          3
+        ],
+        "retrieval": [
+          4,
+          2,
+          1
+        ],
+        "reverse": [
+          7,
+          4,
+          3
+        ]
+      },
+      "3": {
+        "base": [
+          0,
+          1,
+          0
+        ],
+        "first": [
+          1,
+          1,
+          1
+        ],
+        "fixed_query": [
+          1,
+          0,
+          0
+        ],
+        "matched": [
+          1,
+          1,
+          1
+        ],
+        "memory": [
+          1,
+          1,
+          1
+        ],
+        "n": 5,
+        "no_probe": [
+          2,
+          3,
+          2
+        ],
+        "no_write": [
+          1,
+          1,
+          1
+        ],
+        "off": [
+          0,
+          1,
+          0
+        ],
+        "outside": [
+          0,
+          1,
+          0
+        ],
+        "post": [
+          0,
+          1,
+          0
+        ],
+        "retrieval": [
+          2,
+          1,
+          1
+        ],
+        "reverse": [
+          1,
+          1,
+          1
+        ]
+      }
+    },
+    "cases": "2605e0a4f4f716df70ba3c88a892f71eb29f2b6b7b73fa9dd99041725601436c",
+    "coverage": {
+      "any_coverage": 27,
+      "any_generated": 27,
+      "any_possible": 26,
+      "disagreement": 54,
+      "distinct_checks": 101,
+      "median_effect": 0.42419421672821045,
+      "median_search": 180.5,
+      "median_width": 96.0,
+      "prior_coverage": 26,
+      "useful": 54
+    },
+    "dim": 1024,
+    "direct_digest": "e9aac2b373703491837318c082004c65b9061fccbf63c0f0fb222e243bf08eb3",
+    "memory_digest": "0226cb83de2589b8d981ae2ad8168b48313eacab68e463ddae22987428b7c464",
+    "metrics": {
+      "base": {
+        "clean": {
+          "consistent": 16,
+          "different": 1,
+          "effect": {
+            "gain": 4,
+            "loss": 4,
+            "net": 0,
+            "worst": -1
+          },
+          "forced": 26,
+          "hit": [
+            21,
+            23,
+            15
+          ],
+          "pool": 27,
+          "possible": 16,
+          "present": 16,
+          "prior": [
+            19,
+            24,
+            15
+          ],
+          "supported": 40
+        },
+        "dirty": {
+          "consistent": 16,
+          "different": 1,
+          "effect": {
+            "gain": 9,
+            "loss": 2,
+            "net": 7,
+            "worst": 6
+          },
+          "forced": 23,
+          "hit": [
+            22,
+            23,
+            15
+          ],
+          "pool": 26,
+          "possible": 16,
+          "present": 16,
+          "prior": [
+            13,
+            17,
+            8
+          ],
+          "supported": 40
+        },
+        "repair": {
+          "actions": 5,
+          "answers": 3,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 1,
+              "net": -1,
+              "worst": -1
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        },
+        "versus": {
+          "actions": 3,
+          "answers": 5,
+          "outcomes": [
+            {
+              "gain": 1,
+              "loss": 1,
+              "net": 0,
+              "worst": -1
+            },
+            {
+              "gain": 0,
+              "loss": 2,
+              "net": -2,
+              "worst": -2
+            },
+            {
+              "gain": 1,
+              "loss": 1,
+              "net": 0,
+              "worst": -1
+            }
+          ]
+        }
+      },
+      "first": {
+        "clean": {
+          "consistent": 17,
+          "different": 2,
+          "effect": {
+            "gain": 1,
+            "loss": 2,
+            "net": -1,
+            "worst": -2
+          },
+          "forced": 21,
+          "hit": [
+            18,
+            22,
+            14
+          ],
+          "pool": 27,
+          "possible": 16,
+          "present": 17,
+          "prior": [
+            21,
+            22,
+            15
+          ],
+          "supported": 46
+        },
+        "dirty": {
+          "consistent": 17,
+          "different": 2,
+          "effect": {
+            "gain": 7,
+            "loss": 2,
+            "net": 5,
+            "worst": 4
+          },
+          "forced": 18,
+          "hit": [
+            17,
+            21,
+            13
+          ],
+          "pool": 26,
+          "possible": 16,
+          "present": 17,
+          "prior": [
+            13,
+            17,
+            8
+          ],
+          "supported": 44
+        },
+        "repair": {
+          "actions": 0,
+          "answers": 3,
+          "outcomes": [
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            }
+          ]
+        },
+        "versus": {
+          "actions": 43,
+          "answers": 29,
+          "outcomes": [
+            {
+              "gain": 7,
+              "loss": 4,
+              "net": 3,
+              "worst": 2
+            },
+            {
+              "gain": 6,
+              "loss": 7,
+              "net": -1,
+              "worst": -2
+            },
+            {
+              "gain": 3,
+              "loss": 2,
+              "net": 1,
+              "worst": 0
+            }
+          ]
+        }
+      },
+      "fixed_query": {
+        "clean": {
+          "consistent": 15,
+          "different": 3,
+          "effect": {
+            "gain": 3,
+            "loss": 4,
+            "net": -1,
+            "worst": -2
+          },
+          "forced": 27,
+          "hit": [
+            21,
+            20,
+            14
+          ],
+          "pool": 27,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            21,
+            22,
+            15
+          ],
+          "supported": 40
+        },
+        "dirty": {
+          "consistent": 15,
+          "different": 1,
+          "effect": {
+            "gain": 8,
+            "loss": 2,
+            "net": 6,
+            "worst": 5
+          },
+          "forced": 24,
+          "hit": [
+            20,
+            21,
+            14
+          ],
+          "pool": 26,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            13,
+            17,
+            8
+          ],
+          "supported": 39
+        },
+        "repair": {
+          "actions": 8,
+          "answers": 5,
+          "outcomes": [
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 1,
+              "net": -1,
+              "worst": -1
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        },
+        "versus": {
+          "actions": 2,
+          "answers": 1,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            }
+          ]
+        }
+      },
+      "matched": {
+        "clean": {
+          "consistent": 16,
+          "different": 0,
+          "effect": {
+            "gain": 3,
+            "loss": 2,
+            "net": 1,
+            "worst": 0
+          },
+          "forced": 28,
+          "hit": [
+            21,
+            21,
+            15
+          ],
+          "pool": 27,
+          "possible": 16,
+          "present": 16,
+          "prior": [
+            19,
+            21,
+            14
+          ],
+          "supported": 40
+        },
+        "dirty": {
+          "consistent": 16,
+          "different": 0,
+          "effect": {
+            "gain": 9,
+            "loss": 2,
+            "net": 7,
+            "worst": 6
+          },
+          "forced": 25,
+          "hit": [
+            21,
+            21,
+            15
+          ],
+          "pool": 26,
+          "possible": 16,
+          "present": 16,
+          "prior": [
+            13,
+            17,
+            8
+          ],
+          "supported": 39
+        },
+        "repair": {
+          "actions": 9,
+          "answers": 4,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        },
+        "versus": {
+          "actions": 0,
+          "answers": 2,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        }
+      },
+      "memory": {
+        "clean": {
+          "consistent": 16,
+          "different": 2,
+          "effect": {
+            "gain": 3,
+            "loss": 3,
+            "net": 0,
+            "worst": -1
+          },
+          "forced": 28,
+          "hit": [
+            21,
+            21,
+            15
+          ],
+          "pool": 27,
+          "possible": 16,
+          "present": 16,
+          "prior": [
+            21,
+            22,
+            15
+          ],
+          "supported": 40
+        },
+        "dirty": {
+          "consistent": 16,
+          "different": 1,
+          "effect": {
+            "gain": 9,
+            "loss": 2,
+            "net": 7,
+            "worst": 6
+          },
+          "forced": 25,
+          "hit": [
+            21,
+            21,
+            15
+          ],
+          "pool": 26,
+          "possible": 16,
+          "present": 16,
+          "prior": [
+            13,
+            17,
+            8
+          ],
+          "supported": 39
+        },
+        "repair": {
+          "actions": 9,
+          "answers": 4,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        },
+        "versus": {
+          "actions": 0,
+          "answers": 0,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        }
+      },
+      "no_probe": {
+        "clean": {
+          "consistent": 27,
+          "different": 3,
+          "effect": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0,
+            "worst": 0
+          },
+          "forced": 3,
+          "hit": [
+            21,
+            22,
+            15
+          ],
+          "pool": 27,
+          "possible": 24,
+          "present": 26,
+          "prior": [
+            21,
+            22,
+            15
+          ],
+          "supported": 0
+        },
+        "dirty": {
+          "consistent": 25,
+          "different": 3,
+          "effect": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0,
+            "worst": 0
+          },
+          "forced": 2,
+          "hit": [
+            13,
+            17,
+            8
+          ],
+          "pool": 25,
+          "possible": 22,
+          "present": 22,
+          "prior": [
+            13,
+            17,
+            8
+          ],
+          "supported": 0
+        },
+        "repair": {
+          "actions": 0,
+          "answers": 19,
+          "outcomes": [
+            {
+              "gain": 9,
+              "loss": 1,
+              "net": 8,
+              "worst": 7
+            },
+            {
+              "gain": 8,
+              "loss": 3,
+              "net": 5,
+              "worst": 4
+            },
+            {
+              "gain": 8,
+              "loss": 1,
+              "net": 7,
+              "worst": 6
+            }
+          ]
+        },
+        "versus": {
+          "actions": 54,
+          "answers": 35,
+          "outcomes": [
+            {
+              "gain": 6,
+              "loss": 6,
+              "net": 0,
+              "worst": -1
+            },
+            {
+              "gain": 7,
+              "loss": 8,
+              "net": -1,
+              "worst": -2
+            },
+            {
+              "gain": 3,
+              "loss": 3,
+              "net": 0,
+              "worst": -1
+            }
+          ]
+        }
+      },
+      "no_write": {
+        "clean": {
+          "consistent": 16,
+          "different": 1,
+          "effect": {
+            "gain": 3,
+            "loss": 3,
+            "net": 0,
+            "worst": -1
+          },
+          "forced": 28,
+          "hit": [
+            21,
+            21,
+            15
+          ],
+          "pool": 27,
+          "possible": 16,
+          "present": 16,
+          "prior": [
+            21,
+            22,
+            15
+          ],
+          "supported": 40
+        },
+        "dirty": {
+          "consistent": 16,
+          "different": 0,
+          "effect": {
+            "gain": 9,
+            "loss": 2,
+            "net": 7,
+            "worst": 6
+          },
+          "forced": 25,
+          "hit": [
+            21,
+            21,
+            15
+          ],
+          "pool": 26,
+          "possible": 16,
+          "present": 16,
+          "prior": [
+            13,
+            17,
+            8
+          ],
+          "supported": 39
+        },
+        "repair": {
+          "actions": 9,
+          "answers": 4,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        },
+        "versus": {
+          "actions": 0,
+          "answers": 1,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        }
+      },
+      "off": {
+        "clean": {
+          "consistent": 15,
+          "different": 0,
+          "effect": {
+            "gain": 3,
+            "loss": 3,
+            "net": 0,
+            "worst": -1
+          },
+          "forced": 27,
+          "hit": [
+            20,
+            21,
+            14
+          ],
+          "pool": 27,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            19,
+            21,
+            14
+          ],
+          "supported": 40
+        },
+        "dirty": {
+          "consistent": 15,
+          "different": 0,
+          "effect": {
+            "gain": 8,
+            "loss": 2,
+            "net": 6,
+            "worst": 5
+          },
+          "forced": 24,
+          "hit": [
+            20,
+            21,
+            14
+          ],
+          "pool": 26,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            13,
+            17,
+            8
+          ],
+          "supported": 39
+        },
+        "repair": {
+          "actions": 8,
+          "answers": 4,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        },
+        "versus": {
+          "actions": 2,
+          "answers": 3,
+          "outcomes": [
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            }
+          ]
+        }
+      },
+      "outside": {
+        "clean": {
+          "consistent": 15,
+          "different": 2,
+          "effect": {
+            "gain": 2,
+            "loss": 4,
+            "net": -2,
+            "worst": -3
+          },
+          "forced": 27,
+          "hit": [
+            20,
+            21,
+            14
+          ],
+          "pool": 27,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            21,
+            24,
+            16
+          ],
+          "supported": 40
+        },
+        "dirty": {
+          "consistent": 15,
+          "different": 1,
+          "effect": {
+            "gain": 8,
+            "loss": 2,
+            "net": 6,
+            "worst": 5
+          },
+          "forced": 24,
+          "hit": [
+            20,
+            21,
+            14
+          ],
+          "pool": 26,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            14,
+            16,
+            8
+          ],
+          "supported": 39
+        },
+        "repair": {
+          "actions": 8,
+          "answers": 4,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        },
+        "versus": {
+          "actions": 2,
+          "answers": 1,
+          "outcomes": [
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            }
+          ]
+        }
+      },
+      "post": {
+        "clean": {
+          "consistent": 15,
+          "different": 2,
+          "effect": {
+            "gain": 3,
+            "loss": 3,
+            "net": 0,
+            "worst": -1
+          },
+          "forced": 27,
+          "hit": [
+            21,
+            21,
+            14
+          ],
+          "pool": 27,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            19,
+            22,
+            14
+          ],
+          "supported": 41
+        },
+        "dirty": {
+          "consistent": 15,
+          "different": 1,
+          "effect": {
+            "gain": 8,
+            "loss": 2,
+            "net": 6,
+            "worst": 5
+          },
+          "forced": 24,
+          "hit": [
+            20,
+            21,
+            14
+          ],
+          "pool": 26,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            13,
+            17,
+            8
+          ],
+          "supported": 39
+        },
+        "repair": {
+          "actions": 7,
+          "answers": 4,
+          "outcomes": [
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        },
+        "versus": {
+          "actions": 4,
+          "answers": 2,
+          "outcomes": [
+            {
+              "gain": 1,
+              "loss": 1,
+              "net": 0,
+              "worst": -1
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            }
+          ]
+        }
+      },
+      "retrieval": {
+        "clean": {
+          "consistent": 15,
+          "different": 48,
+          "effect": {
+            "gain": 1,
+            "loss": 2,
+            "net": -1,
+            "worst": -2
+          },
+          "forced": 27,
+          "hit": [
+            12,
+            7,
+            5
+          ],
+          "pool": 27,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            11,
+            8,
+            6
+          ],
+          "supported": 40
+        },
+        "dirty": {
+          "consistent": 15,
+          "different": 49,
+          "effect": {
+            "gain": 1,
+            "loss": 2,
+            "net": -1,
+            "worst": -2
+          },
+          "forced": 24,
+          "hit": [
+            9,
+            4,
+            3
+          ],
+          "pool": 26,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            8,
+            5,
+            4
+          ],
+          "supported": 39
+        },
+        "repair": {
+          "actions": 8,
+          "answers": 24,
+          "outcomes": [
+            {
+              "gain": 3,
+              "loss": 0,
+              "net": 3,
+              "worst": 2
+            },
+            {
+              "gain": 3,
+              "loss": 0,
+              "net": 3,
+              "worst": 2
+            },
+            {
+              "gain": 2,
+              "loss": 0,
+              "net": 2,
+              "worst": 1
+            }
+          ]
+        },
+        "versus": {
+          "actions": 2,
+          "answers": 48,
+          "outcomes": [
+            {
+              "gain": 15,
+              "loss": 6,
+              "net": 9,
+              "worst": 8
+            },
+            {
+              "gain": 18,
+              "loss": 4,
+              "net": 14,
+              "worst": 13
+            },
+            {
+              "gain": 12,
+              "loss": 2,
+              "net": 10,
+              "worst": 9
+            }
+          ]
+        }
+      },
+      "reverse": {
+        "clean": {
+          "consistent": 16,
+          "different": 2,
+          "effect": {
+            "gain": 3,
+            "loss": 3,
+            "net": 0,
+            "worst": -1
+          },
+          "forced": 28,
+          "hit": [
+            21,
+            21,
+            15
+          ],
+          "pool": 27,
+          "possible": 16,
+          "present": 16,
+          "prior": [
+            21,
+            21,
+            15
+          ],
+          "supported": 40
+        },
+        "dirty": {
+          "consistent": 16,
+          "different": 2,
+          "effect": {
+            "gain": 8,
+            "loss": 2,
+            "net": 6,
+            "worst": 5
+          },
+          "forced": 25,
+          "hit": [
+            21,
+            21,
+            15
+          ],
+          "pool": 26,
+          "possible": 16,
+          "present": 16,
+          "prior": [
+            14,
+            18,
+            9
+          ],
+          "supported": 39
+        },
+        "repair": {
+          "actions": 8,
+          "answers": 3,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        },
+        "versus": {
+          "actions": 1,
+          "answers": 1,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        }
+      }
+    },
+    "passed": false,
+    "restored": true,
+    "sha256": "80c030562dee9e316c09a4be3aebd4128d641979a9664b784f8d495efd61eaf3",
+    "tokens": 16672,
+    "versions": {
+      "gguf": "0.19.0",
+      "numpy": "2.5.5",
+      "torch": "2.15.0",
+      "transformers": "5.14.0"
+    },
+    "weights": "7f4030143c1c477224c5434f8272c662a8b042079a0a584f0a27a1684fe2e1fa"
+  },
+  "17": {
+    "arity": {
+      "1": {
+        "base": [
+          14,
+          17,
+          12
+        ],
+        "first": [
+          13,
+          13,
+          10
+        ],
+        "fixed_query": [
+          13,
+          16,
+          11
+        ],
+        "matched": [
+          13,
+          16,
+          11
+        ],
+        "memory": [
+          13,
+          16,
+          11
+        ],
+        "n": 32,
+        "no_probe": [
+          15,
+          15,
+          11
+        ],
+        "no_write": [
+          13,
+          16,
+          11
+        ],
+        "off": [
+          13,
+          16,
+          11
+        ],
+        "outside": [
+          13,
+          16,
+          11
+        ],
+        "post": [
+          13,
+          16,
+          11
+        ],
+        "retrieval": [
+          6,
+          4,
+          3
+        ],
+        "reverse": [
+          13,
+          16,
+          11
+        ]
+      },
+      "2": {
+        "base": [
+          7,
+          4,
+          2
+        ],
+        "first": [
+          4,
+          8,
+          3
+        ],
+        "fixed_query": [
+          7,
+          4,
+          3
+        ],
+        "matched": [
+          7,
+          4,
+          3
+        ],
+        "memory": [
+          7,
+          4,
+          3
+        ],
+        "n": 17,
+        "no_probe": [
+          5,
+          5,
+          3
+        ],
+        "no_write": [
+          7,
+          4,
+          3
+        ],
+        "off": [
+          7,
+          4,
+          3
+        ],
+        "outside": [
+          8,
+          4,
+          3
+        ],
+        "post": [
+          8,
+          4,
+          3
+        ],
+        "retrieval": [
+          4,
+          2,
+          1
+        ],
+        "reverse": [
+          7,
+          4,
+          3
+        ]
+      },
+      "3": {
+        "base": [
+          0,
+          1,
+          0
+        ],
+        "first": [
+          1,
+          1,
+          1
+        ],
+        "fixed_query": [
+          1,
+          0,
+          0
+        ],
+        "matched": [
+          1,
+          1,
+          1
+        ],
+        "memory": [
+          1,
+          1,
+          1
+        ],
+        "n": 5,
+        "no_probe": [
+          2,
+          3,
+          2
+        ],
+        "no_write": [
+          1,
+          1,
+          1
+        ],
+        "off": [
+          0,
+          1,
+          0
+        ],
+        "outside": [
+          0,
+          1,
+          0
+        ],
+        "post": [
+          0,
+          1,
+          0
+        ],
+        "retrieval": [
+          2,
+          1,
+          1
+        ],
+        "reverse": [
+          0,
+          1,
+          0
+        ]
+      }
+    },
+    "cases": "2605e0a4f4f716df70ba3c88a892f71eb29f2b6b7b73fa9dd99041725601436c",
+    "coverage": {
+      "any_coverage": 27,
+      "any_generated": 27,
+      "any_possible": 26,
+      "disagreement": 54,
+      "distinct_checks": 104,
+      "median_effect": 0.6697206497192383,
+      "median_search": 180.5,
+      "median_width": 96.0,
+      "prior_coverage": 26,
+      "useful": 54
+    },
+    "dim": 2048,
+    "direct_digest": "e9aac2b373703491837318c082004c65b9061fccbf63c0f0fb222e243bf08eb3",
+    "memory_digest": "cb1dbf03cafbf56e3673ebd5e35006305824d3572b2ab7ae2e335ed423856a6a",
+    "metrics": {
+      "base": {
+        "clean": {
+          "consistent": 15,
+          "different": 1,
+          "effect": {
+            "gain": 2,
+            "loss": 3,
+            "net": -1,
+            "worst": -2
+          },
+          "forced": 26,
+          "hit": [
+            21,
+            22,
+            14
+          ],
+          "pool": 27,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            20,
+            22,
+            15
+          ],
+          "supported": 41
+        },
+        "dirty": {
+          "consistent": 16,
+          "different": 1,
+          "effect": {
+            "gain": 9,
+            "loss": 2,
+            "net": 7,
+            "worst": 6
+          },
+          "forced": 22,
+          "hit": [
+            22,
+            23,
+            15
+          ],
+          "pool": 26,
+          "possible": 16,
+          "present": 16,
+          "prior": [
+            13,
+            17,
+            8
+          ],
+          "supported": 40
+        },
+        "repair": {
+          "actions": 5,
+          "answers": 3,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 1,
+              "net": -1,
+              "worst": -1
+            },
+            {
+              "gain": 0,
+              "loss": 1,
+              "net": -1,
+              "worst": -1
+            },
+            {
+              "gain": 0,
+              "loss": 1,
+              "net": -1,
+              "worst": -1
+            }
+          ]
+        },
+        "versus": {
+          "actions": 8,
+          "answers": 6,
+          "outcomes": [
+            {
+              "gain": 2,
+              "loss": 2,
+              "net": 0,
+              "worst": -1
+            },
+            {
+              "gain": 1,
+              "loss": 2,
+              "net": -1,
+              "worst": -2
+            },
+            {
+              "gain": 2,
+              "loss": 1,
+              "net": 1,
+              "worst": 0
+            }
+          ]
+        }
+      },
+      "first": {
+        "clean": {
+          "consistent": 17,
+          "different": 1,
+          "effect": {
+            "gain": 1,
+            "loss": 3,
+            "net": -2,
+            "worst": -3
+          },
+          "forced": 21,
+          "hit": [
+            18,
+            22,
+            14
+          ],
+          "pool": 27,
+          "possible": 16,
+          "present": 17,
+          "prior": [
+            22,
+            23,
+            16
+          ],
+          "supported": 46
+        },
+        "dirty": {
+          "consistent": 17,
+          "different": 1,
+          "effect": {
+            "gain": 7,
+            "loss": 2,
+            "net": 5,
+            "worst": 4
+          },
+          "forced": 18,
+          "hit": [
+            17,
+            21,
+            13
+          ],
+          "pool": 26,
+          "possible": 16,
+          "present": 17,
+          "prior": [
+            13,
+            17,
+            8
+          ],
+          "supported": 44
+        },
+        "repair": {
+          "actions": 0,
+          "answers": 3,
+          "outcomes": [
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            }
+          ]
+        },
+        "versus": {
+          "actions": 41,
+          "answers": 28,
+          "outcomes": [
+            {
+              "gain": 7,
+              "loss": 4,
+              "net": 3,
+              "worst": 2
+            },
+            {
+              "gain": 6,
+              "loss": 7,
+              "net": -1,
+              "worst": -2
+            },
+            {
+              "gain": 3,
+              "loss": 2,
+              "net": 1,
+              "worst": 0
+            }
+          ]
+        }
+      },
+      "fixed_query": {
+        "clean": {
+          "consistent": 15,
+          "different": 1,
+          "effect": {
+            "gain": 3,
+            "loss": 5,
+            "net": -2,
+            "worst": -3
+          },
+          "forced": 27,
+          "hit": [
+            21,
+            20,
+            14
+          ],
+          "pool": 27,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            22,
+            23,
+            16
+          ],
+          "supported": 40
+        },
+        "dirty": {
+          "consistent": 15,
+          "different": 0,
+          "effect": {
+            "gain": 8,
+            "loss": 2,
+            "net": 6,
+            "worst": 5
+          },
+          "forced": 24,
+          "hit": [
+            20,
+            21,
+            14
+          ],
+          "pool": 26,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            13,
+            17,
+            8
+          ],
+          "supported": 39
+        },
+        "repair": {
+          "actions": 8,
+          "answers": 5,
+          "outcomes": [
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 1,
+              "net": -1,
+              "worst": -1
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        },
+        "versus": {
+          "actions": 4,
+          "answers": 2,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            }
+          ]
+        }
+      },
+      "matched": {
+        "clean": {
+          "consistent": 16,
+          "different": 0,
+          "effect": {
+            "gain": 3,
+            "loss": 2,
+            "net": 1,
+            "worst": 0
+          },
+          "forced": 28,
+          "hit": [
+            21,
+            21,
+            15
+          ],
+          "pool": 27,
+          "possible": 16,
+          "present": 16,
+          "prior": [
+            19,
+            21,
+            14
+          ],
+          "supported": 40
+        },
+        "dirty": {
+          "consistent": 17,
+          "different": 0,
+          "effect": {
+            "gain": 9,
+            "loss": 1,
+            "net": 8,
+            "worst": 7
+          },
+          "forced": 26,
+          "hit": [
+            22,
+            22,
+            16
+          ],
+          "pool": 26,
+          "possible": 17,
+          "present": 17,
+          "prior": [
+            13,
+            17,
+            8
+          ],
+          "supported": 39
+        },
+        "repair": {
+          "actions": 8,
+          "answers": 3,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 1,
+              "net": -1,
+              "worst": -1
+            },
+            {
+              "gain": 0,
+              "loss": 1,
+              "net": -1,
+              "worst": -1
+            },
+            {
+              "gain": 0,
+              "loss": 1,
+              "net": -1,
+              "worst": -1
+            }
+          ]
+        },
+        "versus": {
+          "actions": 0,
+          "answers": 0,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        }
+      },
+      "memory": {
+        "clean": {
+          "consistent": 16,
+          "different": 0,
+          "effect": {
+            "gain": 3,
+            "loss": 4,
+            "net": -1,
+            "worst": -2
+          },
+          "forced": 28,
+          "hit": [
+            21,
+            21,
+            15
+          ],
+          "pool": 27,
+          "possible": 16,
+          "present": 16,
+          "prior": [
+            22,
+            23,
+            16
+          ],
+          "supported": 40
+        },
+        "dirty": {
+          "consistent": 17,
+          "different": 0,
+          "effect": {
+            "gain": 9,
+            "loss": 1,
+            "net": 8,
+            "worst": 7
+          },
+          "forced": 26,
+          "hit": [
+            22,
+            22,
+            16
+          ],
+          "pool": 26,
+          "possible": 17,
+          "present": 17,
+          "prior": [
+            13,
+            17,
+            8
+          ],
+          "supported": 39
+        },
+        "repair": {
+          "actions": 8,
+          "answers": 3,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 1,
+              "net": -1,
+              "worst": -1
+            },
+            {
+              "gain": 0,
+              "loss": 1,
+              "net": -1,
+              "worst": -1
+            },
+            {
+              "gain": 0,
+              "loss": 1,
+              "net": -1,
+              "worst": -1
+            }
+          ]
+        },
+        "versus": {
+          "actions": 0,
+          "answers": 0,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        }
+      },
+      "no_probe": {
+        "clean": {
+          "consistent": 27,
+          "different": 6,
+          "effect": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0,
+            "worst": 0
+          },
+          "forced": 3,
+          "hit": [
+            22,
+            23,
+            16
+          ],
+          "pool": 27,
+          "possible": 24,
+          "present": 26,
+          "prior": [
+            22,
+            23,
+            16
+          ],
+          "supported": 0
+        },
+        "dirty": {
+          "consistent": 25,
+          "different": 2,
+          "effect": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0,
+            "worst": 0
+          },
+          "forced": 2,
+          "hit": [
+            13,
+            17,
+            8
+          ],
+          "pool": 25,
+          "possible": 22,
+          "present": 22,
+          "prior": [
+            13,
+            17,
+            8
+          ],
+          "supported": 0
+        },
+        "repair": {
+          "actions": 0,
+          "answers": 18,
+          "outcomes": [
+            {
+              "gain": 10,
+              "loss": 1,
+              "net": 9,
+              "worst": 8
+            },
+            {
+              "gain": 9,
+              "loss": 3,
+              "net": 6,
+              "worst": 5
+            },
+            {
+              "gain": 9,
+              "loss": 1,
+              "net": 8,
+              "worst": 7
+            }
+          ]
+        },
+        "versus": {
+          "actions": 54,
+          "answers": 35,
+          "outcomes": [
+            {
+              "gain": 6,
+              "loss": 7,
+              "net": -1,
+              "worst": -2
+            },
+            {
+              "gain": 7,
+              "loss": 9,
+              "net": -2,
+              "worst": -3
+            },
+            {
+              "gain": 3,
+              "loss": 4,
+              "net": -1,
+              "worst": -2
+            }
+          ]
+        }
+      },
+      "no_write": {
+        "clean": {
+          "consistent": 16,
+          "different": 1,
+          "effect": {
+            "gain": 3,
+            "loss": 4,
+            "net": -1,
+            "worst": -2
+          },
+          "forced": 28,
+          "hit": [
+            21,
+            21,
+            15
+          ],
+          "pool": 27,
+          "possible": 16,
+          "present": 16,
+          "prior": [
+            22,
+            23,
+            16
+          ],
+          "supported": 40
+        },
+        "dirty": {
+          "consistent": 17,
+          "different": 0,
+          "effect": {
+            "gain": 9,
+            "loss": 1,
+            "net": 8,
+            "worst": 7
+          },
+          "forced": 26,
+          "hit": [
+            22,
+            22,
+            16
+          ],
+          "pool": 26,
+          "possible": 17,
+          "present": 17,
+          "prior": [
+            13,
+            17,
+            8
+          ],
+          "supported": 39
+        },
+        "repair": {
+          "actions": 8,
+          "answers": 4,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 1,
+              "net": -1,
+              "worst": -1
+            },
+            {
+              "gain": 0,
+              "loss": 1,
+              "net": -1,
+              "worst": -1
+            },
+            {
+              "gain": 0,
+              "loss": 1,
+              "net": -1,
+              "worst": -1
+            }
+          ]
+        },
+        "versus": {
+          "actions": 0,
+          "answers": 1,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        }
+      },
+      "off": {
+        "clean": {
+          "consistent": 15,
+          "different": 0,
+          "effect": {
+            "gain": 3,
+            "loss": 3,
+            "net": 0,
+            "worst": -1
+          },
+          "forced": 27,
+          "hit": [
+            20,
+            21,
+            14
+          ],
+          "pool": 27,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            19,
+            21,
+            14
+          ],
+          "supported": 40
+        },
+        "dirty": {
+          "consistent": 15,
+          "different": 0,
+          "effect": {
+            "gain": 8,
+            "loss": 2,
+            "net": 6,
+            "worst": 5
+          },
+          "forced": 24,
+          "hit": [
+            20,
+            21,
+            14
+          ],
+          "pool": 26,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            13,
+            17,
+            8
+          ],
+          "supported": 39
+        },
+        "repair": {
+          "actions": 8,
+          "answers": 4,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        },
+        "versus": {
+          "actions": 4,
+          "answers": 2,
+          "outcomes": [
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            }
+          ]
+        }
+      },
+      "outside": {
+        "clean": {
+          "consistent": 15,
+          "different": 0,
+          "effect": {
+            "gain": 3,
+            "loss": 3,
+            "net": 0,
+            "worst": -1
+          },
+          "forced": 27,
+          "hit": [
+            21,
+            21,
+            14
+          ],
+          "pool": 27,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            19,
+            22,
+            14
+          ],
+          "supported": 41
+        },
+        "dirty": {
+          "consistent": 15,
+          "different": 1,
+          "effect": {
+            "gain": 8,
+            "loss": 2,
+            "net": 6,
+            "worst": 5
+          },
+          "forced": 24,
+          "hit": [
+            20,
+            21,
+            14
+          ],
+          "pool": 26,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            13,
+            17,
+            8
+          ],
+          "supported": 39
+        },
+        "repair": {
+          "actions": 7,
+          "answers": 5,
+          "outcomes": [
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        },
+        "versus": {
+          "actions": 4,
+          "answers": 3,
+          "outcomes": [
+            {
+              "gain": 1,
+              "loss": 1,
+              "net": 0,
+              "worst": -1
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            }
+          ]
+        }
+      },
+      "post": {
+        "clean": {
+          "consistent": 15,
+          "different": 0,
+          "effect": {
+            "gain": 3,
+            "loss": 3,
+            "net": 0,
+            "worst": -1
+          },
+          "forced": 27,
+          "hit": [
+            21,
+            21,
+            14
+          ],
+          "pool": 27,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            19,
+            22,
+            14
+          ],
+          "supported": 41
+        },
+        "dirty": {
+          "consistent": 15,
+          "different": 0,
+          "effect": {
+            "gain": 8,
+            "loss": 2,
+            "net": 6,
+            "worst": 5
+          },
+          "forced": 24,
+          "hit": [
+            20,
+            21,
+            14
+          ],
+          "pool": 26,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            13,
+            17,
+            8
+          ],
+          "supported": 39
+        },
+        "repair": {
+          "actions": 5,
+          "answers": 3,
+          "outcomes": [
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        },
+        "versus": {
+          "actions": 3,
+          "answers": 3,
+          "outcomes": [
+            {
+              "gain": 1,
+              "loss": 1,
+              "net": 0,
+              "worst": -1
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            }
+          ]
+        }
+      },
+      "retrieval": {
+        "clean": {
+          "consistent": 15,
+          "different": 48,
+          "effect": {
+            "gain": 1,
+            "loss": 2,
+            "net": -1,
+            "worst": -2
+          },
+          "forced": 27,
+          "hit": [
+            12,
+            7,
+            5
+          ],
+          "pool": 27,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            11,
+            8,
+            6
+          ],
+          "supported": 40
+        },
+        "dirty": {
+          "consistent": 15,
+          "different": 49,
+          "effect": {
+            "gain": 1,
+            "loss": 2,
+            "net": -1,
+            "worst": -2
+          },
+          "forced": 24,
+          "hit": [
+            9,
+            4,
+            3
+          ],
+          "pool": 26,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            8,
+            5,
+            4
+          ],
+          "supported": 39
+        },
+        "repair": {
+          "actions": 8,
+          "answers": 24,
+          "outcomes": [
+            {
+              "gain": 3,
+              "loss": 0,
+              "net": 3,
+              "worst": 2
+            },
+            {
+              "gain": 3,
+              "loss": 0,
+              "net": 3,
+              "worst": 2
+            },
+            {
+              "gain": 2,
+              "loss": 0,
+              "net": 2,
+              "worst": 1
+            }
+          ]
+        },
+        "versus": {
+          "actions": 4,
+          "answers": 48,
+          "outcomes": [
+            {
+              "gain": 15,
+              "loss": 6,
+              "net": 9,
+              "worst": 8
+            },
+            {
+              "gain": 18,
+              "loss": 4,
+              "net": 14,
+              "worst": 13
+            },
+            {
+              "gain": 12,
+              "loss": 2,
+              "net": 10,
+              "worst": 9
+            }
+          ]
+        }
+      },
+      "reverse": {
+        "clean": {
+          "consistent": 15,
+          "different": 0,
+          "effect": {
+            "gain": 3,
+            "loss": 3,
+            "net": 0,
+            "worst": -1
+          },
+          "forced": 27,
+          "hit": [
+            20,
+            21,
+            14
+          ],
+          "pool": 27,
+          "possible": 15,
+          "present": 15,
+          "prior": [
+            20,
+            20,
+            14
+          ],
+          "supported": 40
+        },
+        "dirty": {
+          "consistent": 16,
+          "different": 1,
+          "effect": {
+            "gain": 8,
+            "loss": 1,
+            "net": 7,
+            "worst": 6
+          },
+          "forced": 25,
+          "hit": [
+            21,
+            22,
+            15
+          ],
+          "pool": 26,
+          "possible": 16,
+          "present": 16,
+          "prior": [
+            13,
+            17,
+            8
+          ],
+          "supported": 39
+        },
+        "repair": {
+          "actions": 7,
+          "answers": 4,
+          "outcomes": [
+            {
+              "gain": 0,
+              "loss": 1,
+              "net": -1,
+              "worst": -1
+            },
+            {
+              "gain": 0,
+              "loss": 1,
+              "net": -1,
+              "worst": -1
+            },
+            {
+              "gain": 0,
+              "loss": 1,
+              "net": -1,
+              "worst": -1
+            }
+          ]
+        },
+        "versus": {
+          "actions": 1,
+          "answers": 1,
+          "outcomes": [
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 1,
+              "loss": 0,
+              "net": 1,
+              "worst": 0
+            }
+          ]
+        }
+      }
+    },
+    "passed": false,
+    "restored": true,
+    "sha256": "4843d02df8fd63a03f572bc46e3b5cd5dbfc74cd6ee03e71bd4db6eb45901c6f",
+    "tokens": 16672,
+    "versions": {
+      "gguf": "0.19.0",
+      "numpy": "2.5.5",
+      "torch": "2.15.0",
+      "transformers": "5.14.0"
+    },
+    "weights": "3d0b790534fe4b79525fc3692950408dca41171676ed7e21db57af5c65ef6ab6"
+  }
+}

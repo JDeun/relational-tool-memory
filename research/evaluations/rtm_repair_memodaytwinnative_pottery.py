@@ -1,0 +1,148 @@
+"""Paired facts about a fictional ceramics workshop and its booking tools."""
+
+ROWS = (
+    (
+        (
+            "Can I reserve two kiln shelves in a single booking?",
+            "Do I choose the shelf positions on the booking screen?",
+            "A booking covers up to three shelves. You choose the shelf positions on a diagram of the kiln.",
+            "A booking covers up to three shelves. The system assigns shelf positions automatically.",
+            "Each shelf needs a separate booking. You choose the shelf positions on a diagram of the kiln.",
+            "Each shelf needs a separate booking. The system assigns shelf positions automatically.",
+        ),
+        (
+            "한 번에 가마 선반 두 칸을 예약할 수 있나요?",
+            "예약 화면에서 선반 위치를 직접 고르나요?",
+            "한 번에 선반 세 칸까지 예약할 수 있습니다. 가마 배치도에서 원하는 위치를 직접 고릅니다.",
+            "한 번에 선반 세 칸까지 예약할 수 있습니다. 위치는 시스템이 자동으로 배정합니다.",
+            "선반은 한 칸씩 따로 예약해야 합니다. 가마 배치도에서 원하는 위치를 직접 고릅니다.",
+            "선반은 한 칸씩 따로 예약해야 합니다. 위치는 시스템이 자동으로 배정합니다.",
+        ),
+    ),
+    (
+        (
+            "Do the letters on the clay nameplate stand out above the surface?",
+            "Is the nameplate designed to hang on a wall?",
+            "The plate hangs from a wall hook. We build up the letters with thin coils of clay.",
+            "The plate stands on a desk and has a solid back without a hanger. We build up the letters with thin coils of clay.",
+            "The plate hangs from a wall hook. We carve the letters into the surface.",
+            "The plate stands on a desk and has a solid back without a hanger. We carve the letters into the surface.",
+        ),
+        (
+            "도자기 이름표의 글자가 표면 위로 튀어나오나요?",
+            "이름표는 벽에 걸도록 만든 제품인가요?",
+            "이름표는 벽걸이 고리에 겁니다. 가늘게 빚은 흙가래를 붙여 글자를 도톰하게 올립니다.",
+            "이름표는 책상에 세워 쓰는 제품으로 뒷면에 걸이가 없습니다. 가늘게 빚은 흙가래를 붙여 글자를 도톰하게 올립니다.",
+            "이름표는 벽걸이 고리에 겁니다. 표면을 파서 글자를 새깁니다.",
+            "이름표는 책상에 세워 쓰는 제품으로 뒷면에 걸이가 없습니다. 표면을 파서 글자를 새깁니다.",
+        ),
+    ),
+    (
+        (
+            "Can I search the glaze catalog by color name?",
+            "Does the catalog list the newest samples first by default?",
+            "The search box accepts color names and batch codes. The list opens with the most recent additions at the top.",
+            "The search box accepts color names and batch codes. The list opens with the earliest additions at the top.",
+            "The search box accepts batch codes only. The list opens with the most recent additions at the top.",
+            "The search box accepts batch codes only. The list opens with the earliest additions at the top.",
+        ),
+        (
+            "유약 목록에서 색상 이름으로 검색할 수 있나요?",
+            "목록을 처음 열면 가장 최근에 등록한 견본부터 나오나요?",
+            "검색창에 색상 이름이나 제조 번호를 입력할 수 있습니다. 기본 정렬은 등록일이 늦은 순입니다.",
+            "검색창에 색상 이름이나 제조 번호를 입력할 수 있습니다. 기본 정렬은 등록일이 이른 순입니다.",
+            "검색창에는 제조 번호만 입력할 수 있습니다. 기본 정렬은 등록일이 늦은 순입니다.",
+            "검색창에는 제조 번호만 입력할 수 있습니다. 기본 정렬은 등록일이 이른 순입니다.",
+        ),
+    ),
+    (
+        (
+            "Do we shape the teapot spout in a mold?",
+            "Do we attach the spout before the handle?",
+            "We attach the spout first and the handle second. To shape the spout, we press clay into a plaster mold.",
+            "We attach the handle first and the spout second. To shape the spout, we press clay into a plaster mold.",
+            "We attach the spout first and the handle second. We shape the spout freehand without a mold.",
+            "We attach the handle first and the spout second. We shape the spout freehand without a mold.",
+        ),
+        (
+            "찻주전자 주둥이는 틀에 넣어 만드나요?",
+            "손잡이보다 주둥이를 먼저 붙이나요?",
+            "주둥이를 먼저 붙이고 그다음에 손잡이를 붙입니다. 주둥이는 석고 틀에 흙을 눌러 만듭니다.",
+            "손잡이를 먼저 붙이고 그다음에 주둥이를 붙입니다. 주둥이는 석고 틀에 흙을 눌러 만듭니다.",
+            "주둥이를 먼저 붙이고 그다음에 손잡이를 붙입니다. 주둥이는 틀 없이 손으로 빚습니다.",
+            "손잡이를 먼저 붙이고 그다음에 주둥이를 붙입니다. 주둥이는 틀 없이 손으로 빚습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I book a wheel for 90 minutes of independent practice?",
+            "If I arrive late, does the practice timer wait until I check in to start?",
+            "Wheel bookings range from one to two hours in half-hour steps. Checking in starts the timer.",
+            "Wheel bookings range from one to two hours in half-hour steps. The timer starts at the booked time even if you arrive late.",
+            "Every wheel booking lasts exactly one hour. Checking in starts the timer.",
+            "Every wheel booking lasts exactly one hour. The timer starts at the booked time even if you arrive late.",
+        ),
+        (
+            "개인 연습용 물레를 90분 동안 예약할 수 있나요?",
+            "늦게 도착해도 입실을 확인한 시점부터 연습 시간이 계산되나요?",
+            "물레 예약은 한 시간부터 두 시간까지 30분 단위로 받습니다. 입실 확인과 동시에 타이머가 작동합니다.",
+            "물레 예약은 한 시간부터 두 시간까지 30분 단위로 받습니다. 늦게 오셔도 예약 시각에 타이머가 작동합니다.",
+            "물레 예약 시간은 한 시간으로 고정됩니다. 입실 확인과 동시에 타이머가 작동합니다.",
+            "물레 예약 시간은 한 시간으로 고정됩니다. 늦게 오셔도 예약 시각에 타이머가 작동합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the kiln dashboard show the current temperature in degrees?",
+            "Can I download a chart of a completed firing?",
+            "After a firing you can save its chart as a PDF. The live panel shows the stage and a reading in degrees Celsius.",
+            "Past charts are available for viewing in the app only. The live panel shows the stage and a reading in degrees Celsius.",
+            "After a firing you can save its chart as a PDF. The live panel shows just the name of the current stage.",
+            "Past charts are available for viewing in the app only. The live panel shows just the name of the current stage.",
+        ),
+        (
+            "가마 관리 화면에 현재 온도가 숫자로 표시되나요?",
+            "가마 가동이 끝나면 해당 회차의 그래프를 내려받을 수 있나요?",
+            "가동이 끝나면 그래프를 PDF로 저장할 수 있습니다. 실시간 화면에는 진행 단계와 섭씨 온도 수치가 뜹니다.",
+            "이전 회차의 그래프는 앱 안에서 열람만 가능합니다. 실시간 화면에는 진행 단계와 섭씨 온도 수치가 뜹니다.",
+            "가동이 끝나면 그래프를 PDF로 저장할 수 있습니다. 실시간 화면에는 진행 단계 이름만 뜹니다.",
+            "이전 회차의 그래프는 앱 안에서 열람만 가능합니다. 실시간 화면에는 진행 단계 이름만 뜹니다.",
+        ),
+    ),
+    (
+        (
+            "Do we trim the foot of the bowl on the day we shape it?",
+            "Will the finished bowl rest on a raised ring?",
+            "We shape the bowl in the morning and trim it that afternoon. A raised ring supports the bowl on the table.",
+            "We shape the bowl in the morning and trim it that afternoon. The entire flat base rests on the table.",
+            "We trim the bowl the day after shaping it. A raised ring supports the bowl on the table.",
+            "We trim the bowl the day after shaping it. The entire flat base rests on the table.",
+        ),
+        (
+            "그릇 모양을 잡은 날에 굽도 깎나요?",
+            "완성된 그릇을 상에 놓으면 고리 모양으로 튀어나온 굽이 상에 닿나요?",
+            "오전에 모양을 잡고 그날 오후에 굽을 깎습니다. 상에 놓으면 고리 모양으로 도드라진 굽이 그릇을 받칩니다.",
+            "오전에 모양을 잡고 그날 오후에 굽을 깎습니다. 상에 놓으면 평평한 밑면 전체가 상에 닿습니다.",
+            "모양을 잡은 다음 날 굽을 깎습니다. 상에 놓으면 고리 모양으로 도드라진 굽이 그릇을 받칩니다.",
+            "모양을 잡은 다음 날 굽을 깎습니다. 상에 놓으면 평평한 밑면 전체가 상에 닿습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the kiln waitlist offer a vacant slot to the earliest applicant first?",
+            "Can I still claim a kiln slot three hours after I receive the offer?",
+            "Offers expire after four hours. The studio offers each opening in order of signup.",
+            "Offers expire after two hours. The studio offers each opening in order of signup.",
+            "Offers expire after four hours. The studio offers each opening to the most recent applicant first.",
+            "Offers expire after two hours. The studio offers each opening to the most recent applicant first.",
+        ),
+        (
+            "가마 예약에 빈자리가 나면 대기자 명단의 첫 신청자부터 안내를 받나요?",
+            "빈자리 안내를 받고 세 시간이 지나도 예약을 확정할 수 있나요?",
+            "안내를 받은 뒤 네 시간 안에 예약을 확정해야 합니다. 빈자리가 나면 대기 신청 순서대로 안내합니다.",
+            "안내를 받은 뒤 두 시간 안에 예약을 확정해야 합니다. 빈자리가 나면 대기 신청 순서대로 안내합니다.",
+            "안내를 받은 뒤 네 시간 안에 예약을 확정해야 합니다. 빈자리가 나면 가장 최근에 대기를 신청한 사람부터 안내합니다.",
+            "안내를 받은 뒤 두 시간 안에 예약을 확정해야 합니다. 빈자리가 나면 가장 최근에 대기를 신청한 사람부터 안내합니다.",
+        ),
+    ),
+)

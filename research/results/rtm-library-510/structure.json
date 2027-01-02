@@ -1,0 +1,98 @@
+{
+  "testA": {
+    "excluded": {},
+    "identical": 2208,
+    "known_events": 129,
+    "known_new": 176,
+    "lost": 234,
+    "multiple": 22,
+    "new": 311,
+    "new_events": 213,
+    "novel_targets": 164,
+    "other_test_names": 11,
+    "pairs": 18,
+    "projects": 24,
+    "releases": 2527,
+    "retained": 43265,
+    "returned": 43,
+    "skipped": {
+      "nonstandard": 0,
+      "withdrawn": 1
+    },
+    "targets": 280,
+    "train_vocab": 187,
+    "transitions": 2503
+  },
+  "testB": {
+    "excluded": {},
+    "identical": 1355,
+    "known_events": 120,
+    "known_new": 165,
+    "lost": 270,
+    "multiple": 18,
+    "new": 306,
+    "new_events": 181,
+    "novel_targets": 151,
+    "other_test_names": 13,
+    "pairs": 15,
+    "projects": 24,
+    "releases": 1651,
+    "retained": 27290,
+    "returned": 53,
+    "skipped": {
+      "nonstandard": 0,
+      "withdrawn": 6
+    },
+    "targets": 238,
+    "train_vocab": 323,
+    "transitions": 1627
+  },
+  "trainA": {
+    "excluded": {},
+    "identical": 1779,
+    "known_events": 140,
+    "known_new": 196,
+    "lost": 180,
+    "multiple": 21,
+    "new": 281,
+    "new_events": 191,
+    "novel_targets": 116,
+    "other_test_names": 3,
+    "pairs": 21,
+    "projects": 24,
+    "releases": 2062,
+    "retained": 26354,
+    "returned": 24,
+    "skipped": {
+      "nonstandard": 0,
+      "withdrawn": 8
+    },
+    "targets": 187,
+    "train_vocab": 187,
+    "transitions": 2038
+  },
+  "trainB": {
+    "excluded": {},
+    "identical": 3550,
+    "known_events": 277,
+    "known_new": 333,
+    "lost": 419,
+    "multiple": 21,
+    "new": 481,
+    "new_events": 350,
+    "novel_targets": 195,
+    "other_test_names": 8,
+    "pairs": 20,
+    "projects": 24,
+    "releases": 4074,
+    "retained": 95718,
+    "returned": 45,
+    "skipped": {
+      "nonstandard": 0,
+      "withdrawn": 20
+    },
+    "targets": 323,
+    "train_vocab": 323,
+    "transitions": 4050
+  }
+}

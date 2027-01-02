@@ -1,0 +1,248 @@
+{
+  "held": true,
+  "predictions": "aaa2a4c63322f8c86f9cb73e70d7c2da8a2190f9f0e06d61b434a56f7c6e6825",
+  "python": "3.13.13",
+  "registration": "d310eacf6238507ed28fb2ce2a7ff3dd20a7db61",
+  "rows": [
+    {
+      "bits": [
+        false,
+        false
+      ],
+      "id": [
+        0,
+        2,
+        0
+      ],
+      "input": "'\"xy\\tz\"'",
+      "option": "strict=True",
+      "output": "JSONDecodeError",
+      "tool": "json.loads"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        0,
+        2,
+        1
+      ],
+      "input": "'\"xy\\tz\"'",
+      "option": "strict=False",
+      "output": "'xy\\tz'",
+      "tool": "json.loads"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        1,
+        2,
+        0
+      ],
+      "input": "'[s]\\nx=2\\nX=3'",
+      "option": "strict=False",
+      "output": "{'x': '3'}",
+      "tool": "configparser.ConfigParser"
+    },
+    {
+      "bits": [
+        false,
+        false
+      ],
+      "id": [
+        1,
+        2,
+        1
+      ],
+      "input": "'[s]\\nx=2\\nX=3'",
+      "option": "strict=True",
+      "output": "DuplicateOptionError",
+      "tool": "configparser.ConfigParser"
+    },
+    {
+      "bits": [
+        false,
+        false
+      ],
+      "id": [
+        2,
+        2,
+        0
+      ],
+      "input": "b'Y!mM='",
+      "option": "validate=True",
+      "output": "Error",
+      "tool": "base64.b64decode"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        2,
+        2,
+        1
+      ],
+      "input": "b'Y!mM='",
+      "option": "validate=False",
+      "output": "b'bc'",
+      "tool": "base64.b64decode"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        3,
+        2,
+        0
+      ],
+      "input": "'03/07/2024'",
+      "option": "%d/%m/%Y",
+      "output": "2024-07-03",
+      "tool": "datetime.datetime.strptime"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        3,
+        2,
+        1
+      ],
+      "input": "'03/07/2024'",
+      "option": "%m/%d/%Y",
+      "output": "2024-03-07",
+      "tool": "datetime.datetime.strptime"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        4,
+        2,
+        0
+      ],
+      "input": "2.45",
+      "option": "ROUND_HALF_UP",
+      "output": "2.5",
+      "tool": "decimal.Decimal.quantize(0.1, prec=4, trap InvalidOperation)"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        4,
+        2,
+        1
+      ],
+      "input": "2.45",
+      "option": "ROUND_DOWN",
+      "output": "2.4",
+      "tool": "decimal.Decimal.quantize(0.1, prec=4, trap InvalidOperation)"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        5,
+        2,
+        0
+      ],
+      "input": "x=1&y&x=2",
+      "option": "strict_parsing=False",
+      "output": "[('x', '1'), ('x', '2')]",
+      "tool": "urllib.parse.parse_qsl(keep_blank_values=False)"
+    },
+    {
+      "bits": [
+        false,
+        false
+      ],
+      "id": [
+        5,
+        2,
+        1
+      ],
+      "input": "x=1&y&x=2",
+      "option": "strict_parsing=True",
+      "output": "ValueError",
+      "tool": "urllib.parse.parse_qsl(keep_blank_values=False)"
+    },
+    {
+      "bits": [
+        false,
+        false
+      ],
+      "id": [
+        6,
+        2,
+        0
+      ],
+      "input": "'\\u03b2_9'",
+      "option": "flags=re.ASCII",
+      "output": "None",
+      "tool": "re.fullmatch(r'\\w+', text)"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        6,
+        2,
+        1
+      ],
+      "input": "'\\u03b2_9'",
+      "option": "flags=0 (Unicode)",
+      "output": "'\\u03b2_9'",
+      "tool": "re.fullmatch(r'\\w+', text)"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        7,
+        2,
+        0
+      ],
+      "input": "[1,2,4,6,7,13]",
+      "option": "method='inclusive'",
+      "output": "[2.5, 5.0, 6.75]",
+      "tool": "statistics.quantiles(n=4)"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        7,
+        2,
+        1
+      ],
+      "input": "[1,2,4,6,7,13]",
+      "option": "method='exclusive'",
+      "output": "[1.75, 5.0, 8.5]",
+      "tool": "statistics.quantiles(n=4)"
+    }
+  ]
+}

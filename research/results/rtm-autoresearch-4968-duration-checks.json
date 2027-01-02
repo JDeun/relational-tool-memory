@@ -1,0 +1,25 @@
+{
+  "data": [
+    {
+      "error": 2.1094237467877974e-15,
+      "hash": "a4e5c902ac9ced4fbcd063324599e80154c7baf5a44e93e51529e73d8487abdb",
+      "run": 4964
+    },
+    {
+      "error": 1.9984014443252818e-15,
+      "hash": "0bfe2b0a8c607cc0dbe8c3857b672008ff4b530a6d5e75e3e8a3ec0ce4d9a98f",
+      "run": 4965
+    },
+    {
+      "error": 1.887379141862766e-15,
+      "hash": "70912a92dfa94342fca69cf5f3d9d44c3394e9f4c0bbeef423f6e9da6835d3ec",
+      "run": 4966
+    },
+    {
+      "error": 1.887379141862766e-15,
+      "hash": "2596eb09933cc8ccab8246f499f5c047470c50296ae791b429e2146bbc3079e3",
+      "run": 4967
+    }
+  ],
+  "examples": 49
+}

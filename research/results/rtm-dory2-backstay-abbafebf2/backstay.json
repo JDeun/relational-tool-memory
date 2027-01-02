@@ -1,0 +1,3814 @@
+{
+  "choiceCounts": {
+    "embedding": {
+      "excluded": [
+        61,
+        1,
+        2
+      ],
+      "full": [
+        8,
+        0,
+        0
+      ]
+    },
+    "l0": {
+      "excluded": [
+        47,
+        10,
+        7
+      ],
+      "full": [
+        6,
+        2,
+        0
+      ]
+    }
+  },
+  "default": {
+    "byGroup": {
+      "edit0": {
+        "embedding_binary": {
+          "bothExpressions": 509,
+          "flipBoth": 254,
+          "hits": 1021,
+          "holdBoth": 255,
+          "pairs": 509
+        },
+        "embedding_direct": {
+          "bothExpressions": 497,
+          "flipBoth": 241,
+          "hits": 1008,
+          "holdBoth": 255,
+          "pairs": 496
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 510,
+          "flipBoth": 254,
+          "hits": 1022,
+          "holdBoth": 256,
+          "pairs": 510
+        },
+        "embedding_ridge": {
+          "bothExpressions": 498,
+          "flipBoth": 242,
+          "hits": 1009,
+          "holdBoth": 255,
+          "pairs": 497
+        },
+        "internal": {
+          "bothExpressions": 496,
+          "flipBoth": 240,
+          "hits": 1006,
+          "holdBoth": 254,
+          "pairs": 494
+        },
+        "l0_binary": {
+          "bothExpressions": 348,
+          "flipBoth": 154,
+          "hits": 812,
+          "holdBoth": 187,
+          "pairs": 341
+        },
+        "l0_direct": {
+          "bothExpressions": 341,
+          "flipBoth": 136,
+          "hits": 811,
+          "holdBoth": 202,
+          "pairs": 338
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 333,
+          "flipBoth": 150,
+          "hits": 799,
+          "holdBoth": 175,
+          "pairs": 325
+        },
+        "l0_ridge": {
+          "bothExpressions": 339,
+          "flipBoth": 142,
+          "hits": 802,
+          "holdBoth": 190,
+          "pairs": 332
+        },
+        "mean_fixed": {
+          "bothExpressions": 340,
+          "flipBoth": 0,
+          "hits": 768,
+          "holdBoth": 256,
+          "pairs": 256
+        },
+        "mean_refit": {
+          "bothExpressions": 343,
+          "flipBoth": 0,
+          "hits": 768,
+          "holdBoth": 256,
+          "pairs": 256
+        },
+        "onlyLayer": {
+          "bothExpressions": 486,
+          "flipBoth": 231,
+          "hits": 996,
+          "holdBoth": 253,
+          "pairs": 484
+        },
+        "opposite_fixed": {
+          "bothExpressions": 256,
+          "flipBoth": 0,
+          "hits": 526,
+          "holdBoth": 254,
+          "pairs": 254
+        },
+        "opposite_refit": {
+          "bothExpressions": 148,
+          "flipBoth": 49,
+          "hits": 505,
+          "holdBoth": 98,
+          "pairs": 147
+        },
+        "output": {
+          "bothExpressions": 502,
+          "flipBoth": 246,
+          "hits": 1013,
+          "holdBoth": 255,
+          "pairs": 501
+        },
+        "outputClean": {
+          "bothExpressions": 498,
+          "flipBoth": 242,
+          "hits": 1008,
+          "holdBoth": 254,
+          "pairs": 496
+        },
+        "removed_fixed": {
+          "bothExpressions": 196,
+          "flipBoth": 0,
+          "hits": 520,
+          "holdBoth": 132,
+          "pairs": 132
+        },
+        "removed_refit": {
+          "bothExpressions": 165,
+          "flipBoth": 0,
+          "hits": 528,
+          "holdBoth": 136,
+          "pairs": 136
+        },
+        "triangle": {
+          "bothExpressions": 496,
+          "flipBoth": 240,
+          "hits": 1006,
+          "holdBoth": 254,
+          "pairs": 494
+        }
+      },
+      "edit1": {
+        "embedding_binary": {
+          "bothExpressions": 507,
+          "flipBoth": 253,
+          "hits": 1019,
+          "holdBoth": 254,
+          "pairs": 507
+        },
+        "embedding_direct": {
+          "bothExpressions": 497,
+          "flipBoth": 240,
+          "hits": 1006,
+          "holdBoth": 254,
+          "pairs": 494
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 508,
+          "flipBoth": 253,
+          "hits": 1020,
+          "holdBoth": 255,
+          "pairs": 508
+        },
+        "embedding_ridge": {
+          "bothExpressions": 497,
+          "flipBoth": 241,
+          "hits": 1007,
+          "holdBoth": 254,
+          "pairs": 495
+        },
+        "internal": {
+          "bothExpressions": 495,
+          "flipBoth": 239,
+          "hits": 1004,
+          "holdBoth": 253,
+          "pairs": 492
+        },
+        "l0_binary": {
+          "bothExpressions": 337,
+          "flipBoth": 150,
+          "hits": 808,
+          "holdBoth": 189,
+          "pairs": 339
+        },
+        "l0_direct": {
+          "bothExpressions": 369,
+          "flipBoth": 139,
+          "hits": 828,
+          "holdBoth": 210,
+          "pairs": 349
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 321,
+          "flipBoth": 144,
+          "hits": 793,
+          "holdBoth": 178,
+          "pairs": 322
+        },
+        "l0_ridge": {
+          "bothExpressions": 364,
+          "flipBoth": 139,
+          "hits": 833,
+          "holdBoth": 208,
+          "pairs": 347
+        },
+        "mean_fixed": {
+          "bothExpressions": 343,
+          "flipBoth": 0,
+          "hits": 766,
+          "holdBoth": 255,
+          "pairs": 255
+        },
+        "mean_refit": {
+          "bothExpressions": 335,
+          "flipBoth": 0,
+          "hits": 766,
+          "holdBoth": 255,
+          "pairs": 255
+        },
+        "onlyLayer": {
+          "bothExpressions": 481,
+          "flipBoth": 233,
+          "hits": 991,
+          "holdBoth": 248,
+          "pairs": 481
+        },
+        "opposite_fixed": {
+          "bothExpressions": 256,
+          "flipBoth": 0,
+          "hits": 526,
+          "holdBoth": 253,
+          "pairs": 253
+        },
+        "opposite_refit": {
+          "bothExpressions": 143,
+          "flipBoth": 42,
+          "hits": 492,
+          "holdBoth": 95,
+          "pairs": 137
+        },
+        "output": {
+          "bothExpressions": 497,
+          "flipBoth": 240,
+          "hits": 1005,
+          "holdBoth": 253,
+          "pairs": 493
+        },
+        "outputClean": {
+          "bothExpressions": 496,
+          "flipBoth": 242,
+          "hits": 1005,
+          "holdBoth": 251,
+          "pairs": 493
+        },
+        "removed_fixed": {
+          "bothExpressions": 203,
+          "flipBoth": 0,
+          "hits": 512,
+          "holdBoth": 128,
+          "pairs": 128
+        },
+        "removed_refit": {
+          "bothExpressions": 139,
+          "flipBoth": 0,
+          "hits": 490,
+          "holdBoth": 117,
+          "pairs": 117
+        },
+        "triangle": {
+          "bothExpressions": 495,
+          "flipBoth": 239,
+          "hits": 1004,
+          "holdBoth": 253,
+          "pairs": 492
+        }
+      },
+      "edit2": {
+        "embedding_binary": {
+          "bothExpressions": 510,
+          "flipBoth": 0,
+          "hits": 1022,
+          "holdBoth": 511,
+          "pairs": 511
+        },
+        "embedding_direct": {
+          "bothExpressions": 511,
+          "flipBoth": 0,
+          "hits": 1023,
+          "holdBoth": 511,
+          "pairs": 511
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 510,
+          "flipBoth": 0,
+          "hits": 1022,
+          "holdBoth": 510,
+          "pairs": 510
+        },
+        "embedding_ridge": {
+          "bothExpressions": 510,
+          "flipBoth": 0,
+          "hits": 1022,
+          "holdBoth": 510,
+          "pairs": 510
+        },
+        "internal": {
+          "bothExpressions": 510,
+          "flipBoth": 0,
+          "hits": 1022,
+          "holdBoth": 510,
+          "pairs": 510
+        },
+        "l0_binary": {
+          "bothExpressions": 441,
+          "flipBoth": 0,
+          "hits": 942,
+          "holdBoth": 448,
+          "pairs": 448
+        },
+        "l0_direct": {
+          "bothExpressions": 479,
+          "flipBoth": 0,
+          "hits": 987,
+          "holdBoth": 484,
+          "pairs": 484
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 413,
+          "flipBoth": 0,
+          "hits": 909,
+          "holdBoth": 430,
+          "pairs": 430
+        },
+        "l0_ridge": {
+          "bothExpressions": 447,
+          "flipBoth": 0,
+          "hits": 944,
+          "holdBoth": 458,
+          "pairs": 458
+        },
+        "mean_fixed": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "mean_refit": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "onlyLayer": {
+          "bothExpressions": 510,
+          "flipBoth": 0,
+          "hits": 1022,
+          "holdBoth": 510,
+          "pairs": 510
+        },
+        "opposite_fixed": {
+          "bothExpressions": 510,
+          "flipBoth": 0,
+          "hits": 1022,
+          "holdBoth": 510,
+          "pairs": 510
+        },
+        "opposite_refit": {
+          "bothExpressions": 509,
+          "flipBoth": 0,
+          "hits": 1021,
+          "holdBoth": 510,
+          "pairs": 510
+        },
+        "output": {
+          "bothExpressions": 511,
+          "flipBoth": 0,
+          "hits": 1023,
+          "holdBoth": 511,
+          "pairs": 511
+        },
+        "outputClean": {
+          "bothExpressions": 511,
+          "flipBoth": 0,
+          "hits": 1023,
+          "holdBoth": 511,
+          "pairs": 511
+        },
+        "removed_fixed": {
+          "bothExpressions": 488,
+          "flipBoth": 0,
+          "hits": 998,
+          "holdBoth": 499,
+          "pairs": 499
+        },
+        "removed_refit": {
+          "bothExpressions": 506,
+          "flipBoth": 0,
+          "hits": 1018,
+          "holdBoth": 509,
+          "pairs": 509
+        },
+        "triangle": {
+          "bothExpressions": 510,
+          "flipBoth": 0,
+          "hits": 1022,
+          "holdBoth": 510,
+          "pairs": 510
+        }
+      },
+      "edit3": {
+        "embedding_binary": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "embedding_direct": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "embedding_ridge": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "internal": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "l0_binary": {
+          "bothExpressions": 465,
+          "flipBoth": 0,
+          "hits": 976,
+          "holdBoth": 472,
+          "pairs": 472
+        },
+        "l0_direct": {
+          "bothExpressions": 485,
+          "flipBoth": 0,
+          "hits": 996,
+          "holdBoth": 489,
+          "pairs": 489
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 479,
+          "flipBoth": 0,
+          "hits": 990,
+          "holdBoth": 486,
+          "pairs": 486
+        },
+        "l0_ridge": {
+          "bothExpressions": 481,
+          "flipBoth": 0,
+          "hits": 993,
+          "holdBoth": 488,
+          "pairs": 488
+        },
+        "mean_fixed": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "mean_refit": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "onlyLayer": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "opposite_fixed": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "opposite_refit": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "output": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "outputClean": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "removed_fixed": {
+          "bothExpressions": 506,
+          "flipBoth": 0,
+          "hits": 1016,
+          "holdBoth": 508,
+          "pairs": 508
+        },
+        "removed_refit": {
+          "bothExpressions": 510,
+          "flipBoth": 0,
+          "hits": 1022,
+          "holdBoth": 511,
+          "pairs": 511
+        },
+        "triangle": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        }
+      },
+      "gap1": {
+        "embedding_binary": {
+          "bothExpressions": 508,
+          "flipBoth": 126,
+          "hits": 1020,
+          "holdBoth": 382,
+          "pairs": 508
+        },
+        "embedding_direct": {
+          "bothExpressions": 506,
+          "flipBoth": 123,
+          "hits": 1018,
+          "holdBoth": 383,
+          "pairs": 506
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 509,
+          "flipBoth": 126,
+          "hits": 1021,
+          "holdBoth": 383,
+          "pairs": 509
+        },
+        "embedding_ridge": {
+          "bothExpressions": 510,
+          "flipBoth": 126,
+          "hits": 1022,
+          "holdBoth": 384,
+          "pairs": 510
+        },
+        "internal": {
+          "bothExpressions": 510,
+          "flipBoth": 126,
+          "hits": 1022,
+          "holdBoth": 384,
+          "pairs": 510
+        },
+        "l0_binary": {
+          "bothExpressions": 395,
+          "flipBoth": 77,
+          "hits": 884,
+          "holdBoth": 324,
+          "pairs": 401
+        },
+        "l0_direct": {
+          "bothExpressions": 420,
+          "flipBoth": 76,
+          "hits": 907,
+          "holdBoth": 339,
+          "pairs": 415
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 383,
+          "flipBoth": 77,
+          "hits": 870,
+          "holdBoth": 315,
+          "pairs": 392
+        },
+        "l0_ridge": {
+          "bothExpressions": 398,
+          "flipBoth": 71,
+          "hits": 883,
+          "holdBoth": 329,
+          "pairs": 400
+        },
+        "mean_fixed": {
+          "bothExpressions": 430,
+          "flipBoth": 0,
+          "hits": 896,
+          "holdBoth": 384,
+          "pairs": 384
+        },
+        "mean_refit": {
+          "bothExpressions": 425,
+          "flipBoth": 0,
+          "hits": 896,
+          "holdBoth": 384,
+          "pairs": 384
+        },
+        "onlyLayer": {
+          "bothExpressions": 504,
+          "flipBoth": 122,
+          "hits": 1016,
+          "holdBoth": 382,
+          "pairs": 504
+        },
+        "opposite_fixed": {
+          "bothExpressions": 384,
+          "flipBoth": 0,
+          "hits": 770,
+          "holdBoth": 384,
+          "pairs": 384
+        },
+        "opposite_refit": {
+          "bothExpressions": 333,
+          "flipBoth": 32,
+          "hits": 768,
+          "holdBoth": 298,
+          "pairs": 330
+        },
+        "output": {
+          "bothExpressions": 510,
+          "flipBoth": 126,
+          "hits": 1022,
+          "holdBoth": 384,
+          "pairs": 510
+        },
+        "outputClean": {
+          "bothExpressions": 508,
+          "flipBoth": 125,
+          "hits": 1020,
+          "holdBoth": 383,
+          "pairs": 508
+        },
+        "removed_fixed": {
+          "bothExpressions": 347,
+          "flipBoth": 0,
+          "hits": 764,
+          "holdBoth": 318,
+          "pairs": 318
+        },
+        "removed_refit": {
+          "bothExpressions": 319,
+          "flipBoth": 0,
+          "hits": 762,
+          "holdBoth": 317,
+          "pairs": 317
+        },
+        "triangle": {
+          "bothExpressions": 510,
+          "flipBoth": 126,
+          "hits": 1022,
+          "holdBoth": 384,
+          "pairs": 510
+        }
+      },
+      "gap2": {
+        "embedding_binary": {
+          "bothExpressions": 512,
+          "flipBoth": 128,
+          "hits": 1024,
+          "holdBoth": 384,
+          "pairs": 512
+        },
+        "embedding_direct": {
+          "bothExpressions": 512,
+          "flipBoth": 128,
+          "hits": 1024,
+          "holdBoth": 384,
+          "pairs": 512
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 511,
+          "flipBoth": 128,
+          "hits": 1023,
+          "holdBoth": 383,
+          "pairs": 511
+        },
+        "embedding_ridge": {
+          "bothExpressions": 510,
+          "flipBoth": 127,
+          "hits": 1022,
+          "holdBoth": 383,
+          "pairs": 510
+        },
+        "internal": {
+          "bothExpressions": 511,
+          "flipBoth": 128,
+          "hits": 1023,
+          "holdBoth": 383,
+          "pairs": 511
+        },
+        "l0_binary": {
+          "bothExpressions": 414,
+          "flipBoth": 80,
+          "hits": 901,
+          "holdBoth": 328,
+          "pairs": 408
+        },
+        "l0_direct": {
+          "bothExpressions": 434,
+          "flipBoth": 75,
+          "hits": 920,
+          "holdBoth": 350,
+          "pairs": 425
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 396,
+          "flipBoth": 73,
+          "hits": 881,
+          "holdBoth": 321,
+          "pairs": 394
+        },
+        "l0_ridge": {
+          "bothExpressions": 418,
+          "flipBoth": 74,
+          "hits": 899,
+          "holdBoth": 337,
+          "pairs": 411
+        },
+        "mean_fixed": {
+          "bothExpressions": 429,
+          "flipBoth": 0,
+          "hits": 896,
+          "holdBoth": 384,
+          "pairs": 384
+        },
+        "mean_refit": {
+          "bothExpressions": 429,
+          "flipBoth": 0,
+          "hits": 896,
+          "holdBoth": 384,
+          "pairs": 384
+        },
+        "onlyLayer": {
+          "bothExpressions": 507,
+          "flipBoth": 126,
+          "hits": 1019,
+          "holdBoth": 381,
+          "pairs": 507
+        },
+        "opposite_fixed": {
+          "bothExpressions": 383,
+          "flipBoth": 0,
+          "hits": 767,
+          "holdBoth": 383,
+          "pairs": 383
+        },
+        "opposite_refit": {
+          "bothExpressions": 317,
+          "flipBoth": 19,
+          "hits": 745,
+          "holdBoth": 296,
+          "pairs": 315
+        },
+        "output": {
+          "bothExpressions": 510,
+          "flipBoth": 127,
+          "hits": 1022,
+          "holdBoth": 383,
+          "pairs": 510
+        },
+        "outputClean": {
+          "bothExpressions": 510,
+          "flipBoth": 127,
+          "hits": 1022,
+          "holdBoth": 383,
+          "pairs": 510
+        },
+        "removed_fixed": {
+          "bothExpressions": 347,
+          "flipBoth": 0,
+          "hits": 770,
+          "holdBoth": 321,
+          "pairs": 321
+        },
+        "removed_refit": {
+          "bothExpressions": 324,
+          "flipBoth": 0,
+          "hits": 754,
+          "holdBoth": 313,
+          "pairs": 313
+        },
+        "triangle": {
+          "bothExpressions": 511,
+          "flipBoth": 128,
+          "hits": 1023,
+          "holdBoth": 383,
+          "pairs": 511
+        }
+      },
+      "gap3": {
+        "embedding_binary": {
+          "bothExpressions": 512,
+          "flipBoth": 128,
+          "hits": 1024,
+          "holdBoth": 384,
+          "pairs": 512
+        },
+        "embedding_direct": {
+          "bothExpressions": 505,
+          "flipBoth": 121,
+          "hits": 1016,
+          "holdBoth": 383,
+          "pairs": 504
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 512,
+          "flipBoth": 128,
+          "hits": 1024,
+          "holdBoth": 384,
+          "pairs": 512
+        },
+        "embedding_ridge": {
+          "bothExpressions": 505,
+          "flipBoth": 121,
+          "hits": 1016,
+          "holdBoth": 383,
+          "pairs": 504
+        },
+        "internal": {
+          "bothExpressions": 503,
+          "flipBoth": 121,
+          "hits": 1014,
+          "holdBoth": 381,
+          "pairs": 502
+        },
+        "l0_binary": {
+          "bothExpressions": 402,
+          "flipBoth": 77,
+          "hits": 893,
+          "holdBoth": 329,
+          "pairs": 406
+        },
+        "l0_direct": {
+          "bothExpressions": 411,
+          "flipBoth": 64,
+          "hits": 908,
+          "holdBoth": 352,
+          "pairs": 416
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 385,
+          "flipBoth": 70,
+          "hits": 882,
+          "holdBoth": 323,
+          "pairs": 393
+        },
+        "l0_ridge": {
+          "bothExpressions": 410,
+          "flipBoth": 66,
+          "hits": 902,
+          "holdBoth": 342,
+          "pairs": 408
+        },
+        "mean_fixed": {
+          "bothExpressions": 424,
+          "flipBoth": 0,
+          "hits": 894,
+          "holdBoth": 383,
+          "pairs": 383
+        },
+        "mean_refit": {
+          "bothExpressions": 426,
+          "flipBoth": 0,
+          "hits": 894,
+          "holdBoth": 383,
+          "pairs": 383
+        },
+        "onlyLayer": {
+          "bothExpressions": 497,
+          "flipBoth": 118,
+          "hits": 1008,
+          "holdBoth": 380,
+          "pairs": 498
+        },
+        "opposite_fixed": {
+          "bothExpressions": 382,
+          "flipBoth": 0,
+          "hits": 772,
+          "holdBoth": 381,
+          "pairs": 381
+        },
+        "opposite_refit": {
+          "bothExpressions": 321,
+          "flipBoth": 16,
+          "hits": 751,
+          "holdBoth": 305,
+          "pairs": 321
+        },
+        "output": {
+          "bothExpressions": 508,
+          "flipBoth": 124,
+          "hits": 1019,
+          "holdBoth": 383,
+          "pairs": 507
+        },
+        "outputClean": {
+          "bothExpressions": 506,
+          "flipBoth": 122,
+          "hits": 1017,
+          "holdBoth": 383,
+          "pairs": 505
+        },
+        "removed_fixed": {
+          "bothExpressions": 347,
+          "flipBoth": 0,
+          "hits": 754,
+          "holdBoth": 313,
+          "pairs": 313
+        },
+        "removed_refit": {
+          "bothExpressions": 338,
+          "flipBoth": 0,
+          "hits": 776,
+          "holdBoth": 324,
+          "pairs": 324
+        },
+        "triangle": {
+          "bothExpressions": 503,
+          "flipBoth": 121,
+          "hits": 1014,
+          "holdBoth": 381,
+          "pairs": 502
+        }
+      },
+      "gap4": {
+        "embedding_binary": {
+          "bothExpressions": 506,
+          "flipBoth": 125,
+          "hits": 1018,
+          "holdBoth": 382,
+          "pairs": 507
+        },
+        "embedding_direct": {
+          "bothExpressions": 494,
+          "flipBoth": 109,
+          "hits": 1003,
+          "holdBoth": 382,
+          "pairs": 491
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 508,
+          "flipBoth": 125,
+          "hits": 1020,
+          "holdBoth": 383,
+          "pairs": 508
+        },
+        "embedding_ridge": {
+          "bothExpressions": 492,
+          "flipBoth": 109,
+          "hits": 1002,
+          "holdBoth": 381,
+          "pairs": 490
+        },
+        "internal": {
+          "bothExpressions": 489,
+          "flipBoth": 104,
+          "hits": 997,
+          "holdBoth": 381,
+          "pairs": 485
+        },
+        "l0_binary": {
+          "bothExpressions": 380,
+          "flipBoth": 70,
+          "hits": 860,
+          "holdBoth": 315,
+          "pairs": 385
+        },
+        "l0_direct": {
+          "bothExpressions": 409,
+          "flipBoth": 60,
+          "hits": 887,
+          "holdBoth": 344,
+          "pairs": 404
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 382,
+          "flipBoth": 74,
+          "hits": 858,
+          "holdBoth": 310,
+          "pairs": 384
+        },
+        "l0_ridge": {
+          "bothExpressions": 405,
+          "flipBoth": 70,
+          "hits": 888,
+          "holdBoth": 336,
+          "pairs": 406
+        },
+        "mean_fixed": {
+          "bothExpressions": 424,
+          "flipBoth": 0,
+          "hits": 896,
+          "holdBoth": 384,
+          "pairs": 384
+        },
+        "mean_refit": {
+          "bothExpressions": 422,
+          "flipBoth": 0,
+          "hits": 896,
+          "holdBoth": 384,
+          "pairs": 384
+        },
+        "onlyLayer": {
+          "bothExpressions": 481,
+          "flipBoth": 98,
+          "hits": 990,
+          "holdBoth": 380,
+          "pairs": 478
+        },
+        "opposite_fixed": {
+          "bothExpressions": 385,
+          "flipBoth": 0,
+          "hits": 789,
+          "holdBoth": 381,
+          "pairs": 381
+        },
+        "opposite_refit": {
+          "bothExpressions": 341,
+          "flipBoth": 24,
+          "hits": 778,
+          "holdBoth": 316,
+          "pairs": 340
+        },
+        "output": {
+          "bothExpressions": 494,
+          "flipBoth": 109,
+          "hits": 1002,
+          "holdBoth": 381,
+          "pairs": 490
+        },
+        "outputClean": {
+          "bothExpressions": 493,
+          "flipBoth": 110,
+          "hits": 1001,
+          "holdBoth": 379,
+          "pairs": 489
+        },
+        "removed_fixed": {
+          "bothExpressions": 352,
+          "flipBoth": 0,
+          "hits": 758,
+          "holdBoth": 315,
+          "pairs": 315
+        },
+        "removed_refit": {
+          "bothExpressions": 339,
+          "flipBoth": 0,
+          "hits": 766,
+          "holdBoth": 319,
+          "pairs": 319
+        },
+        "triangle": {
+          "bothExpressions": 489,
+          "flipBoth": 104,
+          "hits": 997,
+          "holdBoth": 381,
+          "pairs": 485
+        }
+      },
+      "long": {
+        "embedding_binary": {
+          "bothExpressions": 1018,
+          "flipBoth": 253,
+          "hits": 2042,
+          "holdBoth": 766,
+          "pairs": 1019
+        },
+        "embedding_direct": {
+          "bothExpressions": 999,
+          "flipBoth": 230,
+          "hits": 2019,
+          "holdBoth": 765,
+          "pairs": 995
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 1020,
+          "flipBoth": 253,
+          "hits": 2044,
+          "holdBoth": 767,
+          "pairs": 1020
+        },
+        "embedding_ridge": {
+          "bothExpressions": 997,
+          "flipBoth": 230,
+          "hits": 2018,
+          "holdBoth": 764,
+          "pairs": 994
+        },
+        "internal": {
+          "bothExpressions": 992,
+          "flipBoth": 225,
+          "hits": 2011,
+          "holdBoth": 762,
+          "pairs": 987
+        },
+        "l0_binary": {
+          "bothExpressions": 782,
+          "flipBoth": 147,
+          "hits": 1753,
+          "holdBoth": 644,
+          "pairs": 791
+        },
+        "l0_direct": {
+          "bothExpressions": 820,
+          "flipBoth": 124,
+          "hits": 1795,
+          "holdBoth": 696,
+          "pairs": 820
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 767,
+          "flipBoth": 144,
+          "hits": 1740,
+          "holdBoth": 633,
+          "pairs": 777
+        },
+        "l0_ridge": {
+          "bothExpressions": 815,
+          "flipBoth": 136,
+          "hits": 1790,
+          "holdBoth": 678,
+          "pairs": 814
+        },
+        "mean_fixed": {
+          "bothExpressions": 848,
+          "flipBoth": 0,
+          "hits": 1790,
+          "holdBoth": 767,
+          "pairs": 767
+        },
+        "mean_refit": {
+          "bothExpressions": 848,
+          "flipBoth": 0,
+          "hits": 1790,
+          "holdBoth": 767,
+          "pairs": 767
+        },
+        "onlyLayer": {
+          "bothExpressions": 978,
+          "flipBoth": 216,
+          "hits": 1998,
+          "holdBoth": 760,
+          "pairs": 976
+        },
+        "opposite_fixed": {
+          "bothExpressions": 767,
+          "flipBoth": 0,
+          "hits": 1561,
+          "holdBoth": 762,
+          "pairs": 762
+        },
+        "opposite_refit": {
+          "bothExpressions": 662,
+          "flipBoth": 40,
+          "hits": 1529,
+          "holdBoth": 621,
+          "pairs": 661
+        },
+        "output": {
+          "bothExpressions": 1002,
+          "flipBoth": 233,
+          "hits": 2021,
+          "holdBoth": 764,
+          "pairs": 997
+        },
+        "outputClean": {
+          "bothExpressions": 999,
+          "flipBoth": 232,
+          "hits": 2018,
+          "holdBoth": 762,
+          "pairs": 994
+        },
+        "removed_fixed": {
+          "bothExpressions": 699,
+          "flipBoth": 0,
+          "hits": 1512,
+          "holdBoth": 628,
+          "pairs": 628
+        },
+        "removed_refit": {
+          "bothExpressions": 677,
+          "flipBoth": 0,
+          "hits": 1542,
+          "holdBoth": 643,
+          "pairs": 643
+        },
+        "triangle": {
+          "bothExpressions": 992,
+          "flipBoth": 225,
+          "hits": 2011,
+          "holdBoth": 762,
+          "pairs": 987
+        }
+      },
+      "same": {
+        "embedding_binary": {
+          "bothExpressions": 1020,
+          "flipBoth": 254,
+          "hits": 2044,
+          "holdBoth": 766,
+          "pairs": 1020
+        },
+        "embedding_direct": {
+          "bothExpressions": 1018,
+          "flipBoth": 251,
+          "hits": 2042,
+          "holdBoth": 767,
+          "pairs": 1018
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 1020,
+          "flipBoth": 254,
+          "hits": 2044,
+          "holdBoth": 766,
+          "pairs": 1020
+        },
+        "embedding_ridge": {
+          "bothExpressions": 1020,
+          "flipBoth": 253,
+          "hits": 2044,
+          "holdBoth": 767,
+          "pairs": 1020
+        },
+        "internal": {
+          "bothExpressions": 1021,
+          "flipBoth": 254,
+          "hits": 2045,
+          "holdBoth": 767,
+          "pairs": 1021
+        },
+        "l0_binary": {
+          "bothExpressions": 809,
+          "flipBoth": 157,
+          "hits": 1785,
+          "holdBoth": 652,
+          "pairs": 809
+        },
+        "l0_direct": {
+          "bothExpressions": 854,
+          "flipBoth": 151,
+          "hits": 1827,
+          "holdBoth": 689,
+          "pairs": 840
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 779,
+          "flipBoth": 150,
+          "hits": 1751,
+          "holdBoth": 636,
+          "pairs": 786
+        },
+        "l0_ridge": {
+          "bothExpressions": 816,
+          "flipBoth": 145,
+          "hits": 1782,
+          "holdBoth": 666,
+          "pairs": 811
+        },
+        "mean_fixed": {
+          "bothExpressions": 859,
+          "flipBoth": 0,
+          "hits": 1792,
+          "holdBoth": 768,
+          "pairs": 768
+        },
+        "mean_refit": {
+          "bothExpressions": 854,
+          "flipBoth": 0,
+          "hits": 1792,
+          "holdBoth": 768,
+          "pairs": 768
+        },
+        "onlyLayer": {
+          "bothExpressions": 1011,
+          "flipBoth": 248,
+          "hits": 2035,
+          "holdBoth": 763,
+          "pairs": 1011
+        },
+        "opposite_fixed": {
+          "bothExpressions": 767,
+          "flipBoth": 0,
+          "hits": 1537,
+          "holdBoth": 767,
+          "pairs": 767
+        },
+        "opposite_refit": {
+          "bothExpressions": 650,
+          "flipBoth": 51,
+          "hits": 1513,
+          "holdBoth": 594,
+          "pairs": 645
+        },
+        "output": {
+          "bothExpressions": 1020,
+          "flipBoth": 253,
+          "hits": 2044,
+          "holdBoth": 767,
+          "pairs": 1020
+        },
+        "outputClean": {
+          "bothExpressions": 1018,
+          "flipBoth": 252,
+          "hits": 2042,
+          "holdBoth": 766,
+          "pairs": 1018
+        },
+        "removed_fixed": {
+          "bothExpressions": 694,
+          "flipBoth": 0,
+          "hits": 1534,
+          "holdBoth": 639,
+          "pairs": 639
+        },
+        "removed_refit": {
+          "bothExpressions": 643,
+          "flipBoth": 0,
+          "hits": 1516,
+          "holdBoth": 630,
+          "pairs": 630
+        },
+        "triangle": {
+          "bothExpressions": 1021,
+          "flipBoth": 254,
+          "hits": 2045,
+          "holdBoth": 767,
+          "pairs": 1021
+        }
+      }
+    },
+    "edits": {
+      "all": {
+        "all": {
+          "bothNeeded": 143,
+          "either": 143,
+          "internalOnly": 12,
+          "nonadditiveDecisions": 290,
+          "opposedWithoutNetChange": 4,
+          "skipOnly": 674,
+          "unchanged": 3124
+        },
+        "changes": {
+          "embedding_ridge": {
+            "fixed": 971,
+            "fixedRequired": 966,
+            "lost": 5,
+            "lostRequired": 0,
+            "movedRequired": 966,
+            "newHits": 4062,
+            "oldHits": 4062,
+            "required": 1024,
+            "rows": 4096,
+            "staleHits": 3096,
+            "unwanted": 10
+          },
+          "internal": {
+            "fixed": 965,
+            "fixedRequired": 958,
+            "lost": 7,
+            "lostRequired": 0,
+            "movedRequired": 958,
+            "newHits": 4056,
+            "oldHits": 4056,
+            "required": 1024,
+            "rows": 4096,
+            "staleHits": 3098,
+            "unwanted": 14
+          },
+          "internalUpdate": {
+            "fixed": 154,
+            "fixedRequired": 148,
+            "lost": 3,
+            "lostRequired": 2,
+            "movedRequired": 150,
+            "newHits": 3249,
+            "oldHits": 4056,
+            "required": 1024,
+            "rows": 4096,
+            "staleHits": 3098,
+            "unwanted": 7
+          },
+          "onlyLayer": {
+            "fixed": 939,
+            "fixedRequired": 928,
+            "lost": 11,
+            "lostRequired": 0,
+            "movedRequired": 928,
+            "newHits": 4033,
+            "oldHits": 4033,
+            "required": 1024,
+            "rows": 4096,
+            "staleHits": 3105,
+            "unwanted": 22
+          },
+          "output": {
+            "fixed": 977,
+            "fixedRequired": 972,
+            "lost": 5,
+            "lostRequired": 0,
+            "movedRequired": 972,
+            "newHits": 4065,
+            "oldHits": 4065,
+            "required": 1024,
+            "rows": 4096,
+            "staleHits": 3093,
+            "unwanted": 10
+          },
+          "skipUpdate": {
+            "fixed": 818,
+            "fixedRequired": 812,
+            "lost": 1,
+            "lostRequired": 0,
+            "movedRequired": 812,
+            "newHits": 3915,
+            "oldHits": 4056,
+            "required": 1024,
+            "rows": 4096,
+            "staleHits": 3098,
+            "unwanted": 7
+          }
+        },
+        "moved": {
+          "hidden": 4096,
+          "scores": 4096,
+          "slots": 4096
+        },
+        "necessary": {
+          "bothNeeded": 138,
+          "either": 138,
+          "internalOnly": 10,
+          "nonadditiveDecisions": 280,
+          "opposedWithoutNetChange": 4,
+          "skipOnly": 672,
+          "unchanged": 66
+        }
+      },
+      "long": {
+        "all": {
+          "bothNeeded": 74,
+          "either": 74,
+          "internalOnly": 4,
+          "nonadditiveDecisions": 152,
+          "opposedWithoutNetChange": 4,
+          "skipOnly": 310,
+          "unchanged": 1586
+        },
+        "changes": {
+          "embedding_ridge": {
+            "fixed": 464,
+            "fixedRequired": 460,
+            "lost": 4,
+            "lostRequired": 0,
+            "movedRequired": 460,
+            "newHits": 2018,
+            "oldHits": 2018,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1558,
+            "unwanted": 8
+          },
+          "internal": {
+            "fixed": 456,
+            "fixedRequired": 450,
+            "lost": 6,
+            "lostRequired": 0,
+            "movedRequired": 450,
+            "newHits": 2011,
+            "oldHits": 2011,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1561,
+            "unwanted": 12
+          },
+          "internalUpdate": {
+            "fixed": 77,
+            "fixedRequired": 72,
+            "lost": 3,
+            "lostRequired": 2,
+            "movedRequired": 74,
+            "newHits": 1635,
+            "oldHits": 2011,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1561,
+            "unwanted": 6
+          },
+          "onlyLayer": {
+            "fixed": 438,
+            "fixedRequired": 432,
+            "lost": 6,
+            "lostRequired": 0,
+            "movedRequired": 432,
+            "newHits": 1998,
+            "oldHits": 1998,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1566,
+            "unwanted": 12
+          },
+          "output": {
+            "fixed": 470,
+            "fixedRequired": 466,
+            "lost": 4,
+            "lostRequired": 0,
+            "movedRequired": 466,
+            "newHits": 2021,
+            "oldHits": 2021,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1555,
+            "unwanted": 8
+          },
+          "skipUpdate": {
+            "fixed": 385,
+            "fixedRequired": 380,
+            "lost": 1,
+            "lostRequired": 0,
+            "movedRequired": 380,
+            "newHits": 1945,
+            "oldHits": 2011,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1561,
+            "unwanted": 6
+          }
+        },
+        "moved": {
+          "hidden": 2048,
+          "scores": 2048,
+          "slots": 2048
+        },
+        "necessary": {
+          "bothNeeded": 70,
+          "either": 70,
+          "internalOnly": 2,
+          "nonadditiveDecisions": 144,
+          "opposedWithoutNetChange": 4,
+          "skipOnly": 308,
+          "unchanged": 62
+        }
+      },
+      "same": {
+        "all": {
+          "bothNeeded": 69,
+          "either": 69,
+          "internalOnly": 8,
+          "nonadditiveDecisions": 138,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 364,
+          "unchanged": 1538
+        },
+        "changes": {
+          "embedding_ridge": {
+            "fixed": 507,
+            "fixedRequired": 506,
+            "lost": 1,
+            "lostRequired": 0,
+            "movedRequired": 506,
+            "newHits": 2044,
+            "oldHits": 2044,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1538,
+            "unwanted": 2
+          },
+          "internal": {
+            "fixed": 509,
+            "fixedRequired": 508,
+            "lost": 1,
+            "lostRequired": 0,
+            "movedRequired": 508,
+            "newHits": 2045,
+            "oldHits": 2045,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1537,
+            "unwanted": 2
+          },
+          "internalUpdate": {
+            "fixed": 77,
+            "fixedRequired": 76,
+            "lost": 0,
+            "lostRequired": 0,
+            "movedRequired": 76,
+            "newHits": 1614,
+            "oldHits": 2045,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1537,
+            "unwanted": 1
+          },
+          "onlyLayer": {
+            "fixed": 501,
+            "fixedRequired": 496,
+            "lost": 5,
+            "lostRequired": 0,
+            "movedRequired": 496,
+            "newHits": 2035,
+            "oldHits": 2035,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1539,
+            "unwanted": 10
+          },
+          "output": {
+            "fixed": 507,
+            "fixedRequired": 506,
+            "lost": 1,
+            "lostRequired": 0,
+            "movedRequired": 506,
+            "newHits": 2044,
+            "oldHits": 2044,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1538,
+            "unwanted": 2
+          },
+          "skipUpdate": {
+            "fixed": 433,
+            "fixedRequired": 432,
+            "lost": 0,
+            "lostRequired": 0,
+            "movedRequired": 432,
+            "newHits": 1970,
+            "oldHits": 2045,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1537,
+            "unwanted": 1
+          }
+        },
+        "moved": {
+          "hidden": 2048,
+          "scores": 2048,
+          "slots": 2048
+        },
+        "necessary": {
+          "bothNeeded": 68,
+          "either": 68,
+          "internalOnly": 8,
+          "nonadditiveDecisions": 136,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 364,
+          "unchanged": 4
+        }
+      }
+    },
+    "errors": {
+      "batch": 0,
+      "maxExpansion": 8.881784197001252e-16,
+      "maxInteraction": 1.1102230246251565e-15,
+      "triangle": 6.661338147750939e-16
+    },
+    "location": {
+      "embedding": {
+        "long": {
+          "bothAndEdit": 1000,
+          "decoy": 2,
+          "edit": 1023,
+          "joint": 2023,
+          "marker": 2042,
+          "rows": 1024,
+          "value": 2023
+        },
+        "same": {
+          "bothAndEdit": 1016,
+          "decoy": 3,
+          "edit": 1024,
+          "joint": 2040,
+          "marker": 2048,
+          "rows": 1024,
+          "value": 2040
+        }
+      },
+      "l0": {
+        "long": {
+          "bothAndEdit": 337,
+          "decoy": 24,
+          "edit": 718,
+          "joint": 1092,
+          "marker": 1518,
+          "rows": 1024,
+          "value": 1105
+        },
+        "same": {
+          "bothAndEdit": 467,
+          "decoy": 20,
+          "edit": 725,
+          "joint": 1369,
+          "marker": 1625,
+          "rows": 1024,
+          "value": 1372
+        }
+      }
+    },
+    "measures": {
+      "embedding_binary": {
+        "bothExpressions": 2038,
+        "flipBoth": 507,
+        "hits": 4086,
+        "holdBoth": 1532,
+        "pairs": 2039
+      },
+      "embedding_direct": {
+        "bothExpressions": 2017,
+        "flipBoth": 481,
+        "hits": 4061,
+        "holdBoth": 1532,
+        "pairs": 2013
+      },
+      "embedding_hardRidge": {
+        "bothExpressions": 2040,
+        "flipBoth": 507,
+        "hits": 4088,
+        "holdBoth": 1533,
+        "pairs": 2040
+      },
+      "embedding_ridge": {
+        "bothExpressions": 2017,
+        "flipBoth": 483,
+        "hits": 4062,
+        "holdBoth": 1531,
+        "pairs": 2014
+      },
+      "internal": {
+        "bothExpressions": 2013,
+        "flipBoth": 479,
+        "hits": 4056,
+        "holdBoth": 1529,
+        "pairs": 2008
+      },
+      "l0_binary": {
+        "bothExpressions": 1591,
+        "flipBoth": 304,
+        "hits": 3538,
+        "holdBoth": 1296,
+        "pairs": 1600
+      },
+      "l0_direct": {
+        "bothExpressions": 1674,
+        "flipBoth": 275,
+        "hits": 3622,
+        "holdBoth": 1385,
+        "pairs": 1660
+      },
+      "l0_hardRidge": {
+        "bothExpressions": 1546,
+        "flipBoth": 294,
+        "hits": 3491,
+        "holdBoth": 1269,
+        "pairs": 1563
+      },
+      "l0_ridge": {
+        "bothExpressions": 1631,
+        "flipBoth": 281,
+        "hits": 3572,
+        "holdBoth": 1344,
+        "pairs": 1625
+      },
+      "mean_fixed": {
+        "bothExpressions": 1707,
+        "flipBoth": 0,
+        "hits": 3582,
+        "holdBoth": 1535,
+        "pairs": 1535
+      },
+      "mean_refit": {
+        "bothExpressions": 1702,
+        "flipBoth": 0,
+        "hits": 3582,
+        "holdBoth": 1535,
+        "pairs": 1535
+      },
+      "onlyLayer": {
+        "bothExpressions": 1989,
+        "flipBoth": 464,
+        "hits": 4033,
+        "holdBoth": 1523,
+        "pairs": 1987
+      },
+      "opposite_fixed": {
+        "bothExpressions": 1534,
+        "flipBoth": 0,
+        "hits": 3098,
+        "holdBoth": 1529,
+        "pairs": 1529
+      },
+      "opposite_refit": {
+        "bothExpressions": 1312,
+        "flipBoth": 91,
+        "hits": 3042,
+        "holdBoth": 1215,
+        "pairs": 1306
+      },
+      "output": {
+        "bothExpressions": 2022,
+        "flipBoth": 486,
+        "hits": 4065,
+        "holdBoth": 1531,
+        "pairs": 2017
+      },
+      "outputClean": {
+        "bothExpressions": 2017,
+        "flipBoth": 484,
+        "hits": 4060,
+        "holdBoth": 1528,
+        "pairs": 2012
+      },
+      "removed_fixed": {
+        "bothExpressions": 1393,
+        "flipBoth": 0,
+        "hits": 3046,
+        "holdBoth": 1267,
+        "pairs": 1267
+      },
+      "removed_refit": {
+        "bothExpressions": 1320,
+        "flipBoth": 0,
+        "hits": 3058,
+        "holdBoth": 1273,
+        "pairs": 1273
+      },
+      "triangle": {
+        "bothExpressions": 2013,
+        "flipBoth": 479,
+        "hits": 4056,
+        "holdBoth": 1529,
+        "pairs": 2008
+      }
+    },
+    "otherControlsPass": false,
+    "restored": true,
+    "strictPass": false,
+    "wins": {
+      "embedding_binary": 0,
+      "embedding_direct": 1,
+      "embedding_hardRidge": 0,
+      "embedding_ridge": 0,
+      "l0_binary": 7,
+      "l0_direct": 8,
+      "l0_hardRidge": 7,
+      "l0_ridge": 7,
+      "mean_fixed": 0,
+      "mean_refit": 0,
+      "onlyLayer": 1,
+      "opposite_fixed": 0,
+      "opposite_refit": 8,
+      "output": 0,
+      "outputClean": 0,
+      "removed_fixed": 8,
+      "removed_refit": 8,
+      "triangle": 0
+    }
+  },
+  "delta": {
+    "embedding": {
+      "bothImproved": 0,
+      "longJoint": 0,
+      "lowerAndBoth": 0,
+      "lowerFullBCE": 0,
+      "lowerWithoutBoth": 0
+    },
+    "hits": 5,
+    "l0": {
+      "bothImproved": 0,
+      "longJoint": 8,
+      "lowerAndBoth": 0,
+      "lowerFullBCE": 2,
+      "lowerWithoutBoth": 2
+    }
+  },
+  "penalties": [
+    0.7,
+    0.35,
+    0.0
+  ],
+  "selected": {
+    "byGroup": {
+      "edit0": {
+        "embedding_binary": {
+          "bothExpressions": 509,
+          "flipBoth": 254,
+          "hits": 1021,
+          "holdBoth": 255,
+          "pairs": 509
+        },
+        "embedding_direct": {
+          "bothExpressions": 497,
+          "flipBoth": 241,
+          "hits": 1008,
+          "holdBoth": 255,
+          "pairs": 496
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 510,
+          "flipBoth": 254,
+          "hits": 1022,
+          "holdBoth": 256,
+          "pairs": 510
+        },
+        "embedding_ridge": {
+          "bothExpressions": 498,
+          "flipBoth": 242,
+          "hits": 1009,
+          "holdBoth": 255,
+          "pairs": 497
+        },
+        "internal": {
+          "bothExpressions": 498,
+          "flipBoth": 240,
+          "hits": 1008,
+          "holdBoth": 256,
+          "pairs": 496
+        },
+        "l0_binary": {
+          "bothExpressions": 353,
+          "flipBoth": 160,
+          "hits": 823,
+          "holdBoth": 189,
+          "pairs": 349
+        },
+        "l0_direct": {
+          "bothExpressions": 346,
+          "flipBoth": 140,
+          "hits": 817,
+          "holdBoth": 203,
+          "pairs": 343
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 348,
+          "flipBoth": 160,
+          "hits": 829,
+          "holdBoth": 190,
+          "pairs": 350
+        },
+        "l0_ridge": {
+          "bothExpressions": 361,
+          "flipBoth": 148,
+          "hits": 828,
+          "holdBoth": 203,
+          "pairs": 351
+        },
+        "mean_fixed": {
+          "bothExpressions": 339,
+          "flipBoth": 0,
+          "hits": 768,
+          "holdBoth": 256,
+          "pairs": 256
+        },
+        "mean_refit": {
+          "bothExpressions": 343,
+          "flipBoth": 0,
+          "hits": 768,
+          "holdBoth": 256,
+          "pairs": 256
+        },
+        "onlyLayer": {
+          "bothExpressions": 485,
+          "flipBoth": 230,
+          "hits": 995,
+          "holdBoth": 253,
+          "pairs": 483
+        },
+        "opposite_fixed": {
+          "bothExpressions": 258,
+          "flipBoth": 0,
+          "hits": 528,
+          "holdBoth": 256,
+          "pairs": 256
+        },
+        "opposite_refit": {
+          "bothExpressions": 149,
+          "flipBoth": 50,
+          "hits": 502,
+          "holdBoth": 95,
+          "pairs": 145
+        },
+        "output": {
+          "bothExpressions": 500,
+          "flipBoth": 245,
+          "hits": 1011,
+          "holdBoth": 254,
+          "pairs": 499
+        },
+        "outputClean": {
+          "bothExpressions": 500,
+          "flipBoth": 244,
+          "hits": 1010,
+          "holdBoth": 254,
+          "pairs": 498
+        },
+        "removed_fixed": {
+          "bothExpressions": 195,
+          "flipBoth": 0,
+          "hits": 514,
+          "holdBoth": 129,
+          "pairs": 129
+        },
+        "removed_refit": {
+          "bothExpressions": 160,
+          "flipBoth": 0,
+          "hits": 522,
+          "holdBoth": 133,
+          "pairs": 133
+        },
+        "triangle": {
+          "bothExpressions": 498,
+          "flipBoth": 240,
+          "hits": 1008,
+          "holdBoth": 256,
+          "pairs": 496
+        }
+      },
+      "edit1": {
+        "embedding_binary": {
+          "bothExpressions": 507,
+          "flipBoth": 253,
+          "hits": 1019,
+          "holdBoth": 254,
+          "pairs": 507
+        },
+        "embedding_direct": {
+          "bothExpressions": 497,
+          "flipBoth": 240,
+          "hits": 1006,
+          "holdBoth": 254,
+          "pairs": 494
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 508,
+          "flipBoth": 253,
+          "hits": 1020,
+          "holdBoth": 255,
+          "pairs": 508
+        },
+        "embedding_ridge": {
+          "bothExpressions": 496,
+          "flipBoth": 241,
+          "hits": 1006,
+          "holdBoth": 253,
+          "pairs": 494
+        },
+        "internal": {
+          "bothExpressions": 498,
+          "flipBoth": 241,
+          "hits": 1007,
+          "holdBoth": 254,
+          "pairs": 495
+        },
+        "l0_binary": {
+          "bothExpressions": 336,
+          "flipBoth": 152,
+          "hits": 809,
+          "holdBoth": 188,
+          "pairs": 340
+        },
+        "l0_direct": {
+          "bothExpressions": 371,
+          "flipBoth": 141,
+          "hits": 832,
+          "holdBoth": 210,
+          "pairs": 351
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 330,
+          "flipBoth": 147,
+          "hits": 807,
+          "holdBoth": 188,
+          "pairs": 335
+        },
+        "l0_ridge": {
+          "bothExpressions": 374,
+          "flipBoth": 146,
+          "hits": 849,
+          "holdBoth": 213,
+          "pairs": 359
+        },
+        "mean_fixed": {
+          "bothExpressions": 342,
+          "flipBoth": 0,
+          "hits": 768,
+          "holdBoth": 256,
+          "pairs": 256
+        },
+        "mean_refit": {
+          "bothExpressions": 334,
+          "flipBoth": 0,
+          "hits": 768,
+          "holdBoth": 256,
+          "pairs": 256
+        },
+        "onlyLayer": {
+          "bothExpressions": 483,
+          "flipBoth": 235,
+          "hits": 993,
+          "holdBoth": 247,
+          "pairs": 482
+        },
+        "opposite_fixed": {
+          "bothExpressions": 257,
+          "flipBoth": 0,
+          "hits": 525,
+          "holdBoth": 254,
+          "pairs": 254
+        },
+        "opposite_refit": {
+          "bothExpressions": 142,
+          "flipBoth": 41,
+          "hits": 490,
+          "holdBoth": 96,
+          "pairs": 137
+        },
+        "output": {
+          "bothExpressions": 499,
+          "flipBoth": 242,
+          "hits": 1008,
+          "holdBoth": 254,
+          "pairs": 496
+        },
+        "outputClean": {
+          "bothExpressions": 497,
+          "flipBoth": 241,
+          "hits": 1006,
+          "holdBoth": 253,
+          "pairs": 494
+        },
+        "removed_fixed": {
+          "bothExpressions": 197,
+          "flipBoth": 0,
+          "hits": 518,
+          "holdBoth": 131,
+          "pairs": 131
+        },
+        "removed_refit": {
+          "bothExpressions": 138,
+          "flipBoth": 0,
+          "hits": 486,
+          "holdBoth": 115,
+          "pairs": 115
+        },
+        "triangle": {
+          "bothExpressions": 498,
+          "flipBoth": 241,
+          "hits": 1007,
+          "holdBoth": 254,
+          "pairs": 495
+        }
+      },
+      "edit2": {
+        "embedding_binary": {
+          "bothExpressions": 510,
+          "flipBoth": 0,
+          "hits": 1022,
+          "holdBoth": 511,
+          "pairs": 511
+        },
+        "embedding_direct": {
+          "bothExpressions": 511,
+          "flipBoth": 0,
+          "hits": 1023,
+          "holdBoth": 511,
+          "pairs": 511
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 510,
+          "flipBoth": 0,
+          "hits": 1022,
+          "holdBoth": 510,
+          "pairs": 510
+        },
+        "embedding_ridge": {
+          "bothExpressions": 510,
+          "flipBoth": 0,
+          "hits": 1022,
+          "holdBoth": 510,
+          "pairs": 510
+        },
+        "internal": {
+          "bothExpressions": 510,
+          "flipBoth": 0,
+          "hits": 1022,
+          "holdBoth": 510,
+          "pairs": 510
+        },
+        "l0_binary": {
+          "bothExpressions": 433,
+          "flipBoth": 0,
+          "hits": 927,
+          "holdBoth": 436,
+          "pairs": 436
+        },
+        "l0_direct": {
+          "bothExpressions": 476,
+          "flipBoth": 0,
+          "hits": 982,
+          "holdBoth": 480,
+          "pairs": 480
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 416,
+          "flipBoth": 0,
+          "hits": 911,
+          "holdBoth": 431,
+          "pairs": 431
+        },
+        "l0_ridge": {
+          "bothExpressions": 449,
+          "flipBoth": 0,
+          "hits": 948,
+          "holdBoth": 460,
+          "pairs": 460
+        },
+        "mean_fixed": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "mean_refit": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "onlyLayer": {
+          "bothExpressions": 510,
+          "flipBoth": 0,
+          "hits": 1022,
+          "holdBoth": 510,
+          "pairs": 510
+        },
+        "opposite_fixed": {
+          "bothExpressions": 510,
+          "flipBoth": 0,
+          "hits": 1022,
+          "holdBoth": 510,
+          "pairs": 510
+        },
+        "opposite_refit": {
+          "bothExpressions": 509,
+          "flipBoth": 0,
+          "hits": 1021,
+          "holdBoth": 510,
+          "pairs": 510
+        },
+        "output": {
+          "bothExpressions": 511,
+          "flipBoth": 0,
+          "hits": 1023,
+          "holdBoth": 511,
+          "pairs": 511
+        },
+        "outputClean": {
+          "bothExpressions": 511,
+          "flipBoth": 0,
+          "hits": 1023,
+          "holdBoth": 511,
+          "pairs": 511
+        },
+        "removed_fixed": {
+          "bothExpressions": 492,
+          "flipBoth": 0,
+          "hits": 1002,
+          "holdBoth": 501,
+          "pairs": 501
+        },
+        "removed_refit": {
+          "bothExpressions": 506,
+          "flipBoth": 0,
+          "hits": 1018,
+          "holdBoth": 509,
+          "pairs": 509
+        },
+        "triangle": {
+          "bothExpressions": 510,
+          "flipBoth": 0,
+          "hits": 1022,
+          "holdBoth": 510,
+          "pairs": 510
+        }
+      },
+      "edit3": {
+        "embedding_binary": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "embedding_direct": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "embedding_ridge": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "internal": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "l0_binary": {
+          "bothExpressions": 474,
+          "flipBoth": 0,
+          "hits": 985,
+          "holdBoth": 477,
+          "pairs": 477
+        },
+        "l0_direct": {
+          "bothExpressions": 490,
+          "flipBoth": 0,
+          "hits": 1001,
+          "holdBoth": 494,
+          "pairs": 494
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 484,
+          "flipBoth": 0,
+          "hits": 993,
+          "holdBoth": 488,
+          "pairs": 488
+        },
+        "l0_ridge": {
+          "bothExpressions": 479,
+          "flipBoth": 0,
+          "hits": 989,
+          "holdBoth": 486,
+          "pairs": 486
+        },
+        "mean_fixed": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "mean_refit": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "onlyLayer": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "opposite_fixed": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "opposite_refit": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "output": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "outputClean": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        },
+        "removed_fixed": {
+          "bothExpressions": 506,
+          "flipBoth": 0,
+          "hits": 1016,
+          "holdBoth": 508,
+          "pairs": 508
+        },
+        "removed_refit": {
+          "bothExpressions": 510,
+          "flipBoth": 0,
+          "hits": 1022,
+          "holdBoth": 511,
+          "pairs": 511
+        },
+        "triangle": {
+          "bothExpressions": 512,
+          "flipBoth": 0,
+          "hits": 1024,
+          "holdBoth": 512,
+          "pairs": 512
+        }
+      },
+      "gap1": {
+        "embedding_binary": {
+          "bothExpressions": 508,
+          "flipBoth": 126,
+          "hits": 1020,
+          "holdBoth": 382,
+          "pairs": 508
+        },
+        "embedding_direct": {
+          "bothExpressions": 506,
+          "flipBoth": 123,
+          "hits": 1018,
+          "holdBoth": 383,
+          "pairs": 506
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 509,
+          "flipBoth": 126,
+          "hits": 1021,
+          "holdBoth": 383,
+          "pairs": 509
+        },
+        "embedding_ridge": {
+          "bothExpressions": 509,
+          "flipBoth": 126,
+          "hits": 1021,
+          "holdBoth": 383,
+          "pairs": 509
+        },
+        "internal": {
+          "bothExpressions": 510,
+          "flipBoth": 126,
+          "hits": 1022,
+          "holdBoth": 384,
+          "pairs": 510
+        },
+        "l0_binary": {
+          "bothExpressions": 398,
+          "flipBoth": 82,
+          "hits": 886,
+          "holdBoth": 318,
+          "pairs": 400
+        },
+        "l0_direct": {
+          "bothExpressions": 418,
+          "flipBoth": 78,
+          "hits": 902,
+          "holdBoth": 334,
+          "pairs": 412
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 387,
+          "flipBoth": 79,
+          "hits": 877,
+          "holdBoth": 317,
+          "pairs": 396
+        },
+        "l0_ridge": {
+          "bothExpressions": 407,
+          "flipBoth": 81,
+          "hits": 897,
+          "holdBoth": 332,
+          "pairs": 413
+        },
+        "mean_fixed": {
+          "bothExpressions": 430,
+          "flipBoth": 0,
+          "hits": 896,
+          "holdBoth": 384,
+          "pairs": 384
+        },
+        "mean_refit": {
+          "bothExpressions": 424,
+          "flipBoth": 0,
+          "hits": 896,
+          "holdBoth": 384,
+          "pairs": 384
+        },
+        "onlyLayer": {
+          "bothExpressions": 504,
+          "flipBoth": 122,
+          "hits": 1016,
+          "holdBoth": 382,
+          "pairs": 504
+        },
+        "opposite_fixed": {
+          "bothExpressions": 384,
+          "flipBoth": 0,
+          "hits": 770,
+          "holdBoth": 384,
+          "pairs": 384
+        },
+        "opposite_refit": {
+          "bothExpressions": 332,
+          "flipBoth": 30,
+          "hits": 766,
+          "holdBoth": 298,
+          "pairs": 328
+        },
+        "output": {
+          "bothExpressions": 508,
+          "flipBoth": 125,
+          "hits": 1020,
+          "holdBoth": 383,
+          "pairs": 508
+        },
+        "outputClean": {
+          "bothExpressions": 507,
+          "flipBoth": 124,
+          "hits": 1019,
+          "holdBoth": 383,
+          "pairs": 507
+        },
+        "removed_fixed": {
+          "bothExpressions": 346,
+          "flipBoth": 0,
+          "hits": 764,
+          "holdBoth": 318,
+          "pairs": 318
+        },
+        "removed_refit": {
+          "bothExpressions": 321,
+          "flipBoth": 0,
+          "hits": 762,
+          "holdBoth": 317,
+          "pairs": 317
+        },
+        "triangle": {
+          "bothExpressions": 510,
+          "flipBoth": 126,
+          "hits": 1022,
+          "holdBoth": 384,
+          "pairs": 510
+        }
+      },
+      "gap2": {
+        "embedding_binary": {
+          "bothExpressions": 512,
+          "flipBoth": 128,
+          "hits": 1024,
+          "holdBoth": 384,
+          "pairs": 512
+        },
+        "embedding_direct": {
+          "bothExpressions": 512,
+          "flipBoth": 128,
+          "hits": 1024,
+          "holdBoth": 384,
+          "pairs": 512
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 511,
+          "flipBoth": 128,
+          "hits": 1023,
+          "holdBoth": 383,
+          "pairs": 511
+        },
+        "embedding_ridge": {
+          "bothExpressions": 510,
+          "flipBoth": 127,
+          "hits": 1022,
+          "holdBoth": 383,
+          "pairs": 510
+        },
+        "internal": {
+          "bothExpressions": 511,
+          "flipBoth": 128,
+          "hits": 1023,
+          "holdBoth": 383,
+          "pairs": 511
+        },
+        "l0_binary": {
+          "bothExpressions": 412,
+          "flipBoth": 80,
+          "hits": 897,
+          "holdBoth": 324,
+          "pairs": 404
+        },
+        "l0_direct": {
+          "bothExpressions": 439,
+          "flipBoth": 75,
+          "hits": 925,
+          "holdBoth": 354,
+          "pairs": 429
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 400,
+          "flipBoth": 77,
+          "hits": 894,
+          "holdBoth": 328,
+          "pairs": 405
+        },
+        "l0_ridge": {
+          "bothExpressions": 432,
+          "flipBoth": 79,
+          "hits": 919,
+          "holdBoth": 346,
+          "pairs": 425
+        },
+        "mean_fixed": {
+          "bothExpressions": 429,
+          "flipBoth": 0,
+          "hits": 896,
+          "holdBoth": 384,
+          "pairs": 384
+        },
+        "mean_refit": {
+          "bothExpressions": 430,
+          "flipBoth": 0,
+          "hits": 896,
+          "holdBoth": 384,
+          "pairs": 384
+        },
+        "onlyLayer": {
+          "bothExpressions": 507,
+          "flipBoth": 126,
+          "hits": 1019,
+          "holdBoth": 381,
+          "pairs": 507
+        },
+        "opposite_fixed": {
+          "bothExpressions": 383,
+          "flipBoth": 0,
+          "hits": 767,
+          "holdBoth": 383,
+          "pairs": 383
+        },
+        "opposite_refit": {
+          "bothExpressions": 316,
+          "flipBoth": 19,
+          "hits": 742,
+          "holdBoth": 294,
+          "pairs": 313
+        },
+        "output": {
+          "bothExpressions": 511,
+          "flipBoth": 128,
+          "hits": 1023,
+          "holdBoth": 383,
+          "pairs": 511
+        },
+        "outputClean": {
+          "bothExpressions": 510,
+          "flipBoth": 127,
+          "hits": 1022,
+          "holdBoth": 383,
+          "pairs": 510
+        },
+        "removed_fixed": {
+          "bothExpressions": 348,
+          "flipBoth": 0,
+          "hits": 774,
+          "holdBoth": 323,
+          "pairs": 323
+        },
+        "removed_refit": {
+          "bothExpressions": 321,
+          "flipBoth": 0,
+          "hits": 750,
+          "holdBoth": 311,
+          "pairs": 311
+        },
+        "triangle": {
+          "bothExpressions": 511,
+          "flipBoth": 128,
+          "hits": 1023,
+          "holdBoth": 383,
+          "pairs": 511
+        }
+      },
+      "gap3": {
+        "embedding_binary": {
+          "bothExpressions": 512,
+          "flipBoth": 128,
+          "hits": 1024,
+          "holdBoth": 384,
+          "pairs": 512
+        },
+        "embedding_direct": {
+          "bothExpressions": 505,
+          "flipBoth": 121,
+          "hits": 1016,
+          "holdBoth": 383,
+          "pairs": 504
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 512,
+          "flipBoth": 128,
+          "hits": 1024,
+          "holdBoth": 384,
+          "pairs": 512
+        },
+        "embedding_ridge": {
+          "bothExpressions": 505,
+          "flipBoth": 121,
+          "hits": 1016,
+          "holdBoth": 383,
+          "pairs": 504
+        },
+        "internal": {
+          "bothExpressions": 506,
+          "flipBoth": 121,
+          "hits": 1017,
+          "holdBoth": 384,
+          "pairs": 505
+        },
+        "l0_binary": {
+          "bothExpressions": 402,
+          "flipBoth": 79,
+          "hits": 895,
+          "holdBoth": 330,
+          "pairs": 409
+        },
+        "l0_direct": {
+          "bothExpressions": 416,
+          "flipBoth": 67,
+          "hits": 914,
+          "holdBoth": 354,
+          "pairs": 421
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 399,
+          "flipBoth": 75,
+          "hits": 894,
+          "holdBoth": 330,
+          "pairs": 405
+        },
+        "l0_ridge": {
+          "bothExpressions": 417,
+          "flipBoth": 68,
+          "hits": 906,
+          "holdBoth": 344,
+          "pairs": 412
+        },
+        "mean_fixed": {
+          "bothExpressions": 425,
+          "flipBoth": 0,
+          "hits": 896,
+          "holdBoth": 384,
+          "pairs": 384
+        },
+        "mean_refit": {
+          "bothExpressions": 426,
+          "flipBoth": 0,
+          "hits": 896,
+          "holdBoth": 384,
+          "pairs": 384
+        },
+        "onlyLayer": {
+          "bothExpressions": 498,
+          "flipBoth": 118,
+          "hits": 1009,
+          "holdBoth": 380,
+          "pairs": 498
+        },
+        "opposite_fixed": {
+          "bothExpressions": 385,
+          "flipBoth": 0,
+          "hits": 775,
+          "holdBoth": 384,
+          "pairs": 384
+        },
+        "opposite_refit": {
+          "bothExpressions": 318,
+          "flipBoth": 16,
+          "hits": 746,
+          "holdBoth": 304,
+          "pairs": 320
+        },
+        "output": {
+          "bothExpressions": 510,
+          "flipBoth": 125,
+          "hits": 1021,
+          "holdBoth": 384,
+          "pairs": 509
+        },
+        "outputClean": {
+          "bothExpressions": 508,
+          "flipBoth": 124,
+          "hits": 1019,
+          "holdBoth": 383,
+          "pairs": 507
+        },
+        "removed_fixed": {
+          "bothExpressions": 344,
+          "flipBoth": 0,
+          "hits": 754,
+          "holdBoth": 313,
+          "pairs": 313
+        },
+        "removed_refit": {
+          "bothExpressions": 337,
+          "flipBoth": 0,
+          "hits": 774,
+          "holdBoth": 323,
+          "pairs": 323
+        },
+        "triangle": {
+          "bothExpressions": 506,
+          "flipBoth": 121,
+          "hits": 1017,
+          "holdBoth": 384,
+          "pairs": 505
+        }
+      },
+      "gap4": {
+        "embedding_binary": {
+          "bothExpressions": 506,
+          "flipBoth": 125,
+          "hits": 1018,
+          "holdBoth": 382,
+          "pairs": 507
+        },
+        "embedding_direct": {
+          "bothExpressions": 494,
+          "flipBoth": 109,
+          "hits": 1003,
+          "holdBoth": 382,
+          "pairs": 491
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 508,
+          "flipBoth": 125,
+          "hits": 1020,
+          "holdBoth": 383,
+          "pairs": 508
+        },
+        "embedding_ridge": {
+          "bothExpressions": 492,
+          "flipBoth": 109,
+          "hits": 1002,
+          "holdBoth": 381,
+          "pairs": 490
+        },
+        "internal": {
+          "bothExpressions": 491,
+          "flipBoth": 106,
+          "hits": 999,
+          "holdBoth": 381,
+          "pairs": 487
+        },
+        "l0_binary": {
+          "bothExpressions": 384,
+          "flipBoth": 71,
+          "hits": 866,
+          "holdBoth": 318,
+          "pairs": 389
+        },
+        "l0_direct": {
+          "bothExpressions": 410,
+          "flipBoth": 61,
+          "hits": 891,
+          "holdBoth": 345,
+          "pairs": 406
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 392,
+          "flipBoth": 76,
+          "hits": 875,
+          "holdBoth": 322,
+          "pairs": 398
+        },
+        "l0_ridge": {
+          "bothExpressions": 407,
+          "flipBoth": 66,
+          "hits": 892,
+          "holdBoth": 340,
+          "pairs": 406
+        },
+        "mean_fixed": {
+          "bothExpressions": 421,
+          "flipBoth": 0,
+          "hits": 896,
+          "holdBoth": 384,
+          "pairs": 384
+        },
+        "mean_refit": {
+          "bothExpressions": 421,
+          "flipBoth": 0,
+          "hits": 896,
+          "holdBoth": 384,
+          "pairs": 384
+        },
+        "onlyLayer": {
+          "bothExpressions": 481,
+          "flipBoth": 99,
+          "hits": 990,
+          "holdBoth": 379,
+          "pairs": 478
+        },
+        "opposite_fixed": {
+          "bothExpressions": 385,
+          "flipBoth": 0,
+          "hits": 787,
+          "holdBoth": 381,
+          "pairs": 381
+        },
+        "opposite_refit": {
+          "bothExpressions": 346,
+          "flipBoth": 26,
+          "hits": 783,
+          "holdBoth": 317,
+          "pairs": 343
+        },
+        "output": {
+          "bothExpressions": 493,
+          "flipBoth": 109,
+          "hits": 1002,
+          "holdBoth": 381,
+          "pairs": 490
+        },
+        "outputClean": {
+          "bothExpressions": 495,
+          "flipBoth": 110,
+          "hits": 1003,
+          "holdBoth": 381,
+          "pairs": 491
+        },
+        "removed_fixed": {
+          "bothExpressions": 352,
+          "flipBoth": 0,
+          "hits": 758,
+          "holdBoth": 315,
+          "pairs": 315
+        },
+        "removed_refit": {
+          "bothExpressions": 335,
+          "flipBoth": 0,
+          "hits": 762,
+          "holdBoth": 317,
+          "pairs": 317
+        },
+        "triangle": {
+          "bothExpressions": 491,
+          "flipBoth": 106,
+          "hits": 999,
+          "holdBoth": 381,
+          "pairs": 487
+        }
+      },
+      "long": {
+        "embedding_binary": {
+          "bothExpressions": 1018,
+          "flipBoth": 253,
+          "hits": 2042,
+          "holdBoth": 766,
+          "pairs": 1019
+        },
+        "embedding_direct": {
+          "bothExpressions": 999,
+          "flipBoth": 230,
+          "hits": 2019,
+          "holdBoth": 765,
+          "pairs": 995
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 1020,
+          "flipBoth": 253,
+          "hits": 2044,
+          "holdBoth": 767,
+          "pairs": 1020
+        },
+        "embedding_ridge": {
+          "bothExpressions": 997,
+          "flipBoth": 230,
+          "hits": 2018,
+          "holdBoth": 764,
+          "pairs": 994
+        },
+        "internal": {
+          "bothExpressions": 997,
+          "flipBoth": 227,
+          "hits": 2016,
+          "holdBoth": 765,
+          "pairs": 992
+        },
+        "l0_binary": {
+          "bothExpressions": 786,
+          "flipBoth": 150,
+          "hits": 1761,
+          "holdBoth": 648,
+          "pairs": 798
+        },
+        "l0_direct": {
+          "bothExpressions": 826,
+          "flipBoth": 128,
+          "hits": 1805,
+          "holdBoth": 699,
+          "pairs": 827
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 791,
+          "flipBoth": 151,
+          "hits": 1769,
+          "holdBoth": 652,
+          "pairs": 803
+        },
+        "l0_ridge": {
+          "bothExpressions": 824,
+          "flipBoth": 134,
+          "hits": 1798,
+          "holdBoth": 684,
+          "pairs": 818
+        },
+        "mean_fixed": {
+          "bothExpressions": 846,
+          "flipBoth": 0,
+          "hits": 1792,
+          "holdBoth": 768,
+          "pairs": 768
+        },
+        "mean_refit": {
+          "bothExpressions": 847,
+          "flipBoth": 0,
+          "hits": 1792,
+          "holdBoth": 768,
+          "pairs": 768
+        },
+        "onlyLayer": {
+          "bothExpressions": 979,
+          "flipBoth": 217,
+          "hits": 1999,
+          "holdBoth": 759,
+          "pairs": 976
+        },
+        "opposite_fixed": {
+          "bothExpressions": 770,
+          "flipBoth": 0,
+          "hits": 1562,
+          "holdBoth": 765,
+          "pairs": 765
+        },
+        "opposite_refit": {
+          "bothExpressions": 664,
+          "flipBoth": 42,
+          "hits": 1529,
+          "holdBoth": 621,
+          "pairs": 663
+        },
+        "output": {
+          "bothExpressions": 1003,
+          "flipBoth": 234,
+          "hits": 2023,
+          "holdBoth": 765,
+          "pairs": 999
+        },
+        "outputClean": {
+          "bothExpressions": 1003,
+          "flipBoth": 234,
+          "hits": 2022,
+          "holdBoth": 764,
+          "pairs": 998
+        },
+        "removed_fixed": {
+          "bothExpressions": 696,
+          "flipBoth": 0,
+          "hits": 1512,
+          "holdBoth": 628,
+          "pairs": 628
+        },
+        "removed_refit": {
+          "bothExpressions": 672,
+          "flipBoth": 0,
+          "hits": 1536,
+          "holdBoth": 640,
+          "pairs": 640
+        },
+        "triangle": {
+          "bothExpressions": 997,
+          "flipBoth": 227,
+          "hits": 2016,
+          "holdBoth": 765,
+          "pairs": 992
+        }
+      },
+      "same": {
+        "embedding_binary": {
+          "bothExpressions": 1020,
+          "flipBoth": 254,
+          "hits": 2044,
+          "holdBoth": 766,
+          "pairs": 1020
+        },
+        "embedding_direct": {
+          "bothExpressions": 1018,
+          "flipBoth": 251,
+          "hits": 2042,
+          "holdBoth": 767,
+          "pairs": 1018
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 1020,
+          "flipBoth": 254,
+          "hits": 2044,
+          "holdBoth": 766,
+          "pairs": 1020
+        },
+        "embedding_ridge": {
+          "bothExpressions": 1019,
+          "flipBoth": 253,
+          "hits": 2043,
+          "holdBoth": 766,
+          "pairs": 1019
+        },
+        "internal": {
+          "bothExpressions": 1021,
+          "flipBoth": 254,
+          "hits": 2045,
+          "holdBoth": 767,
+          "pairs": 1021
+        },
+        "l0_binary": {
+          "bothExpressions": 810,
+          "flipBoth": 162,
+          "hits": 1783,
+          "holdBoth": 642,
+          "pairs": 804
+        },
+        "l0_direct": {
+          "bothExpressions": 857,
+          "flipBoth": 153,
+          "hits": 1827,
+          "holdBoth": 688,
+          "pairs": 841
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 787,
+          "flipBoth": 156,
+          "hits": 1771,
+          "holdBoth": 645,
+          "pairs": 801
+        },
+        "l0_ridge": {
+          "bothExpressions": 839,
+          "flipBoth": 160,
+          "hits": 1816,
+          "holdBoth": 678,
+          "pairs": 838
+        },
+        "mean_fixed": {
+          "bothExpressions": 859,
+          "flipBoth": 0,
+          "hits": 1792,
+          "holdBoth": 768,
+          "pairs": 768
+        },
+        "mean_refit": {
+          "bothExpressions": 854,
+          "flipBoth": 0,
+          "hits": 1792,
+          "holdBoth": 768,
+          "pairs": 768
+        },
+        "onlyLayer": {
+          "bothExpressions": 1011,
+          "flipBoth": 248,
+          "hits": 2035,
+          "holdBoth": 763,
+          "pairs": 1011
+        },
+        "opposite_fixed": {
+          "bothExpressions": 767,
+          "flipBoth": 0,
+          "hits": 1537,
+          "holdBoth": 767,
+          "pairs": 767
+        },
+        "opposite_refit": {
+          "bothExpressions": 648,
+          "flipBoth": 49,
+          "hits": 1508,
+          "holdBoth": 592,
+          "pairs": 641
+        },
+        "output": {
+          "bothExpressions": 1019,
+          "flipBoth": 253,
+          "hits": 2043,
+          "holdBoth": 766,
+          "pairs": 1019
+        },
+        "outputClean": {
+          "bothExpressions": 1017,
+          "flipBoth": 251,
+          "hits": 2041,
+          "holdBoth": 766,
+          "pairs": 1017
+        },
+        "removed_fixed": {
+          "bothExpressions": 694,
+          "flipBoth": 0,
+          "hits": 1538,
+          "holdBoth": 641,
+          "pairs": 641
+        },
+        "removed_refit": {
+          "bothExpressions": 642,
+          "flipBoth": 0,
+          "hits": 1512,
+          "holdBoth": 628,
+          "pairs": 628
+        },
+        "triangle": {
+          "bothExpressions": 1021,
+          "flipBoth": 254,
+          "hits": 2045,
+          "holdBoth": 767,
+          "pairs": 1021
+        }
+      }
+    },
+    "edits": {
+      "all": {
+        "all": {
+          "bothNeeded": 138,
+          "either": 138,
+          "internalOnly": 14,
+          "nonadditiveDecisions": 280,
+          "opposedWithoutNetChange": 4,
+          "skipOnly": 680,
+          "unchanged": 3126
+        },
+        "changes": {
+          "embedding_ridge": {
+            "fixed": 972,
+            "fixedRequired": 966,
+            "lost": 6,
+            "lostRequired": 0,
+            "movedRequired": 966,
+            "newHits": 4061,
+            "oldHits": 4061,
+            "required": 1024,
+            "rows": 4096,
+            "staleHits": 3095,
+            "unwanted": 12
+          },
+          "internal": {
+            "fixed": 966,
+            "fixedRequired": 962,
+            "lost": 4,
+            "lostRequired": 0,
+            "movedRequired": 962,
+            "newHits": 4061,
+            "oldHits": 4061,
+            "required": 1024,
+            "rows": 4096,
+            "staleHits": 3099,
+            "unwanted": 8
+          },
+          "internalUpdate": {
+            "fixed": 152,
+            "fixedRequired": 148,
+            "lost": 2,
+            "lostRequired": 2,
+            "movedRequired": 150,
+            "newHits": 3249,
+            "oldHits": 4061,
+            "required": 1024,
+            "rows": 4096,
+            "staleHits": 3099,
+            "unwanted": 4
+          },
+          "onlyLayer": {
+            "fixed": 943,
+            "fixedRequired": 930,
+            "lost": 13,
+            "lostRequired": 0,
+            "movedRequired": 930,
+            "newHits": 4034,
+            "oldHits": 4034,
+            "required": 1024,
+            "rows": 4096,
+            "staleHits": 3104,
+            "unwanted": 26
+          },
+          "output": {
+            "fixed": 979,
+            "fixedRequired": 974,
+            "lost": 5,
+            "lostRequired": 0,
+            "movedRequired": 974,
+            "newHits": 4066,
+            "oldHits": 4066,
+            "required": 1024,
+            "rows": 4096,
+            "staleHits": 3092,
+            "unwanted": 10
+          },
+          "skipUpdate": {
+            "fixed": 820,
+            "fixedRequired": 816,
+            "lost": 0,
+            "lostRequired": 0,
+            "movedRequired": 816,
+            "newHits": 3919,
+            "oldHits": 4061,
+            "required": 1024,
+            "rows": 4096,
+            "staleHits": 3099,
+            "unwanted": 4
+          }
+        },
+        "moved": {
+          "hidden": 4096,
+          "scores": 4096,
+          "slots": 4096
+        },
+        "necessary": {
+          "bothNeeded": 134,
+          "either": 134,
+          "internalOnly": 14,
+          "nonadditiveDecisions": 272,
+          "opposedWithoutNetChange": 4,
+          "skipOnly": 680,
+          "unchanged": 62
+        }
+      },
+      "long": {
+        "all": {
+          "bothNeeded": 70,
+          "either": 70,
+          "internalOnly": 8,
+          "nonadditiveDecisions": 144,
+          "opposedWithoutNetChange": 4,
+          "skipOnly": 312,
+          "unchanged": 1588
+        },
+        "changes": {
+          "embedding_ridge": {
+            "fixed": 464,
+            "fixedRequired": 460,
+            "lost": 4,
+            "lostRequired": 0,
+            "movedRequired": 460,
+            "newHits": 2018,
+            "oldHits": 2018,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1558,
+            "unwanted": 8
+          },
+          "internal": {
+            "fixed": 457,
+            "fixedRequired": 454,
+            "lost": 3,
+            "lostRequired": 0,
+            "movedRequired": 454,
+            "newHits": 2016,
+            "oldHits": 2016,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1562,
+            "unwanted": 6
+          },
+          "internalUpdate": {
+            "fixed": 78,
+            "fixedRequired": 75,
+            "lost": 2,
+            "lostRequired": 2,
+            "movedRequired": 77,
+            "newHits": 1638,
+            "oldHits": 2016,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1562,
+            "unwanted": 3
+          },
+          "onlyLayer": {
+            "fixed": 442,
+            "fixedRequired": 434,
+            "lost": 8,
+            "lostRequired": 0,
+            "movedRequired": 434,
+            "newHits": 1999,
+            "oldHits": 1999,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1565,
+            "unwanted": 16
+          },
+          "output": {
+            "fixed": 471,
+            "fixedRequired": 468,
+            "lost": 3,
+            "lostRequired": 0,
+            "movedRequired": 468,
+            "newHits": 2023,
+            "oldHits": 2023,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1555,
+            "unwanted": 6
+          },
+          "skipUpdate": {
+            "fixed": 384,
+            "fixedRequired": 381,
+            "lost": 0,
+            "lostRequired": 0,
+            "movedRequired": 381,
+            "newHits": 1946,
+            "oldHits": 2016,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1562,
+            "unwanted": 3
+          }
+        },
+        "moved": {
+          "hidden": 2048,
+          "scores": 2048,
+          "slots": 2048
+        },
+        "necessary": {
+          "bothNeeded": 67,
+          "either": 67,
+          "internalOnly": 8,
+          "nonadditiveDecisions": 138,
+          "opposedWithoutNetChange": 4,
+          "skipOnly": 312,
+          "unchanged": 58
+        }
+      },
+      "same": {
+        "all": {
+          "bothNeeded": 68,
+          "either": 68,
+          "internalOnly": 6,
+          "nonadditiveDecisions": 136,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 368,
+          "unchanged": 1538
+        },
+        "changes": {
+          "embedding_ridge": {
+            "fixed": 508,
+            "fixedRequired": 506,
+            "lost": 2,
+            "lostRequired": 0,
+            "movedRequired": 506,
+            "newHits": 2043,
+            "oldHits": 2043,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1537,
+            "unwanted": 4
+          },
+          "internal": {
+            "fixed": 509,
+            "fixedRequired": 508,
+            "lost": 1,
+            "lostRequired": 0,
+            "movedRequired": 508,
+            "newHits": 2045,
+            "oldHits": 2045,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1537,
+            "unwanted": 2
+          },
+          "internalUpdate": {
+            "fixed": 74,
+            "fixedRequired": 73,
+            "lost": 0,
+            "lostRequired": 0,
+            "movedRequired": 73,
+            "newHits": 1611,
+            "oldHits": 2045,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1537,
+            "unwanted": 1
+          },
+          "onlyLayer": {
+            "fixed": 501,
+            "fixedRequired": 496,
+            "lost": 5,
+            "lostRequired": 0,
+            "movedRequired": 496,
+            "newHits": 2035,
+            "oldHits": 2035,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1539,
+            "unwanted": 10
+          },
+          "output": {
+            "fixed": 508,
+            "fixedRequired": 506,
+            "lost": 2,
+            "lostRequired": 0,
+            "movedRequired": 506,
+            "newHits": 2043,
+            "oldHits": 2043,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1537,
+            "unwanted": 4
+          },
+          "skipUpdate": {
+            "fixed": 436,
+            "fixedRequired": 435,
+            "lost": 0,
+            "lostRequired": 0,
+            "movedRequired": 435,
+            "newHits": 1973,
+            "oldHits": 2045,
+            "required": 512,
+            "rows": 2048,
+            "staleHits": 1537,
+            "unwanted": 1
+          }
+        },
+        "moved": {
+          "hidden": 2048,
+          "scores": 2048,
+          "slots": 2048
+        },
+        "necessary": {
+          "bothNeeded": 67,
+          "either": 67,
+          "internalOnly": 6,
+          "nonadditiveDecisions": 134,
+          "opposedWithoutNetChange": 0,
+          "skipOnly": 368,
+          "unchanged": 4
+        }
+      }
+    },
+    "errors": {
+      "batch": 0,
+      "maxExpansion": 8.881784197001252e-16,
+      "maxInteraction": 1.1102230246251565e-15,
+      "triangle": 6.661338147750939e-16
+    },
+    "location": {
+      "embedding": {
+        "long": {
+          "bothAndEdit": 1000,
+          "decoy": 2,
+          "edit": 1023,
+          "joint": 2023,
+          "marker": 2042,
+          "rows": 1024,
+          "value": 2023
+        },
+        "same": {
+          "bothAndEdit": 1016,
+          "decoy": 3,
+          "edit": 1024,
+          "joint": 2040,
+          "marker": 2048,
+          "rows": 1024,
+          "value": 2040
+        }
+      },
+      "l0": {
+        "long": {
+          "bothAndEdit": 355,
+          "decoy": 17,
+          "edit": 739,
+          "joint": 1100,
+          "marker": 1524,
+          "rows": 1024,
+          "value": 1113
+        },
+        "same": {
+          "bothAndEdit": 468,
+          "decoy": 26,
+          "edit": 741,
+          "joint": 1342,
+          "marker": 1625,
+          "rows": 1024,
+          "value": 1345
+        }
+      }
+    },
+    "measures": {
+      "embedding_binary": {
+        "bothExpressions": 2038,
+        "flipBoth": 507,
+        "hits": 4086,
+        "holdBoth": 1532,
+        "pairs": 2039
+      },
+      "embedding_direct": {
+        "bothExpressions": 2017,
+        "flipBoth": 481,
+        "hits": 4061,
+        "holdBoth": 1532,
+        "pairs": 2013
+      },
+      "embedding_hardRidge": {
+        "bothExpressions": 2040,
+        "flipBoth": 507,
+        "hits": 4088,
+        "holdBoth": 1533,
+        "pairs": 2040
+      },
+      "embedding_ridge": {
+        "bothExpressions": 2016,
+        "flipBoth": 483,
+        "hits": 4061,
+        "holdBoth": 1530,
+        "pairs": 2013
+      },
+      "internal": {
+        "bothExpressions": 2018,
+        "flipBoth": 481,
+        "hits": 4061,
+        "holdBoth": 1532,
+        "pairs": 2013
+      },
+      "l0_binary": {
+        "bothExpressions": 1596,
+        "flipBoth": 312,
+        "hits": 3544,
+        "holdBoth": 1290,
+        "pairs": 1602
+      },
+      "l0_direct": {
+        "bothExpressions": 1683,
+        "flipBoth": 281,
+        "hits": 3632,
+        "holdBoth": 1387,
+        "pairs": 1668
+      },
+      "l0_hardRidge": {
+        "bothExpressions": 1578,
+        "flipBoth": 307,
+        "hits": 3540,
+        "holdBoth": 1297,
+        "pairs": 1604
+      },
+      "l0_ridge": {
+        "bothExpressions": 1663,
+        "flipBoth": 294,
+        "hits": 3614,
+        "holdBoth": 1362,
+        "pairs": 1656
+      },
+      "mean_fixed": {
+        "bothExpressions": 1705,
+        "flipBoth": 0,
+        "hits": 3584,
+        "holdBoth": 1536,
+        "pairs": 1536
+      },
+      "mean_refit": {
+        "bothExpressions": 1701,
+        "flipBoth": 0,
+        "hits": 3584,
+        "holdBoth": 1536,
+        "pairs": 1536
+      },
+      "onlyLayer": {
+        "bothExpressions": 1990,
+        "flipBoth": 465,
+        "hits": 4034,
+        "holdBoth": 1522,
+        "pairs": 1987
+      },
+      "opposite_fixed": {
+        "bothExpressions": 1537,
+        "flipBoth": 0,
+        "hits": 3099,
+        "holdBoth": 1532,
+        "pairs": 1532
+      },
+      "opposite_refit": {
+        "bothExpressions": 1312,
+        "flipBoth": 91,
+        "hits": 3037,
+        "holdBoth": 1213,
+        "pairs": 1304
+      },
+      "output": {
+        "bothExpressions": 2022,
+        "flipBoth": 487,
+        "hits": 4066,
+        "holdBoth": 1531,
+        "pairs": 2018
+      },
+      "outputClean": {
+        "bothExpressions": 2020,
+        "flipBoth": 485,
+        "hits": 4063,
+        "holdBoth": 1530,
+        "pairs": 2015
+      },
+      "removed_fixed": {
+        "bothExpressions": 1390,
+        "flipBoth": 0,
+        "hits": 3050,
+        "holdBoth": 1269,
+        "pairs": 1269
+      },
+      "removed_refit": {
+        "bothExpressions": 1314,
+        "flipBoth": 0,
+        "hits": 3048,
+        "holdBoth": 1268,
+        "pairs": 1268
+      },
+      "triangle": {
+        "bothExpressions": 2018,
+        "flipBoth": 481,
+        "hits": 4061,
+        "holdBoth": 1532,
+        "pairs": 2013
+      }
+    },
+    "otherControlsPass": false,
+    "restored": true,
+    "strictPass": false,
+    "wins": {
+      "embedding_binary": 0,
+      "embedding_direct": 1,
+      "embedding_hardRidge": 0,
+      "embedding_ridge": 0,
+      "l0_binary": 7,
+      "l0_direct": 8,
+      "l0_hardRidge": 7,
+      "l0_ridge": 7,
+      "mean_fixed": 0,
+      "mean_refit": 0,
+      "onlyLayer": 2,
+      "opposite_fixed": 0,
+      "opposite_refit": 8,
+      "output": 0,
+      "outputClean": 1,
+      "removed_fixed": 8,
+      "removed_refit": 8,
+      "triangle": 0
+    }
+  },
+  "seeds": {
+    "1493101": {"default": {"leave": {"embedding_binary": [-6, -6], "embedding_direct": [-3, -2], "embedding_hardRidge": [-5, -5], "embedding_ridge": [0, 0], "l0_binary": [36, 31], "l0_direct": [41, 36], "l0_hardRidge": [47, 41], "l0_ridge": [47, 36], "mean_fixed": [55, 49], "mean_refit": [55, 49], "onlyLayer": [-1, 0], "opposite_fixed": [112, 100], "opposite_refit": [122, 103], "output": [-2, -2], "outputClean": [-3, -2], "removed_fixed": [123, 103], "removed_refit": [113, 98], "triangle": [0, 0]}, "location": {"embedding": {"long": {"bothAndEdit": 125, "decoy": 0, "edit": 128, "joint": 253, "marker": 255, "rows": 128, "value": 253}, "same": {"bothAndEdit": 128, "decoy": 0, "edit": 128, "joint": 256, "marker": 256, "rows": 128, "value": 256}}, "l0": {"long": {"bothAndEdit": 83, "decoy": 4, "edit": 98, "joint": 239, "marker": 242, "rows": 128, "value": 241}, "same": {"bothAndEdit": 91, "decoy": 1, "edit": 94, "joint": 253, "marker": 256, "rows": 128, "value": 253}}}, "measures": {"embedding_binary": {"bothExpressions": 255, "flipBoth": 63, "hits": 511, "holdBoth": 192, "pairs": 255}, "embedding_direct": {"bothExpressions": 252, "flipBoth": 59, "hits": 507, "holdBoth": 192, "pairs": 251}, "embedding_hardRidge": {"bothExpressions": 254, "flipBoth": 63, "hits": 510, "holdBoth": 191, "pairs": 254}, "embedding_ridge": {"bothExpressions": 249, "flipBoth": 57, "hits": 504, "holdBoth": 191, "pairs": 248}, "internal": {"bothExpressions": 251, "flipBoth": 58, "hits": 505, "holdBoth": 191, "pairs": 249}, "l0_binary": {"bothExpressions": 216, "flipBoth": 59, "hits": 465, "holdBoth": 159, "pairs": 218}, "l0_direct": {"bothExpressions": 209, "flipBoth": 50, "hits": 462, "holdBoth": 166, "pairs": 216}, "l0_hardRidge": {"bothExpressions": 204, "flipBoth": 59, "hits": 455, "holdBoth": 152, "pairs": 211}, "l0_ridge": {"bothExpressions": 208, "flipBoth": 52, "hits": 454, "holdBoth": 158, "pairs": 210}, "mean_fixed": {"bothExpressions": 213, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "mean_refit": {"bothExpressions": 213, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "onlyLayer": {"bothExpressions": 250, "flipBoth": 58, "hits": 505, "holdBoth": 191, "pairs": 249}, "opposite_fixed": {"bothExpressions": 193, "flipBoth": 0, "hits": 389, "holdBoth": 191, "pairs": 191}, "opposite_refit": {"bothExpressions": 167, "flipBoth": 11, "hits": 379, "holdBoth": 150, "pairs": 161}, "output": {"bothExpressions": 252, "flipBoth": 60, "hits": 507, "holdBoth": 191, "pairs": 251}, "outputClean": {"bothExpressions": 252, "flipBoth": 59, "hits": 507, "holdBoth": 192, "pairs": 251}, "removed_fixed": {"bothExpressions": 173, "flipBoth": 0, "hits": 378, "holdBoth": 157, "pairs": 157}, "removed_refit": {"bothExpressions": 160, "flipBoth": 0, "hits": 388, "holdBoth": 162, "pairs": 162}, "triangle": {"bothExpressions": 251, "flipBoth": 58, "hits": 505, "holdBoth": 191, "pairs": 249}}, "otherControlsPass": false, "restored": true, "strictPass": false, "wins": {"embedding_binary": false, "embedding_direct": false, "embedding_hardRidge": false, "embedding_ridge": false, "l0_binary": false, "l0_direct": true, "l0_hardRidge": false, "l0_ridge": true, "mean_fixed": false, "mean_refit": false, "onlyLayer": false, "opposite_fixed": false, "opposite_refit": true, "output": false, "outputClean": false, "removed_fixed": true, "removed_refit": true, "triangle": false}}, "delta": {"embedding": {"bothImproved": false, "longJoint": 0, "lowerAndBoth": false, "lowerFullBCE": false, "lowerWithoutBoth": false}, "hits": 0, "l0": {"bothImproved": false, "longJoint": 0, "lowerAndBoth": false, "lowerFullBCE": false, "lowerWithoutBoth": false}}, "selected": {"leave": {"embedding_binary": [-6, -6], "embedding_direct": [-3, -2], "embedding_hardRidge": [-5, -5], "embedding_ridge": [0, 0], "l0_binary": [36, 31], "l0_direct": [41, 36], "l0_hardRidge": [47, 41], "l0_ridge": [47, 36], "mean_fixed": [55, 49], "mean_refit": [55, 49], "onlyLayer": [-1, 0], "opposite_fixed": [112, 100], "opposite_refit": [122, 103], "output": [-2, -2], "outputClean": [-3, -2], "removed_fixed": [123, 103], "removed_refit": [113, 98], "triangle": [0, 0]}, "location": {"embedding": {"long": {"bothAndEdit": 125, "decoy": 0, "edit": 128, "joint": 253, "marker": 255, "rows": 128, "value": 253}, "same": {"bothAndEdit": 128, "decoy": 0, "edit": 128, "joint": 256, "marker": 256, "rows": 128, "value": 256}}, "l0": {"long": {"bothAndEdit": 83, "decoy": 4, "edit": 98, "joint": 239, "marker": 242, "rows": 128, "value": 241}, "same": {"bothAndEdit": 91, "decoy": 1, "edit": 94, "joint": 253, "marker": 256, "rows": 128, "value": 253}}}, "measures": {"embedding_binary": {"bothExpressions": 255, "flipBoth": 63, "hits": 511, "holdBoth": 192, "pairs": 255}, "embedding_direct": {"bothExpressions": 252, "flipBoth": 59, "hits": 507, "holdBoth": 192, "pairs": 251}, "embedding_hardRidge": {"bothExpressions": 254, "flipBoth": 63, "hits": 510, "holdBoth": 191, "pairs": 254}, "embedding_ridge": {"bothExpressions": 249, "flipBoth": 57, "hits": 504, "holdBoth": 191, "pairs": 248}, "internal": {"bothExpressions": 251, "flipBoth": 58, "hits": 505, "holdBoth": 191, "pairs": 249}, "l0_binary": {"bothExpressions": 216, "flipBoth": 59, "hits": 465, "holdBoth": 159, "pairs": 218}, "l0_direct": {"bothExpressions": 209, "flipBoth": 50, "hits": 462, "holdBoth": 166, "pairs": 216}, "l0_hardRidge": {"bothExpressions": 204, "flipBoth": 59, "hits": 455, "holdBoth": 152, "pairs": 211}, "l0_ridge": {"bothExpressions": 208, "flipBoth": 52, "hits": 454, "holdBoth": 158, "pairs": 210}, "mean_fixed": {"bothExpressions": 213, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "mean_refit": {"bothExpressions": 213, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "onlyLayer": {"bothExpressions": 250, "flipBoth": 58, "hits": 505, "holdBoth": 191, "pairs": 249}, "opposite_fixed": {"bothExpressions": 193, "flipBoth": 0, "hits": 389, "holdBoth": 191, "pairs": 191}, "opposite_refit": {"bothExpressions": 167, "flipBoth": 11, "hits": 379, "holdBoth": 150, "pairs": 161}, "output": {"bothExpressions": 252, "flipBoth": 60, "hits": 507, "holdBoth": 191, "pairs": 251}, "outputClean": {"bothExpressions": 252, "flipBoth": 59, "hits": 507, "holdBoth": 192, "pairs": 251}, "removed_fixed": {"bothExpressions": 173, "flipBoth": 0, "hits": 378, "holdBoth": 157, "pairs": 157}, "removed_refit": {"bothExpressions": 160, "flipBoth": 0, "hits": 388, "holdBoth": 162, "pairs": 162}, "triangle": {"bothExpressions": 251, "flipBoth": 58, "hits": 505, "holdBoth": 191, "pairs": 249}}, "otherControlsPass": false, "restored": true, "strictPass": false, "wins": {"embedding_binary": false, "embedding_direct": false, "embedding_hardRidge": false, "embedding_ridge": false, "l0_binary": false, "l0_direct": true, "l0_hardRidge": false, "l0_ridge": true, "mean_fixed": false, "mean_refit": false, "onlyLayer": false, "opposite_fixed": false, "opposite_refit": true, "output": false, "outputClean": false, "removed_fixed": true, "removed_refit": true, "triangle": false}}, "training": {"embedding": {"excludedCounts": [8, 0, 0], "excludedMeanBCE": [0.011517220093494287, 0.01578753199391311, 0.05198191927224102], "excludedSelectedMeanBCE": 0.011517220093494287, "fullBCE": [0.010798814879245253, 0.014801928933168038, 0.0553884094388014], "fullIndex": 0, "fullSelectedBCE": 0.010798814879245253}, "l0": {"excludedCounts": [8, 0, 0], "excludedMeanBCE": [0.07920314750042248, 0.09721963091932008, 0.14595022397671592], "excludedSelectedMeanBCE": 0.07920314750042248, "fullBCE": [0.05346805290756544, 0.07394441175739185, 0.13418451005013063], "fullIndex": 0, "fullSelectedBCE": 0.05346805290756544}}},
+    "1493102": {"default": {"leave": {"embedding_binary": [-7, -7], "embedding_direct": [-1, -1], "embedding_hardRidge": [-7, -7], "embedding_ridge": [0, 0], "l0_binary": [35, 32], "l0_direct": [12, 12], "l0_hardRidge": [26, 23], "l0_ridge": [9, 8], "mean_fixed": [54, 48], "mean_refit": [54, 48], "onlyLayer": [0, 0], "opposite_fixed": [108, 96], "opposite_refit": [123, 104], "output": [-1, -1], "outputClean": [-1, -1], "removed_fixed": [124, 108], "removed_refit": [128, 112], "triangle": [0, 0]}, "location": {"embedding": {"long": {"bothAndEdit": 124, "decoy": 0, "edit": 128, "joint": 252, "marker": 255, "rows": 128, "value": 252}, "same": {"bothAndEdit": 128, "decoy": 0, "edit": 128, "joint": 256, "marker": 256, "rows": 128, "value": 256}}, "l0": {"long": {"bothAndEdit": 89, "decoy": 0, "edit": 96, "joint": 248, "marker": 255, "rows": 128, "value": 248}, "same": {"bothAndEdit": 91, "decoy": 3, "edit": 95, "joint": 251, "marker": 256, "rows": 128, "value": 251}}}, "measures": {"embedding_binary": {"bothExpressions": 255, "flipBoth": 63, "hits": 511, "holdBoth": 192, "pairs": 255}, "embedding_direct": {"bothExpressions": 250, "flipBoth": 56, "hits": 504, "holdBoth": 192, "pairs": 248}, "embedding_hardRidge": {"bothExpressions": 255, "flipBoth": 63, "hits": 511, "holdBoth": 192, "pairs": 255}, "embedding_ridge": {"bothExpressions": 250, "flipBoth": 56, "hits": 504, "holdBoth": 192, "pairs": 248}, "internal": {"bothExpressions": 250, "flipBoth": 56, "hits": 504, "holdBoth": 192, "pairs": 248}, "l0_binary": {"bothExpressions": 213, "flipBoth": 47, "hits": 465, "holdBoth": 176, "pairs": 223}, "l0_direct": {"bothExpressions": 234, "flipBoth": 55, "hits": 488, "holdBoth": 182, "pairs": 237}, "l0_hardRidge": {"bothExpressions": 221, "flipBoth": 50, "hits": 474, "holdBoth": 175, "pairs": 225}, "l0_ridge": {"bothExpressions": 237, "flipBoth": 58, "hits": 492, "holdBoth": 182, "pairs": 240}, "mean_fixed": {"bothExpressions": 214, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "mean_refit": {"bothExpressions": 212, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "onlyLayer": {"bothExpressions": 249, "flipBoth": 56, "hits": 503, "holdBoth": 191, "pairs": 247}, "opposite_fixed": {"bothExpressions": 194, "flipBoth": 0, "hits": 392, "holdBoth": 192, "pairs": 192}, "opposite_refit": {"bothExpressions": 161, "flipBoth": 18, "hits": 377, "holdBoth": 148, "pairs": 166}, "output": {"bothExpressions": 251, "flipBoth": 57, "hits": 505, "holdBoth": 192, "pairs": 249}, "outputClean": {"bothExpressions": 251, "flipBoth": 57, "hits": 505, "holdBoth": 192, "pairs": 249}, "removed_fixed": {"bothExpressions": 169, "flipBoth": 0, "hits": 376, "holdBoth": 156, "pairs": 156}, "removed_refit": {"bothExpressions": 155, "flipBoth": 0, "hits": 372, "holdBoth": 154, "pairs": 154}, "triangle": {"bothExpressions": 250, "flipBoth": 56, "hits": 504, "holdBoth": 192, "pairs": 248}}, "otherControlsPass": false, "restored": true, "strictPass": false, "wins": {"embedding_binary": false, "embedding_direct": false, "embedding_hardRidge": false, "embedding_ridge": false, "l0_binary": true, "l0_direct": true, "l0_hardRidge": true, "l0_ridge": false, "mean_fixed": false, "mean_refit": false, "onlyLayer": false, "opposite_fixed": false, "opposite_refit": true, "output": false, "outputClean": false, "removed_fixed": true, "removed_refit": true, "triangle": false}}, "delta": {"embedding": {"bothImproved": false, "longJoint": 0, "lowerAndBoth": false, "lowerFullBCE": false, "lowerWithoutBoth": false}, "hits": 0, "l0": {"bothImproved": false, "longJoint": 0, "lowerAndBoth": false, "lowerFullBCE": false, "lowerWithoutBoth": false}}, "selected": {"leave": {"embedding_binary": [-7, -7], "embedding_direct": [-1, -1], "embedding_hardRidge": [-7, -7], "embedding_ridge": [0, 0], "l0_binary": [35, 32], "l0_direct": [12, 12], "l0_hardRidge": [24, 23], "l0_ridge": [8, 7], "mean_fixed": [54, 48], "mean_refit": [54, 48], "onlyLayer": [0, 0], "opposite_fixed": [108, 96], "opposite_refit": [123, 104], "output": [-1, -1], "outputClean": [-1, -1], "removed_fixed": [124, 108], "removed_refit": [128, 112], "triangle": [0, 0]}, "location": {"embedding": {"long": {"bothAndEdit": 124, "decoy": 0, "edit": 128, "joint": 252, "marker": 255, "rows": 128, "value": 252}, "same": {"bothAndEdit": 128, "decoy": 0, "edit": 128, "joint": 256, "marker": 256, "rows": 128, "value": 256}}, "l0": {"long": {"bothAndEdit": 89, "decoy": 0, "edit": 96, "joint": 248, "marker": 255, "rows": 128, "value": 248}, "same": {"bothAndEdit": 91, "decoy": 3, "edit": 95, "joint": 251, "marker": 256, "rows": 128, "value": 251}}}, "measures": {"embedding_binary": {"bothExpressions": 255, "flipBoth": 63, "hits": 511, "holdBoth": 192, "pairs": 255}, "embedding_direct": {"bothExpressions": 250, "flipBoth": 56, "hits": 504, "holdBoth": 192, "pairs": 248}, "embedding_hardRidge": {"bothExpressions": 255, "flipBoth": 63, "hits": 511, "holdBoth": 192, "pairs": 255}, "embedding_ridge": {"bothExpressions": 250, "flipBoth": 56, "hits": 504, "holdBoth": 192, "pairs": 248}, "internal": {"bothExpressions": 250, "flipBoth": 56, "hits": 504, "holdBoth": 192, "pairs": 248}, "l0_binary": {"bothExpressions": 213, "flipBoth": 47, "hits": 465, "holdBoth": 176, "pairs": 223}, "l0_direct": {"bothExpressions": 234, "flipBoth": 55, "hits": 488, "holdBoth": 182, "pairs": 237}, "l0_hardRidge": {"bothExpressions": 222, "flipBoth": 50, "hits": 476, "holdBoth": 178, "pairs": 228}, "l0_ridge": {"bothExpressions": 238, "flipBoth": 59, "hits": 493, "holdBoth": 183, "pairs": 242}, "mean_fixed": {"bothExpressions": 214, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "mean_refit": {"bothExpressions": 212, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "onlyLayer": {"bothExpressions": 249, "flipBoth": 56, "hits": 503, "holdBoth": 191, "pairs": 247}, "opposite_fixed": {"bothExpressions": 194, "flipBoth": 0, "hits": 392, "holdBoth": 192, "pairs": 192}, "opposite_refit": {"bothExpressions": 161, "flipBoth": 18, "hits": 377, "holdBoth": 148, "pairs": 166}, "output": {"bothExpressions": 251, "flipBoth": 57, "hits": 505, "holdBoth": 192, "pairs": 249}, "outputClean": {"bothExpressions": 251, "flipBoth": 57, "hits": 505, "holdBoth": 192, "pairs": 249}, "removed_fixed": {"bothExpressions": 169, "flipBoth": 0, "hits": 376, "holdBoth": 156, "pairs": 156}, "removed_refit": {"bothExpressions": 155, "flipBoth": 0, "hits": 372, "holdBoth": 154, "pairs": 154}, "triangle": {"bothExpressions": 250, "flipBoth": 56, "hits": 504, "holdBoth": 192, "pairs": 248}}, "otherControlsPass": false, "restored": true, "strictPass": false, "wins": {"embedding_binary": false, "embedding_direct": false, "embedding_hardRidge": false, "embedding_ridge": false, "l0_binary": true, "l0_direct": true, "l0_hardRidge": true, "l0_ridge": false, "mean_fixed": false, "mean_refit": false, "onlyLayer": false, "opposite_fixed": false, "opposite_refit": true, "output": false, "outputClean": false, "removed_fixed": true, "removed_refit": true, "triangle": false}}, "training": {"embedding": {"excludedCounts": [8, 0, 0], "excludedMeanBCE": [0.010725519296382071, 0.012847289106163269, 0.04931248533951888], "excludedSelectedMeanBCE": 0.010725519296382071, "fullBCE": [0.01085827387413526, 0.013022045504480282, 0.032545852298746555], "fullIndex": 0, "fullSelectedBCE": 0.01085827387413526}, "l0": {"excludedCounts": [7, 1, 0], "excludedMeanBCE": [0.09884840160623279, 0.13442827081298944, 0.19265376162363296], "excludedSelectedMeanBCE": 0.0907223851477339, "fullBCE": [0.047069491518918025, 0.06660302435440221, 0.12731823663681405], "fullIndex": 0, "fullSelectedBCE": 0.047069491518918025}}},
+    "1493103": {"default": {"leave": {"embedding_binary": [-5, -5], "embedding_direct": [-3, -3], "embedding_hardRidge": [-6, -6], "embedding_ridge": [-3, -3], "l0_binary": [22, 20], "l0_direct": [32, 27], "l0_hardRidge": [25, 20], "l0_ridge": [37, 30], "mean_fixed": [58, 52], "mean_refit": [58, 52], "onlyLayer": [-2, -1], "opposite_fixed": [116, 104], "opposite_refit": [119, 102], "output": [-2, -2], "outputClean": [0, 0], "removed_fixed": [110, 96], "removed_refit": [114, 98], "triangle": [0, 0]}, "location": {"embedding": {"long": {"bothAndEdit": 125, "decoy": 1, "edit": 128, "joint": 253, "marker": 254, "rows": 128, "value": 253}, "same": {"bothAndEdit": 127, "decoy": 0, "edit": 128, "joint": 255, "marker": 256, "rows": 128, "value": 255}}, "l0": {"long": {"bothAndEdit": 29, "decoy": 3, "edit": 102, "joint": 133, "marker": 246, "rows": 128, "value": 137}, "same": {"bothAndEdit": 81, "decoy": 2, "edit": 106, "joint": 221, "marker": 256, "rows": 128, "value": 221}}}, "measures": {"embedding_binary": {"bothExpressions": 254, "flipBoth": 63, "hits": 510, "holdBoth": 191, "pairs": 254}, "embedding_direct": {"bothExpressions": 252, "flipBoth": 60, "hits": 508, "holdBoth": 192, "pairs": 252}, "embedding_hardRidge": {"bothExpressions": 255, "flipBoth": 63, "hits": 511, "holdBoth": 192, "pairs": 255}, "embedding_ridge": {"bothExpressions": 253, "flipBoth": 62, "hits": 509, "holdBoth": 191, "pairs": 253}, "internal": {"bothExpressions": 250, "flipBoth": 60, "hits": 506, "holdBoth": 190, "pairs": 250}, "l0_binary": {"bothExpressions": 230, "flipBoth": 51, "hits": 480, "holdBoth": 176, "pairs": 227}, "l0_direct": {"bothExpressions": 222, "flipBoth": 40, "hits": 470, "holdBoth": 180, "pairs": 220}, "l0_hardRidge": {"bothExpressions": 226, "flipBoth": 49, "hits": 478, "holdBoth": 176, "pairs": 225}, "l0_ridge": {"bothExpressions": 216, "flipBoth": 42, "hits": 467, "holdBoth": 176, "pairs": 218}, "mean_fixed": {"bothExpressions": 215, "flipBoth": 0, "hits": 446, "holdBoth": 191, "pairs": 191}, "mean_refit": {"bothExpressions": 211, "flipBoth": 0, "hits": 446, "holdBoth": 191, "pairs": 191}, "onlyLayer": {"bothExpressions": 251, "flipBoth": 61, "hits": 507, "holdBoth": 191, "pairs": 252}, "opposite_fixed": {"bothExpressions": 190, "flipBoth": 0, "hits": 386, "holdBoth": 190, "pairs": 190}, "opposite_refit": {"bothExpressions": 157, "flipBoth": 14, "hits": 383, "holdBoth": 152, "pairs": 166}, "output": {"bothExpressions": 251, "flipBoth": 61, "hits": 507, "holdBoth": 190, "pairs": 251}, "outputClean": {"bothExpressions": 248, "flipBoth": 59, "hits": 504, "holdBoth": 189, "pairs": 248}, "removed_fixed": {"bothExpressions": 186, "flipBoth": 0, "hits": 392, "holdBoth": 164, "pairs": 164}, "removed_refit": {"bothExpressions": 166, "flipBoth": 0, "hits": 388, "holdBoth": 162, "pairs": 162}, "triangle": {"bothExpressions": 250, "flipBoth": 60, "hits": 506, "holdBoth": 190, "pairs": 250}}, "otherControlsPass": false, "restored": true, "strictPass": false, "wins": {"embedding_binary": false, "embedding_direct": false, "embedding_hardRidge": false, "embedding_ridge": false, "l0_binary": true, "l0_direct": true, "l0_hardRidge": true, "l0_ridge": true, "mean_fixed": false, "mean_refit": false, "onlyLayer": false, "opposite_fixed": false, "opposite_refit": true, "output": false, "outputClean": false, "removed_fixed": true, "removed_refit": true, "triangle": false}}, "delta": {"embedding": {"bothImproved": false, "longJoint": 0, "lowerAndBoth": false, "lowerFullBCE": false, "lowerWithoutBoth": false}, "hits": 4, "l0": {"bothImproved": false, "longJoint": 0, "lowerAndBoth": false, "lowerFullBCE": false, "lowerWithoutBoth": false}}, "selected": {"leave": {"embedding_binary": [-1, -1], "embedding_direct": [1, 1], "embedding_hardRidge": [-2, -2], "embedding_ridge": [0, 0], "l0_binary": [26, 23], "l0_direct": [36, 30], "l0_hardRidge": [21, 15], "l0_ridge": [33, 26], "mean_fixed": [60, 54], "mean_refit": [60, 54], "onlyLayer": [-1, 0], "opposite_fixed": [120, 108], "opposite_refit": [121, 104], "output": [0, 0], "outputClean": [2, 2], "removed_fixed": [112, 96], "removed_refit": [120, 104], "triangle": [0, 0]}, "location": {"embedding": {"long": {"bothAndEdit": 125, "decoy": 1, "edit": 128, "joint": 253, "marker": 254, "rows": 128, "value": 253}, "same": {"bothAndEdit": 127, "decoy": 0, "edit": 128, "joint": 255, "marker": 256, "rows": 128, "value": 255}}, "l0": {"long": {"bothAndEdit": 29, "decoy": 3, "edit": 102, "joint": 133, "marker": 246, "rows": 128, "value": 137}, "same": {"bothAndEdit": 81, "decoy": 2, "edit": 106, "joint": 221, "marker": 256, "rows": 128, "value": 221}}}, "measures": {"embedding_binary": {"bothExpressions": 254, "flipBoth": 63, "hits": 510, "holdBoth": 191, "pairs": 254}, "embedding_direct": {"bothExpressions": 252, "flipBoth": 60, "hits": 508, "holdBoth": 192, "pairs": 252}, "embedding_hardRidge": {"bothExpressions": 255, "flipBoth": 63, "hits": 511, "holdBoth": 192, "pairs": 255}, "embedding_ridge": {"bothExpressions": 253, "flipBoth": 62, "hits": 509, "holdBoth": 191, "pairs": 253}, "internal": {"bothExpressions": 254, "flipBoth": 62, "hits": 510, "holdBoth": 192, "pairs": 254}, "l0_binary": {"bothExpressions": 230, "flipBoth": 51, "hits": 480, "holdBoth": 176, "pairs": 227}, "l0_direct": {"bothExpressions": 222, "flipBoth": 40, "hits": 470, "holdBoth": 180, "pairs": 220}, "l0_hardRidge": {"bothExpressions": 232, "flipBoth": 53, "hits": 487, "holdBoth": 180, "pairs": 233}, "l0_ridge": {"bothExpressions": 222, "flipBoth": 46, "hits": 475, "holdBoth": 178, "pairs": 224}, "mean_fixed": {"bothExpressions": 212, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "mean_refit": {"bothExpressions": 211, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "onlyLayer": {"bothExpressions": 254, "flipBoth": 63, "hits": 510, "holdBoth": 191, "pairs": 254}, "opposite_fixed": {"bothExpressions": 192, "flipBoth": 0, "hits": 386, "holdBoth": 192, "pairs": 192}, "opposite_refit": {"bothExpressions": 161, "flipBoth": 16, "hits": 385, "holdBoth": 150, "pairs": 166}, "output": {"bothExpressions": 253, "flipBoth": 62, "hits": 509, "holdBoth": 191, "pairs": 253}, "outputClean": {"bothExpressions": 251, "flipBoth": 60, "hits": 507, "holdBoth": 191, "pairs": 251}, "removed_fixed": {"bothExpressions": 179, "flipBoth": 0, "hits": 394, "holdBoth": 165, "pairs": 165}, "removed_refit": {"bothExpressions": 166, "flipBoth": 0, "hits": 386, "holdBoth": 161, "pairs": 161}, "triangle": {"bothExpressions": 254, "flipBoth": 62, "hits": 510, "holdBoth": 192, "pairs": 254}}, "otherControlsPass": false, "restored": true, "strictPass": false, "wins": {"embedding_binary": false, "embedding_direct": false, "embedding_hardRidge": false, "embedding_ridge": false, "l0_binary": true, "l0_direct": true, "l0_hardRidge": true, "l0_ridge": true, "mean_fixed": false, "mean_refit": false, "onlyLayer": false, "opposite_fixed": false, "opposite_refit": true, "output": false, "outputClean": true, "removed_fixed": true, "removed_refit": true, "triangle": false}}, "training": {"embedding": {"excludedCounts": [6, 1, 1], "excludedMeanBCE": [0.04922307746010558, 0.0660166251272783, 0.13878822140609026], "excludedSelectedMeanBCE": 0.04402896674113269, "fullBCE": [0.01073670739881586, 0.016387416640462425, 0.05788447477955791], "fullIndex": 0, "fullSelectedBCE": 0.01073670739881586}, "l0": {"excludedCounts": [7, 0, 1], "excludedMeanBCE": [0.08182560096783426, 0.1195945915065751, 0.13956153092327073], "excludedSelectedMeanBCE": 0.06898384727626022, "fullBCE": [0.05178845878205077, 0.0660846478954619, 0.13405333913079465], "fullIndex": 0, "fullSelectedBCE": 0.05178845878205077}}},
+    "1493104": {"default": {"leave": {"embedding_binary": [-5, -5], "embedding_direct": [3, 2], "embedding_hardRidge": [-5, -5], "embedding_ridge": [-1, -1], "l0_binary": [13, 9], "l0_direct": [13, 8], "l0_hardRidge": [19, 13], "l0_ridge": [16, 10], "mean_fixed": [57, 51], "mean_refit": [57, 51], "onlyLayer": [2, 2], "opposite_fixed": [116, 104], "opposite_refit": [123, 107], "output": [-2, -2], "outputClean": [-1, -1], "removed_fixed": [121, 107], "removed_refit": [113, 99], "triangle": [0, 0]}, "location": {"embedding": {"long": {"bothAndEdit": 123, "decoy": 0, "edit": 128, "joint": 251, "marker": 256, "rows": 128, "value": 251}, "same": {"bothAndEdit": 125, "decoy": 1, "edit": 128, "joint": 253, "marker": 256, "rows": 128, "value": 253}}, "l0": {"long": {"bothAndEdit": 86, "decoy": 3, "edit": 124, "joint": 212, "marker": 250, "rows": 128, "value": 212}, "same": {"bothAndEdit": 113, "decoy": 1, "edit": 121, "joint": 248, "marker": 254, "rows": 128, "value": 248}}}, "measures": {"embedding_binary": {"bothExpressions": 255, "flipBoth": 64, "hits": 511, "holdBoth": 191, "pairs": 255}, "embedding_direct": {"bothExpressions": 248, "flipBoth": 57, "hits": 503, "holdBoth": 190, "pairs": 247}, "embedding_hardRidge": {"bothExpressions": 256, "flipBoth": 64, "hits": 512, "holdBoth": 192, "pairs": 256}, "embedding_ridge": {"bothExpressions": 252, "flipBoth": 60, "hits": 508, "holdBoth": 192, "pairs": 252}, "internal": {"bothExpressions": 251, "flipBoth": 60, "hits": 507, "holdBoth": 191, "pairs": 251}, "l0_binary": {"bothExpressions": 236, "flipBoth": 59, "hits": 492, "holdBoth": 180, "pairs": 239}, "l0_direct": {"bothExpressions": 239, "flipBoth": 52, "hits": 490, "holdBoth": 185, "pairs": 237}, "l0_hardRidge": {"bothExpressions": 231, "flipBoth": 57, "hits": 484, "holdBoth": 177, "pairs": 234}, "l0_ridge": {"bothExpressions": 235, "flipBoth": 52, "hits": 488, "holdBoth": 183, "pairs": 235}, "mean_fixed": {"bothExpressions": 212, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "mean_refit": {"bothExpressions": 213, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "onlyLayer": {"bothExpressions": 248, "flipBoth": 57, "hits": 504, "holdBoth": 191, "pairs": 248}, "opposite_fixed": {"bothExpressions": 191, "flipBoth": 0, "hits": 387, "holdBoth": 191, "pairs": 191}, "opposite_refit": {"bothExpressions": 164, "flipBoth": 12, "hits": 380, "holdBoth": 148, "pairs": 160}, "output": {"bothExpressions": 253, "flipBoth": 60, "hits": 508, "holdBoth": 192, "pairs": 252}, "outputClean": {"bothExpressions": 251, "flipBoth": 60, "hits": 507, "holdBoth": 191, "pairs": 251}, "removed_fixed": {"bothExpressions": 187, "flipBoth": 0, "hits": 382, "holdBoth": 159, "pairs": 159}, "removed_refit": {"bothExpressions": 171, "flipBoth": 0, "hits": 390, "holdBoth": 163, "pairs": 163}, "triangle": {"bothExpressions": 251, "flipBoth": 60, "hits": 507, "holdBoth": 191, "pairs": 251}}, "otherControlsPass": false, "restored": true, "strictPass": false, "wins": {"embedding_binary": false, "embedding_direct": true, "embedding_hardRidge": false, "embedding_ridge": false, "l0_binary": true, "l0_direct": true, "l0_hardRidge": true, "l0_ridge": true, "mean_fixed": false, "mean_refit": false, "onlyLayer": false, "opposite_fixed": false, "opposite_refit": true, "output": false, "outputClean": false, "removed_fixed": true, "removed_refit": true, "triangle": false}}, "delta": {"embedding": {"bothImproved": false, "longJoint": 0, "lowerAndBoth": false, "lowerFullBCE": false, "lowerWithoutBoth": false}, "hits": 1, "l0": {"bothImproved": false, "longJoint": 0, "lowerAndBoth": false, "lowerFullBCE": false, "lowerWithoutBoth": false}}, "selected": {"leave": {"embedding_binary": [-4, -4], "embedding_direct": [4, 3], "embedding_hardRidge": [-4, -4], "embedding_ridge": [0, 0], "l0_binary": [14, 10], "l0_direct": [14, 9], "l0_hardRidge": [21, 15], "l0_ridge": [19, 13], "mean_fixed": [58, 52], "mean_refit": [58, 52], "onlyLayer": [5, 4], "opposite_fixed": [116, 104], "opposite_refit": [131, 113], "output": [0, 0], "outputClean": [0, 0], "removed_fixed": [120, 108], "removed_refit": [122, 108], "triangle": [0, 0]}, "location": {"embedding": {"long": {"bothAndEdit": 123, "decoy": 0, "edit": 128, "joint": 251, "marker": 256, "rows": 128, "value": 251}, "same": {"bothAndEdit": 125, "decoy": 1, "edit": 128, "joint": 253, "marker": 256, "rows": 128, "value": 253}}, "l0": {"long": {"bothAndEdit": 86, "decoy": 3, "edit": 124, "joint": 212, "marker": 250, "rows": 128, "value": 212}, "same": {"bothAndEdit": 113, "decoy": 1, "edit": 121, "joint": 248, "marker": 254, "rows": 128, "value": 248}}}, "measures": {"embedding_binary": {"bothExpressions": 255, "flipBoth": 64, "hits": 511, "holdBoth": 191, "pairs": 255}, "embedding_direct": {"bothExpressions": 248, "flipBoth": 57, "hits": 503, "holdBoth": 190, "pairs": 247}, "embedding_hardRidge": {"bothExpressions": 256, "flipBoth": 64, "hits": 512, "holdBoth": 192, "pairs": 256}, "embedding_ridge": {"bothExpressions": 251, "flipBoth": 60, "hits": 507, "holdBoth": 191, "pairs": 251}, "internal": {"bothExpressions": 252, "flipBoth": 60, "hits": 508, "holdBoth": 192, "pairs": 252}, "l0_binary": {"bothExpressions": 236, "flipBoth": 59, "hits": 492, "holdBoth": 180, "pairs": 239}, "l0_direct": {"bothExpressions": 239, "flipBoth": 52, "hits": 490, "holdBoth": 185, "pairs": 237}, "l0_hardRidge": {"bothExpressions": 231, "flipBoth": 56, "hits": 483, "holdBoth": 177, "pairs": 233}, "l0_ridge": {"bothExpressions": 233, "flipBoth": 51, "hits": 486, "holdBoth": 182, "pairs": 233}, "mean_fixed": {"bothExpressions": 213, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "mean_refit": {"bothExpressions": 212, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "onlyLayer": {"bothExpressions": 246, "flipBoth": 56, "hits": 502, "holdBoth": 190, "pairs": 246}, "opposite_fixed": {"bothExpressions": 192, "flipBoth": 0, "hits": 388, "holdBoth": 192, "pairs": 192}, "opposite_refit": {"bothExpressions": 160, "flipBoth": 10, "hits": 373, "holdBoth": 148, "pairs": 158}, "output": {"bothExpressions": 252, "flipBoth": 60, "hits": 507, "holdBoth": 191, "pairs": 251}, "outputClean": {"bothExpressions": 251, "flipBoth": 60, "hits": 507, "holdBoth": 191, "pairs": 251}, "removed_fixed": {"bothExpressions": 191, "flipBoth": 0, "hits": 384, "holdBoth": 160, "pairs": 160}, "removed_refit": {"bothExpressions": 165, "flipBoth": 0, "hits": 382, "holdBoth": 159, "pairs": 159}, "triangle": {"bothExpressions": 252, "flipBoth": 60, "hits": 508, "holdBoth": 192, "pairs": 252}}, "otherControlsPass": false, "restored": true, "strictPass": false, "wins": {"embedding_binary": false, "embedding_direct": true, "embedding_hardRidge": false, "embedding_ridge": false, "l0_binary": true, "l0_direct": true, "l0_hardRidge": true, "l0_ridge": true, "mean_fixed": false, "mean_refit": false, "onlyLayer": true, "opposite_fixed": false, "opposite_refit": true, "output": false, "outputClean": false, "removed_fixed": true, "removed_refit": true, "triangle": false}}, "training": {"embedding": {"excludedCounts": [7, 0, 1], "excludedMeanBCE": [0.06454294764600652, 0.08954198392286959, 0.0913519943968513], "excludedSelectedMeanBCE": 0.04151644769334477, "fullBCE": [0.011045102149837165, 0.01241462799216004, 0.07718877793184639], "fullIndex": 0, "fullSelectedBCE": 0.011045102149837165}, "l0": {"excludedCounts": [7, 1, 0], "excludedMeanBCE": [0.07489863929594055, 0.08253456404080306, 0.1359869985448362], "excludedSelectedMeanBCE": 0.07308630475982261, "fullBCE": [0.03329609759981949, 0.037347626218087106, 0.13500976062175113], "fullIndex": 0, "fullSelectedBCE": 0.03329609759981949}}},
+    "1493105": {"default": {"leave": {"embedding_binary": [-1, -1], "embedding_direct": [-1, -1], "embedding_hardRidge": [-1, -1], "embedding_ridge": [0, 0], "l0_binary": [78, 66], "l0_direct": [61, 50], "l0_hardRidge": [66, 54], "l0_ridge": [66, 55], "mean_fixed": [59, 53], "mean_refit": [59, 53], "onlyLayer": [5, 4], "opposite_fixed": [120, 108], "opposite_refit": [112, 99], "output": [-1, -1], "outputClean": [-1, -1], "removed_fixed": [127, 113], "removed_refit": [115, 100], "triangle": [0, 0]}, "location": {"embedding": {"long": {"bothAndEdit": 125, "decoy": 1, "edit": 128, "joint": 253, "marker": 255, "rows": 128, "value": 253}, "same": {"bothAndEdit": 125, "decoy": 1, "edit": 128, "joint": 253, "marker": 256, "rows": 128, "value": 253}}, "l0": {"long": {"bothAndEdit": 10, "decoy": 2, "edit": 120, "joint": 67, "marker": 205, "rows": 128, "value": 67}, "same": {"bothAndEdit": 24, "decoy": 8, "edit": 118, "joint": 112, "marker": 219, "rows": 128, "value": 112}}}, "measures": {"embedding_binary": {"bothExpressions": 254, "flipBoth": 62, "hits": 510, "holdBoth": 192, "pairs": 254}, "embedding_direct": {"bothExpressions": 254, "flipBoth": 62, "hits": 510, "holdBoth": 192, "pairs": 254}, "embedding_hardRidge": {"bothExpressions": 254, "flipBoth": 62, "hits": 510, "holdBoth": 192, "pairs": 254}, "embedding_ridge": {"bothExpressions": 253, "flipBoth": 62, "hits": 509, "holdBoth": 191, "pairs": 253}, "internal": {"bothExpressions": 253, "flipBoth": 62, "hits": 509, "holdBoth": 191, "pairs": 253}, "l0_binary": {"bothExpressions": 185, "flipBoth": 34, "hits": 428, "holdBoth": 151, "pairs": 185}, "l0_direct": {"bothExpressions": 202, "flipBoth": 30, "hits": 445, "holdBoth": 169, "pairs": 199}, "l0_hardRidge": {"bothExpressions": 192, "flipBoth": 34, "hits": 440, "holdBoth": 161, "pairs": 195}, "l0_ridge": {"bothExpressions": 193, "flipBoth": 36, "hits": 440, "holdBoth": 161, "pairs": 197}, "mean_fixed": {"bothExpressions": 206, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "mean_refit": {"bothExpressions": 209, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "onlyLayer": {"bothExpressions": 247, "flipBoth": 56, "hits": 503, "holdBoth": 191, "pairs": 247}, "opposite_fixed": {"bothExpressions": 191, "flipBoth": 0, "hits": 385, "holdBoth": 191, "pairs": 191}, "opposite_refit": {"bothExpressions": 174, "flipBoth": 13, "hits": 393, "holdBoth": 157, "pairs": 170}, "output": {"bothExpressions": 253, "flipBoth": 61, "hits": 509, "holdBoth": 192, "pairs": 253}, "outputClean": {"bothExpressions": 253, "flipBoth": 61, "hits": 509, "holdBoth": 192, "pairs": 253}, "removed_fixed": {"bothExpressions": 170, "flipBoth": 0, "hits": 378, "holdBoth": 157, "pairs": 157}, "removed_refit": {"bothExpressions": 180, "flipBoth": 0, "hits": 390, "holdBoth": 163, "pairs": 163}, "triangle": {"bothExpressions": 253, "flipBoth": 62, "hits": 509, "holdBoth": 191, "pairs": 253}}, "otherControlsPass": false, "restored": true, "strictPass": false, "wins": {"embedding_binary": false, "embedding_direct": false, "embedding_hardRidge": false, "embedding_ridge": false, "l0_binary": true, "l0_direct": true, "l0_hardRidge": true, "l0_ridge": true, "mean_fixed": false, "mean_refit": false, "onlyLayer": false, "opposite_fixed": false, "opposite_refit": true, "output": false, "outputClean": false, "removed_fixed": true, "removed_refit": true, "triangle": false}}, "delta": {"embedding": {"bothImproved": false, "longJoint": 0, "lowerAndBoth": false, "lowerFullBCE": false, "lowerWithoutBoth": false}, "hits": 0, "l0": {"bothImproved": false, "longJoint": 0, "lowerAndBoth": false, "lowerFullBCE": false, "lowerWithoutBoth": false}}, "selected": {"leave": {"embedding_binary": [-1, -1], "embedding_direct": [-1, -1], "embedding_hardRidge": [-1, -1], "embedding_ridge": [0, 0], "l0_binary": [78, 66], "l0_direct": [61, 50], "l0_hardRidge": [69, 59], "l0_ridge": [62, 52], "mean_fixed": [59, 53], "mean_refit": [59, 53], "onlyLayer": [5, 4], "opposite_fixed": [120, 108], "opposite_refit": [112, 99], "output": [-1, -1], "outputClean": [-1, -1], "removed_fixed": [127, 113], "removed_refit": [115, 100], "triangle": [0, 0]}, "location": {"embedding": {"long": {"bothAndEdit": 125, "decoy": 1, "edit": 128, "joint": 253, "marker": 255, "rows": 128, "value": 253}, "same": {"bothAndEdit": 125, "decoy": 1, "edit": 128, "joint": 253, "marker": 256, "rows": 128, "value": 253}}, "l0": {"long": {"bothAndEdit": 10, "decoy": 2, "edit": 120, "joint": 67, "marker": 205, "rows": 128, "value": 67}, "same": {"bothAndEdit": 24, "decoy": 8, "edit": 118, "joint": 112, "marker": 219, "rows": 128, "value": 112}}}, "measures": {"embedding_binary": {"bothExpressions": 254, "flipBoth": 62, "hits": 510, "holdBoth": 192, "pairs": 254}, "embedding_direct": {"bothExpressions": 254, "flipBoth": 62, "hits": 510, "holdBoth": 192, "pairs": 254}, "embedding_hardRidge": {"bothExpressions": 254, "flipBoth": 62, "hits": 510, "holdBoth": 192, "pairs": 254}, "embedding_ridge": {"bothExpressions": 253, "flipBoth": 62, "hits": 509, "holdBoth": 191, "pairs": 253}, "internal": {"bothExpressions": 253, "flipBoth": 62, "hits": 509, "holdBoth": 191, "pairs": 253}, "l0_binary": {"bothExpressions": 185, "flipBoth": 34, "hits": 428, "holdBoth": 151, "pairs": 185}, "l0_direct": {"bothExpressions": 202, "flipBoth": 30, "hits": 445, "holdBoth": 169, "pairs": 199}, "l0_hardRidge": {"bothExpressions": 191, "flipBoth": 32, "hits": 437, "holdBoth": 161, "pairs": 193}, "l0_ridge": {"bothExpressions": 198, "flipBoth": 35, "hits": 443, "holdBoth": 164, "pairs": 199}, "mean_fixed": {"bothExpressions": 206, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "mean_refit": {"bothExpressions": 209, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "onlyLayer": {"bothExpressions": 247, "flipBoth": 56, "hits": 503, "holdBoth": 191, "pairs": 247}, "opposite_fixed": {"bothExpressions": 191, "flipBoth": 0, "hits": 385, "holdBoth": 191, "pairs": 191}, "opposite_refit": {"bothExpressions": 174, "flipBoth": 13, "hits": 393, "holdBoth": 157, "pairs": 170}, "output": {"bothExpressions": 253, "flipBoth": 61, "hits": 509, "holdBoth": 192, "pairs": 253}, "outputClean": {"bothExpressions": 253, "flipBoth": 61, "hits": 509, "holdBoth": 192, "pairs": 253}, "removed_fixed": {"bothExpressions": 170, "flipBoth": 0, "hits": 378, "holdBoth": 157, "pairs": 157}, "removed_refit": {"bothExpressions": 180, "flipBoth": 0, "hits": 390, "holdBoth": 163, "pairs": 163}, "triangle": {"bothExpressions": 253, "flipBoth": 62, "hits": 509, "holdBoth": 191, "pairs": 253}}, "otherControlsPass": false, "restored": true, "strictPass": false, "wins": {"embedding_binary": false, "embedding_direct": false, "embedding_hardRidge": false, "embedding_ridge": false, "l0_binary": true, "l0_direct": true, "l0_hardRidge": true, "l0_ridge": true, "mean_fixed": false, "mean_refit": false, "onlyLayer": false, "opposite_fixed": false, "opposite_refit": true, "output": false, "outputClean": false, "removed_fixed": true, "removed_refit": true, "triangle": false}}, "training": {"embedding": {"excludedCounts": [8, 0, 0], "excludedMeanBCE": [0.012725979058091984, 0.021895915401119927, 0.058327613439318374], "excludedSelectedMeanBCE": 0.012725979058091984, "fullBCE": [0.011973370465641234, 0.023336627018175564, 0.060957334369434193], "fullIndex": 0, "fullSelectedBCE": 0.011973370465641234}, "l0": {"excludedCounts": [4, 1, 3], "excludedMeanBCE": [0.17413046461238332, 0.22308183538000947, 0.23321623110708795], "excludedSelectedMeanBCE": 0.16613231367791448, "fullBCE": [0.11267934549250916, 0.23823703538544866, 0.23869337759109416], "fullIndex": 0, "fullSelectedBCE": 0.11267934549250916}}},
+    "1493106": {"default": {"leave": {"embedding_binary": [-1, -1], "embedding_direct": [0, 0], "embedding_hardRidge": [-1, -1], "embedding_ridge": [0, 0], "l0_binary": [126, 111], "l0_direct": [100, 90], "l0_hardRidge": [120, 102], "l0_ridge": [97, 84], "mean_fixed": [61, 55], "mean_refit": [61, 55], "onlyLayer": [2, 2], "opposite_fixed": [122, 110], "opposite_refit": [136, 121], "output": [0, 0], "outputClean": [-1, -1], "removed_fixed": [125, 111], "removed_refit": [139, 123], "triangle": [0, 0]}, "location": {"embedding": {"long": {"bothAndEdit": 125, "decoy": 0, "edit": 128, "joint": 251, "marker": 256, "rows": 128, "value": 251}, "same": {"bothAndEdit": 128, "decoy": 0, "edit": 128, "joint": 256, "marker": 256, "rows": 128, "value": 256}}, "l0": {"long": {"bothAndEdit": 0, "decoy": 0, "edit": 27, "joint": 0, "marker": 8, "rows": 128, "value": 0}, "same": {"bothAndEdit": 0, "decoy": 0, "edit": 28, "joint": 0, "marker": 11, "rows": 128, "value": 0}}}, "measures": {"embedding_binary": {"bothExpressions": 256, "flipBoth": 64, "hits": 512, "holdBoth": 192, "pairs": 256}, "embedding_direct": {"bothExpressions": 255, "flipBoth": 63, "hits": 511, "holdBoth": 192, "pairs": 255}, "embedding_hardRidge": {"bothExpressions": 256, "flipBoth": 64, "hits": 512, "holdBoth": 192, "pairs": 256}, "embedding_ridge": {"bothExpressions": 255, "flipBoth": 63, "hits": 511, "holdBoth": 192, "pairs": 255}, "internal": {"bothExpressions": 255, "flipBoth": 63, "hits": 511, "holdBoth": 192, "pairs": 255}, "l0_binary": {"bothExpressions": 158, "flipBoth": 3, "hits": 381, "holdBoth": 148, "pairs": 151}, "l0_direct": {"bothExpressions": 183, "flipBoth": 4, "hits": 407, "holdBoth": 169, "pairs": 173}, "l0_hardRidge": {"bothExpressions": 158, "flipBoth": 8, "hits": 387, "holdBoth": 147, "pairs": 155}, "l0_ridge": {"bothExpressions": 182, "flipBoth": 3, "hits": 410, "holdBoth": 170, "pairs": 173}, "mean_fixed": {"bothExpressions": 213, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "mean_refit": {"bothExpressions": 212, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "onlyLayer": {"bothExpressions": 252, "flipBoth": 60, "hits": 508, "holdBoth": 192, "pairs": 252}, "opposite_fixed": {"bothExpressions": 192, "flipBoth": 0, "hits": 385, "holdBoth": 192, "pairs": 192}, "opposite_refit": {"bothExpressions": 162, "flipBoth": 9, "hits": 371, "holdBoth": 148, "pairs": 157}, "output": {"bothExpressions": 254, "flipBoth": 62, "hits": 510, "holdBoth": 192, "pairs": 254}, "outputClean": {"bothExpressions": 256, "flipBoth": 64, "hits": 512, "holdBoth": 192, "pairs": 256}, "removed_fixed": {"bothExpressions": 170, "flipBoth": 0, "hits": 382, "holdBoth": 159, "pairs": 159}, "removed_refit": {"bothExpressions": 159, "flipBoth": 0, "hits": 368, "holdBoth": 152, "pairs": 152}, "triangle": {"bothExpressions": 255, "flipBoth": 63, "hits": 511, "holdBoth": 192, "pairs": 255}}, "otherControlsPass": false, "restored": true, "strictPass": false, "wins": {"embedding_binary": false, "embedding_direct": false, "embedding_hardRidge": false, "embedding_ridge": false, "l0_binary": true, "l0_direct": true, "l0_hardRidge": true, "l0_ridge": true, "mean_fixed": false, "mean_refit": false, "onlyLayer": false, "opposite_fixed": false, "opposite_refit": true, "output": false, "outputClean": false, "removed_fixed": true, "removed_refit": true, "triangle": false}}, "delta": {"embedding": {"bothImproved": false, "longJoint": 0, "lowerAndBoth": false, "lowerFullBCE": false, "lowerWithoutBoth": false}, "hits": 0, "l0": {"bothImproved": false, "longJoint": 0, "lowerAndBoth": false, "lowerFullBCE": true, "lowerWithoutBoth": true}}, "selected": {"leave": {"embedding_binary": [-1, -1], "embedding_direct": [0, 0], "embedding_hardRidge": [-1, -1], "embedding_ridge": [0, 0], "l0_binary": [121, 105], "l0_direct": [99, 88], "l0_hardRidge": [113, 96], "l0_ridge": [92, 80], "mean_fixed": [61, 55], "mean_refit": [61, 55], "onlyLayer": [2, 2], "opposite_fixed": [122, 110], "opposite_refit": [136, 121], "output": [0, 0], "outputClean": [-1, -1], "removed_fixed": [125, 111], "removed_refit": [139, 123], "triangle": [0, 0]}, "location": {"embedding": {"long": {"bothAndEdit": 125, "decoy": 0, "edit": 128, "joint": 251, "marker": 256, "rows": 128, "value": 251}, "same": {"bothAndEdit": 128, "decoy": 0, "edit": 128, "joint": 256, "marker": 256, "rows": 128, "value": 256}}, "l0": {"long": {"bothAndEdit": 0, "decoy": 0, "edit": 27, "joint": 0, "marker": 9, "rows": 128, "value": 0}, "same": {"bothAndEdit": 0, "decoy": 0, "edit": 28, "joint": 0, "marker": 20, "rows": 128, "value": 0}}}, "measures": {"embedding_binary": {"bothExpressions": 256, "flipBoth": 64, "hits": 512, "holdBoth": 192, "pairs": 256}, "embedding_direct": {"bothExpressions": 255, "flipBoth": 63, "hits": 511, "holdBoth": 192, "pairs": 255}, "embedding_hardRidge": {"bothExpressions": 256, "flipBoth": 64, "hits": 512, "holdBoth": 192, "pairs": 256}, "embedding_ridge": {"bothExpressions": 255, "flipBoth": 63, "hits": 511, "holdBoth": 192, "pairs": 255}, "internal": {"bothExpressions": 255, "flipBoth": 63, "hits": 511, "holdBoth": 192, "pairs": 255}, "l0_binary": {"bothExpressions": 162, "flipBoth": 5, "hits": 386, "holdBoth": 152, "pairs": 157}, "l0_direct": {"bothExpressions": 184, "flipBoth": 3, "hits": 408, "holdBoth": 169, "pairs": 172}, "l0_hardRidge": {"bothExpressions": 161, "flipBoth": 6, "hits": 394, "holdBoth": 155, "pairs": 161}, "l0_ridge": {"bothExpressions": 188, "flipBoth": 5, "hits": 415, "holdBoth": 173, "pairs": 178}, "mean_fixed": {"bothExpressions": 213, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "mean_refit": {"bothExpressions": 212, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "onlyLayer": {"bothExpressions": 252, "flipBoth": 60, "hits": 508, "holdBoth": 192, "pairs": 252}, "opposite_fixed": {"bothExpressions": 192, "flipBoth": 0, "hits": 385, "holdBoth": 192, "pairs": 192}, "opposite_refit": {"bothExpressions": 162, "flipBoth": 9, "hits": 371, "holdBoth": 148, "pairs": 157}, "output": {"bothExpressions": 254, "flipBoth": 62, "hits": 510, "holdBoth": 192, "pairs": 254}, "outputClean": {"bothExpressions": 256, "flipBoth": 64, "hits": 512, "holdBoth": 192, "pairs": 256}, "removed_fixed": {"bothExpressions": 170, "flipBoth": 0, "hits": 382, "holdBoth": 159, "pairs": 159}, "removed_refit": {"bothExpressions": 159, "flipBoth": 0, "hits": 368, "holdBoth": 152, "pairs": 152}, "triangle": {"bothExpressions": 255, "flipBoth": 63, "hits": 511, "holdBoth": 192, "pairs": 255}}, "otherControlsPass": false, "restored": true, "strictPass": false, "wins": {"embedding_binary": false, "embedding_direct": false, "embedding_hardRidge": false, "embedding_ridge": false, "l0_binary": true, "l0_direct": true, "l0_hardRidge": true, "l0_ridge": true, "mean_fixed": false, "mean_refit": false, "onlyLayer": false, "opposite_fixed": false, "opposite_refit": true, "output": false, "outputClean": false, "removed_fixed": true, "removed_refit": true, "triangle": false}}, "training": {"embedding": {"excludedCounts": [8, 0, 0], "excludedMeanBCE": [0.01103008889639533, 0.01916228487519806, 0.08470357313490343], "excludedSelectedMeanBCE": 0.01103008889639533, "fullBCE": [0.011091386004645747, 0.02071209762059807, 0.06437106354704467], "fullIndex": 0, "fullSelectedBCE": 0.011091386004645747}, "l0": {"excludedCounts": [4, 2, 2], "excludedMeanBCE": [0.24357584134025612, 0.24495539525318, 0.24659732237666576], "excludedSelectedMeanBCE": 0.2410041712993716, "fullBCE": [0.24943610486212878, 0.2472922047277441, 0.25152124825662503], "fullIndex": 1, "fullSelectedBCE": 0.2472922047277441}}},
+    "1493107": {"default": {"leave": {"embedding_binary": [-4, -3], "embedding_direct": [-1, -1], "embedding_hardRidge": [-4, -4], "embedding_ridge": [-2, -2], "l0_binary": [109, 91], "l0_direct": [104, 91], "l0_hardRidge": [143, 121], "l0_ridge": [124, 106], "mean_fixed": [57, 51], "mean_refit": [57, 51], "onlyLayer": [9, 7], "opposite_fixed": [116, 104], "opposite_refit": [122, 105], "output": [-4, -4], "outputClean": [-2, -2], "removed_fixed": [129, 113], "removed_refit": [121, 105], "triangle": [0, 0]}, "location": {"embedding": {"long": {"bothAndEdit": 126, "decoy": 0, "edit": 127, "joint": 255, "marker": 256, "rows": 128, "value": 255}, "same": {"bothAndEdit": 128, "decoy": 0, "edit": 128, "joint": 256, "marker": 256, "rows": 128, "value": 256}}, "l0": {"long": {"bothAndEdit": 0, "decoy": 4, "edit": 69, "joint": 20, "marker": 104, "rows": 128, "value": 27}, "same": {"bothAndEdit": 5, "decoy": 3, "edit": 78, "joint": 61, "marker": 132, "rows": 128, "value": 64}}}, "measures": {"embedding_binary": {"bothExpressions": 254, "flipBoth": 64, "hits": 510, "holdBoth": 191, "pairs": 255}, "embedding_direct": {"bothExpressions": 252, "flipBoth": 61, "hits": 508, "holdBoth": 191, "pairs": 252}, "embedding_hardRidge": {"bothExpressions": 255, "flipBoth": 64, "hits": 511, "holdBoth": 191, "pairs": 255}, "embedding_ridge": {"bothExpressions": 253, "flipBoth": 62, "hits": 509, "holdBoth": 191, "pairs": 253}, "internal": {"bothExpressions": 251, "flipBoth": 60, "hits": 507, "holdBoth": 191, "pairs": 251}, "l0_binary": {"bothExpressions": 165, "flipBoth": 16, "hits": 394, "holdBoth": 146, "pairs": 162}, "l0_direct": {"bothExpressions": 175, "flipBoth": 9, "hits": 399, "holdBoth": 159, "pairs": 168}, "l0_hardRidge": {"bothExpressions": 139, "flipBoth": 8, "hits": 360, "holdBoth": 132, "pairs": 140}, "l0_ridge": {"bothExpressions": 162, "flipBoth": 8, "hits": 379, "holdBoth": 148, "pairs": 156}, "mean_fixed": {"bothExpressions": 215, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "mean_refit": {"bothExpressions": 214, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "onlyLayer": {"bothExpressions": 241, "flipBoth": 55, "hits": 496, "holdBoth": 186, "pairs": 241}, "opposite_fixed": {"bothExpressions": 191, "flipBoth": 0, "hits": 387, "holdBoth": 191, "pairs": 191}, "opposite_refit": {"bothExpressions": 167, "flipBoth": 8, "hits": 381, "holdBoth": 160, "pairs": 168}, "output": {"bothExpressions": 255, "flipBoth": 63, "hits": 511, "holdBoth": 192, "pairs": 255}, "outputClean": {"bothExpressions": 253, "flipBoth": 62, "hits": 508, "holdBoth": 190, "pairs": 252}, "removed_fixed": {"bothExpressions": 169, "flipBoth": 0, "hits": 374, "holdBoth": 155, "pairs": 155}, "removed_refit": {"bothExpressions": 166, "flipBoth": 0, "hits": 382, "holdBoth": 159, "pairs": 159}, "triangle": {"bothExpressions": 251, "flipBoth": 60, "hits": 507, "holdBoth": 191, "pairs": 251}}, "otherControlsPass": false, "restored": true, "strictPass": false, "wins": {"embedding_binary": false, "embedding_direct": false, "embedding_hardRidge": false, "embedding_ridge": false, "l0_binary": true, "l0_direct": true, "l0_hardRidge": true, "l0_ridge": true, "mean_fixed": false, "mean_refit": false, "onlyLayer": true, "opposite_fixed": false, "opposite_refit": true, "output": false, "outputClean": false, "removed_fixed": true, "removed_refit": true, "triangle": false}}, "delta": {"embedding": {"bothImproved": false, "longJoint": 0, "lowerAndBoth": false, "lowerFullBCE": false, "lowerWithoutBoth": false}, "hits": 0, "l0": {"bothImproved": false, "longJoint": 0, "lowerAndBoth": false, "lowerFullBCE": false, "lowerWithoutBoth": false}}, "selected": {"leave": {"embedding_binary": [-4, -3], "embedding_direct": [-1, -1], "embedding_hardRidge": [-4, -4], "embedding_ridge": [-2, -2], "l0_binary": [109, 91], "l0_direct": [104, 91], "l0_hardRidge": [130, 113], "l0_ridge": [111, 98], "mean_fixed": [57, 51], "mean_refit": [57, 51], "onlyLayer": [9, 7], "opposite_fixed": [116, 104], "opposite_refit": [122, 105], "output": [-4, -4], "outputClean": [-2, -2], "removed_fixed": [129, 113], "removed_refit": [121, 105], "triangle": [0, 0]}, "location": {"embedding": {"long": {"bothAndEdit": 126, "decoy": 0, "edit": 127, "joint": 255, "marker": 256, "rows": 128, "value": 255}, "same": {"bothAndEdit": 128, "decoy": 0, "edit": 128, "joint": 256, "marker": 256, "rows": 128, "value": 256}}, "l0": {"long": {"bothAndEdit": 0, "decoy": 4, "edit": 69, "joint": 20, "marker": 104, "rows": 128, "value": 27}, "same": {"bothAndEdit": 5, "decoy": 3, "edit": 78, "joint": 61, "marker": 132, "rows": 128, "value": 64}}}, "measures": {"embedding_binary": {"bothExpressions": 254, "flipBoth": 64, "hits": 510, "holdBoth": 191, "pairs": 255}, "embedding_direct": {"bothExpressions": 252, "flipBoth": 61, "hits": 508, "holdBoth": 191, "pairs": 252}, "embedding_hardRidge": {"bothExpressions": 255, "flipBoth": 64, "hits": 511, "holdBoth": 191, "pairs": 255}, "embedding_ridge": {"bothExpressions": 253, "flipBoth": 62, "hits": 509, "holdBoth": 191, "pairs": 253}, "internal": {"bothExpressions": 251, "flipBoth": 60, "hits": 507, "holdBoth": 191, "pairs": 251}, "l0_binary": {"bothExpressions": 165, "flipBoth": 16, "hits": 394, "holdBoth": 146, "pairs": 162}, "l0_direct": {"bothExpressions": 175, "flipBoth": 9, "hits": 399, "holdBoth": 159, "pairs": 168}, "l0_hardRidge": {"bothExpressions": 146, "flipBoth": 9, "hits": 373, "holdBoth": 141, "pairs": 150}, "l0_ridge": {"bothExpressions": 170, "flipBoth": 6, "hits": 392, "holdBoth": 153, "pairs": 159}, "mean_fixed": {"bothExpressions": 215, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "mean_refit": {"bothExpressions": 214, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "onlyLayer": {"bothExpressions": 241, "flipBoth": 55, "hits": 496, "holdBoth": 186, "pairs": 241}, "opposite_fixed": {"bothExpressions": 191, "flipBoth": 0, "hits": 387, "holdBoth": 191, "pairs": 191}, "opposite_refit": {"bothExpressions": 167, "flipBoth": 8, "hits": 381, "holdBoth": 160, "pairs": 168}, "output": {"bothExpressions": 255, "flipBoth": 63, "hits": 511, "holdBoth": 192, "pairs": 255}, "outputClean": {"bothExpressions": 253, "flipBoth": 62, "hits": 508, "holdBoth": 190, "pairs": 252}, "removed_fixed": {"bothExpressions": 169, "flipBoth": 0, "hits": 374, "holdBoth": 155, "pairs": 155}, "removed_refit": {"bothExpressions": 166, "flipBoth": 0, "hits": 382, "holdBoth": 159, "pairs": 159}, "triangle": {"bothExpressions": 251, "flipBoth": 60, "hits": 507, "holdBoth": 191, "pairs": 251}}, "otherControlsPass": false, "restored": true, "strictPass": false, "wins": {"embedding_binary": false, "embedding_direct": false, "embedding_hardRidge": false, "embedding_ridge": false, "l0_binary": true, "l0_direct": true, "l0_hardRidge": true, "l0_ridge": true, "mean_fixed": false, "mean_refit": false, "onlyLayer": true, "opposite_fixed": false, "opposite_refit": true, "output": false, "outputClean": false, "removed_fixed": true, "removed_refit": true, "triangle": false}}, "training": {"embedding": {"excludedCounts": [8, 0, 0], "excludedMeanBCE": [0.010679036405894163, 0.024074271876231037, 0.07108425866666794], "excludedSelectedMeanBCE": 0.010679036405894163, "fullBCE": [0.011399798836611885, 0.018804952098976917, 0.06842470414067227], "fullIndex": 0, "fullSelectedBCE": 0.011399798836611885}, "l0": {"excludedCounts": [3, 4, 1], "excludedMeanBCE": [0.25918959332600766, 0.26256219729740893, 0.27771694196170055], "excludedSelectedMeanBCE": 0.2561689286894847, "fullBCE": [0.2595676537923301, 0.2676983920634582, 0.27740197418996604], "fullIndex": 0, "fullSelectedBCE": 0.2595676537923301}}},
+    "1493108": {"default": {"leave": {"embedding_binary": [-5, -5], "embedding_direct": [-3, -3], "embedding_hardRidge": [-5, -5], "embedding_ridge": [-1, -1], "l0_binary": [70, 62], "l0_direct": [44, 38], "l0_hardRidge": [90, 73], "l0_ridge": [61, 53], "mean_fixed": [57, 51], "mean_refit": [57, 51], "onlyLayer": [-1, -1], "opposite_fixed": [116, 104], "opposite_refit": [125, 110], "output": [-2, -2], "outputClean": [-2, -1], "removed_fixed": [119, 102], "removed_refit": [123, 109], "triangle": [0, 0]}, "location": {"embedding": {"long": {"bothAndEdit": 127, "decoy": 0, "edit": 128, "joint": 255, "marker": 255, "rows": 128, "value": 255}, "same": {"bothAndEdit": 127, "decoy": 1, "edit": 128, "joint": 255, "marker": 256, "rows": 128, "value": 255}}, "l0": {"long": {"bothAndEdit": 40, "decoy": 8, "edit": 82, "joint": 173, "marker": 208, "rows": 128, "value": 173}, "same": {"bothAndEdit": 62, "decoy": 2, "edit": 85, "joint": 223, "marker": 241, "rows": 128, "value": 223}}}, "measures": {"embedding_binary": {"bothExpressions": 255, "flipBoth": 64, "hits": 511, "holdBoth": 191, "pairs": 255}, "embedding_direct": {"bothExpressions": 254, "flipBoth": 63, "hits": 510, "holdBoth": 191, "pairs": 254}, "embedding_hardRidge": {"bothExpressions": 255, "flipBoth": 64, "hits": 511, "holdBoth": 191, "pairs": 255}, "embedding_ridge": {"bothExpressions": 252, "flipBoth": 61, "hits": 508, "holdBoth": 191, "pairs": 252}, "internal": {"bothExpressions": 252, "flipBoth": 60, "hits": 507, "holdBoth": 191, "pairs": 251}, "l0_binary": {"bothExpressions": 188, "flipBoth": 35, "hits": 433, "holdBoth": 160, "pairs": 195}, "l0_direct": {"bothExpressions": 210, "flipBoth": 35, "hits": 461, "holdBoth": 175, "pairs": 210}, "l0_hardRidge": {"bothExpressions": 175, "flipBoth": 29, "hits": 413, "holdBoth": 149, "pairs": 178}, "l0_ridge": {"bothExpressions": 198, "flipBoth": 30, "hits": 442, "holdBoth": 166, "pairs": 196}, "mean_fixed": {"bothExpressions": 219, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "mean_refit": {"bothExpressions": 218, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "onlyLayer": {"bothExpressions": 251, "flipBoth": 61, "hits": 507, "holdBoth": 190, "pairs": 251}, "opposite_fixed": {"bothExpressions": 192, "flipBoth": 0, "hits": 387, "holdBoth": 191, "pairs": 191}, "opposite_refit": {"bothExpressions": 160, "flipBoth": 6, "hits": 378, "holdBoth": 152, "pairs": 158}, "output": {"bothExpressions": 253, "flipBoth": 62, "hits": 508, "holdBoth": 190, "pairs": 252}, "outputClean": {"bothExpressions": 253, "flipBoth": 62, "hits": 508, "holdBoth": 190, "pairs": 252}, "removed_fixed": {"bothExpressions": 169, "flipBoth": 0, "hits": 384, "holdBoth": 160, "pairs": 160}, "removed_refit": {"bothExpressions": 163, "flipBoth": 0, "hits": 380, "holdBoth": 158, "pairs": 158}, "triangle": {"bothExpressions": 252, "flipBoth": 60, "hits": 507, "holdBoth": 191, "pairs": 251}}, "otherControlsPass": false, "restored": true, "strictPass": false, "wins": {"embedding_binary": false, "embedding_direct": false, "embedding_hardRidge": false, "embedding_ridge": false, "l0_binary": true, "l0_direct": true, "l0_hardRidge": true, "l0_ridge": true, "mean_fixed": false, "mean_refit": false, "onlyLayer": false, "opposite_fixed": false, "opposite_refit": true, "output": false, "outputClean": false, "removed_fixed": true, "removed_refit": true, "triangle": false}}, "delta": {"embedding": {"bothImproved": false, "longJoint": 0, "lowerAndBoth": false, "lowerFullBCE": false, "lowerWithoutBoth": false}, "hits": 0, "l0": {"bothImproved": false, "longJoint": 8, "lowerAndBoth": false, "lowerFullBCE": true, "lowerWithoutBoth": true}}, "selected": {"leave": {"embedding_binary": [-5, -5], "embedding_direct": [-3, -3], "embedding_hardRidge": [-5, -5], "embedding_ridge": [-1, -1], "l0_binary": [69, 57], "l0_direct": [33, 24], "l0_hardRidge": [68, 57], "l0_ridge": [47, 38], "mean_fixed": [57, 51], "mean_refit": [57, 51], "onlyLayer": [-1, -1], "opposite_fixed": [116, 104], "opposite_refit": [125, 110], "output": [-2, -1], "outputClean": [-2, -1], "removed_fixed": [119, 102], "removed_refit": [123, 109], "triangle": [0, 0]}, "location": {"embedding": {"long": {"bothAndEdit": 127, "decoy": 0, "edit": 128, "joint": 255, "marker": 255, "rows": 128, "value": 255}, "same": {"bothAndEdit": 127, "decoy": 1, "edit": 128, "joint": 255, "marker": 256, "rows": 128, "value": 255}}, "l0": {"long": {"bothAndEdit": 58, "decoy": 1, "edit": 103, "joint": 181, "marker": 213, "rows": 128, "value": 181}, "same": {"bothAndEdit": 63, "decoy": 8, "edit": 101, "joint": 196, "marker": 232, "rows": 128, "value": 196}}}, "measures": {"embedding_binary": {"bothExpressions": 255, "flipBoth": 64, "hits": 511, "holdBoth": 191, "pairs": 255}, "embedding_direct": {"bothExpressions": 254, "flipBoth": 63, "hits": 510, "holdBoth": 191, "pairs": 254}, "embedding_hardRidge": {"bothExpressions": 255, "flipBoth": 64, "hits": 511, "holdBoth": 191, "pairs": 255}, "embedding_ridge": {"bothExpressions": 252, "flipBoth": 61, "hits": 508, "holdBoth": 191, "pairs": 252}, "internal": {"bothExpressions": 252, "flipBoth": 60, "hits": 507, "holdBoth": 191, "pairs": 251}, "l0_binary": {"bothExpressions": 189, "flipBoth": 41, "hits": 434, "holdBoth": 150, "pairs": 191}, "l0_direct": {"bothExpressions": 218, "flipBoth": 42, "hits": 470, "holdBoth": 177, "pairs": 219}, "l0_hardRidge": {"bothExpressions": 191, "flipBoth": 42, "hits": 435, "holdBoth": 153, "pairs": 195}, "l0_ridge": {"bothExpressions": 206, "flipBoth": 40, "hits": 456, "holdBoth": 171, "pairs": 211}, "mean_fixed": {"bothExpressions": 219, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "mean_refit": {"bothExpressions": 218, "flipBoth": 0, "hits": 448, "holdBoth": 192, "pairs": 192}, "onlyLayer": {"bothExpressions": 251, "flipBoth": 61, "hits": 507, "holdBoth": 190, "pairs": 251}, "opposite_fixed": {"bothExpressions": 192, "flipBoth": 0, "hits": 387, "holdBoth": 191, "pairs": 191}, "opposite_refit": {"bothExpressions": 160, "flipBoth": 6, "hits": 378, "holdBoth": 152, "pairs": 158}, "output": {"bothExpressions": 252, "flipBoth": 62, "hits": 508, "holdBoth": 190, "pairs": 252}, "outputClean": {"bothExpressions": 253, "flipBoth": 62, "hits": 508, "holdBoth": 190, "pairs": 252}, "removed_fixed": {"bothExpressions": 169, "flipBoth": 0, "hits": 384, "holdBoth": 160, "pairs": 160}, "removed_refit": {"bothExpressions": 163, "flipBoth": 0, "hits": 380, "holdBoth": 158, "pairs": 158}, "triangle": {"bothExpressions": 252, "flipBoth": 60, "hits": 507, "holdBoth": 191, "pairs": 251}}, "otherControlsPass": false, "restored": true, "strictPass": false, "wins": {"embedding_binary": false, "embedding_direct": false, "embedding_hardRidge": false, "embedding_ridge": false, "l0_binary": true, "l0_direct": true, "l0_hardRidge": true, "l0_ridge": true, "mean_fixed": false, "mean_refit": false, "onlyLayer": false, "opposite_fixed": false, "opposite_refit": true, "output": false, "outputClean": false, "removed_fixed": true, "removed_refit": true, "triangle": false}}, "training": {"embedding": {"excludedCounts": [8, 0, 0], "excludedMeanBCE": [0.011931175927785132, 0.016712956447633532, 0.043407673834619076], "excludedSelectedMeanBCE": 0.011931175927785132, "fullBCE": [0.011774368910686301, 0.01715280016709936, 0.04645278827900736], "fullIndex": 0, "fullSelectedBCE": 0.011774368910686301}, "l0": {"excludedCounts": [7, 1, 0], "excludedMeanBCE": [0.10471495054329108, 0.12437921493801858, 0.16919621704432505], "excludedSelectedMeanBCE": 0.10414487722305141, "fullBCE": [0.11769486294219356, 0.08913464769645903, 0.12156321177490678], "fullIndex": 1, "fullSelectedBCE": 0.08913464769645903}}}
+  }
+}

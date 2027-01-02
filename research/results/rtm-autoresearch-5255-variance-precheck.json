@@ -1,0 +1,11 @@
+{
+  "archive": "0f58a53d02bad3ece6b1d59925bb4bdf3884c8674d2db95764758e0e6a756fc3",
+  "boundaries": "9d9bb93a7c044f60d980a2cfc04ae9ac7659eaeb9953f7e14e1099bad6bab5d1",
+  "comparisons": 144,
+  "maxJackknifeError": 3.0531133177191805e-16,
+  "peak": 1.2739375526704677e-18,
+  "prefix": 9.992007221626409e-16,
+  "registration": "2ef387352c51d66247891b2d62015719609d463d",
+  "replayed": 3312,
+  "weights": "60146d07a0a2399a48aae5fc871dcad8a8b253b38e708992f5042a390f1f42c2"
+}

@@ -1,0 +1,159 @@
+{
+  "brier": {
+    "olmo-1b": 0.1604377180043975,
+    "original": 0.1589524323765093,
+    "qwen-2b": 0.15943315449722123,
+    "transfer1": 0.155436259028937
+  },
+  "cases": 1024,
+  "comparisons": {
+    "olmo-1bVsTransfer": {
+      "gain": -0.005001458975460485,
+      "interval": [
+        -0.005925917660764006,
+        -0.004077000290156963
+      ],
+      "novel": -0.006882694315278654,
+      "pass": false
+    },
+    "qwen-2bVsTransfer": {
+      "gain": -0.003996895468284216,
+      "interval": [
+        -0.005032543655324293,
+        -0.0029634413807545145
+      ],
+      "novel": -0.0053752672548206,
+      "pass": false
+    },
+    "transferVsOriginal": {
+      "gain": 0.003516173347572306,
+      "interval": [
+        -0.0016280042604549865,
+        0.008590632432364891
+      ],
+      "novel": -0.002146133592688985,
+      "pass": false
+    }
+  },
+  "internalPass": false,
+  "ordinary": {
+    "olmo-1b": {
+      "ARC-Challenge": {
+        "afterCorrect": 41,
+        "afterLogLoss": 1.3165276646614075,
+        "beforeCorrect": 41,
+        "beforeLogLoss": 1.3165276646614075,
+        "cases": 128,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/eng_Latn": {
+        "afterCorrect": 27,
+        "afterLogLoss": 1.2534287571907043,
+        "beforeCorrect": 27,
+        "beforeLogLoss": 1.2534287571907043,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/jpn_Jpan": {
+        "afterCorrect": 17,
+        "afterLogLoss": 1.4527498483657837,
+        "beforeCorrect": 17,
+        "beforeLogLoss": 1.4527498483657837,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/kor_Hang": {
+        "afterCorrect": 20,
+        "afterLogLoss": 1.3918286263942719,
+        "beforeCorrect": 20,
+        "beforeLogLoss": 1.3918286263942719,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/spa_Latn": {
+        "afterCorrect": 19,
+        "afterLogLoss": 1.3880422413349152,
+        "beforeCorrect": 19,
+        "beforeLogLoss": 1.3880422413349152,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "MMLU": {
+        "afterCorrect": 82,
+        "afterLogLoss": 1.2896144620159216,
+        "beforeCorrect": 82,
+        "beforeLogLoss": 1.2896144620159216,
+        "cases": 228,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      }
+    },
+    "qwen-2b": {
+      "ARC-Challenge": {
+        "afterCorrect": 105,
+        "afterLogLoss": 0.4251844398677349,
+        "beforeCorrect": 105,
+        "beforeLogLoss": 0.4251844398677349,
+        "cases": 128,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/eng_Latn": {
+        "afterCorrect": 53,
+        "afterLogLoss": 0.4906788617372513,
+        "beforeCorrect": 53,
+        "beforeLogLoss": 0.4906788617372513,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/jpn_Jpan": {
+        "afterCorrect": 46,
+        "afterLogLoss": 0.7825009226799011,
+        "beforeCorrect": 46,
+        "beforeLogLoss": 0.7825009226799011,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/kor_Hang": {
+        "afterCorrect": 44,
+        "afterLogLoss": 0.8326774090528488,
+        "beforeCorrect": 44,
+        "beforeLogLoss": 0.8326774090528488,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/spa_Latn": {
+        "afterCorrect": 44,
+        "afterLogLoss": 0.8280662894248962,
+        "beforeCorrect": 44,
+        "beforeLogLoss": 0.8280662894248962,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "MMLU": {
+        "afterCorrect": 153,
+        "afterLogLoss": 0.7899706290479291,
+        "beforeCorrect": 153,
+        "beforeLogLoss": 0.7899706290479291,
+        "cases": 228,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      }
+    }
+  },
+  "ordinaryPreserved": true,
+  "pairsPerScope": 1,
+  "releaseEligible": false,
+  "run": 689,
+  "seal": "36edeb796aa9b97ec8f3a6376d9e95771b354ec260bdc7e1a249777589f50847",
+  "transferPass": false
+}

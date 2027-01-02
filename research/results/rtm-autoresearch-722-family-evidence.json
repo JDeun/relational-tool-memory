@@ -1,0 +1,189 @@
+{
+  "cases": 4096,
+  "passes": {
+    "blend": false,
+    "hard": false
+  },
+  "primary": "hard",
+  "reports": {
+    "718": {
+      "choice": {
+        "before": {
+          "cross": 0,
+          "related": 0,
+          "undecided": 241
+        },
+        "during": {
+          "cross": 0,
+          "related": 54,
+          "undecided": 162,
+          "wrong": 0
+        },
+        "return": {
+          "cross": 0,
+          "related": 223,
+          "undecided": 344
+        },
+        "stable": {
+          "cross": 0,
+          "related": 0,
+          "undecided": 1024
+        }
+      },
+      "gains": {
+        "blend": {
+          "change-state": 0.003175253424152341,
+          "change-target": 2.067965019372786e-05,
+          "stable-state": -3.1948765092655205e-05,
+          "stable-target": -2.729690921801642e-05
+        },
+        "hard": {
+          "change-state": 0.0031719887733911156,
+          "change-target": -3.901565802100215e-06,
+          "stable-state": 0.0,
+          "stable-target": 0.0
+        }
+      },
+      "losses": {
+        "change": {
+          "blend": {
+            "state": 0.14233333848223756,
+            "target": 0.16264418701148997
+          },
+          "cross": {
+            "state": 0.16331889522213708,
+            "target": 0.16353035719915748
+          },
+          "hard": {
+            "state": 0.14233660313299878,
+            "target": 0.1626687682274858
+          },
+          "independent": {
+            "state": 0.1455085919063899,
+            "target": 0.1626648666616837
+          },
+          "knownDirection": {
+            "state": 0.13399246583755137,
+            "target": 0.16255473936964063
+          },
+          "related": {
+            "state": 0.13399246583755137,
+            "target": 0.16255473936964063
+          }
+        },
+        "stable": {
+          "blend": {
+            "state": 0.0012944262165328299,
+            "target": 0.15297138815582242
+          },
+          "cross": {
+            "state": 0.0012632092970567175,
+            "target": 0.15290426342632224
+          },
+          "hard": {
+            "state": 0.0012624774514401747,
+            "target": 0.1529440912466044
+          },
+          "independent": {
+            "state": 0.0012624774514401747,
+            "target": 0.1529440912466044
+          },
+          "related": {
+            "state": 0.0016716515726299896,
+            "target": 0.15311459406429548
+          }
+        }
+      }
+    },
+    "720": {
+      "choice": {
+        "before": {
+          "cross": 0,
+          "related": 0,
+          "undecided": 364
+        },
+        "during": {
+          "cross": 174,
+          "related": 0,
+          "undecided": 61,
+          "wrong": 0
+        },
+        "return": {
+          "cross": 425,
+          "related": 0,
+          "undecided": 0
+        },
+        "stable": {
+          "cross": 0,
+          "related": 3,
+          "undecided": 1021
+        }
+      },
+      "gains": {
+        "blend": {
+          "change-state": -0.0012126597013215612,
+          "change-target": -0.0003390128961188177,
+          "stable-state": -0.0005817803686646371,
+          "stable-target": -6.959651365073816e-06
+        },
+        "hard": {
+          "change-state": 0.0013705434740878542,
+          "change-target": 0.000400451594212925,
+          "stable-state": -0.0005550503864890665,
+          "stable-target": 3.3655194371373653e-05
+        }
+      },
+      "losses": {
+        "change": {
+          "blend": {
+            "state": 0.05811451571338613,
+            "target": 0.17279244782126935
+          },
+          "cross": {
+            "state": 0.051119784256786004,
+            "target": 0.1708949007619967
+          },
+          "hard": {
+            "state": 0.05553131253797672,
+            "target": 0.1720529833309376
+          },
+          "independent": {
+            "state": 0.05690185601206457,
+            "target": 0.17245343492515053
+          },
+          "knownDirection": {
+            "state": 0.051119784256786004,
+            "target": 0.1708949007619967
+          },
+          "related": {
+            "state": 0.07807257269765039,
+            "target": 0.1793266374641974
+          }
+        },
+        "stable": {
+          "blend": {
+            "state": 0.0037842086644896116,
+            "target": 0.1635194195634851
+          },
+          "cross": {
+            "state": 0.0015532401373930227,
+            "target": 0.16359831731257946
+          },
+          "hard": {
+            "state": 0.003757478682314041,
+            "target": 0.16347880471774864
+          },
+          "independent": {
+            "state": 0.0032024282958249745,
+            "target": 0.16351245991212002
+          },
+          "related": {
+            "state": 0.006390724916890845,
+            "target": 0.16354200328217017
+          }
+        }
+      }
+    }
+  },
+  "run": 722
+}

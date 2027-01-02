@@ -1,0 +1,1838 @@
+{
+  "eight": {
+    "byToken": {
+      "1": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 5,
+            "fallback": 3,
+            "hybridColumns": 480,
+            "meanBound": 0.0013803651145512321,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 3,
+            "fallback": 5,
+            "hybridColumns": 672,
+            "meanBound": 0.008636877427346668,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 192,
+            "meanBound": 2.8912881360858374e-05,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 3,
+            "fallback": 5,
+            "hybridColumns": 672,
+            "meanBound": 0.010398116054964443,
+            "wrongIfForced": 0
+          }
+        },
+        "fullColumns": 768,
+        "sketchColumns": 192,
+        "total": {
+          "direction": {
+            "certified": 7,
+            "fallback": 1,
+            "hybridColumns": 288,
+            "meanBound": 0.0013803651145512321,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 5,
+            "fallback": 3,
+            "hybridColumns": 480,
+            "meanBound": 0.008636877427346668,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 192,
+            "meanBound": 2.8912881360858374e-05,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 4,
+            "fallback": 4,
+            "hybridColumns": 576,
+            "meanBound": 0.010398116054964443,
+            "wrongIfForced": 0
+          }
+        }
+      },
+      "2": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 7,
+            "fallback": 1,
+            "hybridColumns": 576,
+            "meanBound": 0.002738647636917484,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 3,
+            "fallback": 5,
+            "hybridColumns": 1344,
+            "meanBound": 0.013363642901038336,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 384,
+            "meanBound": 0.00017339552485720494,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 1,
+            "fallback": 7,
+            "hybridColumns": 1728,
+            "meanBound": 0.01888461258741362,
+            "wrongIfForced": 0
+          }
+        },
+        "fullColumns": 1536,
+        "sketchColumns": 384,
+        "total": {
+          "direction": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 384,
+            "meanBound": 0.002738647636917484,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 7,
+            "fallback": 1,
+            "hybridColumns": 576,
+            "meanBound": 0.013363642901038336,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 384,
+            "meanBound": 0.00017339552485720494,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 6,
+            "fallback": 2,
+            "hybridColumns": 768,
+            "meanBound": 0.01888461258741362,
+            "wrongIfForced": 0
+          }
+        }
+      },
+      "4": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 6,
+            "fallback": 2,
+            "hybridColumns": 1536,
+            "meanBound": 0.004302413003200958,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 2,
+            "fallback": 6,
+            "hybridColumns": 3072,
+            "meanBound": 0.018124629578860157,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 768,
+            "meanBound": 0.0006434268766162238,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 1,
+            "fallback": 7,
+            "hybridColumns": 3456,
+            "meanBound": 0.03309376545564932,
+            "wrongIfForced": 0
+          }
+        },
+        "fullColumns": 3072,
+        "sketchColumns": 768,
+        "total": {
+          "direction": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 768,
+            "meanBound": 0.004302413003200958,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 768,
+            "meanBound": 0.018124629578860157,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 768,
+            "meanBound": 0.0006434268766162238,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 768,
+            "meanBound": 0.03309376545564932,
+            "wrongIfForced": 0
+          }
+        }
+      },
+      "8": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 2,
+            "fallback": 6,
+            "hybridColumns": 6144,
+            "meanBound": 0.0062046044086723285,
+            "wrongIfForced": 1
+          },
+          "energy": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 7680,
+            "meanBound": 0.022377302108726058,
+            "wrongIfForced": 1
+          },
+          "reverse": {
+            "certified": 6,
+            "fallback": 2,
+            "hybridColumns": 3072,
+            "meanBound": 0.001208579917624392,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 7680,
+            "meanBound": 0.05344221306480789,
+            "wrongIfForced": 1
+          }
+        },
+        "fullColumns": 6144,
+        "sketchColumns": 1536,
+        "total": {
+          "direction": {
+            "certified": 7,
+            "fallback": 1,
+            "hybridColumns": 2304,
+            "meanBound": 0.0062046044086723285,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 4,
+            "fallback": 4,
+            "hybridColumns": 4608,
+            "meanBound": 0.022377302108726058,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 1536,
+            "meanBound": 0.001208579917624392,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 1,
+            "fallback": 7,
+            "hybridColumns": 6912,
+            "meanBound": 0.05344221306480789,
+            "wrongIfForced": 0
+          }
+        }
+      },
+      "16": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 2,
+            "fallback": 6,
+            "hybridColumns": 12288,
+            "meanBound": 0.007126906796279083,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 15360,
+            "meanBound": 0.01950800467292948,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 6,
+            "fallback": 2,
+            "hybridColumns": 6144,
+            "meanBound": 0.0022716547915008563,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 15360,
+            "meanBound": 0.06517478470831518,
+            "wrongIfForced": 0
+          }
+        },
+        "fullColumns": 12288,
+        "sketchColumns": 3072,
+        "total": {
+          "direction": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 3072,
+            "meanBound": 0.007126906796279083,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 6,
+            "fallback": 2,
+            "hybridColumns": 6144,
+            "meanBound": 0.01950800467292948,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 3072,
+            "meanBound": 0.0022716547915008563,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 15360,
+            "meanBound": 0.06517478470831518,
+            "wrongIfForced": 0
+          }
+        }
+      },
+      "32": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 30720,
+            "meanBound": 0.005329795226823474,
+            "wrongIfForced": 1
+          },
+          "energy": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 30720,
+            "meanBound": 0.01125639900707196,
+            "wrongIfForced": 1
+          },
+          "reverse": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 30720,
+            "meanBound": 0.002519704849176157,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 30720,
+            "meanBound": 0.0500240368135952,
+            "wrongIfForced": 1
+          }
+        },
+        "fullColumns": 24576,
+        "sketchColumns": 6144,
+        "total": {
+          "direction": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 6144,
+            "meanBound": 0.005329795226823474,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 6144,
+            "meanBound": 0.01125639900707196,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 6144,
+            "meanBound": 0.002519704849176157,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 3,
+            "fallback": 5,
+            "hybridColumns": 21504,
+            "meanBound": 0.0500240368135952,
+            "wrongIfForced": 0
+          }
+        }
+      }
+    },
+    "pooled": {
+      "count": 48,
+      "effect": {
+        "direction": {
+          "certified": 22,
+          "fallback": 26,
+          "hybridColumns": 51744,
+          "meanBound": 0.00451378869774076,
+          "wrongIfForced": 2
+        },
+        "energy": {
+          "certified": 8,
+          "fallback": 40,
+          "hybridColumns": 58848,
+          "meanBound": 0.015544475949328776,
+          "wrongIfForced": 2
+        },
+        "reverse": {
+          "certified": 36,
+          "fallback": 12,
+          "hybridColumns": 41280,
+          "meanBound": 0.0011409458068559488,
+          "wrongIfForced": 0
+        },
+        "sum": {
+          "certified": 5,
+          "fallback": 43,
+          "hybridColumns": 59616,
+          "meanBound": 0.03850292144745761,
+          "wrongIfForced": 2
+        }
+      },
+      "fullColumns": 48384,
+      "sketchColumns": 12096,
+      "total": {
+        "direction": {
+          "certified": 46,
+          "fallback": 2,
+          "hybridColumns": 12960,
+          "meanBound": 0.00451378869774076,
+          "wrongIfForced": 0
+        },
+        "energy": {
+          "certified": 38,
+          "fallback": 10,
+          "hybridColumns": 18720,
+          "meanBound": 0.015544475949328776,
+          "wrongIfForced": 0
+        },
+        "reverse": {
+          "certified": 48,
+          "fallback": 0,
+          "hybridColumns": 12096,
+          "meanBound": 0.0011409458068559488,
+          "wrongIfForced": 0
+        },
+        "sum": {
+          "certified": 22,
+          "fallback": 26,
+          "hybridColumns": 45888,
+          "meanBound": 0.03850292144745761,
+          "wrongIfForced": 0
+        }
+      }
+    }
+  },
+  "first": {
+    "byToken": {
+      "1": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 5,
+            "fallback": 3,
+            "hybridColumns": 312,
+            "meanBound": 0.001689054373319844,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 3,
+            "fallback": 5,
+            "hybridColumns": 504,
+            "meanBound": 0.0098719007033782,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 24,
+            "meanBound": 3.2897001589559946e-05,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 3,
+            "fallback": 5,
+            "hybridColumns": 504,
+            "meanBound": 0.011937039636384832,
+            "wrongIfForced": 0
+          }
+        },
+        "fullColumns": 768,
+        "sketchColumns": 24,
+        "total": {
+          "direction": {
+            "certified": 7,
+            "fallback": 1,
+            "hybridColumns": 120,
+            "meanBound": 0.001689054373319844,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 4,
+            "fallback": 4,
+            "hybridColumns": 408,
+            "meanBound": 0.0098719007033782,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 24,
+            "meanBound": 3.2897001589559946e-05,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 3,
+            "fallback": 5,
+            "hybridColumns": 504,
+            "meanBound": 0.011937039636384832,
+            "wrongIfForced": 0
+          }
+        }
+      },
+      "2": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 7,
+            "fallback": 1,
+            "hybridColumns": 240,
+            "meanBound": 0.0031258102282623007,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 2,
+            "fallback": 6,
+            "hybridColumns": 1200,
+            "meanBound": 0.01514117168684043,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 48,
+            "meanBound": 0.00020317965454687606,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 1,
+            "fallback": 7,
+            "hybridColumns": 1392,
+            "meanBound": 0.02147225230217947,
+            "wrongIfForced": 0
+          }
+        },
+        "fullColumns": 1536,
+        "sketchColumns": 48,
+        "total": {
+          "direction": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 48,
+            "meanBound": 0.0031258102282623007,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 7,
+            "fallback": 1,
+            "hybridColumns": 240,
+            "meanBound": 0.01514117168684043,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 48,
+            "meanBound": 0.00020317965454687606,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 5,
+            "fallback": 3,
+            "hybridColumns": 624,
+            "meanBound": 0.02147225230217947,
+            "wrongIfForced": 0
+          }
+        }
+      },
+      "4": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 6,
+            "fallback": 2,
+            "hybridColumns": 864,
+            "meanBound": 0.004876747258259392,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 1,
+            "fallback": 7,
+            "hybridColumns": 2784,
+            "meanBound": 0.021025825895762816,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 96,
+            "meanBound": 0.0007359420643359193,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 1,
+            "fallback": 7,
+            "hybridColumns": 2784,
+            "meanBound": 0.03821988151913786,
+            "wrongIfForced": 0
+          }
+        },
+        "fullColumns": 3072,
+        "sketchColumns": 96,
+        "total": {
+          "direction": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 96,
+            "meanBound": 0.004876747258259392,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 96,
+            "meanBound": 0.021025825895762816,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 96,
+            "meanBound": 0.0007359420643359193,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 96,
+            "meanBound": 0.03821988151913786,
+            "wrongIfForced": 0
+          }
+        }
+      },
+      "8": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 1,
+            "fallback": 7,
+            "hybridColumns": 5568,
+            "meanBound": 0.007192396963635039,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 6336,
+            "meanBound": 0.02559759810619431,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 6,
+            "fallback": 2,
+            "hybridColumns": 1728,
+            "meanBound": 0.0013993962603321686,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 6336,
+            "meanBound": 0.06099631937613252,
+            "wrongIfForced": 0
+          }
+        },
+        "fullColumns": 6144,
+        "sketchColumns": 192,
+        "total": {
+          "direction": {
+            "certified": 7,
+            "fallback": 1,
+            "hybridColumns": 960,
+            "meanBound": 0.007192396963635039,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 3,
+            "fallback": 5,
+            "hybridColumns": 4032,
+            "meanBound": 0.02559759810619431,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 192,
+            "meanBound": 0.0013993962603321686,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 1,
+            "fallback": 7,
+            "hybridColumns": 5568,
+            "meanBound": 0.06099631937613252,
+            "wrongIfForced": 0
+          }
+        }
+      },
+      "16": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 1,
+            "fallback": 7,
+            "hybridColumns": 11136,
+            "meanBound": 0.00817878167965548,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 12672,
+            "meanBound": 0.022110873672047407,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 6,
+            "fallback": 2,
+            "hybridColumns": 3456,
+            "meanBound": 0.002604941525373134,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 12672,
+            "meanBound": 0.07384353515180149,
+            "wrongIfForced": 0
+          }
+        },
+        "fullColumns": 12288,
+        "sketchColumns": 384,
+        "total": {
+          "direction": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 384,
+            "meanBound": 0.00817878167965548,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 6,
+            "fallback": 2,
+            "hybridColumns": 3456,
+            "meanBound": 0.022110873672047407,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 384,
+            "meanBound": 0.002604941525373134,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 12672,
+            "meanBound": 0.07384353515180149,
+            "wrongIfForced": 0
+          }
+        }
+      },
+      "32": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 25344,
+            "meanBound": 0.006147993956803916,
+            "wrongIfForced": 1
+          },
+          "energy": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 25344,
+            "meanBound": 0.012716514667495153,
+            "wrongIfForced": 1
+          },
+          "reverse": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 25344,
+            "meanBound": 0.002875107978797716,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 25344,
+            "meanBound": 0.0566111430606325,
+            "wrongIfForced": 1
+          }
+        },
+        "fullColumns": 24576,
+        "sketchColumns": 768,
+        "total": {
+          "direction": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 768,
+            "meanBound": 0.006147993956803916,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 7,
+            "fallback": 1,
+            "hybridColumns": 3840,
+            "meanBound": 0.012716514667495153,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 768,
+            "meanBound": 0.002875107978797716,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 3,
+            "fallback": 5,
+            "hybridColumns": 16128,
+            "meanBound": 0.0566111430606325,
+            "wrongIfForced": 0
+          }
+        }
+      }
+    },
+    "pooled": {
+      "count": 48,
+      "effect": {
+        "direction": {
+          "certified": 20,
+          "fallback": 28,
+          "hybridColumns": 43464,
+          "meanBound": 0.005201797409989329,
+          "wrongIfForced": 1
+        },
+        "energy": {
+          "certified": 6,
+          "fallback": 42,
+          "hybridColumns": 48840,
+          "meanBound": 0.01774398078861972,
+          "wrongIfForced": 1
+        },
+        "reverse": {
+          "certified": 36,
+          "fallback": 12,
+          "hybridColumns": 30696,
+          "meanBound": 0.001308577414162562,
+          "wrongIfForced": 0
+        },
+        "sum": {
+          "certified": 5,
+          "fallback": 43,
+          "hybridColumns": 49032,
+          "meanBound": 0.043846695174378114,
+          "wrongIfForced": 1
+        }
+      },
+      "fullColumns": 48384,
+      "sketchColumns": 1512,
+      "total": {
+        "direction": {
+          "certified": 46,
+          "fallback": 2,
+          "hybridColumns": 2376,
+          "meanBound": 0.005201797409989329,
+          "wrongIfForced": 0
+        },
+        "energy": {
+          "certified": 35,
+          "fallback": 13,
+          "hybridColumns": 12072,
+          "meanBound": 0.01774398078861972,
+          "wrongIfForced": 0
+        },
+        "reverse": {
+          "certified": 48,
+          "fallback": 0,
+          "hybridColumns": 1512,
+          "meanBound": 0.001308577414162562,
+          "wrongIfForced": 0
+        },
+        "sum": {
+          "certified": 20,
+          "fallback": 28,
+          "hybridColumns": 35592,
+          "meanBound": 0.043846695174378114,
+          "wrongIfForced": 0
+        }
+      }
+    }
+  },
+  "matched": {
+    "byToken": {
+      "1": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 48,
+            "meanBound": 0.0005210853611706287,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 3,
+            "fallback": 5,
+            "hybridColumns": 528,
+            "meanBound": 0.009698803339404927,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 48,
+            "meanBound": 3.2519689911473245e-05,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 3,
+            "fallback": 5,
+            "hybridColumns": 528,
+            "meanBound": 0.011720498815394479,
+            "wrongIfForced": 0
+          }
+        },
+        "fullColumns": 768,
+        "sketchColumns": 48,
+        "total": {
+          "direction": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 48,
+            "meanBound": 0.0005210853611706287,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 4,
+            "fallback": 4,
+            "hybridColumns": 432,
+            "meanBound": 0.009698803339404927,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 48,
+            "meanBound": 3.2519689911473245e-05,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 3,
+            "fallback": 5,
+            "hybridColumns": 528,
+            "meanBound": 0.011720498815394479,
+            "wrongIfForced": 0
+          }
+        }
+      },
+      "2": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 96,
+            "meanBound": 0.0010644965405557803,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 2,
+            "fallback": 6,
+            "hybridColumns": 1248,
+            "meanBound": 0.014852910385747183,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 96,
+            "meanBound": 0.00019563093735981948,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 1,
+            "fallback": 7,
+            "hybridColumns": 1440,
+            "meanBound": 0.021046836096325624,
+            "wrongIfForced": 0
+          }
+        },
+        "fullColumns": 1536,
+        "sketchColumns": 96,
+        "total": {
+          "direction": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 96,
+            "meanBound": 0.0010644965405557803,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 7,
+            "fallback": 1,
+            "hybridColumns": 288,
+            "meanBound": 0.014852910385747183,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 96,
+            "meanBound": 0.00019563093735981948,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 6,
+            "fallback": 2,
+            "hybridColumns": 480,
+            "meanBound": 0.021046836096325624,
+            "wrongIfForced": 0
+          }
+        }
+      },
+      "4": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 6,
+            "fallback": 2,
+            "hybridColumns": 960,
+            "meanBound": 0.0027403816726097557,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 1,
+            "fallback": 7,
+            "hybridColumns": 2880,
+            "meanBound": 0.02071551685783924,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 192,
+            "meanBound": 0.0007169639012660348,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 1,
+            "fallback": 7,
+            "hybridColumns": 2880,
+            "meanBound": 0.037614568917138096,
+            "wrongIfForced": 0
+          }
+        },
+        "fullColumns": 3072,
+        "sketchColumns": 192,
+        "total": {
+          "direction": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 192,
+            "meanBound": 0.0027403816726097557,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 192,
+            "meanBound": 0.02071551685783924,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 192,
+            "meanBound": 0.0007169639012660348,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 192,
+            "meanBound": 0.037614568917138096,
+            "wrongIfForced": 0
+          }
+        }
+      },
+      "8": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 3,
+            "fallback": 5,
+            "hybridColumns": 4224,
+            "meanBound": 0.004498901242981946,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 6528,
+            "meanBound": 0.025185664981449668,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 6,
+            "fallback": 2,
+            "hybridColumns": 1920,
+            "meanBound": 0.001350416564507415,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 6528,
+            "meanBound": 0.059910147633079724,
+            "wrongIfForced": 0
+          }
+        },
+        "fullColumns": 6144,
+        "sketchColumns": 384,
+        "total": {
+          "direction": {
+            "certified": 7,
+            "fallback": 1,
+            "hybridColumns": 1152,
+            "meanBound": 0.004498901242981946,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 3,
+            "fallback": 5,
+            "hybridColumns": 4224,
+            "meanBound": 0.025185664981449668,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 384,
+            "meanBound": 0.001350416564507415,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 1,
+            "fallback": 7,
+            "hybridColumns": 5760,
+            "meanBound": 0.059910147633079724,
+            "wrongIfForced": 0
+          }
+        }
+      },
+      "16": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 2,
+            "fallback": 6,
+            "hybridColumns": 9984,
+            "meanBound": 0.005965697194088768,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 13056,
+            "meanBound": 0.021730716703027123,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 6,
+            "fallback": 2,
+            "hybridColumns": 3840,
+            "meanBound": 0.002518883610857861,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 13056,
+            "meanBound": 0.072589904636711,
+            "wrongIfForced": 0
+          }
+        },
+        "fullColumns": 12288,
+        "sketchColumns": 768,
+        "total": {
+          "direction": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 768,
+            "meanBound": 0.005965697194088768,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 6,
+            "fallback": 2,
+            "hybridColumns": 3840,
+            "meanBound": 0.021730716703027123,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 768,
+            "meanBound": 0.002518883610857861,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 13056,
+            "meanBound": 0.072589904636711,
+            "wrongIfForced": 0
+          }
+        }
+      },
+      "32": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 26112,
+            "meanBound": 0.004889146573839323,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 26112,
+            "meanBound": 0.012500885710457953,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 26112,
+            "meanBound": 0.002794552567653711,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 26112,
+            "meanBound": 0.05566848948504115,
+            "wrongIfForced": 0
+          }
+        },
+        "fullColumns": 24576,
+        "sketchColumns": 1536,
+        "total": {
+          "direction": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 1536,
+            "meanBound": 0.004889146573839323,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 1536,
+            "meanBound": 0.012500885710457953,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 1536,
+            "meanBound": 0.002794552567653711,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 3,
+            "fallback": 5,
+            "hybridColumns": 16896,
+            "meanBound": 0.05566848948504115,
+            "wrongIfForced": 0
+          }
+        }
+      }
+    },
+    "pooled": {
+      "count": 48,
+      "effect": {
+        "direction": {
+          "certified": 27,
+          "fallback": 21,
+          "hybridColumns": 41424,
+          "meanBound": 0.003279951430874367,
+          "wrongIfForced": 0
+        },
+        "energy": {
+          "certified": 6,
+          "fallback": 42,
+          "hybridColumns": 50352,
+          "meanBound": 0.01744741632965435,
+          "wrongIfForced": 0
+        },
+        "reverse": {
+          "certified": 36,
+          "fallback": 12,
+          "hybridColumns": 32208,
+          "meanBound": 0.0012681612119260523,
+          "wrongIfForced": 0
+        },
+        "sum": {
+          "certified": 5,
+          "fallback": 43,
+          "hybridColumns": 50544,
+          "meanBound": 0.04309174093061501,
+          "wrongIfForced": 0
+        }
+      },
+      "fullColumns": 48384,
+      "sketchColumns": 3024,
+      "total": {
+        "direction": {
+          "certified": 47,
+          "fallback": 1,
+          "hybridColumns": 3792,
+          "meanBound": 0.003279951430874367,
+          "wrongIfForced": 0
+        },
+        "energy": {
+          "certified": 36,
+          "fallback": 12,
+          "hybridColumns": 10512,
+          "meanBound": 0.01744741632965435,
+          "wrongIfForced": 0
+        },
+        "reverse": {
+          "certified": 48,
+          "fallback": 0,
+          "hybridColumns": 3024,
+          "meanBound": 0.0012681612119260523,
+          "wrongIfForced": 0
+        },
+        "sum": {
+          "certified": 21,
+          "fallback": 27,
+          "hybridColumns": 36912,
+          "meanBound": 0.04309174093061501,
+          "wrongIfForced": 0
+        }
+      }
+    }
+  },
+  "two": {
+    "byToken": {
+      "1": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 5,
+            "fallback": 3,
+            "hybridColumns": 336,
+            "meanBound": 0.0016357448777562528,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 3,
+            "fallback": 5,
+            "hybridColumns": 528,
+            "meanBound": 0.009701687385195362,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 48,
+            "meanBound": 3.2314506183301535e-05,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 3,
+            "fallback": 5,
+            "hybridColumns": 528,
+            "meanBound": 0.011718803674925313,
+            "wrongIfForced": 0
+          }
+        },
+        "fullColumns": 768,
+        "sketchColumns": 48,
+        "total": {
+          "direction": {
+            "certified": 7,
+            "fallback": 1,
+            "hybridColumns": 144,
+            "meanBound": 0.0016357448777562528,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 4,
+            "fallback": 4,
+            "hybridColumns": 432,
+            "meanBound": 0.009701687385195362,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 48,
+            "meanBound": 3.2314506183301535e-05,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 3,
+            "fallback": 5,
+            "hybridColumns": 528,
+            "meanBound": 0.011718803674925313,
+            "wrongIfForced": 0
+          }
+        }
+      },
+      "2": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 7,
+            "fallback": 1,
+            "hybridColumns": 288,
+            "meanBound": 0.0029346526917410146,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 2,
+            "fallback": 6,
+            "hybridColumns": 1248,
+            "meanBound": 0.014943524224212922,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 96,
+            "meanBound": 0.00020056561335814836,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 1,
+            "fallback": 7,
+            "hybridColumns": 1440,
+            "meanBound": 0.021171321583284643,
+            "wrongIfForced": 0
+          }
+        },
+        "fullColumns": 1536,
+        "sketchColumns": 96,
+        "total": {
+          "direction": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 96,
+            "meanBound": 0.0029346526917410146,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 7,
+            "fallback": 1,
+            "hybridColumns": 288,
+            "meanBound": 0.014943524224212922,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 96,
+            "meanBound": 0.00020056561335814836,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 6,
+            "fallback": 2,
+            "hybridColumns": 480,
+            "meanBound": 0.021171321583284643,
+            "wrongIfForced": 0
+          }
+        }
+      },
+      "4": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 6,
+            "fallback": 2,
+            "hybridColumns": 960,
+            "meanBound": 0.004783399252926461,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 2,
+            "fallback": 6,
+            "hybridColumns": 2496,
+            "meanBound": 0.020562320759472705,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 192,
+            "meanBound": 0.0007247986777408156,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 1,
+            "fallback": 7,
+            "hybridColumns": 2880,
+            "meanBound": 0.037498096564147494,
+            "wrongIfForced": 0
+          }
+        },
+        "fullColumns": 3072,
+        "sketchColumns": 192,
+        "total": {
+          "direction": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 192,
+            "meanBound": 0.004783399252926461,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 192,
+            "meanBound": 0.020562320759472705,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 192,
+            "meanBound": 0.0007247986777408156,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 192,
+            "meanBound": 0.037498096564147494,
+            "wrongIfForced": 0
+          }
+        }
+      },
+      "8": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 1,
+            "fallback": 7,
+            "hybridColumns": 5760,
+            "meanBound": 0.007068397287879813,
+            "wrongIfForced": 1
+          },
+          "energy": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 6528,
+            "meanBound": 0.025141168672606896,
+            "wrongIfForced": 1
+          },
+          "reverse": {
+            "certified": 6,
+            "fallback": 2,
+            "hybridColumns": 1920,
+            "meanBound": 0.001369454444512495,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 6528,
+            "meanBound": 0.05995514852892253,
+            "wrongIfForced": 1
+          }
+        },
+        "fullColumns": 6144,
+        "sketchColumns": 384,
+        "total": {
+          "direction": {
+            "certified": 7,
+            "fallback": 1,
+            "hybridColumns": 1152,
+            "meanBound": 0.007068397287879813,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 4,
+            "fallback": 4,
+            "hybridColumns": 3456,
+            "meanBound": 0.025141168672606896,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 384,
+            "meanBound": 0.001369454444512495,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 1,
+            "fallback": 7,
+            "hybridColumns": 5760,
+            "meanBound": 0.05995514852892253,
+            "wrongIfForced": 0
+          }
+        }
+      },
+      "16": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 1,
+            "fallback": 7,
+            "hybridColumns": 11520,
+            "meanBound": 0.008026443862253544,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 13056,
+            "meanBound": 0.02175821481056136,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 6,
+            "fallback": 2,
+            "hybridColumns": 3840,
+            "meanBound": 0.0025569711000891218,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 13056,
+            "meanBound": 0.07266440980417228,
+            "wrongIfForced": 0
+          }
+        },
+        "fullColumns": 12288,
+        "sketchColumns": 768,
+        "total": {
+          "direction": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 768,
+            "meanBound": 0.008026443862253544,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 6,
+            "fallback": 2,
+            "hybridColumns": 3840,
+            "meanBound": 0.02175821481056136,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 768,
+            "meanBound": 0.0025569711000891218,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 13056,
+            "meanBound": 0.07266440980417228,
+            "wrongIfForced": 0
+          }
+        }
+      },
+      "32": {
+        "count": 8,
+        "effect": {
+          "direction": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 26112,
+            "meanBound": 0.006053457848210182,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 26112,
+            "meanBound": 0.012527736830214043,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 26112,
+            "meanBound": 0.0028273097870325312,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 0,
+            "fallback": 8,
+            "hybridColumns": 26112,
+            "meanBound": 0.05574308816361763,
+            "wrongIfForced": 0
+          }
+        },
+        "fullColumns": 24576,
+        "sketchColumns": 1536,
+        "total": {
+          "direction": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 1536,
+            "meanBound": 0.006053457848210182,
+            "wrongIfForced": 0
+          },
+          "energy": {
+            "certified": 7,
+            "fallback": 1,
+            "hybridColumns": 4608,
+            "meanBound": 0.012527736830214043,
+            "wrongIfForced": 0
+          },
+          "reverse": {
+            "certified": 8,
+            "fallback": 0,
+            "hybridColumns": 1536,
+            "meanBound": 0.0028273097870325312,
+            "wrongIfForced": 0
+          },
+          "sum": {
+            "certified": 3,
+            "fallback": 5,
+            "hybridColumns": 16896,
+            "meanBound": 0.05574308816361763,
+            "wrongIfForced": 0
+          }
+        }
+      }
+    },
+    "pooled": {
+      "count": 48,
+      "effect": {
+        "direction": {
+          "certified": 20,
+          "fallback": 28,
+          "hybridColumns": 44976,
+          "meanBound": 0.005083682636794544,
+          "wrongIfForced": 1
+        },
+        "energy": {
+          "certified": 7,
+          "fallback": 41,
+          "hybridColumns": 49968,
+          "meanBound": 0.017439108780377213,
+          "wrongIfForced": 1
+        },
+        "reverse": {
+          "certified": 36,
+          "fallback": 12,
+          "hybridColumns": 32208,
+          "meanBound": 0.0012852356881527356,
+          "wrongIfForced": 0
+        },
+        "sum": {
+          "certified": 5,
+          "fallback": 43,
+          "hybridColumns": 50544,
+          "meanBound": 0.043125144719844986,
+          "wrongIfForced": 1
+        }
+      },
+      "fullColumns": 48384,
+      "sketchColumns": 3024,
+      "total": {
+        "direction": {
+          "certified": 46,
+          "fallback": 2,
+          "hybridColumns": 3888,
+          "meanBound": 0.005083682636794544,
+          "wrongIfForced": 0
+        },
+        "energy": {
+          "certified": 36,
+          "fallback": 12,
+          "hybridColumns": 12816,
+          "meanBound": 0.017439108780377213,
+          "wrongIfForced": 0
+        },
+        "reverse": {
+          "certified": 48,
+          "fallback": 0,
+          "hybridColumns": 3024,
+          "meanBound": 0.0012852356881527356,
+          "wrongIfForced": 0
+        },
+        "sum": {
+          "certified": 21,
+          "fallback": 27,
+          "hybridColumns": 36912,
+          "meanBound": 0.043125144719844986,
+          "wrongIfForced": 0
+        }
+      }
+    }
+  }
+}

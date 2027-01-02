@@ -1,0 +1,248 @@
+{
+  "decisions": {
+    "Gemma4388": {
+      "losses": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        0,
+        11,
+        11,
+        11,
+        10,
+        10,
+        10,
+        9
+      ],
+      "pass": false,
+      "positive": 0
+    },
+    "Qwen4388": {
+      "losses": [
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        10,
+        0,
+        11,
+        11,
+        11,
+        10,
+        10,
+        10,
+        10
+      ],
+      "pass": false,
+      "positive": 0
+    },
+    "Qwen4476": {
+      "losses": [
+        7,
+        7,
+        7,
+        7,
+        9,
+        7,
+        10,
+        0,
+        11,
+        11,
+        11,
+        10,
+        8,
+        10,
+        9
+      ],
+      "pass": false,
+      "positive": 0
+    }
+  },
+  "maxBoundDifference": 4.404571325722362e-20,
+  "maxGainDifference": 5.421010862427522e-19,
+  "records": [
+    {
+      "clocks": [
+        [
+          "286aaba40d824231fb2f52ddf2b411e303252620f99b74ce154b5a261dc147e8",
+          "c838b6659ebac615750e018c34f29f72c412073256b36e1f0cdb86a47e36f917",
+          "5db24315b0e1259c1a5d2076caca7b41008a8f054c2c7690b4ae4c2f4e899ae4",
+          "af95653948e06eea41bfae44c4437678c7cbca56ed73717e0b2887699b288f20"
+        ],
+        [
+          "e14f6227472d006c1fbd74406e526f7142a6488ab7805ec7d65e3c2a6ebc5872",
+          "9e9725c0e0dfd2f3f38aca3bc697a48c28dc3f204480462ea474af216c909004",
+          "936968fb6778f610522b66717d99c253f4b290501aa792d76337a456b40129e8",
+          "66139c4706af7cbc9b76e1217eb7bf8e69301b96d576e9f6bfe59f291df588ce"
+        ]
+      ],
+      "hashes": [
+        "f24859c9b408fea4d7e600555f6889fca7b8f85e63c0fca50e81438abede9e6f",
+        "696f47f5697327e21d682722e698df4e3493ca263acca38befc88c87d52aef89",
+        "9919a7fb3c14fa444963d0abb66f33190175c11c32ce802c66a09e9ec578951f",
+        "0de56700d374f2debbe82ebe1cb01f2e7d580a4ed7553cc767a4e75fc0fca996",
+        "fc024e5c8488d553031e17e492563b8c8d3003ce225ef8c3d5d1575f39cc08c6",
+        "4a038e068f4acbcf34bc633fb584a6f953d33239966ddfb7a2ceac04200af3d8",
+        "4cd5536570bd8d67e8b74b75d1cda0ad2958c8ddc9ebfabc934cfd3518781914",
+        "1103d5fb1568204fb210eec5389e73179d43774319648e69c889e6ea7b970f7f",
+        "1e2b4e70c452be68fc097ee0e086bbd08f10ccbf89646b04527235033a48cbd2",
+        "4c08b4919fe3293858c2b1e2858d0ef1b8e1acb923be3d72d61dc8337b75a3ef"
+      ],
+      "late": 101,
+      "preArrival": [
+        {
+          "changed": 961688,
+          "earlyCells": 28435050,
+          "max": 2.220446049250313e-16
+        },
+        {
+          "changed": 963772,
+          "earlyCells": 28435050,
+          "max": 2.220446049250313e-16
+        }
+      ],
+      "prefixMax": 1.1435297153639112e-14,
+      "prob": "7e066e467a37163eb2d1d0bad8bc29cd1b4ea0dd70f3209983cc1b0c993cd9ba"
+    },
+    {
+      "clocks": [
+        [
+          "d64cacc096a47bd4714b0959739165cd7c14fab04b67a7d172f1f326e74ea5f4",
+          "b7c89230845a479691ba4803593c37f8ae0c7fea7bf2442b5709e5ecb4023a65",
+          "c8be74dcc1a481902242d73f480d9a4d1b883867feb20b58bb65e9bfa326a401",
+          "802c8f9674d9bdaeb2b8e8510f2eb6f444327e2325a1f959ef23938654d848c3"
+        ],
+        [
+          "e5b7009508a1d17a6213e7aa9ea8acf5607bd4792d50078020dc778e13db3f6e",
+          "fea1b1e479dd6aa0635d780e1029c60644605624701835a0fefc0675eb153680",
+          "c67f48c3b953be5ccf50d5a6b986fd11a191e16cde9aacc439224673f5ede848",
+          "48120f54f9a58db50f6b9895ece8b054f79d2e4c6c00b76dc150cf0a08108cc9"
+        ]
+      ],
+      "hashes": [
+        "4e7258a69755bfaeb34d6e6cf7267380a51c25b8d3d340297f89db68c86ffd69",
+        "1fa4dd3b2c70c19c4f34e8046e0afe5d08b7a9262ba5ce29d73b392596757fe4",
+        "45b3c5a3264a3043593a80dd8a43f2faed01c3f966b746c4c8a1057fb575e531",
+        "f9dc85efcdc49599edb938016c28846809a2f4a0c55fcd8baf991711f95dcbc7",
+        "d41dcc9a10dfdded007efb5d41f07e4705ca654b71dff7544ddd4fa9de9b5766",
+        "fb695b6e8ae140240b3505ce8278e16e75b23ef68c239c2529d71aa6fce1d5b4",
+        "ddb21f5bc0f0adae2bf17a7ef8f09abfd4152e338493301dd73ff3196141b0f0",
+        "669c70ac4047f29b0c731c2dce2898a1c5c74867f5d610549fb4d04e16657ed2",
+        "0a6201881976b4d21c849f61155c1b90fe84af209f25fa7ea9937ef0397b27e8",
+        "85f4e27f49070bd56e278e37b28c200e10d0b93221558435059d2d4d14ed4ab6"
+      ],
+      "late": 92,
+      "preArrival": [
+        {
+          "changed": 955069,
+          "earlyCells": 28038150,
+          "max": 2.220446049250313e-16
+        },
+        {
+          "changed": 954249,
+          "earlyCells": 28038150,
+          "max": 2.220446049250313e-16
+        }
+      ],
+      "prefixMax": 6.006306563222097e-14,
+      "prob": "72dcda50288b0754dbc1d2c25b2a23ffd90a089df994a4d9053d06c0ee9dd51e"
+    },
+    {
+      "clocks": [
+        [
+          "be0a91beedb6844b337cc168964267486d984d1ff167d3f8b99cb63026057f6f",
+          "496137ae3839d19cbd5e2280f27636daf8dc8d102b0c557ca0e2379aa0ca9c26",
+          "afc07a4c61fa31bab8490d0215fa926d04a9a057cbda4ab116201958d8c50402",
+          "d248f6db14af25b5c9b6e89b29b855e2df4c0af4c8dbb35c57ec4492a80a748b"
+        ],
+        [
+          "6043e86347c147ca368f03af4088abecc946a13c65db05e9c5648ac25e8fc771",
+          "35f53bdb09d2d269b933b9e08a1242355d780d10abcc1447127d7a2420127a92",
+          "25151375b913290dab1ead9b1c8357fb7d8f3483c451a7c6be3f61c9e889ea9d",
+          "7594abd3441767fe47d5c0ad55de3e30057d8a2d7b7d0cf413eadad03b8aa2d0"
+        ]
+      ],
+      "hashes": [
+        "64ecd6eae577a3eaf45be533c40067ffafe74c4fb4ec7c00adb0e66c65363ba5",
+        "0e15401f6678a7f9dba2306f9ac88e6d34dd62834b9a16a5b453e3b0134af37d",
+        "d39d7f959b048c37b72706e9520581492bd805190749e687315c22abdb68265b",
+        "c2b893657855af82014628fe778b0b42a10588ed7bb8a3fbaab9b7f4e911aee8",
+        "b140192525100dc6423002a46cfbef094d6a0b5b6f08b760fc827234b308b64e",
+        "6d432d24695cb31ca739bfa1b089db80eee3a76761817db5fefe9dab9a6f1b49",
+        "12eae5e23d948ee68d7ac295190d70a4be58b10854e1843222fe013cd0c2064b",
+        "db487552973cb584ea4e51f79705845bfdf5ee75d710c699b03f8aee19993a03",
+        "89366fe305bb971deca15fc68598489196c9b8b1e0bc0c48a3936da74edbdbe1",
+        "fb3315a2c3627d0c7c45ab3a15be7502095e31ca65914f269bb12fdb0efad10f"
+      ],
+      "late": 95,
+      "preArrival": [
+        {
+          "changed": 980374,
+          "earlyCells": 28256850,
+          "max": 2.220446049250313e-16
+        },
+        {
+          "changed": 980568,
+          "earlyCells": 28256850,
+          "max": 2.220446049250313e-16
+        }
+      ],
+      "prefixMax": 3.2529534621517087e-14,
+      "prob": "4c3ae1d3f65c34128dc3e43e59fdc27b4e0fb02cab8453d1fc4249a7501e2711"
+    },
+    {
+      "clocks": [
+        [
+          "242a415118ef9b2defa2cca42b5ce114d72fa17e9eb4a1075ef37be38a9924e6",
+          "a001300011ea096ae025a2a23d9daa9cb96778208cc98ec16cc679ee2c55467b",
+          "01faa57160349b800b982da25b858f49a51c9dee2a49c7ba2fff0d55e07dc02b",
+          "b73893f0de87320c53916a5b97eb25a03c9d3c1f6e5e8f053d1ee22a5ddb13da"
+        ],
+        [
+          "345c6b51234c3069560be61905d25696f3b8e1391222228d023d8af08c15742e",
+          "3f9b6b797a44ad83a8e812f6fb6217a2d395c2d69fec06aa6a0861b2eb10dbe9",
+          "b6b9e2eb91639754ae56a2190f7436683c3821858c1b9d6f329a52aaba2d83ef",
+          "68fbc6a40898ee702f1e65fdda7c182e46334466766778294aa78cc381e49589"
+        ]
+      ],
+      "hashes": [
+        "e18b5ce9c35bd41389a51f7b42e5e1ba8f282fffd695f4c5cbc95fe5e19e58d5",
+        "ccd900ef5b43fb0139aa64f88d16183dcad6977445994b670e4fe353e9d53a8e",
+        "36eee9efa2f3f1956777bd440c3ef80a730a6b0bc529dad71df0abd8a82ff231",
+        "adb491144bb4631dca3a7e2ba0fd3eb1c34942276973a9878a5d96e7122fd3b6",
+        "5fc5bae7e0ff53738016f468e81f95ce0133eea0e414e32fc69d8f82cb89fde5",
+        "6487c5690131cde8185e41f65993591b03db8c4d6d863f044872c2c74fe460e9",
+        "9f42ba97bbfa39766e0ac6ccfdbadbb66e931dec7a7406410c9e10df8ad99afe",
+        "eceba2669b981fcc84568dae6babd3ac2d78588638451b6ab3b50c6929d5580c",
+        "44a4a6ad6fdb9167cef3738f3ece22eebfbad56a5d77fc8b8f2b464070d69926",
+        "8f46d66b32c2310136f4facb38c8ea584956b5e43b632b294f4bfa318ab5d694"
+      ],
+      "late": 100,
+      "preArrival": [
+        {
+          "changed": 995232,
+          "earlyCells": 28319625,
+          "max": 2.220446049250313e-16
+        },
+        {
+          "changed": 997493,
+          "earlyCells": 28319625,
+          "max": 2.220446049250313e-16
+        }
+      ],
+      "prefixMax": 4.440892098500626e-14,
+      "prob": "3d4007e7dd38722852caec5f505502613db6e58bca3f8a48f4b6e1fc72bdbe86"
+    }
+  ],
+  "seeds": [
+    485201,
+    485202
+  ],
+  "source": "8350941a59a876d6cc5d7c95f64e2ba7aaade7d31d6b61bccd55f590e082720a"
+}

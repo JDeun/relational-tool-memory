@@ -1,0 +1,148 @@
+"""Paired visitor questions at a fictional public aquarium."""
+
+ROWS = (
+    (
+        (
+            "May I collect reef passport stamps in any order?",
+            "May I stamp my reef passport twice at one station?",
+            "Visitors may collect reef stamps in any sequence. Two stamps from the same station are allowed per passport.",
+            "Visitors may collect reef stamps in any sequence. Each station allows just one stamp per passport.",
+            "Reef stamps must be collected in numerical order. Two stamps from the same station are allowed per passport.",
+            "Reef stamps must be collected in numerical order. Each station allows just one stamp per passport.",
+        ),
+        (
+            "산호초 탐험 여권에 순서와 상관없이 도장을 받아도 되나요?",
+            "한 곳에서 산호초 탐험 여권에 도장을 두 번 찍어도 되나요?",
+            "산호초 탐험 도장은 원하는 순서로 받을 수 있습니다. 같은 곳에서 여권 한 권에 두 번 찍어도 됩니다.",
+            "산호초 탐험 도장은 원하는 순서로 받을 수 있습니다. 한 곳에서는 여권 한 권에 한 번만 찍을 수 있습니다.",
+            "산호초 탐험 도장은 번호순으로 받아야 합니다. 같은 곳에서 여권 한 권에 두 번 찍어도 됩니다.",
+            "산호초 탐험 도장은 번호순으로 받아야 합니다. 한 곳에서는 여권 한 권에 한 번만 찍을 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the aquarium entrance desk lend strollers?",
+            "Are paper maps available at the aquarium entrance?",
+            "Paper maps are available at the entrance. The entrance desk lends strollers to visitors.",
+            "The entrance offers digital maps only. The entrance desk lends strollers to visitors.",
+            "Paper maps are available at the entrance. The entrance desk has no stroller loan service.",
+            "The entrance offers digital maps only. The entrance desk has no stroller loan service.",
+        ),
+        (
+            "수족관 입구 안내소에서 유모차를 빌려 주나요?",
+            "수족관 입구에 종이 안내 지도가 있나요?",
+            "입구에 종이 안내 지도가 비치되어 있습니다. 입구 안내소에서 관람객에게 유모차를 빌려 드립니다.",
+            "입구에서는 디지털 지도만 제공합니다. 입구 안내소에서 관람객에게 유모차를 빌려 드립니다.",
+            "입구에 종이 안내 지도가 비치되어 있습니다. 입구 안내소는 유모차 대여 서비스를 운영하지 않습니다.",
+            "입구에서는 디지털 지도만 제공합니다. 입구 안내소는 유모차 대여 서비스를 운영하지 않습니다.",
+        ),
+    ),
+    (
+        (
+            "May I walk through the shark tunnel in either direction?",
+            "May I stop inside the shark tunnel to watch the sharks?",
+            "The shark tunnel allows two-way foot traffic. Visitors may pause inside the tunnel to watch the sharks.",
+            "The shark tunnel allows two-way foot traffic. Visitors must keep moving throughout the tunnel.",
+            "The shark tunnel follows a one-way route. Visitors may pause inside the tunnel to watch the sharks.",
+            "The shark tunnel follows a one-way route. Visitors must keep moving throughout the tunnel.",
+        ),
+        (
+            "상어 터널에서는 어느 방향으로든 걸어도 되나요?",
+            "상어 터널 안에서 멈춰 서서 상어를 봐도 되나요?",
+            "상어 터널은 양방향 통행이 가능합니다. 터널 안에서 잠시 멈춰 상어를 관찰해도 됩니다.",
+            "상어 터널은 양방향 통행이 가능합니다. 터널을 지나는 동안에는 계속 걸어야 합니다.",
+            "상어 터널에서는 한 방향으로만 이동해야 합니다. 터널 안에서 잠시 멈춰 상어를 관찰해도 됩니다.",
+            "상어 터널에서는 한 방향으로만 이동해야 합니다. 터널을 지나는 동안에는 계속 걸어야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the penguin exhibit have a live underwater video feed?",
+            "Does the penguin information board list each penguin's name?",
+            "The board lists every penguin by name. The underwater camera streams live video in the exhibit.",
+            "The board gives species names only. The underwater camera streams live video in the exhibit.",
+            "The board lists every penguin by name. Underwater footage in the exhibit is entirely prerecorded.",
+            "The board gives species names only. Underwater footage in the exhibit is entirely prerecorded.",
+        ),
+        (
+            "펭귄 전시관에서 실시간 수중 영상을 보여 주나요?",
+            "펭귄 안내판에 펭귄마다 이름이 적혀 있나요?",
+            "안내판에 펭귄 한 마리 한 마리의 이름이 적혀 있습니다. 전시관에서 수중 카메라 영상을 실시간으로 보여 줍니다.",
+            "안내판에는 펭귄의 종 이름만 적혀 있습니다. 전시관에서 수중 카메라 영상을 실시간으로 보여 줍니다.",
+            "안내판에 펭귄 한 마리 한 마리의 이름이 적혀 있습니다. 전시관의 수중 영상은 모두 미리 녹화한 것입니다.",
+            "안내판에는 펭귄의 종 이름만 적혀 있습니다. 전시관의 수중 영상은 모두 미리 녹화한 것입니다.",
+        ),
+    ),
+    (
+        (
+            "Are tide pool talks offered on Mondays?",
+            "Does aquarium admission include the tide pool talk?",
+            "The tide pool guide gives talks on Mondays. The aquarium ticket covers the tide pool talk.",
+            "The tide pool guide gives talks on Mondays. The tide pool talk costs extra.",
+            "Tide pool talks run exclusively on weekends. The aquarium ticket covers the tide pool talk.",
+            "Tide pool talks run exclusively on weekends. The tide pool talk costs extra.",
+        ),
+        (
+            "월요일에 조수 웅덩이 해설이 있나요?",
+            "수족관 입장료에 조수 웅덩이 해설 비용도 포함되나요?",
+            "월요일에 조수 웅덩이 해설을 진행합니다. 수족관 입장권에 조수 웅덩이 해설이 포함됩니다.",
+            "월요일에 조수 웅덩이 해설을 진행합니다. 조수 웅덩이 해설은 별도 요금을 받습니다.",
+            "조수 웅덩이 해설은 주말에만 진행합니다. 수족관 입장권에 조수 웅덩이 해설이 포함됩니다.",
+            "조수 웅덩이 해설은 주말에만 진행합니다. 조수 웅덩이 해설은 별도 요금을 받습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the aquarium photo booth offer a date stamp?",
+            "Does the aquarium photo booth sell magnets featuring my photo?",
+            "The booth sells magnets made from your photo. The photo booth offers an optional date stamp.",
+            "The booth sells paper prints only. The photo booth offers an optional date stamp.",
+            "The booth sells magnets made from your photo. The photo booth leaves the date off every image.",
+            "The booth sells paper prints only. The photo booth leaves the date off every image.",
+        ),
+        (
+            "수족관 사진 부스에 날짜를 넣는 기능이 있나요?",
+            "사진 부스에서 제 수족관 사진으로 만든 자석을 파나요?",
+            "부스에서 손님의 사진으로 만든 자석을 판매합니다. 사진 부스에서 날짜 표시 옵션을 선택할 수 있습니다.",
+            "부스에서는 종이 인화 사진만 판매합니다. 사진 부스에서 날짜 표시 옵션을 선택할 수 있습니다.",
+            "부스에서 손님의 사진으로 만든 자석을 판매합니다. 사진 부스의 모든 사진에는 날짜가 표시되지 않습니다.",
+            "부스에서는 종이 인화 사진만 판매합니다. 사진 부스의 모든 사진에는 날짜가 표시되지 않습니다.",
+        ),
+    ),
+    (
+        (
+            "May I draw fish instead of writing names on my survey?",
+            "May I leave the observation time blank on my fish survey?",
+            "The survey accepts drawings in place of fish names. The observation time may be left blank.",
+            "The survey accepts drawings in place of fish names. The observation time is a required entry.",
+            "The survey requires fish names in writing. The observation time may be left blank.",
+            "The survey requires fish names in writing. The observation time is a required entry.",
+        ),
+        (
+            "조사표에 물고기 이름 대신 그림을 그려도 되나요?",
+            "물고기 조사표의 관찰 시각 칸을 비워 둬도 되나요?",
+            "조사표에는 물고기 이름 대신 그림을 넣어도 됩니다. 관찰 시각 칸은 비워 둬도 됩니다.",
+            "조사표에는 물고기 이름 대신 그림을 넣어도 됩니다. 관찰 시각은 반드시 적어야 합니다.",
+            "조사표에는 물고기 이름을 글로 적어야 합니다. 관찰 시각 칸은 비워 둬도 됩니다.",
+            "조사표에는 물고기 이름을 글로 적어야 합니다. 관찰 시각은 반드시 적어야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Is there a working periscope in the submarine exhibit?",
+            "Does the submarine exhibit feature a scale model of the seabed?",
+            "The submarine gallery includes a scale model of the seabed. The exhibit has a working periscope.",
+            "The gallery depicts the seabed in photographs alone. The exhibit has a working periscope.",
+            "The submarine gallery includes a scale model of the seabed. The only periscope is a nonfunctional prop.",
+            "The gallery depicts the seabed in photographs alone. The only periscope is a nonfunctional prop.",
+        ),
+        (
+            "잠수함 전시관에 실제로 작동하는 잠망경이 있나요?",
+            "잠수함 전시관에 해저 지형을 축소한 모형이 있나요?",
+            "잠수함 전시관에는 해저 지형의 축소 모형이 있습니다. 전시관에 실제로 작동하는 잠망경이 있습니다.",
+            "전시관에서는 해저 지형을 사진으로만 보여 줍니다. 전시관에 실제로 작동하는 잠망경이 있습니다.",
+            "잠수함 전시관에는 해저 지형의 축소 모형이 있습니다. 전시관의 유일한 잠망경은 작동하지 않는 소품입니다.",
+            "전시관에서는 해저 지형을 사진으로만 보여 줍니다. 전시관의 유일한 잠망경은 작동하지 않는 소품입니다.",
+        ),
+    ),
+)

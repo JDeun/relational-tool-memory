@@ -1,0 +1,330 @@
+{
+  "cases": 2048,
+  "mean": {
+    "actualHalfPerfectReadout": 0.16011276559501736,
+    "bestHalf": 0.15786414983898292,
+    "expectedActual": 0.16892480297276508,
+    "full": 0.1565958474499511,
+    "noInspection": 0.19066861508716382,
+    "readoutGap": 0.008812037377747719,
+    "timingGap": 0.002248615756034451
+  },
+  "reports": {
+    "729": {
+      "mean": {
+        "actualHalfPerfectReadout": 0.15814583338493393,
+        "bestHalf": 0.1544616294195251,
+        "expectedActual": 0.1725970851247126,
+        "full": 0.15318810797043078,
+        "noInspection": 0.1881123030730733,
+        "readoutGap": 0.014451251739778669,
+        "timingGap": 0.003684203965408853
+      },
+      "scopes": [
+        {
+          "actualHalfPerfectReadout": 0.18141900879672818,
+          "bestHalf": 0.17668382574254576,
+          "expectedActual": 0.18779810963279933,
+          "full": 0.1735524267858588,
+          "noInspection": 0.20354209787049915,
+          "readoutGap": 0.006379100836071146,
+          "timingGap": 0.0047351830541824125
+        },
+        {
+          "actualHalfPerfectReadout": 0.18845461469733957,
+          "bestHalf": 0.18789642069927814,
+          "expectedActual": 0.19397753985800653,
+          "full": 0.18586189148939608,
+          "noInspection": 0.20834454536460584,
+          "readoutGap": 0.005522925160666963,
+          "timingGap": 0.0005581939980614237
+        },
+        {
+          "actualHalfPerfectReadout": 0.19169385880288956,
+          "bestHalf": 0.18886285159969204,
+          "expectedActual": 0.20455385504025775,
+          "full": 0.18731950984687423,
+          "noInspection": 0.21736839821389925,
+          "readoutGap": 0.012859996237368193,
+          "timingGap": 0.002831007203197511
+        },
+        {
+          "actualHalfPerfectReadout": 0.2015558647186472,
+          "bestHalf": 0.19979933385548077,
+          "expectedActual": 0.2160109991145995,
+          "full": 0.19896884219488895,
+          "noInspection": 0.22543294259361032,
+          "readoutGap": 0.014455134395952309,
+          "timingGap": 0.0017565308631664334
+        },
+        {
+          "actualHalfPerfectReadout": 0.13437167371064612,
+          "bestHalf": 0.13027013460219727,
+          "expectedActual": 0.13892750156393585,
+          "full": 0.12902232563808377,
+          "noInspection": 0.17212038954441328,
+          "readoutGap": 0.004555827853289721,
+          "timingGap": 0.004101539108448848
+        },
+        {
+          "actualHalfPerfectReadout": 0.1283068060269547,
+          "bestHalf": 0.12535042377431252,
+          "expectedActual": 0.15516098352556612,
+          "full": 0.12376703277376136,
+          "noInspection": 0.16439271857525206,
+          "readoutGap": 0.02685417749861142,
+          "timingGap": 0.0029563822526421923
+        },
+        {
+          "actualHalfPerfectReadout": 0.13046763496911495,
+          "bestHalf": 0.11718989942745248,
+          "expectedActual": 0.15250061801495185,
+          "full": 0.1158903929737263,
+          "noInspection": 0.16353743631247783,
+          "readoutGap": 0.0220329830458369,
+          "timingGap": 0.013277735541662478
+        },
+        {
+          "actualHalfPerfectReadout": 0.14611346897667676,
+          "bestHalf": 0.14333637022540313,
+          "expectedActual": 0.15049016266449192,
+          "full": 0.14294117325889516,
+          "noInspection": 0.17497893114867613,
+          "readoutGap": 0.004376693687815155,
+          "timingGap": 0.0027770987512736323
+        },
+        {
+          "actualHalfPerfectReadout": 0.16800745888003063,
+          "bestHalf": 0.16406465781113772,
+          "expectedActual": 0.196186712615228,
+          "full": 0.16295072074297084,
+          "noInspection": 0.1939961470313798,
+          "readoutGap": 0.028179253735197363,
+          "timingGap": 0.003942801068892915
+        },
+        {
+          "actualHalfPerfectReadout": 0.19764800927259654,
+          "bestHalf": 0.1963904524017077,
+          "expectedActual": 0.20521760465807384,
+          "full": 0.194974819251441,
+          "noInspection": 0.22140097653737167,
+          "readoutGap": 0.007569595385477308,
+          "timingGap": 0.001257556870888854
+        },
+        {
+          "actualHalfPerfectReadout": 0.17967861617630237,
+          "bestHalf": 0.17732005716859822,
+          "expectedActual": 0.1910011664557428,
+          "full": 0.1753701300934109,
+          "noInspection": 0.2017272062968092,
+          "readoutGap": 0.011322550279440425,
+          "timingGap": 0.002358559007704153
+        },
+        {
+          "actualHalfPerfectReadout": 0.22140896191579143,
+          "bestHalf": 0.21450355935577003,
+          "expectedActual": 0.2701615174194327,
+          "full": 0.21335717116830055,
+          "noInspection": 0.2396105710331824,
+          "readoutGap": 0.04875255550364125,
+          "timingGap": 0.006905402560021395
+        },
+        {
+          "actualHalfPerfectReadout": 0.10122025958577895,
+          "bestHalf": 0.1007149823490828,
+          "expectedActual": 0.10541244414586999,
+          "full": 0.09983689667077825,
+          "noInspection": 0.13990326184768354,
+          "readoutGap": 0.004192184560091044,
+          "timingGap": 0.0005052772366961472
+        },
+        {
+          "actualHalfPerfectReadout": 0.12109964160418257,
+          "bestHalf": 0.11987098473785679,
+          "expectedActual": 0.12347449594175805,
+          "full": 0.11941315787601425,
+          "noInspection": 0.1585912276608454,
+          "readoutGap": 0.002374854337575474,
+          "timingGap": 0.0012286568663257835
+        },
+        {
+          "actualHalfPerfectReadout": 0.09636788596578594,
+          "bestHalf": 0.0903804641318672,
+          "expectedActual": 0.1087899136665129,
+          "full": 0.08919460550833905,
+          "noInspection": 0.14090490430278527,
+          "readoutGap": 0.012422027700726963,
+          "timingGap": 0.005987421833918732
+        },
+        {
+          "actualHalfPerfectReadout": 0.14251957005947763,
+          "bestHalf": 0.1387516528300189,
+          "expectedActual": 0.1618897376781747,
+          "full": 0.1385886312541531,
+          "noInspection": 0.18394509483568186,
+          "readoutGap": 0.01937016761869707,
+          "timingGap": 0.0037679172294587393
+        }
+      ]
+    },
+    "730": {
+      "mean": {
+        "actualHalfPerfectReadout": 0.1620796978051008,
+        "bestHalf": 0.16126667025844074,
+        "expectedActual": 0.16525252082081757,
+        "full": 0.16000358692947142,
+        "noInspection": 0.1932249271012543,
+        "readoutGap": 0.003172823015716768,
+        "timingGap": 0.0008130275466600488
+      },
+      "scopes": [
+        {
+          "actualHalfPerfectReadout": 0.1927906007365196,
+          "bestHalf": 0.19209715286547965,
+          "expectedActual": 0.19340311537807273,
+          "full": 0.19097749259271266,
+          "noInspection": 0.21196503681715712,
+          "readoutGap": 0.0006125146415531189,
+          "timingGap": 0.0006934478710399483
+        },
+        {
+          "actualHalfPerfectReadout": 0.1839584279562671,
+          "bestHalf": 0.1825851047442336,
+          "expectedActual": 0.18715851720030524,
+          "full": 0.18036978181692995,
+          "noInspection": 0.2133882327607036,
+          "readoutGap": 0.003200089244038146,
+          "timingGap": 0.0013733232120335115
+        },
+        {
+          "actualHalfPerfectReadout": 0.18077283978982833,
+          "bestHalf": 0.1793894293628911,
+          "expectedActual": 0.18246197960594898,
+          "full": 0.17839102919766392,
+          "noInspection": 0.19964643445071212,
+          "readoutGap": 0.0016891398161206562,
+          "timingGap": 0.0013834104269372371
+        },
+        {
+          "actualHalfPerfectReadout": 0.22367878401360544,
+          "bestHalf": 0.22348958333333332,
+          "expectedActual": 0.22408019858450015,
+          "full": 0.22239264455782312,
+          "noInspection": 0.24595238095238095,
+          "readoutGap": 0.0004014145708947052,
+          "timingGap": 0.0001892006802721169
+        },
+        {
+          "actualHalfPerfectReadout": 0.11795020699298125,
+          "bestHalf": 0.1177874901738033,
+          "expectedActual": 0.1195411932797438,
+          "full": 0.11706309689451136,
+          "noInspection": 0.15443106414174337,
+          "readoutGap": 0.0015909862867625414,
+          "timingGap": 0.00016271681917795489
+        },
+        {
+          "actualHalfPerfectReadout": 0.12226754233214154,
+          "bestHalf": 0.12188041409121649,
+          "expectedActual": 0.12280381365297183,
+          "full": 0.12102208338844853,
+          "noInspection": 0.15629645235187953,
+          "readoutGap": 0.0005362713208302842,
+          "timingGap": 0.00038712824092505815
+        },
+        {
+          "actualHalfPerfectReadout": 0.11113004753825362,
+          "bestHalf": 0.11028249179950905,
+          "expectedActual": 0.11377294887674569,
+          "full": 0.10986720534760555,
+          "noInspection": 0.15100783869850387,
+          "readoutGap": 0.002642901338492066,
+          "timingGap": 0.0008475557387445654
+        },
+        {
+          "actualHalfPerfectReadout": 0.15147569444444445,
+          "bestHalf": 0.15147569444444445,
+          "expectedActual": 0.15229193095592194,
+          "full": 0.14973958333333334,
+          "noInspection": 0.1996527777777778,
+          "readoutGap": 0.0008162365114774874,
+          "timingGap": 0.0
+        },
+        {
+          "actualHalfPerfectReadout": 0.20043752728916805,
+          "bestHalf": 0.1996103003004073,
+          "expectedActual": 0.20214316293171888,
+          "full": 0.1985178827315282,
+          "noInspection": 0.21739983507248048,
+          "readoutGap": 0.0017056356425508273,
+          "timingGap": 0.0008272269887607542
+        },
+        {
+          "actualHalfPerfectReadout": 0.19016128016094058,
+          "bestHalf": 0.18954148930775033,
+          "expectedActual": 0.19234470009141091,
+          "full": 0.18727047808795533,
+          "noInspection": 0.21207208899239527,
+          "readoutGap": 0.0021834199304703455,
+          "timingGap": 0.0006197908531902496
+        },
+        {
+          "actualHalfPerfectReadout": 0.1774400383644168,
+          "bestHalf": 0.17659306152324886,
+          "expectedActual": 0.17811965674116947,
+          "full": 0.1757829668411425,
+          "noInspection": 0.2012239149294564,
+          "readoutGap": 0.0006796183767526759,
+          "timingGap": 0.0008469768411679401
+        },
+        {
+          "actualHalfPerfectReadout": 0.22125106292517005,
+          "bestHalf": 0.21939944727891156,
+          "expectedActual": 0.23462539805271904,
+          "full": 0.2183003826530612,
+          "noInspection": 0.2380254393424036,
+          "readoutGap": 0.013374335127548972,
+          "timingGap": 0.001851615646258492
+        },
+        {
+          "actualHalfPerfectReadout": 0.1048346066161823,
+          "bestHalf": 0.10427806294633302,
+          "expectedActual": 0.10551664013299088,
+          "full": 0.10335003932523121,
+          "noInspection": 0.1555550900102474,
+          "readoutGap": 0.0006820335168085855,
+          "timingGap": 0.0005565436698492798
+        },
+        {
+          "actualHalfPerfectReadout": 0.13664125337879102,
+          "bestHalf": 0.13618730537940443,
+          "expectedActual": 0.13703540203300435,
+          "full": 0.1352035874260381,
+          "noInspection": 0.16996099699773032,
+          "readoutGap": 0.0003941486542133411,
+          "timingGap": 0.0004539479993865836
+        },
+        {
+          "actualHalfPerfectReadout": 0.13569011345401377,
+          "bestHalf": 0.1346106688063078,
+          "expectedActual": 0.14913390415012348,
+          "full": 0.1337883033442244,
+          "noInspection": 0.1636323614356083,
+          "readoutGap": 0.013443790696109705,
+          "timingGap": 0.001079444647705985
+        },
+        {
+          "actualHalfPerfectReadout": 0.1427951388888889,
+          "bestHalf": 0.1410590277777778,
+          "expectedActual": 0.14960777146573373,
+          "full": 0.13802083333333334,
+          "noInspection": 0.2013888888888889,
+          "readoutGap": 0.00681263257684483,
+          "timingGap": 0.001736111111111105
+        }
+      ]
+    }
+  },
+  "run": 731,
+  "seal": "5978d7ecb2227e15e4fe7c6aaf98a2274db973c6444a172cc8cfb7d2a530491c"
+}

@@ -1,0 +1,377 @@
+"""Measure both routing tables with a learned decision on probe timing."""
+
+import json
+import resource
+import subprocess
+import sys
+from copy import copy
+from pathlib import Path
+from time import perf_counter_ns as now
+
+import numpy as np
+import rtm_repair_memodaydory_heatherbrooklark as fast
+import rtm_repair_memodaydory_jadehollowjay as gate
+from rtm_repair_memodaydory_ebonyheathtern import a, b, c
+from rtm_repair_memodaydory_heatherbrooklark import d as route
+from rtm_repair_memodaydory_heatherbrooklark import g, h, s, t
+from rtm_repair_memodaydory_jadehollowjay import e
+from rtm_repair_memodaydory_mistfordfinch import q
+from rtm_repair_memodaydory_tidewindheron import storage
+
+SEEDS = range(188101001, 188101005)
+CPU = range(188133001, 188133004)
+ARMS = (
+    "memory",
+    "direct",
+    "dense",
+    "replay",
+    "external",
+    "always",
+    "source",
+    "gain",
+)
+
+
+def name(arm):
+    return "shared"
+
+
+def peak():
+    return resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+
+
+def tune(seed, trained, kind):
+    return [gate.calibrate(seed + 100 * k, k, trained) for k in range(8)]
+
+
+def compiled(arm, trained, params):
+    return trained, params
+
+
+def bank(arm, v, op, R):
+    safe = fast.certificate(v.u, R)
+    if arm in ARMS[:2]:
+        return fast.prepare(v, op, R, safe)
+    if arm == "replay":
+        return h.project(v, op, R, True)
+    if arm in ("dense", "always"):
+        return route.e.inputs(v, op)
+    if arm == "gain":
+        keep = ~safe
+        return (
+            g.public(v),
+            keep,
+            route.prepare(route.e.subset(v, keep), op, R, True) if keep.any() else (),
+        )
+    return route.prepare(v, op, R, arm == "external")
+
+
+def read(arm, v, R, cache, weights):
+    if arm in (*ARMS[:2], "gain"):
+        return fast.read(cache, weights, v, R)[0]
+    if arm == "replay":
+        return g.vote(c.mix(cache, weights))
+    if arm in ("dense", "always"):
+        return g.vote(route.dot(v, cache, weights, R))
+    return route.read(cache, weights, v, R)[0]
+
+
+def exercise(job, trained, arm, check=False, reads=4):
+    assert reads in (1, 2, 4) and (not check or reads == 4)
+    stamp = [now()]
+    trained, params = trained
+    coef, model = trained
+    op = model[2]
+    seed = job.seed
+    k = seed % 1000 // 100
+    (bias, slope, _), theta = params[k]
+    rate, fail, cost = e.plan(k)
+    R, law = e.table(seed, k)
+    st = s.start(job, trained)
+    w, u, _p, _rows, loc = st
+    safe = fast.certificate(u, R)
+    action = gate.decide(st, safe, theta, rate, fail, cost)
+    probe = copy(job)
+    stamp.append(now())
+    ctx, v, r = s.finish(
+        job, trained, st, np.where(action == 2, loc, 3), arm == "always"
+    )
+    early = ctx[1]
+    one = bank(arm, v, op, R)
+    first = read(arm, v, R, one, r)
+    stamp.append(now())
+    req = e.demand(seed, len(u) // 2, rate)
+    S, law2 = route.graph(seed + 12000, k, 0.16)
+    need = req & t.active(u, job.size) & ~fast.certificate(u, S) & (action == 1)
+    use = need & (np.random.default_rng(seed + 9000).random(len(u)) >= fail)
+    assert not (need & (early < 3)).any()
+    late = np.where(need, loc, 3)
+    obs = probe.ask(late) if need.any() else np.zeros_like(u)
+    y = np.where(use, obs * e.link.noise(job, seed + 22000), ctx[2])
+    act = np.minimum(early, late)
+    ix = np.minimum(act, 2)
+    coef2 = e.link.compose(coef, use, bias, slope)
+    vv = route.e.subset(v, req)
+    two = bank(arm, vv, op, S) if req.any() else ()
+    stamp.append(now())
+    states = []
+    error = 0.0
+    for j, flip in enumerate((False, True, False, True)[:reads]):
+        context = t.edit(w) if flip else w
+        pre = t.state(ctx, trained, context) if flip or arm == "always" else r
+        base = read(arm, v, R, one, pre) if j else first
+        post = np.asarray(c.weights(s.a.h.channel(context, coef2, "memory"), ix, y))
+        out = base.copy()
+        if req.any():
+            out[req] = read(arm, vv, S, two, post[:, req])
+        if check:
+            orig = c.expand(context, np.minimum(early, 2), ctx[2], coef)
+            alt = c.expand(context, ix, y, coef2)
+            error = max(
+                error, float(abs(alt - post).max()), float(abs(orig - pre).max())
+            )
+            assert error < 2e-12
+            np.testing.assert_array_equal(
+                base, g.vote(c.mix(h.project(v, op, R, True), orig))
+            )
+            if req.any():
+                np.testing.assert_array_equal(
+                    out[req], g.vote(c.mix(h.project(vv, op, S, True), alt[:, req]))
+                )
+        states.append((out, context.z.old.sum(0), np.stack([pre, post]), act, y, base))
+        stamp.append(now())
+    for left, right in zip(states[:2], states[2:]):
+        assert all(np.array_equal(p, q0) for p, q0 in zip(left, right))
+    target = np.where(req, h.target(job, seed + 12000, law2), h.target(job, seed, law))
+    moved = int(safe.sum())
+    if check:
+        keep = storage((w.z, w.d, early, ctx[2], R, S, req, act, y, coef2))
+        return [(*z, target) for z in states], error, [keep, storage((one, two)), moved]
+    hits = q.hits(states[0][0] == target)
+    changed = (states[0][0] != states[int(reads > 1)][0]).reshape(-1, 2)
+    stamp.append(now())
+    return [
+        np.diff(stamp).tolist()[:-1] + [0] * (4 - reads) + [stamp[-1] - stamp[-2]],
+        hits,
+        int(changed.sum()),
+        int(changed.any(1).sum()),
+        int((act < 3).sum()),
+        moved,
+    ]
+
+
+def trial(seed, k, coef, n=256):
+    data = {}
+    err = 0.0
+    for arm in ARMS:
+        job = route.job(seed, k, n)
+        states, v, size = exercise(job, compiled(arm, *coef), arm, True)
+        err = max(err, v)
+        if arm == "memory":
+            ref = states
+        if arm in ARMS[1:]:
+            for item, base in zip(states, ref):
+                np.testing.assert_array_equal(item[0], base[0])
+        if arm in ARMS[1:]:
+            for nowstate, before in zip(states, ref):
+                for pos in (0, 1, 3, 4, 5, 6):
+                    np.testing.assert_array_equal(nowstate[pos], before[pos])
+                err = max(err, float(abs(nowstate[2] - before[2]).max(initial=0.0)))
+        assert err < 2e-12
+        y = states[0][6]
+        old, new = states[0][0], states[1][0]
+        right = old == y
+        memory = ref[0][0] == y
+        group = []
+        for label in (0, 1):
+            mask = job._episode.task._type == label
+            group.append(
+                [
+                    int((v & mask).sum())
+                    for v in (mask, right, memory & ~right, right & ~memory)
+                ]
+            )
+        data[arm] = [
+            int((old != new).sum()),
+            int((old != new).reshape(-1, 2).any(1).sum()),
+            q.score(y, old, new),
+            q.hits(right),
+            group,
+            a.counts(states[0][3]),
+            size,
+        ]
+    return [data, err]
+
+
+def batch(seed):
+    coef = c.fit(seed)
+    params = tune(seed, coef, "learned")
+    return [trial(seed + 100 * k, k, (coef, params)) for k in range(8)]
+
+
+def study(seeds):
+    return [batch(s) for s in seeds]
+
+
+def pack(x):
+    return [x.low, x.high, x.kernel.tolist(), x.switch]
+
+
+def unpack(x):
+    return b.e.Fit(x[0], x[1], np.asarray(x[2]), x[3])
+
+
+def fit_cost(seed, kind):
+    before = peak()
+    start = now()
+    coef, (typ, base, op) = c.fit(seed)
+    params = [
+        coef.tolist(),
+        typ.rate,
+        typ.table.tolist(),
+        pack(base),
+        pack(op),
+        tune(seed, (coef, (typ, base, op)), kind),
+    ]
+    return {
+        "before": before,
+        "fit": now() - start,
+        "peak": peak(),
+        "parameters": params,
+    }
+
+
+def worker(seed, n, arm, reads):
+    before = peak()
+    start = now()
+    coeff, rate, table, base, op, params = json.load(sys.stdin)
+    jobs = [route.job(seed + 100 * k, k, n) for k in range(8)]
+    loaded = now()
+    coef = (
+        np.asarray(coeff),
+        (b.c.Model(rate, np.asarray(table)), unpack(base), unpack(op)),
+    )
+    coef = compiled(arm, coef, params)
+    prepared = now()
+    warm = peak()
+    rows = [exercise(job, coef, arm, reads=reads) for job in jobs]
+    end = now()
+    return {
+        "seed": seed,
+        "n": n,
+        "arm": arm,
+        "reads": reads,
+        "before": before,
+        "warm": warm,
+        "peak": peak(),
+        "prepare": loaded - start,
+        "compile": prepared - loaded,
+        "serve": end - prepared,
+        "total": end - start,
+        "rows": rows,
+    }
+
+
+def child(*args, data=None):
+    return json.loads(
+        subprocess.check_output(
+            [sys.executable, __file__, *map(str, args)], input=json.dumps(data).encode()
+        )
+    )
+
+
+def schedule():
+    for j, seed in enumerate(CPU):
+        for n in (128, 1024):
+            for p in range(3):
+                reads = (1, 2, 4)[(j + p) % 3]
+                for i in range(len(ARMS)):
+                    yield (
+                        seed,
+                        n,
+                        ARMS[(i + j * 3 + p + int(n == 1024) * 2) % len(ARMS)],
+                        reads,
+                    )
+
+
+def measure():
+    output = []
+    models = {}
+    for seed, n, arm, reads in schedule():
+        key = seed, name(arm)
+        if key not in models:
+            models[key] = child("train", seed, key[1])
+        train_record = models[key]
+        item = child("worker", seed, n, arm, reads, data=train_record["parameters"])
+        item.update(
+            training={k: v for k, v in train_record.items() if k != "parameters"}
+        )
+        output.append(item)
+    verify(output)
+    return output
+
+
+def verify(rows):
+    assert [
+        (record["seed"], record["n"], record["arm"], record["reads"]) for record in rows
+    ] == list(schedule())
+    for record in rows:
+        assert (
+            record["peak"] >= record["warm"] >= record["before"] > 0
+            and len(record["rows"]) == 8
+        )
+        assert (
+            record["total"] == record["prepare"] + record["compile"] + record["serve"]
+        )
+        assert record["serve"] >= sum(sum(z[0]) for z in record["rows"])
+        assert (
+            record["training"]["fit"] > 0
+            and record["training"]["peak"] >= record["training"]["before"]
+        )
+        for parts, (hit_x, hit_y, both), count, k, asks, bypass in record["rows"]:
+            assert (
+                len(parts) == 8
+                and parts[3 + record["reads"] : 7] == [0] * (4 - record["reads"])
+                and min(parts) >= 0
+                and 0 <= both <= min(hit_x, hit_y) <= record["n"]
+            )
+            assert (
+                max(hit_x, hit_y) <= record["n"] and hit_x + hit_y - both <= record["n"]
+            )
+            assert (
+                0 <= asks <= 2 * record["n"]
+                and 0 <= bypass <= 2 * record["n"]
+                and bypass % 2 == 0
+            )
+            assert 0 <= count <= 2 * record["n"] and 0 <= k <= record["n"]
+        if record["arm"] in ARMS[1:]:
+            ref = next(
+                t
+                for t in rows
+                if t["seed"] == record["seed"]
+                and t["n"] == record["n"]
+                and t["arm"] == "memory"
+                and t["reads"] == record["reads"]
+            )
+            length = 6 if record["arm"] == "direct" else 5
+            assert [z[1:length] for z in ref["rows"]] == [
+                z[1:length] for z in record["rows"]
+            ]
+
+
+if __name__ == "__main__":
+    args = sys.argv[1:]
+    if not args:
+        out = study(SEEDS)
+    elif args[0] == "train":
+        out = fit_cost(int(args[1]), args[2])
+    elif args[0] == "worker":
+        out = worker(int(args[1]), int(args[2]), args[3], int(args[4]))
+    elif args == ["measure"]:
+        out = measure()
+    elif args[0] == "verify":
+        verify(json.loads(Path(args[1]).read_text()))
+        out = "verified"
+    else:
+        raise ValueError("unknown mode")
+    print(json.dumps(out, sort_keys=True, allow_nan=False))

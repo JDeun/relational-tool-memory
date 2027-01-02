@@ -1,0 +1,1389 @@
+{
+  "limits": {
+    "Gemma4388": {
+      "direct": {
+        "belowFirst": {
+          "actual": [
+            "usual/alarm/fault",
+            "shifted/alarm/matchedReturn",
+            "shifted/alarm/change",
+            "shifted/alarm/fault",
+            "shifted/alarm/returnedFault",
+            "shifted/alarm/novel",
+            "usual/fourth/fault",
+            "shifted/fourth/matchedReturn",
+            "shifted/fourth/fault",
+            "shifted/fourth/returnedFault",
+            "shifted/fourth/novel"
+          ],
+          "chooseLate": [
+            "usual/alarm/fault",
+            "shifted/alarm/matchedReturn",
+            "shifted/alarm/change",
+            "shifted/alarm/fault",
+            "shifted/alarm/returnedFault",
+            "shifted/alarm/novel",
+            "usual/fourth/fault",
+            "shifted/fourth/matchedReturn",
+            "shifted/fourth/fault",
+            "shifted/fourth/returnedFault",
+            "shifted/fourth/novel"
+          ],
+          "cornersArrival": [],
+          "cornersLate": [
+            "shifted/alarm/change",
+            "shifted/alarm/fault",
+            "shifted/fourth/fault"
+          ]
+        },
+        "rows": {
+          "shifted/alarm/all": {
+            "actual": -3.3677590922520707e-06,
+            "chooseLate": -2.6563540658392354e-06,
+            "cornersArrival": 5.90603531409933e-05,
+            "cornersLate": 2.4720030363467448e-05,
+            "locked": 1.3801370626750934e-06,
+            "revisable": -4.747896154927176e-06
+          },
+          "shifted/alarm/change": {
+            "actual": -1.0191923276896025e-05,
+            "chooseLate": -1.0135501570213294e-05,
+            "cornersArrival": 5.32719445570034e-05,
+            "cornersLate": -3.2077875634639952e-06,
+            "locked": -8.014608672352309e-06,
+            "revisable": -2.1773146045437167e-06
+          },
+          "shifted/alarm/fault": {
+            "actual": -0.0004578372725570659,
+            "chooseLate": -0.0004568580846372251,
+            "cornersArrival": 5.272960922943193e-05,
+            "cornersLate": -0.00043111957342487544,
+            "locked": -0.00048173424650306356,
+            "revisable": 2.389697394599766e-05
+          },
+          "shifted/alarm/matchedReturn": {
+            "actual": -3.1165120667077317e-06,
+            "chooseLate": -2.1487323659378246e-06,
+            "cornersArrival": 4.724876071871867e-05,
+            "cornersLate": 3.340525725209406e-05,
+            "locked": 1.1274059711369508e-05,
+            "revisable": -1.4390571778077237e-05
+          },
+          "shifted/alarm/novel": {
+            "actual": -2.5544446965870956e-05,
+            "chooseLate": -2.4752535374236232e-05,
+            "cornersArrival": 5.2987695007362696e-05,
+            "cornersLate": 1.2868924293494684e-05,
+            "locked": -1.074436695188961e-05,
+            "revisable": -1.4800080013981347e-05
+          },
+          "shifted/alarm/returnedFault": {
+            "actual": -9.984026789364375e-06,
+            "chooseLate": -8.650873026656823e-06,
+            "cornersArrival": 0.00010417591403013084,
+            "cornersLate": 5.451870325935098e-05,
+            "locked": 1.767033584876868e-05,
+            "revisable": -2.7654362638133064e-05
+          },
+          "shifted/fourth/all": {
+            "actual": -3.407940224460803e-06,
+            "chooseLate": -2.7032567383885188e-06,
+            "cornersArrival": 5.857017473858552e-05,
+            "cornersLate": 2.4243423129085018e-05,
+            "locked": 1.7957563444444035e-06,
+            "revisable": -5.203696568905202e-06
+          },
+          "shifted/fourth/change": {
+            "actual": 7.300701762358418e-06,
+            "chooseLate": 7.357679606290207e-06,
+            "cornersArrival": 7.167722671995707e-05,
+            "cornersLate": 1.4279261719660623e-05,
+            "locked": 9.46492263994208e-06,
+            "revisable": -2.1642208775836605e-06
+          },
+          "shifted/fourth/fault": {
+            "actual": -0.0004769849581372481,
+            "chooseLate": -0.00047607953314394487,
+            "cornersArrival": 3.201713843607095e-05,
+            "cornersLate": -0.00045251011131213105,
+            "locked": -0.0004828183297237195,
+            "revisable": 5.833371586471365e-06
+          },
+          "shifted/fourth/matchedReturn": {
+            "actual": -3.134118933329281e-06,
+            "chooseLate": -2.1692901453443865e-06,
+            "cornersArrival": 4.710543871472564e-05,
+            "cornersLate": 3.331396433306167e-05,
+            "locked": 1.1320567876076278e-05,
+            "revisable": -1.4454686809405564e-05
+          },
+          "shifted/fourth/novel": {
+            "actual": -2.5141508691531052e-05,
+            "chooseLate": -2.434893145301243e-05,
+            "cornersArrival": 5.300258815235483e-05,
+            "cornersLate": 1.2923250796802598e-05,
+            "locked": -9.809404130899395e-06,
+            "revisable": -1.5332104560631653e-05
+          },
+          "shifted/fourth/returnedFault": {
+            "actual": -1.333045871175965e-05,
+            "chooseLate": -1.2018002872706104e-05,
+            "cornersArrival": 9.977599157071593e-05,
+            "cornersLate": 5.053394543158542e-05,
+            "locked": 1.7346997287515695e-05,
+            "revisable": -3.067745599927534e-05
+          },
+          "usual/alarm/all": {
+            "actual": 2.5348835661098935e-05,
+            "chooseLate": 2.6852200513061748e-05,
+            "cornersArrival": 0.00014692693453002018,
+            "cornersLate": 6.672981035761896e-05,
+            "locked": 8.053398935507027e-06,
+            "revisable": 1.729543672559188e-05
+          },
+          "usual/alarm/change": {
+            "actual": 0.00031500645214525364,
+            "chooseLate": 0.0003207927318578826,
+            "cornersArrival": 0.0006472204755934438,
+            "cornersLate": 0.0003931163095268331,
+            "locked": 0.0001542728136878107,
+            "revisable": 0.00016073363845744295
+          },
+          "usual/alarm/fault": {
+            "actual": -3.6909801810600596e-05,
+            "chooseLate": -2.7135164580899944e-05,
+            "cornersArrival": 0.0006376451010569481,
+            "cornersLate": 0.00022412464798746297,
+            "locked": -0.00010791001310733785,
+            "revisable": 7.100021129673723e-05
+          },
+          "usual/alarm/matchedReturn": {
+            "actual": 3.088507883478317e-05,
+            "chooseLate": 3.212725911649772e-05,
+            "cornersArrival": 0.00015577195741009616,
+            "cornersLate": 6.414050843649987e-05,
+            "locked": -4.554877228448177e-06,
+            "revisable": 3.543995606323135e-05
+          },
+          "usual/alarm/novel": {
+            "actual": 2.8263272948854545e-05,
+            "chooseLate": 3.064463939831037e-05,
+            "cornersArrival": 0.00022448767805245687,
+            "cornersLate": 9.858249052806966e-05,
+            "locked": 5.052448260251258e-06,
+            "revisable": 2.3210824688603258e-05
+          },
+          "usual/alarm/returnedFault": {
+            "actual": 2.4454281968280305e-05,
+            "chooseLate": 2.679971773217506e-05,
+            "cornersArrival": 0.00024290523019051624,
+            "cornersLate": 0.00013313403635159153,
+            "locked": 2.4679459329304988e-05,
+            "revisable": -2.251773610247303e-07
+          },
+          "usual/fourth/all": {
+            "actual": 2.4240750592143894e-05,
+            "chooseLate": 2.5727133452251636e-05,
+            "cornersArrival": 0.00014247497383364016,
+            "cornersLate": 6.309143549402315e-05,
+            "locked": 7.76348155458153e-06,
+            "revisable": 1.647726903756237e-05
+          },
+          "usual/fourth/change": {
+            "actual": 0.0003078259814433172,
+            "chooseLate": 0.00031400126698204124,
+            "cornersArrival": 0.0006289020239980795,
+            "cornersLate": 0.0003857632703527056,
+            "locked": 0.00014183239298863186,
+            "revisable": 0.00016599358845468534
+          },
+          "usual/fourth/fault": {
+            "actual": -5.359221878325157e-05,
+            "chooseLate": -4.427332095614843e-05,
+            "cornersArrival": 0.000600834779693412,
+            "cornersLate": 0.00018742860024545074,
+            "locked": -0.00010765326040449715,
+            "revisable": 5.4061041621245536e-05
+          },
+          "usual/fourth/matchedReturn": {
+            "actual": 2.771281892933974e-05,
+            "chooseLate": 2.892884157662031e-05,
+            "cornersArrival": 0.0001546023039908995,
+            "cornersLate": 6.005718376693637e-05,
+            "locked": -8.04947718922574e-06,
+            "revisable": 3.576229611856542e-05
+          },
+          "usual/fourth/novel": {
+            "actual": 2.7882140785880704e-05,
+            "chooseLate": 3.0259206198433283e-05,
+            "cornersArrival": 0.00021834491900265477,
+            "cornersLate": 9.35424004104866e-05,
+            "locked": 5.594149773125081e-06,
+            "revisable": 2.2287991012755655e-05
+          },
+          "usual/fourth/returnedFault": {
+            "actual": 2.2379068877228923e-05,
+            "chooseLate": 2.466414653485507e-05,
+            "cornersArrival": 0.0002306469714847473,
+            "cornersLate": 0.00012308407620569096,
+            "locked": 2.5493366935000364e-05,
+            "revisable": -3.114298057771431e-06
+          }
+        }
+      },
+      "internal": {
+        "belowFirst": {
+          "actual": [
+            "usual/alarm/fault",
+            "shifted/alarm/matchedReturn",
+            "shifted/alarm/change",
+            "shifted/alarm/fault",
+            "shifted/alarm/returnedFault",
+            "shifted/alarm/novel",
+            "usual/fourth/fault",
+            "shifted/fourth/matchedReturn",
+            "shifted/fourth/fault",
+            "shifted/fourth/returnedFault",
+            "shifted/fourth/novel"
+          ],
+          "chooseLate": [
+            "usual/alarm/fault",
+            "shifted/alarm/matchedReturn",
+            "shifted/alarm/change",
+            "shifted/alarm/fault",
+            "shifted/alarm/returnedFault",
+            "shifted/alarm/novel",
+            "usual/fourth/fault",
+            "shifted/fourth/matchedReturn",
+            "shifted/fourth/fault",
+            "shifted/fourth/returnedFault",
+            "shifted/fourth/novel"
+          ],
+          "cornersArrival": [],
+          "cornersLate": [
+            "shifted/alarm/change",
+            "shifted/alarm/fault",
+            "shifted/fourth/fault"
+          ]
+        },
+        "rows": {
+          "shifted/alarm/all": {
+            "actual": -3.0053789012812053e-06,
+            "chooseLate": -2.2386294581014677e-06,
+            "cornersArrival": 5.90603531409933e-05,
+            "cornersLate": 2.4711254854642626e-05,
+            "locked": 1.371361553850292e-06,
+            "revisable": -4.376740455131509e-06
+          },
+          "shifted/alarm/change": {
+            "actual": -9.133618257081778e-06,
+            "chooseLate": -9.072524309049065e-06,
+            "cornersArrival": 5.32719445570034e-05,
+            "cornersLate": -2.1298710072568552e-06,
+            "locked": -6.936692116145167e-06,
+            "revisable": -2.1969261409366122e-06
+          },
+          "shifted/alarm/fault": {
+            "actual": -0.0004595033232948413,
+            "chooseLate": -0.0004580139396493639,
+            "cornersArrival": 5.272960922943193e-05,
+            "cornersLate": -0.00043263627424389503,
+            "locked": -0.00048325094732208315,
+            "revisable": 2.3747624027241818e-05
+          },
+          "shifted/alarm/matchedReturn": {
+            "actual": -3.0378399127176418e-06,
+            "chooseLate": -2.060362174258268e-06,
+            "cornersArrival": 4.724876071871867e-05,
+            "cornersLate": 3.3057967940255066e-05,
+            "locked": 1.092677039953051e-05,
+            "revisable": -1.3964610312248161e-05
+          },
+          "shifted/alarm/novel": {
+            "actual": -2.502075183483035e-05,
+            "chooseLate": -2.40368443884396e-05,
+            "cornersArrival": 5.2987695007362696e-05,
+            "cornersLate": 1.2934996354896645e-05,
+            "locked": -1.0678294890487656e-05,
+            "revisable": -1.4342456944342704e-05
+          },
+          "shifted/alarm/returnedFault": {
+            "actual": -1.0142686522746323e-05,
+            "chooseLate": -8.714832433687694e-06,
+            "cornersArrival": 0.00010417591403013084,
+            "cornersLate": 5.4120473940657583e-05,
+            "locked": 1.7272106530075248e-05,
+            "revisable": -2.7414793052821555e-05
+          },
+          "shifted/fourth/all": {
+            "actual": -3.0124573388907902e-06,
+            "chooseLate": -2.248445724338132e-06,
+            "cornersArrival": 5.857017473858552e-05,
+            "cornersLate": 2.4253639599991984e-05,
+            "locked": 1.8059728153513886e-06,
+            "revisable": -4.818430154242179e-06
+          },
+          "shifted/fourth/change": {
+            "actual": 8.385971878328167e-06,
+            "chooseLate": 8.448266513022236e-06,
+            "cornersArrival": 7.167722671995707e-05,
+            "cornersLate": 1.538466120061043e-05,
+            "locked": 1.057032212089189e-05,
+            "revisable": -2.1843502425637224e-06
+          },
+          "shifted/fourth/fault": {
+            "actual": -0.000478520666138588,
+            "chooseLate": -0.00047722872279943663,
+            "cornersArrival": 3.201713843607095e-05,
+            "cornersLate": -0.0004540140317735504,
+            "locked": -0.0004843222501851389,
+            "revisable": 5.801584046550873e-06
+          },
+          "shifted/fourth/matchedReturn": {
+            "actual": -3.0510728648104938e-06,
+            "chooseLate": -2.0772122399124267e-06,
+            "cornersArrival": 4.710543871472564e-05,
+            "cornersLate": 3.2964842280499854e-05,
+            "locked": 1.0971445823514462e-05,
+            "revisable": -1.4022518688324949e-05
+          },
+          "shifted/fourth/novel": {
+            "actual": -2.453486416712247e-05,
+            "chooseLate": -2.3552143020815816e-05,
+            "cornersArrival": 5.300258815235483e-05,
+            "cornersLate": 1.3027538269648369e-05,
+            "locked": -9.705116658053666e-06,
+            "revisable": -1.4829747509068793e-05
+          },
+          "shifted/fourth/returnedFault": {
+            "actual": -1.3487223386727806e-05,
+            "chooseLate": -1.2098040266158604e-05,
+            "cornersArrival": 9.977599157071593e-05,
+            "cornersLate": 5.014047160790978e-05,
+            "locked": 1.6953523463840042e-05,
+            "revisable": -3.0440746850567847e-05
+          },
+          "usual/alarm/all": {
+            "actual": 2.5082339645340225e-05,
+            "chooseLate": 2.7781099830491422e-05,
+            "cornersArrival": 0.00014692693453002018,
+            "cornersLate": 6.673534924985701e-05,
+            "locked": 8.058937827745082e-06,
+            "revisable": 1.7023401817595208e-05
+          },
+          "usual/alarm/change": {
+            "actual": 0.00030743041507556916,
+            "chooseLate": 0.00031638649160569646,
+            "cornersArrival": 0.0006472204755934438,
+            "cornersLate": 0.0003879654328247115,
+            "locked": 0.00014912193698568915,
+            "revisable": 0.00015830847808987998
+          },
+          "usual/alarm/fault": {
+            "actual": -2.4962501081154037e-05,
+            "chooseLate": -1.3240496536088015e-06,
+            "cornersArrival": 0.0006376451010569481,
+            "cornersLate": 0.00023890644820301137,
+            "locked": -9.312821289178942e-05,
+            "revisable": 6.816571181063545e-05
+          },
+          "usual/alarm/matchedReturn": {
+            "actual": 3.029065380647952e-05,
+            "chooseLate": 3.151470986835122e-05,
+            "cornersArrival": 0.00015577195741009616,
+            "cornersLate": 6.368750007183235e-05,
+            "locked": -5.007885593115706e-06,
+            "revisable": 3.529853939959522e-05
+          },
+          "usual/alarm/novel": {
+            "actual": 2.783819236458175e-05,
+            "chooseLate": 3.251628939986532e-05,
+            "cornersArrival": 0.00022448767805245687,
+            "cornersLate": 9.881560415215115e-05,
+            "locked": 5.285561884332774e-06,
+            "revisable": 2.2552630480249026e-05
+          },
+          "usual/alarm/returnedFault": {
+            "actual": 2.518945814215755e-05,
+            "chooseLate": 2.9330893150690483e-05,
+            "cornersArrival": 0.00024290523019051624,
+            "cornersLate": 0.00013400980892917694,
+            "locked": 2.5555231906890408e-05,
+            "revisable": -3.6577376473286314e-07
+          },
+          "usual/fourth/all": {
+            "actual": 2.3869819168794396e-05,
+            "chooseLate": 2.6641800114373656e-05,
+            "cornersArrival": 0.00014247497383364016,
+            "cornersLate": 6.309337685496073e-05,
+            "locked": 7.765422915519073e-06,
+            "revisable": 1.6104396253275337e-05
+          },
+          "usual/fourth/change": {
+            "actual": 0.00029907973030939195,
+            "chooseLate": 0.00030990348350618565,
+            "cornersArrival": 0.0006289020239980795,
+            "cornersLate": 0.0003808990177995489,
+            "locked": 0.0001369681404354752,
+            "revisable": 0.00016211158987391682
+          },
+          "usual/fourth/fault": {
+            "actual": -4.2010770831008153e-05,
+            "chooseLate": -1.8685091774457298e-05,
+            "cornersArrival": 0.000600834779693412,
+            "cornersLate": 0.0002022022743994747,
+            "locked": -9.287958625047319e-05,
+            "revisable": 5.086881541946501e-05
+          },
+          "usual/fourth/matchedReturn": {
+            "actual": 2.7167600006799744e-05,
+            "chooseLate": 2.8378005938368868e-05,
+            "cornersArrival": 0.0001546023039908995,
+            "cornersLate": 5.961857680694689e-05,
+            "locked": -8.488084149215163e-06,
+            "revisable": 3.5655684156014966e-05
+          },
+          "usual/fourth/novel": {
+            "actual": 2.7232873480419108e-05,
+            "chooseLate": 3.211165745126546e-05,
+            "cornersArrival": 0.00021834491900265477,
+            "cornersLate": 9.376486376329816e-05,
+            "locked": 5.816613125936498e-06,
+            "revisable": 2.1416260354482608e-05
+          },
+          "usual/fourth/returnedFault": {
+            "actual": 2.3132627283572614e-05,
+            "chooseLate": 2.722298569519108e-05,
+            "cornersArrival": 0.0002306469714847473,
+            "cornersLate": 0.00012398785375402623,
+            "locked": 2.6397144483335674e-05,
+            "revisable": -3.26451719976307e-06
+          }
+        }
+      }
+    },
+    "Qwen4388": {
+      "direct": {
+        "belowFirst": {
+          "actual": [
+            "usual/alarm/fault",
+            "shifted/alarm/matchedReturn",
+            "shifted/alarm/change",
+            "shifted/alarm/fault",
+            "shifted/alarm/returnedFault",
+            "shifted/alarm/novel",
+            "usual/fourth/fault",
+            "shifted/fourth/matchedReturn",
+            "shifted/fourth/fault",
+            "shifted/fourth/returnedFault",
+            "shifted/fourth/novel"
+          ],
+          "chooseLate": [
+            "usual/alarm/fault",
+            "shifted/alarm/matchedReturn",
+            "shifted/alarm/change",
+            "shifted/alarm/fault",
+            "shifted/alarm/returnedFault",
+            "shifted/alarm/novel",
+            "usual/fourth/fault",
+            "shifted/fourth/matchedReturn",
+            "shifted/fourth/fault",
+            "shifted/fourth/returnedFault",
+            "shifted/fourth/novel"
+          ],
+          "cornersArrival": [],
+          "cornersLate": [
+            "shifted/alarm/change",
+            "shifted/alarm/fault",
+            "shifted/fourth/fault"
+          ]
+        },
+        "rows": {
+          "shifted/alarm/all": {
+            "actual": -3.3677590922520707e-06,
+            "chooseLate": -2.6563540658392354e-06,
+            "cornersArrival": 5.90603531409933e-05,
+            "cornersLate": 2.4720030363467448e-05,
+            "locked": 1.3801370626750934e-06,
+            "revisable": -4.747896154927176e-06
+          },
+          "shifted/alarm/change": {
+            "actual": -1.0191923276896025e-05,
+            "chooseLate": -1.0135501570213294e-05,
+            "cornersArrival": 5.32719445570034e-05,
+            "cornersLate": -3.2077875634639952e-06,
+            "locked": -8.014608672352309e-06,
+            "revisable": -2.1773146045437167e-06
+          },
+          "shifted/alarm/fault": {
+            "actual": -0.0004578372725570659,
+            "chooseLate": -0.0004568580846372251,
+            "cornersArrival": 5.272960922943193e-05,
+            "cornersLate": -0.00043111957342487544,
+            "locked": -0.00048173424650306356,
+            "revisable": 2.389697394599766e-05
+          },
+          "shifted/alarm/matchedReturn": {
+            "actual": -3.1165120667077317e-06,
+            "chooseLate": -2.1487323659378246e-06,
+            "cornersArrival": 4.724876071871867e-05,
+            "cornersLate": 3.340525725209406e-05,
+            "locked": 1.1274059711369508e-05,
+            "revisable": -1.4390571778077237e-05
+          },
+          "shifted/alarm/novel": {
+            "actual": -2.5544446965870956e-05,
+            "chooseLate": -2.4752535374236232e-05,
+            "cornersArrival": 5.2987695007362696e-05,
+            "cornersLate": 1.2868924293494684e-05,
+            "locked": -1.074436695188961e-05,
+            "revisable": -1.4800080013981347e-05
+          },
+          "shifted/alarm/returnedFault": {
+            "actual": -9.984026789364375e-06,
+            "chooseLate": -8.650873026656823e-06,
+            "cornersArrival": 0.00010417591403013084,
+            "cornersLate": 5.451870325935098e-05,
+            "locked": 1.767033584876868e-05,
+            "revisable": -2.7654362638133064e-05
+          },
+          "shifted/fourth/all": {
+            "actual": -3.407940224460803e-06,
+            "chooseLate": -2.7032567383885188e-06,
+            "cornersArrival": 5.857017473858552e-05,
+            "cornersLate": 2.4243423129085018e-05,
+            "locked": 1.7957563444444035e-06,
+            "revisable": -5.203696568905202e-06
+          },
+          "shifted/fourth/change": {
+            "actual": 7.300701762358418e-06,
+            "chooseLate": 7.357679606290207e-06,
+            "cornersArrival": 7.167722671995707e-05,
+            "cornersLate": 1.4279261719660623e-05,
+            "locked": 9.46492263994208e-06,
+            "revisable": -2.1642208775836605e-06
+          },
+          "shifted/fourth/fault": {
+            "actual": -0.0004769849581372481,
+            "chooseLate": -0.00047607953314394487,
+            "cornersArrival": 3.201713843607095e-05,
+            "cornersLate": -0.00045251011131213105,
+            "locked": -0.0004828183297237195,
+            "revisable": 5.833371586471365e-06
+          },
+          "shifted/fourth/matchedReturn": {
+            "actual": -3.134118933329281e-06,
+            "chooseLate": -2.1692901453443865e-06,
+            "cornersArrival": 4.710543871472564e-05,
+            "cornersLate": 3.331396433306167e-05,
+            "locked": 1.1320567876076278e-05,
+            "revisable": -1.4454686809405564e-05
+          },
+          "shifted/fourth/novel": {
+            "actual": -2.5141508691531052e-05,
+            "chooseLate": -2.434893145301243e-05,
+            "cornersArrival": 5.300258815235483e-05,
+            "cornersLate": 1.2923250796802598e-05,
+            "locked": -9.809404130899395e-06,
+            "revisable": -1.5332104560631653e-05
+          },
+          "shifted/fourth/returnedFault": {
+            "actual": -1.333045871175965e-05,
+            "chooseLate": -1.2018002872706104e-05,
+            "cornersArrival": 9.977599157071593e-05,
+            "cornersLate": 5.053394543158542e-05,
+            "locked": 1.7346997287515695e-05,
+            "revisable": -3.067745599927534e-05
+          },
+          "usual/alarm/all": {
+            "actual": 2.5348835661098935e-05,
+            "chooseLate": 2.6852200513061748e-05,
+            "cornersArrival": 0.00014692693453002018,
+            "cornersLate": 6.672981035761896e-05,
+            "locked": 8.053398935507027e-06,
+            "revisable": 1.729543672559188e-05
+          },
+          "usual/alarm/change": {
+            "actual": 0.00031500645214525364,
+            "chooseLate": 0.0003207927318578826,
+            "cornersArrival": 0.0006472204755934438,
+            "cornersLate": 0.0003931163095268331,
+            "locked": 0.0001542728136878107,
+            "revisable": 0.00016073363845744295
+          },
+          "usual/alarm/fault": {
+            "actual": -3.6909801810600596e-05,
+            "chooseLate": -2.7135164580899944e-05,
+            "cornersArrival": 0.0006376451010569481,
+            "cornersLate": 0.00022412464798746297,
+            "locked": -0.00010791001310733785,
+            "revisable": 7.100021129673723e-05
+          },
+          "usual/alarm/matchedReturn": {
+            "actual": 3.088507883478317e-05,
+            "chooseLate": 3.212725911649772e-05,
+            "cornersArrival": 0.00015577195741009616,
+            "cornersLate": 6.414050843649987e-05,
+            "locked": -4.554877228448177e-06,
+            "revisable": 3.543995606323135e-05
+          },
+          "usual/alarm/novel": {
+            "actual": 2.8263272948854545e-05,
+            "chooseLate": 3.064463939831037e-05,
+            "cornersArrival": 0.00022448767805245687,
+            "cornersLate": 9.858249052806966e-05,
+            "locked": 5.052448260251258e-06,
+            "revisable": 2.3210824688603258e-05
+          },
+          "usual/alarm/returnedFault": {
+            "actual": 2.4454281968280305e-05,
+            "chooseLate": 2.679971773217506e-05,
+            "cornersArrival": 0.00024290523019051624,
+            "cornersLate": 0.00013313403635159153,
+            "locked": 2.4679459329304988e-05,
+            "revisable": -2.251773610247303e-07
+          },
+          "usual/fourth/all": {
+            "actual": 2.4240750592143894e-05,
+            "chooseLate": 2.5727133452251636e-05,
+            "cornersArrival": 0.00014247497383364016,
+            "cornersLate": 6.309143549402315e-05,
+            "locked": 7.76348155458153e-06,
+            "revisable": 1.647726903756237e-05
+          },
+          "usual/fourth/change": {
+            "actual": 0.0003078259814433172,
+            "chooseLate": 0.00031400126698204124,
+            "cornersArrival": 0.0006289020239980795,
+            "cornersLate": 0.0003857632703527056,
+            "locked": 0.00014183239298863186,
+            "revisable": 0.00016599358845468534
+          },
+          "usual/fourth/fault": {
+            "actual": -5.359221878325157e-05,
+            "chooseLate": -4.427332095614843e-05,
+            "cornersArrival": 0.000600834779693412,
+            "cornersLate": 0.00018742860024545074,
+            "locked": -0.00010765326040449715,
+            "revisable": 5.4061041621245536e-05
+          },
+          "usual/fourth/matchedReturn": {
+            "actual": 2.771281892933974e-05,
+            "chooseLate": 2.892884157662031e-05,
+            "cornersArrival": 0.0001546023039908995,
+            "cornersLate": 6.005718376693637e-05,
+            "locked": -8.04947718922574e-06,
+            "revisable": 3.576229611856542e-05
+          },
+          "usual/fourth/novel": {
+            "actual": 2.7882140785880704e-05,
+            "chooseLate": 3.0259206198433283e-05,
+            "cornersArrival": 0.00021834491900265477,
+            "cornersLate": 9.35424004104866e-05,
+            "locked": 5.594149773125081e-06,
+            "revisable": 2.2287991012755655e-05
+          },
+          "usual/fourth/returnedFault": {
+            "actual": 2.2379068877228923e-05,
+            "chooseLate": 2.466414653485507e-05,
+            "cornersArrival": 0.0002306469714847473,
+            "cornersLate": 0.00012308407620569096,
+            "locked": 2.5493366935000364e-05,
+            "revisable": -3.114298057771431e-06
+          }
+        }
+      },
+      "internal": {
+        "belowFirst": {
+          "actual": [
+            "usual/alarm/fault",
+            "shifted/alarm/matchedReturn",
+            "shifted/alarm/change",
+            "shifted/alarm/fault",
+            "shifted/alarm/returnedFault",
+            "shifted/alarm/novel",
+            "usual/fourth/fault",
+            "shifted/fourth/matchedReturn",
+            "shifted/fourth/fault",
+            "shifted/fourth/returnedFault",
+            "shifted/fourth/novel"
+          ],
+          "chooseLate": [
+            "usual/alarm/fault",
+            "shifted/alarm/matchedReturn",
+            "shifted/alarm/change",
+            "shifted/alarm/fault",
+            "shifted/alarm/returnedFault",
+            "shifted/alarm/novel",
+            "usual/fourth/fault",
+            "shifted/fourth/matchedReturn",
+            "shifted/fourth/fault",
+            "shifted/fourth/returnedFault",
+            "shifted/fourth/novel"
+          ],
+          "cornersArrival": [],
+          "cornersLate": [
+            "shifted/alarm/change",
+            "shifted/alarm/fault",
+            "shifted/fourth/fault"
+          ]
+        },
+        "rows": {
+          "shifted/alarm/all": {
+            "actual": -3.049869441357869e-06,
+            "chooseLate": -2.4358848143588608e-06,
+            "cornersArrival": 5.90603531409933e-05,
+            "cornersLate": 2.4786859370958167e-05,
+            "locked": 1.4469660701658582e-06,
+            "revisable": -4.496835511523711e-06
+          },
+          "shifted/alarm/change": {
+            "actual": -1.0244995068410078e-05,
+            "chooseLate": -1.0165423422492196e-05,
+            "cornersArrival": 5.32719445570034e-05,
+            "cornersLate": -3.1741416048708316e-06,
+            "locked": -7.98096271375914e-06,
+            "revisable": -2.2640323546509373e-06
+          },
+          "shifted/alarm/fault": {
+            "actual": -0.00046261020460046907,
+            "chooseLate": -0.0004621792416832904,
+            "cornersArrival": 5.272960922943193e-05,
+            "cornersLate": -0.00043575326504126236,
+            "locked": -0.00048636793811945053,
+            "revisable": 2.3757733518981473e-05
+          },
+          "shifted/alarm/matchedReturn": {
+            "actual": -3.032375699457885e-06,
+            "chooseLate": -2.1942623631332428e-06,
+            "cornersArrival": 4.724876071871867e-05,
+            "cornersLate": 3.346996775252054e-05,
+            "locked": 1.1338770211795993e-05,
+            "revisable": -1.4371145911253881e-05
+          },
+          "shifted/alarm/novel": {
+            "actual": -2.4955275789911806e-05,
+            "chooseLate": -2.4165714125517428e-05,
+            "cornersArrival": 5.2987695007362696e-05,
+            "cornersLate": 1.3144434410339967e-05,
+            "locked": -1.0468856835044346e-05,
+            "revisable": -1.4486418954867455e-05
+          },
+          "shifted/alarm/returnedFault": {
+            "actual": -1.0360567013636051e-05,
+            "chooseLate": -9.07424257769256e-06,
+            "cornersArrival": 0.00010417591403013084,
+            "cornersLate": 5.441344099697026e-05,
+            "locked": 1.7565073586387965e-05,
+            "revisable": -2.792564060002403e-05
+          },
+          "shifted/fourth/all": {
+            "actual": -3.0785367544125118e-06,
+            "chooseLate": -2.461131788475401e-06,
+            "cornersArrival": 5.857017473858552e-05,
+            "cornersLate": 2.4316245195725888e-05,
+            "locked": 1.8685784110852972e-06,
+            "revisable": -4.947115165497817e-06
+          },
+          "shifted/fourth/change": {
+            "actual": 7.330095715727021e-06,
+            "chooseLate": 7.410618493891768e-06,
+            "cornersArrival": 7.167722671995707e-05,
+            "cornersLate": 1.4395587105217436e-05,
+            "locked": 9.58124802549889e-06,
+            "revisable": -2.251152309771871e-06
+          },
+          "shifted/fourth/fault": {
+            "actual": -0.00048179718776364963,
+            "chooseLate": -0.00048143191590990575,
+            "cornersArrival": 3.201713843607095e-05,
+            "cornersLate": -0.00045715662055427524,
+            "locked": -0.0004874648389658638,
+            "revisable": 5.667651202214174e-06
+          },
+          "shifted/fourth/matchedReturn": {
+            "actual": -3.0534992737868537e-06,
+            "chooseLate": -2.213860182083923e-06,
+            "cornersArrival": 4.710543871472564e-05,
+            "cornersLate": 3.337818157864812e-05,
+            "locked": 1.1384785121662736e-05,
+            "revisable": -1.4438284395449586e-05
+          },
+          "shifted/fourth/novel": {
+            "actual": -2.4530894030934825e-05,
+            "chooseLate": -2.372609215894242e-05,
+            "cornersArrival": 5.300258815235483e-05,
+            "cornersLate": 1.3213468484785359e-05,
+            "locked": -9.51918644291668e-06,
+            "revisable": -1.5011707588018149e-05
+          },
+          "shifted/fourth/returnedFault": {
+            "actual": -1.372624751493077e-05,
+            "chooseLate": -1.2455335709075144e-05,
+            "cornersArrival": 9.977599157071593e-05,
+            "cornersLate": 5.042369017142702e-05,
+            "locked": 1.7236742027357296e-05,
+            "revisable": -3.0962989542288055e-05
+          },
+          "usual/alarm/all": {
+            "actual": 2.4515592518053568e-05,
+            "chooseLate": 2.6692583671922922e-05,
+            "cornersArrival": 0.00014692693453002018,
+            "cornersLate": 6.624982233094434e-05,
+            "locked": 7.573410908832415e-06,
+            "revisable": 1.6942181609221136e-05
+          },
+          "usual/alarm/change": {
+            "actual": 0.0003073279981615691,
+            "chooseLate": 0.00031775554593516613,
+            "cornersArrival": 0.0006472204755934438,
+            "cornersLate": 0.0003900023939482526,
+            "locked": 0.00015115889810923033,
+            "revisable": 0.0001561691000523388
+          },
+          "usual/alarm/fault": {
+            "actual": -3.655771364395585e-05,
+            "chooseLate": -2.0640795267055357e-05,
+            "cornersArrival": 0.0006376451010569481,
+            "cornersLate": 0.00022421144781844247,
+            "locked": -0.00010782321327635852,
+            "revisable": 7.126549963240262e-05
+          },
+          "usual/alarm/matchedReturn": {
+            "actual": 3.087640675523489e-05,
+            "chooseLate": 3.194145826805715e-05,
+            "cornersArrival": 0.00015577195741009616,
+            "cornersLate": 6.407933228263409e-05,
+            "locked": -4.61605338231396e-06,
+            "revisable": 3.549246013754885e-05
+          },
+          "usual/alarm/novel": {
+            "actual": 2.7292093911997877e-05,
+            "chooseLate": 3.098239518419995e-05,
+            "cornersArrival": 0.00022448767805245687,
+            "cornersLate": 9.833097532187009e-05,
+            "locked": 4.800933054051675e-06,
+            "revisable": 2.249116085794615e-05
+          },
+          "usual/alarm/returnedFault": {
+            "actual": 2.102264553434703e-05,
+            "chooseLate": 2.4265956323502917e-05,
+            "cornersArrival": 0.00024290523019051624,
+            "cornersLate": 0.00013071639906749304,
+            "locked": 2.2261822045206485e-05,
+            "revisable": -1.2391765108594696e-06
+          },
+          "usual/fourth/all": {
+            "actual": 2.3336661659645522e-05,
+            "chooseLate": 2.550162585201704e-05,
+            "cornersArrival": 0.00014247497383364016,
+            "cornersLate": 6.260978234172098e-05,
+            "locked": 7.281828402279317e-06,
+            "revisable": 1.6054833257366236e-05
+          },
+          "usual/fourth/change": {
+            "actual": 0.0002995816477425853,
+            "chooseLate": 0.000310991778717292,
+            "cornersArrival": 0.0006289020239980795,
+            "cornersLate": 0.0003826790757919276,
+            "locked": 0.00013874819842785393,
+            "revisable": 0.00016083344931473162
+          },
+          "usual/fourth/fault": {
+            "actual": -5.379109304738339e-05,
+            "chooseLate": -3.850317023285775e-05,
+            "cornersArrival": 0.000600834779693412,
+            "cornersLate": 0.00018753598697209678,
+            "locked": -0.00010754587367785114,
+            "revisable": 5.3754780630467766e-05
+          },
+          "usual/fourth/matchedReturn": {
+            "actual": 2.770026121524066e-05,
+            "chooseLate": 2.874983469214728e-05,
+            "cornersArrival": 0.0001546023039908995,
+            "cornersLate": 5.997894826580557e-05,
+            "locked": -8.127712690356548e-06,
+            "revisable": 3.582797390559717e-05
+          },
+          "usual/fourth/novel": {
+            "actual": 2.6754284172922283e-05,
+            "chooseLate": 3.0460024084976502e-05,
+            "cornersArrival": 0.00021834491900265477,
+            "cornersLate": 9.327890599469487e-05,
+            "locked": 5.330655357333246e-06,
+            "revisable": 2.14236288155891e-05
+          },
+          "usual/fourth/returnedFault": {
+            "actual": 1.8970020247246957e-05,
+            "chooseLate": 2.207639464293012e-05,
+            "cornersArrival": 0.0002306469714847473,
+            "cornersLate": 0.00012076421954174772,
+            "locked": 2.3173510271057128e-05,
+            "revisable": -4.203490023810154e-06
+          }
+        }
+      }
+    },
+    "Qwen4476": {
+      "direct": {
+        "belowFirst": {
+          "actual": [
+            "usual/alarm/fault",
+            "shifted/alarm/matchedReturn",
+            "shifted/alarm/change",
+            "shifted/alarm/fault",
+            "shifted/alarm/returnedFault",
+            "shifted/alarm/novel",
+            "usual/fourth/fault",
+            "shifted/fourth/matchedReturn",
+            "shifted/fourth/fault",
+            "shifted/fourth/returnedFault",
+            "shifted/fourth/novel"
+          ],
+          "chooseLate": [
+            "usual/alarm/fault",
+            "shifted/alarm/matchedReturn",
+            "shifted/alarm/change",
+            "shifted/alarm/fault",
+            "shifted/alarm/returnedFault",
+            "shifted/alarm/novel",
+            "usual/fourth/fault",
+            "shifted/fourth/matchedReturn",
+            "shifted/fourth/fault",
+            "shifted/fourth/returnedFault",
+            "shifted/fourth/novel"
+          ],
+          "cornersArrival": [],
+          "cornersLate": [
+            "shifted/alarm/fault",
+            "shifted/fourth/fault"
+          ]
+        },
+        "rows": {
+          "shifted/alarm/all": {
+            "actual": -5.288784538289879e-06,
+            "chooseLate": -4.333752538503888e-06,
+            "cornersArrival": 5.90603531409933e-05,
+            "cornersLate": 2.3458601077953478e-05,
+            "locked": 1.1870777716114671e-07,
+            "revisable": -5.407492315451028e-06
+          },
+          "shifted/alarm/change": {
+            "actual": -1.2246058103632965e-06,
+            "chooseLate": -1.1632498693004389e-06,
+            "cornersArrival": 5.32719445570034e-05,
+            "cornersLate": 5.901470230829584e-06,
+            "locked": 1.0946491219412728e-06,
+            "revisable": -2.3192549323045706e-06
+          },
+          "shifted/alarm/fault": {
+            "actual": -0.0004410334737602952,
+            "chooseLate": -0.0004409246320600935,
+            "cornersArrival": 5.272960922943193e-05,
+            "cornersLate": -0.0004131761253959497,
+            "locked": -0.00046379079847413794,
+            "revisable": 2.2757324713842714e-05
+          },
+          "shifted/alarm/matchedReturn": {
+            "actual": -1.5753974517458662e-06,
+            "chooseLate": -2.9965376145605794e-07,
+            "cornersArrival": 4.724876071871867e-05,
+            "cornersLate": 2.8746431950016136e-05,
+            "locked": 6.615234409291567e-06,
+            "revisable": -8.19063186103743e-06
+          },
+          "shifted/alarm/novel": {
+            "actual": -2.634517149876045e-05,
+            "chooseLate": -2.5506628812899136e-05,
+            "cornersArrival": 5.2987695007362696e-05,
+            "cornersLate": 1.2389946456957684e-05,
+            "locked": -1.1223344788426614e-05,
+            "revisable": -1.5121826710333841e-05
+          },
+          "shifted/alarm/returnedFault": {
+            "actual": -9.834920716823398e-06,
+            "chooseLate": -8.390044381778328e-06,
+            "cornersArrival": 0.00010417591403013084,
+            "cornersLate": 5.13265970789422e-05,
+            "locked": 1.4478229668359893e-05,
+            "revisable": -2.4313150385183286e-05
+          },
+          "shifted/fourth/all": {
+            "actual": -4.962469820111895e-06,
+            "chooseLate": -4.029976256133795e-06,
+            "cornersArrival": 5.857017473858552e-05,
+            "cornersLate": 2.2992631696527985e-05,
+            "locked": 5.449649118873612e-07,
+            "revisable": -5.507434731999258e-06
+          },
+          "shifted/fourth/change": {
+            "actual": 1.62380718116832e-05,
+            "chooseLate": 1.6299906174854305e-05,
+            "cornersArrival": 7.167722671995707e-05,
+            "cornersLate": 2.3361035849726374e-05,
+            "locked": 1.8546696770007832e-05,
+            "revisable": -2.308624958324632e-06
+          },
+          "shifted/fourth/fault": {
+            "actual": -0.00045957516359866304,
+            "chooseLate": -0.00045949422650068156,
+            "cornersArrival": 3.201713843607095e-05,
+            "cornersLate": -0.00043453252026650393,
+            "locked": -0.0004648407386780925,
+            "revisable": 5.265575079429435e-06
+          },
+          "shifted/fourth/matchedReturn": {
+            "actual": -1.4855772819193101e-06,
+            "chooseLate": -2.1024098766397032e-07,
+            "cornersArrival": 4.710543871472564e-05,
+            "cornersLate": 2.8764728601808956e-05,
+            "locked": 6.771332144823559e-06,
+            "revisable": -8.256909426742861e-06
+          },
+          "shifted/fourth/novel": {
+            "actual": -2.587758482855036e-05,
+            "chooseLate": -2.5075019903033827e-05,
+            "cornersArrival": 5.300258815235483e-05,
+            "cornersLate": 1.2372991797925521e-05,
+            "locked": -1.0359663129776497e-05,
+            "revisable": -1.551792169877389e-05
+          },
+          "shifted/fourth/returnedFault": {
+            "actual": -1.2384523866132618e-05,
+            "chooseLate": -1.1079158533411605e-05,
+            "cornersArrival": 9.977599157071593e-05,
+            "cornersLate": 4.755376372221653e-05,
+            "locked": 1.4366815578146769e-05,
+            "revisable": -2.6751339444279402e-05
+          },
+          "usual/alarm/all": {
+            "actual": 2.7081491868492995e-05,
+            "chooseLate": 2.8062845385983747e-05,
+            "cornersArrival": 0.00014692693453002018,
+            "cornersLate": 6.807041184782034e-05,
+            "locked": 9.394000425708434e-06,
+            "revisable": 1.7687491442784567e-05
+          },
+          "usual/alarm/change": {
+            "actual": 0.0003161221707709982,
+            "chooseLate": 0.0003185483592089486,
+            "cornersArrival": 0.0006472204755934438,
+            "cornersLate": 0.00039068074198053,
+            "locked": 0.00015183724614150753,
+            "revisable": 0.00016428492462949062
+          },
+          "usual/alarm/fault": {
+            "actual": -4.2894858579153174e-05,
+            "chooseLate": -3.856950797834882e-05,
+            "cornersArrival": 0.0006376451010569481,
+            "cornersLate": 0.00022195161239399014,
+            "locked": -0.0001100830487008108,
+            "revisable": 6.718819012165762e-05
+          },
+          "usual/alarm/matchedReturn": {
+            "actual": 2.375183181824417e-05,
+            "chooseLate": 2.5128611819673656e-05,
+            "cornersArrival": 0.00015577195741009616,
+            "cornersLate": 6.283466318888337e-05,
+            "locked": -5.860722476064653e-06,
+            "revisable": 2.9612554294308844e-05
+          },
+          "usual/alarm/novel": {
+            "actual": 3.21952988445374e-05,
+            "chooseLate": 3.3567292151704974e-05,
+            "cornersArrival": 0.00022448767805245687,
+            "cornersLate": 0.00010091748468254148,
+            "locked": 7.38744241472304e-06,
+            "revisable": 2.4807856429814363e-05
+          },
+          "usual/alarm/returnedFault": {
+            "actual": 2.8804596383528256e-05,
+            "chooseLate": 3.0832735219172034e-05,
+            "cornersArrival": 0.00024290523019051624,
+            "cornersLate": 0.00013465940422663716,
+            "locked": 2.6204827204350592e-05,
+            "revisable": 2.5997691791776654e-06
+          },
+          "usual/fourth/all": {
+            "actual": 2.5674601659319353e-05,
+            "chooseLate": 2.662980367976156e-05,
+            "cornersArrival": 0.00014247497383364016,
+            "cornersLate": 6.446260225244284e-05,
+            "locked": 9.1346483130012e-06,
+            "revisable": 1.653995334631814e-05
+          },
+          "usual/fourth/change": {
+            "actual": 0.00031079317757558853,
+            "chooseLate": 0.0003131291863240174,
+            "cornersArrival": 0.0006289020239980795,
+            "cornersLate": 0.0003845879876451623,
+            "locked": 0.00014065711028108857,
+            "revisable": 0.00017013606729450004
+          },
+          "usual/fourth/fault": {
+            "actual": -6.093387389953543e-05,
+            "chooseLate": -5.6927171149834524e-05,
+            "cornersArrival": 0.000600834779693412,
+            "cornersLate": 0.0001855617362742955,
+            "locked": -0.00010952012437565232,
+            "revisable": 4.858625047611688e-05
+          },
+          "usual/fourth/matchedReturn": {
+            "actual": 2.206739637267171e-05,
+            "chooseLate": 2.341242572787678e-05,
+            "cornersArrival": 0.0001546023039908995,
+            "cornersLate": 6.00942770308548e-05,
+            "locked": -8.012383925307279e-06,
+            "revisable": 3.0079780297978986e-05
+          },
+          "usual/fourth/novel": {
+            "actual": 3.178143056484971e-05,
+            "chooseLate": 3.3105275934322865e-05,
+            "cornersArrival": 0.00021834491900265477,
+            "cornersLate": 9.61202841909525e-05,
+            "locked": 8.172033553590906e-06,
+            "revisable": 2.3609397011258816e-05
+          },
+          "usual/fourth/returnedFault": {
+            "actual": 2.5207721065502606e-05,
+            "chooseLate": 2.7238566678889556e-05,
+            "cornersArrival": 0.0002306469714847473,
+            "cornersLate": 0.00012419759383013564,
+            "locked": 2.6606884559445076e-05,
+            "revisable": -1.399163493942456e-06
+          }
+        }
+      },
+      "internal": {
+        "belowFirst": {
+          "actual": [
+            "usual/alarm/fault",
+            "shifted/alarm/matchedReturn",
+            "shifted/alarm/change",
+            "shifted/alarm/fault",
+            "shifted/alarm/returnedFault",
+            "shifted/alarm/novel",
+            "usual/fourth/fault",
+            "shifted/fourth/matchedReturn",
+            "shifted/fourth/fault",
+            "shifted/fourth/returnedFault",
+            "shifted/fourth/novel"
+          ],
+          "chooseLate": [
+            "usual/alarm/fault",
+            "shifted/alarm/change",
+            "shifted/alarm/fault",
+            "shifted/alarm/returnedFault",
+            "shifted/alarm/novel",
+            "usual/fourth/fault",
+            "shifted/fourth/fault",
+            "shifted/fourth/returnedFault",
+            "shifted/fourth/novel"
+          ],
+          "cornersArrival": [],
+          "cornersLate": [
+            "shifted/alarm/fault",
+            "shifted/fourth/fault"
+          ]
+        },
+        "rows": {
+          "shifted/alarm/all": {
+            "actual": -5.2649537645352435e-06,
+            "chooseLate": -4.343766445048489e-06,
+            "cornersArrival": 5.90603531409933e-05,
+            "cornersLate": 2.346724802301725e-05,
+            "locked": 1.273547222249094e-07,
+            "revisable": -5.392308486760149e-06
+          },
+          "shifted/alarm/change": {
+            "actual": -8.236093794043391e-07,
+            "chooseLate": -7.290620099489607e-07,
+            "cornersArrival": 5.32719445570034e-05,
+            "cornersLate": 6.168313105846508e-06,
+            "locked": 1.3614919969581977e-06,
+            "revisable": -2.185101376362536e-06
+          },
+          "shifted/alarm/fault": {
+            "actual": -0.00044041172253833253,
+            "chooseLate": -0.00044032060287930866,
+            "cornersArrival": 5.272960922943193e-05,
+            "cornersLate": -0.0004123622868040463,
+            "locked": -0.00046297695988223455,
+            "revisable": 2.2565237343901946e-05
+          },
+          "shifted/alarm/matchedReturn": {
+            "actual": -8.511147725434487e-07,
+            "chooseLate": 1.2765843669923084e-07,
+            "cornersArrival": 4.724876071871867e-05,
+            "cornersLate": 2.8418561129329398e-05,
+            "locked": 6.287363588604832e-06,
+            "revisable": -7.138478361148279e-06
+          },
+          "shifted/alarm/novel": {
+            "actual": -2.640197896854478e-05,
+            "chooseLate": -2.5395070144383486e-05,
+            "cornersArrival": 5.2987695007362696e-05,
+            "cornersLate": 1.2428723857064993e-05,
+            "locked": -1.1184567388319305e-05,
+            "revisable": -1.5217411580225488e-05
+          },
+          "shifted/alarm/returnedFault": {
+            "actual": -1.0564804366038683e-05,
+            "chooseLate": -8.937781488241996e-06,
+            "cornersArrival": 0.00010417591403013084,
+            "cornersLate": 5.108107047838224e-05,
+            "locked": 1.4232703067799944e-05,
+            "revisable": -2.479750743383863e-05
+          },
+          "shifted/fourth/all": {
+            "actual": -4.878001274540946e-06,
+            "chooseLate": -4.017191454257364e-06,
+            "cornersArrival": 5.857017473858552e-05,
+            "cornersLate": 2.3001475915181574e-05,
+            "locked": 5.538091305409639e-07,
+            "revisable": -5.431810405081908e-06
+          },
+          "shifted/fourth/change": {
+            "actual": 1.6698149059911975e-05,
+            "chooseLate": 1.6793772493925246e-05,
+            "cornersArrival": 7.167722671995707e-05,
+            "cornersLate": 2.3687741896708508e-05,
+            "locked": 1.8873402816989966e-05,
+            "revisable": -2.1752537570779923e-06
+          },
+          "shifted/fourth/fault": {
+            "actual": -0.0004589014141681983,
+            "chooseLate": -0.000458836302276397,
+            "cornersArrival": 3.201713843607095e-05,
+            "cornersLate": -0.00043372186542898176,
+            "locked": -0.00046403008384057027,
+            "revisable": 5.128669672372012e-06
+          },
+          "shifted/fourth/matchedReturn": {
+            "actual": -7.604975979875763e-07,
+            "chooseLate": 2.1720761950329852e-07,
+            "cornersArrival": 4.710543871472564e-05,
+            "cornersLate": 2.8440345580977912e-05,
+            "locked": 6.446949123992516e-06,
+            "revisable": -7.207446721980095e-06
+          },
+          "shifted/fourth/novel": {
+            "actual": -2.5859619943278215e-05,
+            "chooseLate": -2.495658982965979e-05,
+            "cornersArrival": 5.300258815235483e-05,
+            "cornersLate": 1.2422130386772779e-05,
+            "locked": -1.0310524540929236e-05,
+            "revisable": -1.5549095402348978e-05
+          },
+          "shifted/fourth/returnedFault": {
+            "actual": -1.291104656395818e-05,
+            "chooseLate": -1.1627202849669288e-05,
+            "cornersArrival": 9.977599157071593e-05,
+            "cornersLate": 4.7314588804768615e-05,
+            "locked": 1.4127640660698854e-05,
+            "revisable": -2.703868722465703e-05
+          },
+          "usual/alarm/all": {
+            "actual": 2.7400808906254593e-05,
+            "chooseLate": 2.8422186267248316e-05,
+            "cornersArrival": 0.00014692693453002018,
+            "cornersLate": 6.796449643693407e-05,
+            "locked": 9.288085014822147e-06,
+            "revisable": 1.8112723891432456e-05
+          },
+          "usual/alarm/change": {
+            "actual": 0.0003163828167525245,
+            "chooseLate": 0.0003179263459966826,
+            "cornersArrival": 0.0006472204755934438,
+            "cornersLate": 0.00039005695785089437,
+            "locked": 0.0001512134620118719,
+            "revisable": 0.00016516935474065244
+          },
+          "usual/alarm/fault": {
+            "actual": -4.285524666654665e-05,
+            "chooseLate": -3.860154224114512e-05,
+            "cornersArrival": 0.0006376451010569481,
+            "cornersLate": 0.00022092782458993935,
+            "locked": -0.00011110683650486153,
+            "revisable": 6.825158983831489e-05
+          },
+          "usual/alarm/matchedReturn": {
+            "actual": 2.4023626755764845e-05,
+            "chooseLate": 2.5501956430173496e-05,
+            "cornersArrival": 0.00015577195741009616,
+            "cornersLate": 6.243016461436787e-05,
+            "locked": -6.26522105058021e-06,
+            "revisable": 3.0288847806345044e-05
+          },
+          "usual/alarm/novel": {
+            "actual": 3.268505220730791e-05,
+            "chooseLate": 3.415256861930196e-05,
+            "cornersArrival": 0.00022448767805245687,
+            "cornersLate": 0.00010062585200063991,
+            "locked": 7.0958097328215695e-06,
+            "revisable": 2.5589242474486377e-05
+          },
+          "usual/alarm/returnedFault": {
+            "actual": 3.1208972316905724e-05,
+            "chooseLate": 3.396574451907617e-05,
+            "cornersArrival": 0.00024290523019051624,
+            "cornersLate": 0.00013476477278908468,
+            "locked": 2.6310195766798108e-05,
+            "revisable": 4.898776550107612e-06
+          },
+          "usual/fourth/all": {
+            "actual": 2.6067249456196198e-05,
+            "chooseLate": 2.707458599664205e-05,
+            "cornersArrival": 0.00014247497383364016,
+            "cornersLate": 6.438823889659174e-05,
+            "locked": 9.060284957150115e-06,
+            "revisable": 1.7006964499046107e-05
+          },
+          "usual/fourth/change": {
+            "actual": 0.0003108786967509026,
+            "chooseLate": 0.0003123718338203179,
+            "cornersArrival": 0.0006289020239980795,
+            "cornersLate": 0.00038373678689587005,
+            "locked": 0.0001398059095317962,
+            "revisable": 0.00017107278721910634
+          },
+          "usual/fourth/fault": {
+            "actual": -6.046247196698869e-05,
+            "chooseLate": -5.6243389238621935e-05,
+            "cornersArrival": 0.000600834779693412,
+            "cornersLate": 0.00018452411093089997,
+            "locked": -0.00011055774971904785,
+            "revisable": 5.009527775205918e-05
+          },
+          "usual/fourth/matchedReturn": {
+            "actual": 2.301277839792243e-05,
+            "chooseLate": 2.4452205872202114e-05,
+            "cornersArrival": 0.0001546023039908995,
+            "cornersLate": 6.039620611431169e-05,
+            "locked": -7.710454841850387e-06,
+            "revisable": 3.0723233239772836e-05
+          },
+          "usual/fourth/novel": {
+            "actual": 3.230394370950509e-05,
+            "chooseLate": 3.374491528571178e-05,
+            "cornersArrival": 0.00021834491900265477,
+            "cornersLate": 9.580410532730667e-05,
+            "locked": 7.855854689945052e-06,
+            "revisable": 2.4448089019560034e-05
+          },
+          "usual/fourth/returnedFault": {
+            "actual": 2.768958712944779e-05,
+            "chooseLate": 3.0378636743956162e-05,
+            "cornersArrival": 0.0002306469714847473,
+            "cornersLate": 0.0001242714169016023,
+            "locked": 2.668070763091171e-05,
+            "revisable": 1.0088794985360852e-06
+          }
+        }
+      }
+    }
+  },
+  "primary": "2fd3e3840231dfd8d274cf47527d0353368c3fc55bd0830f2431016d2d5fa8c7",
+  "registration": "d2b1693785adb53522c0b952737bc06d944d0b34",
+  "run": 4576
+}

@@ -1,0 +1,62 @@
+{
+  "cases": 1024,
+  "constantTargets": 30,
+  "correction": {
+    "brier": {
+      "RTM": 0.15149967994969216,
+      "correctedExact": 0.15149967994969216,
+      "empirical": 0.17257041913593757,
+      "mappedTargetOnly": 0.15435556642401543,
+      "originalExact": 0.16980668465066387,
+      "structural": 0.18209280464319688
+    },
+    "cases": 1024,
+    "compared": {
+      "correctedExact": {
+        "interval": [
+          0.0,
+          0.0
+        ],
+        "novel": 0.0,
+        "overall": 0.0
+      },
+      "empirical": {
+        "interval": [
+          0.016275218953429118,
+          0.02575005472583513
+        ],
+        "novel": 0.02570725842109823,
+        "overall": 0.02107073918624543
+      },
+      "mappedTargetOnly": {
+        "interval": [
+          0.0011707041044717703,
+          0.00459775898491539
+        ],
+        "novel": 0.0028488956193255008,
+        "overall": 0.0028558864743233135
+      },
+      "originalExact": {
+        "interval": [
+          0.014480687963506302,
+          0.022024470324412723
+        ],
+        "novel": 0.019675190135893122,
+        "overall": 0.01830700470097174
+      },
+      "structural": {
+        "interval": [
+          0.02450088436718835,
+          0.0367050360856495
+        ],
+        "novel": 0.025876279268471573,
+        "overall": 0.030593124693504753
+      }
+    },
+    "passesPredictiveGate": true
+  },
+  "correctionPass": true,
+  "replayRun": 674,
+  "run": 682,
+  "seal": "7d65fbe68feca615ba0e47160d99036b30d7e135df3228f01f40f48d7e188cce"
+}

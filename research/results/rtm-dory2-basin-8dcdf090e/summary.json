@@ -1,0 +1,5615 @@
+{
+  "activeImprovement": false,
+  "audit": {
+    "992201": {
+      "brier": {
+        "counts": 0.09816967805033311,
+        "hierarchy": 0.09729933892419304,
+        "hierarchyAtInternal": 0.0985247670694522,
+        "uniform": 0.10637427335263745
+      },
+      "selectedRisk": {
+        "counts": 0.10004948099852914,
+        "direct": 0.10065405015747735,
+        "fixed": 0.11373061825962932,
+        "folded": 0.10011153334170685,
+        "hierarchy": 0.09929366903220345,
+        "internal": 0.10011153334170685,
+        "reverse": 0.10176564871683218,
+        "uniform": 0.10120904298678828,
+        "zero": 0.10143417354674682
+      }
+    },
+    "992202": {
+      "brier": {
+        "counts": 0.09816967805033311,
+        "hierarchy": 0.09729933892419304,
+        "hierarchyAtInternal": 0.09989104250090507,
+        "uniform": 0.10637427335263745
+      },
+      "selectedRisk": {
+        "counts": 0.10004948099852914,
+        "direct": 0.10070867973266746,
+        "fixed": 0.11373061825962932,
+        "folded": 0.09997492319944377,
+        "hierarchy": 0.09929366903220345,
+        "internal": 0.09997492319944377,
+        "reverse": 0.10199707143358361,
+        "uniform": 0.10120904298678828,
+        "zero": 0.10167148468191035
+      }
+    }
+  },
+  "seeds": {
+    "992201": {
+      "activeImprovement": false,
+      "choices": {
+        "counts": {
+          "counts": [
+            296,
+            608,
+            248
+          ],
+          "disagreeInternal": 126,
+          "languageDisagreements": 0
+        },
+        "direct": {
+          "counts": [
+            266,
+            684,
+            202
+          ],
+          "disagreeInternal": 105,
+          "languageDisagreements": 0
+        },
+        "fixed": {
+          "counts": [
+            0,
+            1152,
+            0
+          ],
+          "disagreeInternal": 506,
+          "languageDisagreements": 0
+        },
+        "folded": {
+          "counts": [
+            277,
+            646,
+            229
+          ],
+          "disagreeInternal": 0,
+          "languageDisagreements": 33
+        },
+        "hierarchy": {
+          "counts": [
+            278,
+            640,
+            234
+          ],
+          "disagreeInternal": 99,
+          "languageDisagreements": 0
+        },
+        "internal": {
+          "counts": [
+            277,
+            646,
+            229
+          ],
+          "disagreeInternal": 0,
+          "languageDisagreements": 33
+        },
+        "reverse": {
+          "counts": [
+            280,
+            627,
+            245
+          ],
+          "disagreeInternal": 207,
+          "languageDisagreements": 29
+        },
+        "uniform": {
+          "counts": [
+            298,
+            606,
+            248
+          ],
+          "disagreeInternal": 188,
+          "languageDisagreements": 0
+        },
+        "zero": {
+          "counts": [
+            290,
+            604,
+            258
+          ],
+          "disagreeInternal": 188,
+          "languageDisagreements": 0
+        }
+      },
+      "criteria": {
+        "fixedAccuracy": true,
+        "fixedBrier": true,
+        "restored": true,
+        "uniformAccuracy": true,
+        "uniformBrier": false,
+        "withdrawn": true
+      },
+      "readoutBrierGap": 0.0055855298434800554,
+      "restored": true,
+      "scores": {
+        "before": {
+          "bitDisagreementsInternal": 293,
+          "brier": 0.1713438923087873,
+          "brierRange": [
+            0.10660807291666667,
+            0.2766384548611111
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 425,
+              "deferred": 260,
+              "fixedByInternal": 107,
+              "lostByInternal": 36,
+              "nondeferred": 316,
+              "nondeferredErrorRate": 0.13924050632911392,
+              "nondeferredErrors": 44,
+              "total": 576
+            },
+            "ko": {
+              "correct": 426,
+              "deferred": 244,
+              "fixedByInternal": 110,
+              "lostByInternal": 40,
+              "nondeferred": 332,
+              "nondeferredErrorRate": 0.14759036144578314,
+              "nondeferredErrors": 49,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 159,
+              "deferred": 241,
+              "fixedByInternal": 92,
+              "lostByInternal": 38,
+              "nondeferred": 47,
+              "nondeferredErrorRate": 0.3404255319148936,
+              "nondeferredErrors": 16,
+              "total": 288
+            },
+            "invert": {
+              "correct": 244,
+              "deferred": 37,
+              "fixedByInternal": 26,
+              "lostByInternal": 6,
+              "nondeferred": 251,
+              "nondeferredErrorRate": 0.13147410358565736,
+              "nondeferredErrors": 33,
+              "total": 288
+            },
+            "keep": {
+              "correct": 252,
+              "deferred": 52,
+              "fixedByInternal": 25,
+              "lostByInternal": 12,
+              "nondeferred": 236,
+              "nondeferredErrorRate": 0.1059322033898305,
+              "nondeferredErrors": 25,
+              "total": 288
+            },
+            "swap": {
+              "correct": 196,
+              "deferred": 174,
+              "fixedByInternal": 74,
+              "lostByInternal": 20,
+              "nondeferred": 114,
+              "nondeferredErrorRate": 0.16666666666666666,
+              "nondeferredErrors": 19,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 436,
+              "deferred": 219,
+              "fixedByInternal": 105,
+              "lostByInternal": 47,
+              "nondeferred": 357,
+              "nondeferredErrorRate": 0.13165266106442577,
+              "nondeferredErrors": 47,
+              "total": 576
+            },
+            "7": {
+              "correct": 415,
+              "deferred": 285,
+              "fixedByInternal": 112,
+              "lostByInternal": 29,
+              "nondeferred": 291,
+              "nondeferredErrorRate": 0.15807560137457044,
+              "nondeferredErrors": 46,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 216,
+              "deferred": 127,
+              "fixedByInternal": 55,
+              "lostByInternal": 25,
+              "nondeferred": 161,
+              "nondeferredErrorRate": 0.13043478260869565,
+              "nondeferredErrors": 21,
+              "total": 288
+            },
+            "7": {
+              "correct": 216,
+              "deferred": 126,
+              "fixedByInternal": 46,
+              "lostByInternal": 16,
+              "nondeferred": 162,
+              "nondeferredErrorRate": 0.11728395061728394,
+              "nondeferredErrors": 19,
+              "total": 288
+            },
+            "8": {
+              "correct": 222,
+              "deferred": 122,
+              "fixedByInternal": 51,
+              "lostByInternal": 17,
+              "nondeferred": 166,
+              "nondeferredErrorRate": 0.0963855421686747,
+              "nondeferredErrors": 16,
+              "total": 288
+            },
+            "9": {
+              "correct": 197,
+              "deferred": 129,
+              "fixedByInternal": 65,
+              "lostByInternal": 18,
+              "nondeferred": 159,
+              "nondeferredErrorRate": 0.23270440251572327,
+              "nondeferredErrors": 37,
+              "total": 288
+            }
+          },
+          "correct": 851,
+          "deferDisagreementsInternal": 371,
+          "deferred": 504,
+          "fixedByInternal": 217,
+          "languageDisagreements": 11,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 635,
+              "deferred": 377,
+              "fixedByInternal": 162,
+              "lostByInternal": 51,
+              "nondeferred": 487,
+              "nondeferredErrorRate": 0.14784394250513347,
+              "nondeferredErrors": 72,
+              "total": 864
+            },
+            "7": {
+              "correct": 635,
+              "deferred": 378,
+              "fixedByInternal": 171,
+              "lostByInternal": 60,
+              "nondeferred": 486,
+              "nondeferredErrorRate": 0.1522633744855967,
+              "nondeferredErrors": 74,
+              "total": 864
+            },
+            "8": {
+              "correct": 629,
+              "deferred": 382,
+              "fixedByInternal": 166,
+              "lostByInternal": 59,
+              "nondeferred": 482,
+              "nondeferredErrorRate": 0.15975103734439833,
+              "nondeferredErrors": 77,
+              "total": 864
+            },
+            "9": {
+              "correct": 654,
+              "deferred": 375,
+              "fixedByInternal": 152,
+              "lostByInternal": 58,
+              "nondeferred": 489,
+              "nondeferredErrorRate": 0.11451942740286299,
+              "nondeferredErrors": 56,
+              "total": 864
+            }
+          },
+          "lostByInternal": 76,
+          "nondeferred": 648,
+          "nondeferredErrorRate": 0.14351851851851852,
+          "nondeferredErrors": 93,
+          "pairedCorrect": 420,
+          "total": 1152
+        },
+        "counts": {
+          "bitDisagreementsInternal": 46,
+          "brier": 0.09816967805033311,
+          "brierRange": [
+            0.060546875,
+            0.1833767361111111
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 500,
+              "deferred": 138,
+              "fixedByInternal": 8,
+              "lostByInternal": 12,
+              "nondeferred": 438,
+              "nondeferredErrorRate": 0.0730593607305936,
+              "nondeferredErrors": 32,
+              "total": 576
+            },
+            "ko": {
+              "correct": 500,
+              "deferred": 138,
+              "fixedByInternal": 11,
+              "lostByInternal": 15,
+              "nondeferred": 438,
+              "nondeferredErrorRate": 0.0730593607305936,
+              "nondeferredErrors": 32,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 216,
+              "deferred": 108,
+              "fixedByInternal": 7,
+              "lostByInternal": 10,
+              "nondeferred": 180,
+              "nondeferredErrorRate": 0.18888888888888888,
+              "nondeferredErrors": 34,
+              "total": 288
+            },
+            "invert": {
+              "correct": 264,
+              "deferred": 36,
+              "fixedByInternal": 2,
+              "lostByInternal": 2,
+              "nondeferred": 252,
+              "nondeferredErrorRate": 0.03968253968253968,
+              "nondeferredErrors": 10,
+              "total": 288
+            },
+            "keep": {
+              "correct": 268,
+              "deferred": 34,
+              "fixedByInternal": 0,
+              "lostByInternal": 3,
+              "nondeferred": 254,
+              "nondeferredErrorRate": 0.05511811023622047,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "swap": {
+              "correct": 252,
+              "deferred": 98,
+              "fixedByInternal": 10,
+              "lostByInternal": 12,
+              "nondeferred": 190,
+              "nondeferredErrorRate": 0.031578947368421054,
+              "nondeferredErrors": 6,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 490,
+              "deferred": 130,
+              "fixedByInternal": 17,
+              "lostByInternal": 13,
+              "nondeferred": 446,
+              "nondeferredErrorRate": 0.07623318385650224,
+              "nondeferredErrors": 34,
+              "total": 576
+            },
+            "7": {
+              "correct": 510,
+              "deferred": 146,
+              "fixedByInternal": 2,
+              "lostByInternal": 14,
+              "nondeferred": 430,
+              "nondeferredErrorRate": 0.06976744186046512,
+              "nondeferredErrors": 30,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 246,
+              "deferred": 90,
+              "fixedByInternal": 5,
+              "lostByInternal": 5,
+              "nondeferred": 198,
+              "nondeferredErrorRate": 0.0707070707070707,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "7": {
+              "correct": 250,
+              "deferred": 62,
+              "fixedByInternal": 6,
+              "lostByInternal": 10,
+              "nondeferred": 226,
+              "nondeferredErrorRate": 0.07964601769911504,
+              "nondeferredErrors": 18,
+              "total": 288
+            },
+            "8": {
+              "correct": 258,
+              "deferred": 58,
+              "fixedByInternal": 8,
+              "lostByInternal": 10,
+              "nondeferred": 230,
+              "nondeferredErrorRate": 0.06086956521739131,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "9": {
+              "correct": 246,
+              "deferred": 66,
+              "fixedByInternal": 0,
+              "lostByInternal": 2,
+              "nondeferred": 222,
+              "nondeferredErrorRate": 0.08108108108108109,
+              "nondeferredErrors": 18,
+              "total": 288
+            }
+          },
+          "correct": 1000,
+          "deferDisagreementsInternal": 127,
+          "deferred": 276,
+          "fixedByInternal": 19,
+          "languageDisagreements": 0,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 754,
+              "deferred": 186,
+              "fixedByInternal": 14,
+              "lostByInternal": 22,
+              "nondeferred": 678,
+              "nondeferredErrorRate": 0.07374631268436578,
+              "nondeferredErrors": 50,
+              "total": 864
+            },
+            "7": {
+              "correct": 750,
+              "deferred": 214,
+              "fixedByInternal": 13,
+              "lostByInternal": 17,
+              "nondeferred": 650,
+              "nondeferredErrorRate": 0.07076923076923076,
+              "nondeferredErrors": 46,
+              "total": 864
+            },
+            "8": {
+              "correct": 742,
+              "deferred": 218,
+              "fixedByInternal": 11,
+              "lostByInternal": 17,
+              "nondeferred": 646,
+              "nondeferredErrorRate": 0.07739938080495357,
+              "nondeferredErrors": 50,
+              "total": 864
+            },
+            "9": {
+              "correct": 754,
+              "deferred": 210,
+              "fixedByInternal": 19,
+              "lostByInternal": 25,
+              "nondeferred": 654,
+              "nondeferredErrorRate": 0.07033639143730887,
+              "nondeferredErrors": 46,
+              "total": 864
+            }
+          },
+          "lostByInternal": 27,
+          "nondeferred": 876,
+          "nondeferredErrorRate": 0.0730593607305936,
+          "nondeferredErrors": 64,
+          "pairedCorrect": 500,
+          "total": 1152
+        },
+        "direct": {
+          "bitDisagreementsInternal": 46,
+          "brier": 0.10931456545067054,
+          "brierRange": [
+            0.0675998263888889,
+            0.19715711805555555
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 491,
+              "deferred": 152,
+              "fixedByInternal": 15,
+              "lostByInternal": 10,
+              "nondeferred": 424,
+              "nondeferredErrorRate": 0.08490566037735849,
+              "nondeferredErrors": 36,
+              "total": 576
+            },
+            "ko": {
+              "correct": 491,
+              "deferred": 152,
+              "fixedByInternal": 13,
+              "lostByInternal": 8,
+              "nondeferred": 424,
+              "nondeferredErrorRate": 0.08490566037735849,
+              "nondeferredErrors": 36,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 208,
+              "deferred": 136,
+              "fixedByInternal": 13,
+              "lostByInternal": 8,
+              "nondeferred": 152,
+              "nondeferredErrorRate": 0.18421052631578946,
+              "nondeferredErrors": 28,
+              "total": 288
+            },
+            "invert": {
+              "correct": 262,
+              "deferred": 30,
+              "fixedByInternal": 2,
+              "lostByInternal": 0,
+              "nondeferred": 258,
+              "nondeferredErrorRate": 0.05426356589147287,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "keep": {
+              "correct": 264,
+              "deferred": 34,
+              "fixedByInternal": 3,
+              "lostByInternal": 2,
+              "nondeferred": 254,
+              "nondeferredErrorRate": 0.06299212598425197,
+              "nondeferredErrors": 16,
+              "total": 288
+            },
+            "swap": {
+              "correct": 248,
+              "deferred": 104,
+              "fixedByInternal": 10,
+              "lostByInternal": 8,
+              "nondeferred": 184,
+              "nondeferredErrorRate": 0.07608695652173914,
+              "nondeferredErrors": 14,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 496,
+              "deferred": 158,
+              "fixedByInternal": 10,
+              "lostByInternal": 12,
+              "nondeferred": 418,
+              "nondeferredErrorRate": 0.06698564593301436,
+              "nondeferredErrors": 28,
+              "total": 576
+            },
+            "7": {
+              "correct": 486,
+              "deferred": 146,
+              "fixedByInternal": 18,
+              "lostByInternal": 6,
+              "nondeferred": 430,
+              "nondeferredErrorRate": 0.10232558139534884,
+              "nondeferredErrors": 44,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 244,
+              "deferred": 82,
+              "fixedByInternal": 8,
+              "lostByInternal": 6,
+              "nondeferred": 206,
+              "nondeferredErrorRate": 0.06796116504854369,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "7": {
+              "correct": 240,
+              "deferred": 62,
+              "fixedByInternal": 10,
+              "lostByInternal": 4,
+              "nondeferred": 226,
+              "nondeferredErrorRate": 0.08849557522123894,
+              "nondeferredErrors": 20,
+              "total": 288
+            },
+            "8": {
+              "correct": 252,
+              "deferred": 78,
+              "fixedByInternal": 8,
+              "lostByInternal": 4,
+              "nondeferred": 210,
+              "nondeferredErrorRate": 0.0761904761904762,
+              "nondeferredErrors": 16,
+              "total": 288
+            },
+            "9": {
+              "correct": 246,
+              "deferred": 82,
+              "fixedByInternal": 2,
+              "lostByInternal": 4,
+              "nondeferred": 206,
+              "nondeferredErrorRate": 0.10679611650485436,
+              "nondeferredErrors": 22,
+              "total": 288
+            }
+          },
+          "correct": 982,
+          "deferDisagreementsInternal": 97,
+          "deferred": 304,
+          "fixedByInternal": 28,
+          "languageDisagreements": 0,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 738,
+              "deferred": 222,
+              "fixedByInternal": 20,
+              "lostByInternal": 12,
+              "nondeferred": 642,
+              "nondeferredErrorRate": 0.09034267912772585,
+              "nondeferredErrors": 58,
+              "total": 864
+            },
+            "7": {
+              "correct": 742,
+              "deferred": 242,
+              "fixedByInternal": 18,
+              "lostByInternal": 14,
+              "nondeferred": 622,
+              "nondeferredErrorRate": 0.08360128617363344,
+              "nondeferredErrors": 52,
+              "total": 864
+            },
+            "8": {
+              "correct": 730,
+              "deferred": 226,
+              "fixedByInternal": 20,
+              "lostByInternal": 14,
+              "nondeferred": 638,
+              "nondeferredErrorRate": 0.0877742946708464,
+              "nondeferredErrors": 56,
+              "total": 864
+            },
+            "9": {
+              "correct": 736,
+              "deferred": 222,
+              "fixedByInternal": 26,
+              "lostByInternal": 14,
+              "nondeferred": 642,
+              "nondeferredErrorRate": 0.0778816199376947,
+              "nondeferredErrors": 50,
+              "total": 864
+            }
+          },
+          "lostByInternal": 18,
+          "nondeferred": 848,
+          "nondeferredErrorRate": 0.08490566037735849,
+          "nondeferredErrors": 72,
+          "pairedCorrect": 491,
+          "total": 1152
+        },
+        "edited": {
+          "bitDisagreementsInternal": 923,
+          "brier": 0.4686254396006977,
+          "brierRange": [
+            0.31103515625,
+            0.6199544270833334
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 160,
+              "deferred": 267,
+              "fixedByInternal": 396,
+              "lostByInternal": 60,
+              "nondeferred": 309,
+              "nondeferredErrorRate": 0.7346278317152104,
+              "nondeferredErrors": 227,
+              "total": 576
+            },
+            "ko": {
+              "correct": 155,
+              "deferred": 273,
+              "fixedByInternal": 404,
+              "lostByInternal": 63,
+              "nondeferred": 303,
+              "nondeferredErrorRate": 0.7260726072607261,
+              "nondeferredErrors": 220,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 89,
+              "deferred": 137,
+              "fixedByInternal": 184,
+              "lostByInternal": 60,
+              "nondeferred": 151,
+              "nondeferredErrorRate": 0.6622516556291391,
+              "nondeferredErrors": 100,
+              "total": 288
+            },
+            "invert": {
+              "correct": 79,
+              "deferred": 140,
+              "fixedByInternal": 203,
+              "lostByInternal": 18,
+              "nondeferred": 148,
+              "nondeferredErrorRate": 0.7297297297297297,
+              "nondeferredErrors": 108,
+              "total": 288
+            },
+            "keep": {
+              "correct": 57,
+              "deferred": 152,
+              "fixedByInternal": 225,
+              "lostByInternal": 17,
+              "nondeferred": 136,
+              "nondeferredErrorRate": 0.8308823529411765,
+              "nondeferredErrors": 113,
+              "total": 288
+            },
+            "swap": {
+              "correct": 90,
+              "deferred": 111,
+              "fixedByInternal": 188,
+              "lostByInternal": 28,
+              "nondeferred": 177,
+              "nondeferredErrorRate": 0.711864406779661,
+              "nondeferredErrors": 126,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 167,
+              "deferred": 271,
+              "fixedByInternal": 389,
+              "lostByInternal": 62,
+              "nondeferred": 305,
+              "nondeferredErrorRate": 0.6852459016393443,
+              "nondeferredErrors": 209,
+              "total": 576
+            },
+            "7": {
+              "correct": 148,
+              "deferred": 269,
+              "fixedByInternal": 411,
+              "lostByInternal": 61,
+              "nondeferred": 307,
+              "nondeferredErrorRate": 0.7752442996742671,
+              "nondeferredErrors": 238,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 80,
+              "deferred": 136,
+              "fixedByInternal": 198,
+              "lostByInternal": 32,
+              "nondeferred": 152,
+              "nondeferredErrorRate": 0.7236842105263158,
+              "nondeferredErrors": 110,
+              "total": 288
+            },
+            "7": {
+              "correct": 80,
+              "deferred": 144,
+              "fixedByInternal": 196,
+              "lostByInternal": 30,
+              "nondeferred": 144,
+              "nondeferredErrorRate": 0.7361111111111112,
+              "nondeferredErrors": 106,
+              "total": 288
+            },
+            "8": {
+              "correct": 77,
+              "deferred": 130,
+              "fixedByInternal": 207,
+              "lostByInternal": 28,
+              "nondeferred": 158,
+              "nondeferredErrorRate": 0.6835443037974683,
+              "nondeferredErrors": 108,
+              "total": 288
+            },
+            "9": {
+              "correct": 78,
+              "deferred": 130,
+              "fixedByInternal": 199,
+              "lostByInternal": 33,
+              "nondeferred": 158,
+              "nondeferredErrorRate": 0.7784810126582279,
+              "nondeferredErrors": 123,
+              "total": 288
+            }
+          },
+          "correct": 315,
+          "deferDisagreementsInternal": 715,
+          "deferred": 540,
+          "fixedByInternal": 800,
+          "languageDisagreements": 19,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 235,
+              "deferred": 404,
+              "fixedByInternal": 602,
+              "lostByInternal": 91,
+              "nondeferred": 460,
+              "nondeferredErrorRate": 0.7326086956521739,
+              "nondeferredErrors": 337,
+              "total": 864
+            },
+            "7": {
+              "correct": 235,
+              "deferred": 396,
+              "fixedByInternal": 604,
+              "lostByInternal": 93,
+              "nondeferred": 468,
+              "nondeferredErrorRate": 0.7286324786324786,
+              "nondeferredErrors": 341,
+              "total": 864
+            },
+            "8": {
+              "correct": 238,
+              "deferred": 410,
+              "fixedByInternal": 593,
+              "lostByInternal": 95,
+              "nondeferred": 454,
+              "nondeferredErrorRate": 0.7466960352422908,
+              "nondeferredErrors": 339,
+              "total": 864
+            },
+            "9": {
+              "correct": 237,
+              "deferred": 410,
+              "fixedByInternal": 601,
+              "lostByInternal": 90,
+              "nondeferred": 454,
+              "nondeferredErrorRate": 0.7136563876651982,
+              "nondeferredErrors": 324,
+              "total": 864
+            }
+          },
+          "lostByInternal": 123,
+          "nondeferred": 612,
+          "nondeferredErrorRate": 0.7303921568627451,
+          "nondeferredErrors": 447,
+          "pairedCorrect": 148,
+          "total": 1152
+        },
+        "fixed": {
+          "bitDisagreementsInternal": 102,
+          "brier": 0.122895103951609,
+          "brierRange": [
+            0.07660590277777778,
+            0.21419270833333334
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 474,
+              "deferred": 171,
+              "fixedByInternal": 37,
+              "lostByInternal": 15,
+              "nondeferred": 405,
+              "nondeferredErrorRate": 0.09135802469135802,
+              "nondeferredErrors": 37,
+              "total": 576
+            },
+            "ko": {
+              "correct": 476,
+              "deferred": 161,
+              "fixedByInternal": 35,
+              "lostByInternal": 15,
+              "nondeferred": 415,
+              "nondeferredErrorRate": 0.10120481927710843,
+              "nondeferredErrors": 42,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 204,
+              "deferred": 152,
+              "fixedByInternal": 21,
+              "lostByInternal": 12,
+              "nondeferred": 136,
+              "nondeferredErrorRate": 0.13970588235294118,
+              "nondeferredErrors": 19,
+              "total": 288
+            },
+            "invert": {
+              "correct": 260,
+              "deferred": 28,
+              "fixedByInternal": 8,
+              "lostByInternal": 4,
+              "nondeferred": 260,
+              "nondeferredErrorRate": 0.08461538461538462,
+              "nondeferredErrors": 22,
+              "total": 288
+            },
+            "keep": {
+              "correct": 259,
+              "deferred": 46,
+              "fixedByInternal": 10,
+              "lostByInternal": 4,
+              "nondeferred": 242,
+              "nondeferredErrorRate": 0.06611570247933884,
+              "nondeferredErrors": 16,
+              "total": 288
+            },
+            "swap": {
+              "correct": 227,
+              "deferred": 106,
+              "fixedByInternal": 33,
+              "lostByInternal": 10,
+              "nondeferred": 182,
+              "nondeferredErrorRate": 0.12087912087912088,
+              "nondeferredErrors": 22,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 465,
+              "deferred": 168,
+              "fixedByInternal": 47,
+              "lostByInternal": 18,
+              "nondeferred": 408,
+              "nondeferredErrorRate": 0.10784313725490197,
+              "nondeferredErrors": 44,
+              "total": 576
+            },
+            "7": {
+              "correct": 485,
+              "deferred": 164,
+              "fixedByInternal": 25,
+              "lostByInternal": 12,
+              "nondeferred": 412,
+              "nondeferredErrorRate": 0.08495145631067962,
+              "nondeferredErrors": 35,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 227,
+              "deferred": 98,
+              "fixedByInternal": 25,
+              "lostByInternal": 6,
+              "nondeferred": 190,
+              "nondeferredErrorRate": 0.06842105263157895,
+              "nondeferredErrors": 13,
+              "total": 288
+            },
+            "7": {
+              "correct": 236,
+              "deferred": 85,
+              "fixedByInternal": 14,
+              "lostByInternal": 4,
+              "nondeferred": 203,
+              "nondeferredErrorRate": 0.11330049261083744,
+              "nondeferredErrors": 23,
+              "total": 288
+            },
+            "8": {
+              "correct": 251,
+              "deferred": 72,
+              "fixedByInternal": 13,
+              "lostByInternal": 8,
+              "nondeferred": 216,
+              "nondeferredErrorRate": 0.07407407407407407,
+              "nondeferredErrors": 16,
+              "total": 288
+            },
+            "9": {
+              "correct": 236,
+              "deferred": 77,
+              "fixedByInternal": 20,
+              "lostByInternal": 12,
+              "nondeferred": 211,
+              "nondeferredErrorRate": 0.12796208530805686,
+              "nondeferredErrors": 27,
+              "total": 288
+            }
+          },
+          "correct": 950,
+          "deferDisagreementsInternal": 135,
+          "deferred": 332,
+          "fixedByInternal": 72,
+          "languageDisagreements": 8,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 723,
+              "deferred": 234,
+              "fixedByInternal": 47,
+              "lostByInternal": 24,
+              "nondeferred": 630,
+              "nondeferredErrorRate": 0.10476190476190476,
+              "nondeferredErrors": 66,
+              "total": 864
+            },
+            "7": {
+              "correct": 714,
+              "deferred": 247,
+              "fixedByInternal": 58,
+              "lostByInternal": 26,
+              "nondeferred": 617,
+              "nondeferredErrorRate": 0.09076175040518639,
+              "nondeferredErrors": 56,
+              "total": 864
+            },
+            "8": {
+              "correct": 699,
+              "deferred": 260,
+              "fixedByInternal": 59,
+              "lostByInternal": 22,
+              "nondeferred": 604,
+              "nondeferredErrorRate": 0.10430463576158941,
+              "nondeferredErrors": 63,
+              "total": 864
+            },
+            "9": {
+              "correct": 714,
+              "deferred": 255,
+              "fixedByInternal": 52,
+              "lostByInternal": 18,
+              "nondeferred": 609,
+              "nondeferredErrorRate": 0.08538587848932677,
+              "nondeferredErrors": 52,
+              "total": 864
+            }
+          },
+          "lostByInternal": 30,
+          "nondeferred": 820,
+          "nondeferredErrorRate": 0.09634146341463415,
+          "nondeferredErrors": 79,
+          "pairedCorrect": 471,
+          "total": 1152
+        },
+        "folded": {
+          "bitDisagreementsInternal": 0,
+          "brier": 0.10411029691293223,
+          "brierRange": [
+            0.06450737847222222,
+            0.1913519965277778
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 496,
+              "deferred": 145,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 431,
+              "nondeferredErrorRate": 0.07888631090487239,
+              "nondeferredErrors": 34,
+              "total": 576
+            },
+            "ko": {
+              "correct": 496,
+              "deferred": 150,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 426,
+              "nondeferredErrorRate": 0.08215962441314555,
+              "nondeferredErrors": 35,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 213,
+              "deferred": 131,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 157,
+              "nondeferredErrorRate": 0.17834394904458598,
+              "nondeferredErrors": 28,
+              "total": 288
+            },
+            "invert": {
+              "correct": 264,
+              "deferred": 32,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 256,
+              "nondeferredErrorRate": 0.05859375,
+              "nondeferredErrors": 15,
+              "total": 288
+            },
+            "keep": {
+              "correct": 265,
+              "deferred": 41,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 247,
+              "nondeferredErrorRate": 0.05668016194331984,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "swap": {
+              "correct": 250,
+              "deferred": 91,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 197,
+              "nondeferredErrorRate": 0.06091370558375635,
+              "nondeferredErrors": 12,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 494,
+              "deferred": 141,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 435,
+              "nondeferredErrorRate": 0.07586206896551724,
+              "nondeferredErrors": 33,
+              "total": 576
+            },
+            "7": {
+              "correct": 498,
+              "deferred": 154,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 422,
+              "nondeferredErrorRate": 0.08530805687203792,
+              "nondeferredErrors": 36,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 246,
+              "deferred": 81,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 207,
+              "nondeferredErrorRate": 0.057971014492753624,
+              "nondeferredErrors": 12,
+              "total": 288
+            },
+            "7": {
+              "correct": 246,
+              "deferred": 66,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 222,
+              "nondeferredErrorRate": 0.0945945945945946,
+              "nondeferredErrors": 21,
+              "total": 288
+            },
+            "8": {
+              "correct": 256,
+              "deferred": 68,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 220,
+              "nondeferredErrorRate": 0.05909090909090909,
+              "nondeferredErrors": 13,
+              "total": 288
+            },
+            "9": {
+              "correct": 244,
+              "deferred": 80,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 208,
+              "nondeferredErrorRate": 0.11057692307692307,
+              "nondeferredErrors": 23,
+              "total": 288
+            }
+          },
+          "correct": 992,
+          "deferDisagreementsInternal": 0,
+          "deferred": 295,
+          "fixedByInternal": 0,
+          "languageDisagreements": 8,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 746,
+              "deferred": 214,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 650,
+              "nondeferredErrorRate": 0.0876923076923077,
+              "nondeferredErrors": 57,
+              "total": 864
+            },
+            "7": {
+              "correct": 746,
+              "deferred": 229,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 635,
+              "nondeferredErrorRate": 0.07559055118110236,
+              "nondeferredErrors": 48,
+              "total": 864
+            },
+            "8": {
+              "correct": 736,
+              "deferred": 227,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 637,
+              "nondeferredErrorRate": 0.08791208791208792,
+              "nondeferredErrors": 56,
+              "total": 864
+            },
+            "9": {
+              "correct": 748,
+              "deferred": 215,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 649,
+              "nondeferredErrorRate": 0.07087827426810478,
+              "nondeferredErrors": 46,
+              "total": 864
+            }
+          },
+          "lostByInternal": 0,
+          "nondeferred": 857,
+          "nondeferredErrorRate": 0.08051341890315053,
+          "nondeferredErrors": 69,
+          "pairedCorrect": 492,
+          "total": 1152
+        },
+        "hierarchy": {
+          "bitDisagreementsInternal": 28,
+          "brier": 0.09729933892419303,
+          "brierRange": [
+            0.06032986111111111,
+            0.18359375
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 498,
+              "deferred": 142,
+              "fixedByInternal": 4,
+              "lostByInternal": 6,
+              "nondeferred": 434,
+              "nondeferredErrorRate": 0.06912442396313365,
+              "nondeferredErrors": 30,
+              "total": 576
+            },
+            "ko": {
+              "correct": 498,
+              "deferred": 142,
+              "fixedByInternal": 8,
+              "lostByInternal": 10,
+              "nondeferred": 434,
+              "nondeferredErrorRate": 0.06912442396313365,
+              "nondeferredErrors": 30,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 214,
+              "deferred": 120,
+              "fixedByInternal": 7,
+              "lostByInternal": 8,
+              "nondeferred": 168,
+              "nondeferredErrorRate": 0.19047619047619047,
+              "nondeferredErrors": 32,
+              "total": 288
+            },
+            "invert": {
+              "correct": 266,
+              "deferred": 34,
+              "fixedByInternal": 0,
+              "lostByInternal": 2,
+              "nondeferred": 254,
+              "nondeferredErrorRate": 0.03937007874015748,
+              "nondeferredErrors": 10,
+              "total": 288
+            },
+            "keep": {
+              "correct": 264,
+              "deferred": 30,
+              "fixedByInternal": 3,
+              "lostByInternal": 2,
+              "nondeferred": 258,
+              "nondeferredErrorRate": 0.05426356589147287,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "swap": {
+              "correct": 252,
+              "deferred": 100,
+              "fixedByInternal": 2,
+              "lostByInternal": 4,
+              "nondeferred": 188,
+              "nondeferredErrorRate": 0.02127659574468085,
+              "nondeferredErrors": 4,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 492,
+              "deferred": 152,
+              "fixedByInternal": 7,
+              "lostByInternal": 5,
+              "nondeferred": 424,
+              "nondeferredErrorRate": 0.0660377358490566,
+              "nondeferredErrors": 28,
+              "total": 576
+            },
+            "7": {
+              "correct": 504,
+              "deferred": 132,
+              "fixedByInternal": 5,
+              "lostByInternal": 11,
+              "nondeferred": 444,
+              "nondeferredErrorRate": 0.07207207207207207,
+              "nondeferredErrors": 32,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 246,
+              "deferred": 82,
+              "fixedByInternal": 5,
+              "lostByInternal": 5,
+              "nondeferred": 206,
+              "nondeferredErrorRate": 0.04854368932038835,
+              "nondeferredErrors": 10,
+              "total": 288
+            },
+            "7": {
+              "correct": 244,
+              "deferred": 60,
+              "fixedByInternal": 4,
+              "lostByInternal": 2,
+              "nondeferred": 228,
+              "nondeferredErrorRate": 0.08771929824561403,
+              "nondeferredErrors": 20,
+              "total": 288
+            },
+            "8": {
+              "correct": 260,
+              "deferred": 64,
+              "fixedByInternal": 3,
+              "lostByInternal": 7,
+              "nondeferred": 224,
+              "nondeferredErrorRate": 0.0625,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "9": {
+              "correct": 246,
+              "deferred": 78,
+              "fixedByInternal": 0,
+              "lostByInternal": 2,
+              "nondeferred": 210,
+              "nondeferredErrorRate": 0.0761904761904762,
+              "nondeferredErrors": 16,
+              "total": 288
+            }
+          },
+          "correct": 996,
+          "deferDisagreementsInternal": 107,
+          "deferred": 284,
+          "fixedByInternal": 12,
+          "languageDisagreements": 0,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 750,
+              "deferred": 202,
+              "fixedByInternal": 7,
+              "lostByInternal": 11,
+              "nondeferred": 662,
+              "nondeferredErrorRate": 0.0755287009063444,
+              "nondeferredErrors": 50,
+              "total": 864
+            },
+            "7": {
+              "correct": 752,
+              "deferred": 224,
+              "fixedByInternal": 8,
+              "lostByInternal": 14,
+              "nondeferred": 640,
+              "nondeferredErrorRate": 0.0625,
+              "nondeferredErrors": 40,
+              "total": 864
+            },
+            "8": {
+              "correct": 736,
+              "deferred": 220,
+              "fixedByInternal": 9,
+              "lostByInternal": 9,
+              "nondeferred": 644,
+              "nondeferredErrorRate": 0.07142857142857142,
+              "nondeferredErrors": 46,
+              "total": 864
+            },
+            "9": {
+              "correct": 750,
+              "deferred": 206,
+              "fixedByInternal": 12,
+              "lostByInternal": 14,
+              "nondeferred": 658,
+              "nondeferredErrorRate": 0.0668693009118541,
+              "nondeferredErrors": 44,
+              "total": 864
+            }
+          },
+          "lostByInternal": 16,
+          "nondeferred": 868,
+          "nondeferredErrorRate": 0.06912442396313365,
+          "nondeferredErrors": 60,
+          "pairedCorrect": 498,
+          "total": 1152
+        },
+        "hierarchyAtInternal": {
+          "bitDisagreementsInternal": 32,
+          "brier": 0.09852476706945218,
+          "brierRange": [
+            0.05935329861111111,
+            0.1824001736111111
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 498,
+              "deferred": 143,
+              "fixedByInternal": 5,
+              "lostByInternal": 7,
+              "nondeferred": 433,
+              "nondeferredErrorRate": 0.06697459584295612,
+              "nondeferredErrors": 29,
+              "total": 576
+            },
+            "ko": {
+              "correct": 498,
+              "deferred": 147,
+              "fixedByInternal": 9,
+              "lostByInternal": 11,
+              "nondeferred": 429,
+              "nondeferredErrorRate": 0.06293706293706294,
+              "nondeferredErrors": 27,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 212,
+              "deferred": 124,
+              "fixedByInternal": 11,
+              "lostByInternal": 10,
+              "nondeferred": 164,
+              "nondeferredErrorRate": 0.17073170731707318,
+              "nondeferredErrors": 28,
+              "total": 288
+            },
+            "invert": {
+              "correct": 266,
+              "deferred": 37,
+              "fixedByInternal": 0,
+              "lostByInternal": 2,
+              "nondeferred": 251,
+              "nondeferredErrorRate": 0.0398406374501992,
+              "nondeferredErrors": 10,
+              "total": 288
+            },
+            "keep": {
+              "correct": 264,
+              "deferred": 32,
+              "fixedByInternal": 3,
+              "lostByInternal": 2,
+              "nondeferred": 256,
+              "nondeferredErrorRate": 0.0546875,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "swap": {
+              "correct": 254,
+              "deferred": 97,
+              "fixedByInternal": 0,
+              "lostByInternal": 4,
+              "nondeferred": 191,
+              "nondeferredErrorRate": 0.020942408376963352,
+              "nondeferredErrors": 4,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 495,
+              "deferred": 153,
+              "fixedByInternal": 6,
+              "lostByInternal": 7,
+              "nondeferred": 423,
+              "nondeferredErrorRate": 0.0591016548463357,
+              "nondeferredErrors": 25,
+              "total": 576
+            },
+            "7": {
+              "correct": 501,
+              "deferred": 137,
+              "fixedByInternal": 8,
+              "lostByInternal": 11,
+              "nondeferred": 439,
+              "nondeferredErrorRate": 0.07061503416856492,
+              "nondeferredErrors": 31,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 245,
+              "deferred": 81,
+              "fixedByInternal": 6,
+              "lostByInternal": 5,
+              "nondeferred": 207,
+              "nondeferredErrorRate": 0.043478260869565216,
+              "nondeferredErrors": 9,
+              "total": 288
+            },
+            "7": {
+              "correct": 247,
+              "deferred": 63,
+              "fixedByInternal": 3,
+              "lostByInternal": 4,
+              "nondeferred": 225,
+              "nondeferredErrorRate": 0.08888888888888889,
+              "nondeferredErrors": 20,
+              "total": 288
+            },
+            "8": {
+              "correct": 258,
+              "deferred": 65,
+              "fixedByInternal": 5,
+              "lostByInternal": 7,
+              "nondeferred": 223,
+              "nondeferredErrorRate": 0.04932735426008968,
+              "nondeferredErrors": 11,
+              "total": 288
+            },
+            "9": {
+              "correct": 246,
+              "deferred": 81,
+              "fixedByInternal": 0,
+              "lostByInternal": 2,
+              "nondeferred": 207,
+              "nondeferredErrorRate": 0.07729468599033816,
+              "nondeferredErrors": 16,
+              "total": 288
+            }
+          },
+          "correct": 996,
+          "deferDisagreementsInternal": 85,
+          "deferred": 290,
+          "fixedByInternal": 14,
+          "languageDisagreements": 2,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 751,
+              "deferred": 209,
+              "fixedByInternal": 8,
+              "lostByInternal": 13,
+              "nondeferred": 655,
+              "nondeferredErrorRate": 0.0717557251908397,
+              "nondeferredErrors": 47,
+              "total": 864
+            },
+            "7": {
+              "correct": 749,
+              "deferred": 227,
+              "fixedByInternal": 11,
+              "lostByInternal": 14,
+              "nondeferred": 637,
+              "nondeferredErrorRate": 0.0565149136577708,
+              "nondeferredErrors": 36,
+              "total": 864
+            },
+            "8": {
+              "correct": 738,
+              "deferred": 225,
+              "fixedByInternal": 9,
+              "lostByInternal": 11,
+              "nondeferred": 639,
+              "nondeferredErrorRate": 0.07042253521126761,
+              "nondeferredErrors": 45,
+              "total": 864
+            },
+            "9": {
+              "correct": 750,
+              "deferred": 209,
+              "fixedByInternal": 14,
+              "lostByInternal": 16,
+              "nondeferred": 655,
+              "nondeferredErrorRate": 0.061068702290076333,
+              "nondeferredErrors": 40,
+              "total": 864
+            }
+          },
+          "lostByInternal": 18,
+          "nondeferred": 862,
+          "nondeferredErrorRate": 0.06496519721577726,
+          "nondeferredErrors": 56,
+          "pairedCorrect": 497,
+          "total": 1152
+        },
+        "internal": {
+          "bitDisagreementsInternal": 0,
+          "brier": 0.10411029691293223,
+          "brierRange": [
+            0.06450737847222222,
+            0.1913519965277778
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 496,
+              "deferred": 145,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 431,
+              "nondeferredErrorRate": 0.07888631090487239,
+              "nondeferredErrors": 34,
+              "total": 576
+            },
+            "ko": {
+              "correct": 496,
+              "deferred": 150,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 426,
+              "nondeferredErrorRate": 0.08215962441314555,
+              "nondeferredErrors": 35,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 213,
+              "deferred": 131,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 157,
+              "nondeferredErrorRate": 0.17834394904458598,
+              "nondeferredErrors": 28,
+              "total": 288
+            },
+            "invert": {
+              "correct": 264,
+              "deferred": 32,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 256,
+              "nondeferredErrorRate": 0.05859375,
+              "nondeferredErrors": 15,
+              "total": 288
+            },
+            "keep": {
+              "correct": 265,
+              "deferred": 41,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 247,
+              "nondeferredErrorRate": 0.05668016194331984,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "swap": {
+              "correct": 250,
+              "deferred": 91,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 197,
+              "nondeferredErrorRate": 0.06091370558375635,
+              "nondeferredErrors": 12,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 494,
+              "deferred": 141,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 435,
+              "nondeferredErrorRate": 0.07586206896551724,
+              "nondeferredErrors": 33,
+              "total": 576
+            },
+            "7": {
+              "correct": 498,
+              "deferred": 154,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 422,
+              "nondeferredErrorRate": 0.08530805687203792,
+              "nondeferredErrors": 36,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 246,
+              "deferred": 81,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 207,
+              "nondeferredErrorRate": 0.057971014492753624,
+              "nondeferredErrors": 12,
+              "total": 288
+            },
+            "7": {
+              "correct": 246,
+              "deferred": 66,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 222,
+              "nondeferredErrorRate": 0.0945945945945946,
+              "nondeferredErrors": 21,
+              "total": 288
+            },
+            "8": {
+              "correct": 256,
+              "deferred": 68,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 220,
+              "nondeferredErrorRate": 0.05909090909090909,
+              "nondeferredErrors": 13,
+              "total": 288
+            },
+            "9": {
+              "correct": 244,
+              "deferred": 80,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 208,
+              "nondeferredErrorRate": 0.11057692307692307,
+              "nondeferredErrors": 23,
+              "total": 288
+            }
+          },
+          "correct": 992,
+          "deferDisagreementsInternal": 0,
+          "deferred": 295,
+          "fixedByInternal": 0,
+          "languageDisagreements": 8,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 746,
+              "deferred": 214,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 650,
+              "nondeferredErrorRate": 0.0876923076923077,
+              "nondeferredErrors": 57,
+              "total": 864
+            },
+            "7": {
+              "correct": 746,
+              "deferred": 229,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 635,
+              "nondeferredErrorRate": 0.07559055118110236,
+              "nondeferredErrors": 48,
+              "total": 864
+            },
+            "8": {
+              "correct": 736,
+              "deferred": 227,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 637,
+              "nondeferredErrorRate": 0.08791208791208792,
+              "nondeferredErrors": 56,
+              "total": 864
+            },
+            "9": {
+              "correct": 748,
+              "deferred": 215,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 649,
+              "nondeferredErrorRate": 0.07087827426810478,
+              "nondeferredErrors": 46,
+              "total": 864
+            }
+          },
+          "lostByInternal": 0,
+          "nondeferred": 857,
+          "nondeferredErrorRate": 0.08051341890315053,
+          "nondeferredErrors": 69,
+          "pairedCorrect": 492,
+          "total": 1152
+        },
+        "restored": {
+          "bitDisagreementsInternal": 0,
+          "brier": 0.10411029691293223,
+          "brierRange": [
+            0.06450737847222222,
+            0.1913519965277778
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 496,
+              "deferred": 145,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 431,
+              "nondeferredErrorRate": 0.07888631090487239,
+              "nondeferredErrors": 34,
+              "total": 576
+            },
+            "ko": {
+              "correct": 496,
+              "deferred": 150,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 426,
+              "nondeferredErrorRate": 0.08215962441314555,
+              "nondeferredErrors": 35,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 213,
+              "deferred": 131,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 157,
+              "nondeferredErrorRate": 0.17834394904458598,
+              "nondeferredErrors": 28,
+              "total": 288
+            },
+            "invert": {
+              "correct": 264,
+              "deferred": 32,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 256,
+              "nondeferredErrorRate": 0.05859375,
+              "nondeferredErrors": 15,
+              "total": 288
+            },
+            "keep": {
+              "correct": 265,
+              "deferred": 41,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 247,
+              "nondeferredErrorRate": 0.05668016194331984,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "swap": {
+              "correct": 250,
+              "deferred": 91,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 197,
+              "nondeferredErrorRate": 0.06091370558375635,
+              "nondeferredErrors": 12,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 494,
+              "deferred": 141,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 435,
+              "nondeferredErrorRate": 0.07586206896551724,
+              "nondeferredErrors": 33,
+              "total": 576
+            },
+            "7": {
+              "correct": 498,
+              "deferred": 154,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 422,
+              "nondeferredErrorRate": 0.08530805687203792,
+              "nondeferredErrors": 36,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 246,
+              "deferred": 81,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 207,
+              "nondeferredErrorRate": 0.057971014492753624,
+              "nondeferredErrors": 12,
+              "total": 288
+            },
+            "7": {
+              "correct": 246,
+              "deferred": 66,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 222,
+              "nondeferredErrorRate": 0.0945945945945946,
+              "nondeferredErrors": 21,
+              "total": 288
+            },
+            "8": {
+              "correct": 256,
+              "deferred": 68,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 220,
+              "nondeferredErrorRate": 0.05909090909090909,
+              "nondeferredErrors": 13,
+              "total": 288
+            },
+            "9": {
+              "correct": 244,
+              "deferred": 80,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 208,
+              "nondeferredErrorRate": 0.11057692307692307,
+              "nondeferredErrors": 23,
+              "total": 288
+            }
+          },
+          "correct": 992,
+          "deferDisagreementsInternal": 0,
+          "deferred": 295,
+          "fixedByInternal": 0,
+          "languageDisagreements": 8,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 746,
+              "deferred": 214,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 650,
+              "nondeferredErrorRate": 0.0876923076923077,
+              "nondeferredErrors": 57,
+              "total": 864
+            },
+            "7": {
+              "correct": 746,
+              "deferred": 229,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 635,
+              "nondeferredErrorRate": 0.07559055118110236,
+              "nondeferredErrors": 48,
+              "total": 864
+            },
+            "8": {
+              "correct": 736,
+              "deferred": 227,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 637,
+              "nondeferredErrorRate": 0.08791208791208792,
+              "nondeferredErrors": 56,
+              "total": 864
+            },
+            "9": {
+              "correct": 748,
+              "deferred": 215,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 649,
+              "nondeferredErrorRate": 0.07087827426810478,
+              "nondeferredErrors": 46,
+              "total": 864
+            }
+          },
+          "lostByInternal": 0,
+          "nondeferred": 857,
+          "nondeferredErrorRate": 0.08051341890315053,
+          "nondeferredErrors": 69,
+          "pairedCorrect": 492,
+          "total": 1152
+        },
+        "reverse": {
+          "bitDisagreementsInternal": 75,
+          "brier": 0.11023860930477117,
+          "brierRange": [
+            0.06792534722222222,
+            0.19270833333333334
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 493,
+              "deferred": 117,
+              "fixedByInternal": 18,
+              "lostByInternal": 15,
+              "nondeferred": 459,
+              "nondeferredErrorRate": 0.09368191721132897,
+              "nondeferredErrors": 43,
+              "total": 576
+            },
+            "ko": {
+              "correct": 492,
+              "deferred": 118,
+              "fixedByInternal": 23,
+              "lostByInternal": 19,
+              "nondeferred": 458,
+              "nondeferredErrorRate": 0.09388646288209607,
+              "nondeferredErrors": 43,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 211,
+              "deferred": 91,
+              "fixedByInternal": 15,
+              "lostByInternal": 13,
+              "nondeferred": 197,
+              "nondeferredErrorRate": 0.22842639593908629,
+              "nondeferredErrors": 45,
+              "total": 288
+            },
+            "invert": {
+              "correct": 267,
+              "deferred": 29,
+              "fixedByInternal": 0,
+              "lostByInternal": 3,
+              "nondeferred": 259,
+              "nondeferredErrorRate": 0.04633204633204633,
+              "nondeferredErrors": 12,
+              "total": 288
+            },
+            "keep": {
+              "correct": 264,
+              "deferred": 32,
+              "fixedByInternal": 3,
+              "lostByInternal": 2,
+              "nondeferred": 256,
+              "nondeferredErrorRate": 0.0546875,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "swap": {
+              "correct": 243,
+              "deferred": 83,
+              "fixedByInternal": 23,
+              "lostByInternal": 16,
+              "nondeferred": 205,
+              "nondeferredErrorRate": 0.07317073170731707,
+              "nondeferredErrors": 15,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 490,
+              "deferred": 116,
+              "fixedByInternal": 19,
+              "lostByInternal": 15,
+              "nondeferred": 460,
+              "nondeferredErrorRate": 0.1,
+              "nondeferredErrors": 46,
+              "total": 576
+            },
+            "7": {
+              "correct": 495,
+              "deferred": 119,
+              "fixedByInternal": 22,
+              "lostByInternal": 19,
+              "nondeferred": 457,
+              "nondeferredErrorRate": 0.087527352297593,
+              "nondeferredErrors": 40,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 247,
+              "deferred": 65,
+              "fixedByInternal": 9,
+              "lostByInternal": 10,
+              "nondeferred": 223,
+              "nondeferredErrorRate": 0.07623318385650224,
+              "nondeferredErrors": 17,
+              "total": 288
+            },
+            "7": {
+              "correct": 249,
+              "deferred": 58,
+              "fixedByInternal": 10,
+              "lostByInternal": 13,
+              "nondeferred": 230,
+              "nondeferredErrorRate": 0.10434782608695652,
+              "nondeferredErrors": 24,
+              "total": 288
+            },
+            "8": {
+              "correct": 247,
+              "deferred": 50,
+              "fixedByInternal": 16,
+              "lostByInternal": 7,
+              "nondeferred": 238,
+              "nondeferredErrorRate": 0.10084033613445378,
+              "nondeferredErrors": 24,
+              "total": 288
+            },
+            "9": {
+              "correct": 242,
+              "deferred": 62,
+              "fixedByInternal": 6,
+              "lostByInternal": 4,
+              "nondeferred": 226,
+              "nondeferredErrorRate": 0.09292035398230089,
+              "nondeferredErrors": 21,
+              "total": 288
+            }
+          },
+          "correct": 985,
+          "deferDisagreementsInternal": 176,
+          "deferred": 235,
+          "fixedByInternal": 41,
+          "languageDisagreements": 5,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 738,
+              "deferred": 170,
+              "fixedByInternal": 32,
+              "lostByInternal": 24,
+              "nondeferred": 694,
+              "nondeferredErrorRate": 0.0994236311239193,
+              "nondeferredErrors": 69,
+              "total": 864
+            },
+            "7": {
+              "correct": 736,
+              "deferred": 177,
+              "fixedByInternal": 31,
+              "lostByInternal": 21,
+              "nondeferred": 687,
+              "nondeferredErrorRate": 0.09024745269286755,
+              "nondeferredErrors": 62,
+              "total": 864
+            },
+            "8": {
+              "correct": 738,
+              "deferred": 185,
+              "fixedByInternal": 25,
+              "lostByInternal": 27,
+              "nondeferred": 679,
+              "nondeferredErrorRate": 0.09131075110456553,
+              "nondeferredErrors": 62,
+              "total": 864
+            },
+            "9": {
+              "correct": 743,
+              "deferred": 173,
+              "fixedByInternal": 35,
+              "lostByInternal": 30,
+              "nondeferred": 691,
+              "nondeferredErrorRate": 0.09406657018813314,
+              "nondeferredErrors": 65,
+              "total": 864
+            }
+          },
+          "lostByInternal": 34,
+          "nondeferred": 917,
+          "nondeferredErrorRate": 0.09378407851690294,
+          "nondeferredErrors": 86,
+          "pairedCorrect": 490,
+          "total": 1152
+        },
+        "uniform": {
+          "bitDisagreementsInternal": 72,
+          "brier": 0.10637427335263745,
+          "brierRange": [
+            0.06532118055555555,
+            0.1916232638888889
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 494,
+              "deferred": 140,
+              "fixedByInternal": 17,
+              "lostByInternal": 15,
+              "nondeferred": 436,
+              "nondeferredErrorRate": 0.08256880733944955,
+              "nondeferredErrors": 36,
+              "total": 576
+            },
+            "ko": {
+              "correct": 494,
+              "deferred": 140,
+              "fixedByInternal": 21,
+              "lostByInternal": 19,
+              "nondeferred": 436,
+              "nondeferredErrorRate": 0.08256880733944955,
+              "nondeferredErrors": 36,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 214,
+              "deferred": 94,
+              "fixedByInternal": 13,
+              "lostByInternal": 14,
+              "nondeferred": 194,
+              "nondeferredErrorRate": 0.21649484536082475,
+              "nondeferredErrors": 42,
+              "total": 288
+            },
+            "invert": {
+              "correct": 266,
+              "deferred": 32,
+              "fixedByInternal": 0,
+              "lostByInternal": 2,
+              "nondeferred": 256,
+              "nondeferredErrorRate": 0.0390625,
+              "nondeferredErrors": 10,
+              "total": 288
+            },
+            "keep": {
+              "correct": 264,
+              "deferred": 58,
+              "fixedByInternal": 3,
+              "lostByInternal": 2,
+              "nondeferred": 230,
+              "nondeferredErrorRate": 0.05217391304347826,
+              "nondeferredErrors": 12,
+              "total": 288
+            },
+            "swap": {
+              "correct": 244,
+              "deferred": 96,
+              "fixedByInternal": 22,
+              "lostByInternal": 16,
+              "nondeferred": 192,
+              "nondeferredErrorRate": 0.041666666666666664,
+              "nondeferredErrors": 8,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 490,
+              "deferred": 150,
+              "fixedByInternal": 19,
+              "lostByInternal": 15,
+              "nondeferred": 426,
+              "nondeferredErrorRate": 0.09389671361502347,
+              "nondeferredErrors": 40,
+              "total": 576
+            },
+            "7": {
+              "correct": 498,
+              "deferred": 130,
+              "fixedByInternal": 19,
+              "lostByInternal": 19,
+              "nondeferred": 446,
+              "nondeferredErrorRate": 0.07174887892376682,
+              "nondeferredErrors": 32,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 248,
+              "deferred": 74,
+              "fixedByInternal": 9,
+              "lostByInternal": 11,
+              "nondeferred": 214,
+              "nondeferredErrorRate": 0.06542056074766354,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "7": {
+              "correct": 250,
+              "deferred": 72,
+              "fixedByInternal": 8,
+              "lostByInternal": 12,
+              "nondeferred": 216,
+              "nondeferredErrorRate": 0.09259259259259259,
+              "nondeferredErrors": 20,
+              "total": 288
+            },
+            "8": {
+              "correct": 246,
+              "deferred": 68,
+              "fixedByInternal": 17,
+              "lostByInternal": 7,
+              "nondeferred": 220,
+              "nondeferredErrorRate": 0.08181818181818182,
+              "nondeferredErrors": 18,
+              "total": 288
+            },
+            "9": {
+              "correct": 244,
+              "deferred": 66,
+              "fixedByInternal": 4,
+              "lostByInternal": 4,
+              "nondeferred": 222,
+              "nondeferredErrorRate": 0.09009009009009009,
+              "nondeferredErrors": 20,
+              "total": 288
+            }
+          },
+          "correct": 988,
+          "deferDisagreementsInternal": 191,
+          "deferred": 280,
+          "fixedByInternal": 38,
+          "languageDisagreements": 0,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 740,
+              "deferred": 206,
+              "fixedByInternal": 29,
+              "lostByInternal": 23,
+              "nondeferred": 658,
+              "nondeferredErrorRate": 0.08814589665653495,
+              "nondeferredErrors": 58,
+              "total": 864
+            },
+            "7": {
+              "correct": 738,
+              "deferred": 208,
+              "fixedByInternal": 30,
+              "lostByInternal": 22,
+              "nondeferred": 656,
+              "nondeferredErrorRate": 0.07926829268292683,
+              "nondeferredErrors": 52,
+              "total": 864
+            },
+            "8": {
+              "correct": 742,
+              "deferred": 212,
+              "fixedByInternal": 21,
+              "lostByInternal": 27,
+              "nondeferred": 652,
+              "nondeferredErrorRate": 0.08282208588957055,
+              "nondeferredErrors": 54,
+              "total": 864
+            },
+            "9": {
+              "correct": 744,
+              "deferred": 214,
+              "fixedByInternal": 34,
+              "lostByInternal": 30,
+              "nondeferred": 650,
+              "nondeferredErrorRate": 0.08,
+              "nondeferredErrors": 52,
+              "total": 864
+            }
+          },
+          "lostByInternal": 34,
+          "nondeferred": 872,
+          "nondeferredErrorRate": 0.08256880733944955,
+          "nondeferredErrors": 72,
+          "pairedCorrect": 494,
+          "total": 1152
+        },
+        "withdrawn": {
+          "bitDisagreementsInternal": 293,
+          "brier": 0.1713438923087873,
+          "brierRange": [
+            0.10660807291666667,
+            0.2766384548611111
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 425,
+              "deferred": 260,
+              "fixedByInternal": 107,
+              "lostByInternal": 36,
+              "nondeferred": 316,
+              "nondeferredErrorRate": 0.13924050632911392,
+              "nondeferredErrors": 44,
+              "total": 576
+            },
+            "ko": {
+              "correct": 426,
+              "deferred": 244,
+              "fixedByInternal": 110,
+              "lostByInternal": 40,
+              "nondeferred": 332,
+              "nondeferredErrorRate": 0.14759036144578314,
+              "nondeferredErrors": 49,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 159,
+              "deferred": 241,
+              "fixedByInternal": 92,
+              "lostByInternal": 38,
+              "nondeferred": 47,
+              "nondeferredErrorRate": 0.3404255319148936,
+              "nondeferredErrors": 16,
+              "total": 288
+            },
+            "invert": {
+              "correct": 244,
+              "deferred": 37,
+              "fixedByInternal": 26,
+              "lostByInternal": 6,
+              "nondeferred": 251,
+              "nondeferredErrorRate": 0.13147410358565736,
+              "nondeferredErrors": 33,
+              "total": 288
+            },
+            "keep": {
+              "correct": 252,
+              "deferred": 52,
+              "fixedByInternal": 25,
+              "lostByInternal": 12,
+              "nondeferred": 236,
+              "nondeferredErrorRate": 0.1059322033898305,
+              "nondeferredErrors": 25,
+              "total": 288
+            },
+            "swap": {
+              "correct": 196,
+              "deferred": 174,
+              "fixedByInternal": 74,
+              "lostByInternal": 20,
+              "nondeferred": 114,
+              "nondeferredErrorRate": 0.16666666666666666,
+              "nondeferredErrors": 19,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 436,
+              "deferred": 219,
+              "fixedByInternal": 105,
+              "lostByInternal": 47,
+              "nondeferred": 357,
+              "nondeferredErrorRate": 0.13165266106442577,
+              "nondeferredErrors": 47,
+              "total": 576
+            },
+            "7": {
+              "correct": 415,
+              "deferred": 285,
+              "fixedByInternal": 112,
+              "lostByInternal": 29,
+              "nondeferred": 291,
+              "nondeferredErrorRate": 0.15807560137457044,
+              "nondeferredErrors": 46,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 216,
+              "deferred": 127,
+              "fixedByInternal": 55,
+              "lostByInternal": 25,
+              "nondeferred": 161,
+              "nondeferredErrorRate": 0.13043478260869565,
+              "nondeferredErrors": 21,
+              "total": 288
+            },
+            "7": {
+              "correct": 216,
+              "deferred": 126,
+              "fixedByInternal": 46,
+              "lostByInternal": 16,
+              "nondeferred": 162,
+              "nondeferredErrorRate": 0.11728395061728394,
+              "nondeferredErrors": 19,
+              "total": 288
+            },
+            "8": {
+              "correct": 222,
+              "deferred": 122,
+              "fixedByInternal": 51,
+              "lostByInternal": 17,
+              "nondeferred": 166,
+              "nondeferredErrorRate": 0.0963855421686747,
+              "nondeferredErrors": 16,
+              "total": 288
+            },
+            "9": {
+              "correct": 197,
+              "deferred": 129,
+              "fixedByInternal": 65,
+              "lostByInternal": 18,
+              "nondeferred": 159,
+              "nondeferredErrorRate": 0.23270440251572327,
+              "nondeferredErrors": 37,
+              "total": 288
+            }
+          },
+          "correct": 851,
+          "deferDisagreementsInternal": 371,
+          "deferred": 504,
+          "fixedByInternal": 217,
+          "languageDisagreements": 11,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 635,
+              "deferred": 377,
+              "fixedByInternal": 162,
+              "lostByInternal": 51,
+              "nondeferred": 487,
+              "nondeferredErrorRate": 0.14784394250513347,
+              "nondeferredErrors": 72,
+              "total": 864
+            },
+            "7": {
+              "correct": 635,
+              "deferred": 378,
+              "fixedByInternal": 171,
+              "lostByInternal": 60,
+              "nondeferred": 486,
+              "nondeferredErrorRate": 0.1522633744855967,
+              "nondeferredErrors": 74,
+              "total": 864
+            },
+            "8": {
+              "correct": 629,
+              "deferred": 382,
+              "fixedByInternal": 166,
+              "lostByInternal": 59,
+              "nondeferred": 482,
+              "nondeferredErrorRate": 0.15975103734439833,
+              "nondeferredErrors": 77,
+              "total": 864
+            },
+            "9": {
+              "correct": 654,
+              "deferred": 375,
+              "fixedByInternal": 152,
+              "lostByInternal": 58,
+              "nondeferred": 489,
+              "nondeferredErrorRate": 0.11451942740286299,
+              "nondeferredErrors": 56,
+              "total": 864
+            }
+          },
+          "lostByInternal": 76,
+          "nondeferred": 648,
+          "nondeferredErrorRate": 0.14351851851851852,
+          "nondeferredErrors": 93,
+          "pairedCorrect": 420,
+          "total": 1152
+        },
+        "zero": {
+          "bitDisagreementsInternal": 74,
+          "brier": 0.10720561060392053,
+          "brierRange": [
+            0.0666232638888889,
+            0.1898871527777778
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 493,
+              "deferred": 113,
+              "fixedByInternal": 18,
+              "lostByInternal": 15,
+              "nondeferred": 463,
+              "nondeferredErrorRate": 0.09071274298056156,
+              "nondeferredErrors": 42,
+              "total": 576
+            },
+            "ko": {
+              "correct": 493,
+              "deferred": 113,
+              "fixedByInternal": 22,
+              "lostByInternal": 19,
+              "nondeferred": 463,
+              "nondeferredErrorRate": 0.09071274298056156,
+              "nondeferredErrors": 42,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 212,
+              "deferred": 88,
+              "fixedByInternal": 15,
+              "lostByInternal": 14,
+              "nondeferred": 200,
+              "nondeferredErrorRate": 0.23,
+              "nondeferredErrors": 46,
+              "total": 288
+            },
+            "invert": {
+              "correct": 266,
+              "deferred": 24,
+              "fixedByInternal": 0,
+              "lostByInternal": 2,
+              "nondeferred": 264,
+              "nondeferredErrorRate": 0.045454545454545456,
+              "nondeferredErrors": 12,
+              "total": 288
+            },
+            "keep": {
+              "correct": 264,
+              "deferred": 30,
+              "fixedByInternal": 3,
+              "lostByInternal": 2,
+              "nondeferred": 258,
+              "nondeferredErrorRate": 0.05426356589147287,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "swap": {
+              "correct": 244,
+              "deferred": 84,
+              "fixedByInternal": 22,
+              "lostByInternal": 16,
+              "nondeferred": 204,
+              "nondeferredErrorRate": 0.058823529411764705,
+              "nondeferredErrors": 12,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 490,
+              "deferred": 104,
+              "fixedByInternal": 19,
+              "lostByInternal": 15,
+              "nondeferred": 472,
+              "nondeferredErrorRate": 0.1016949152542373,
+              "nondeferredErrors": 48,
+              "total": 576
+            },
+            "7": {
+              "correct": 496,
+              "deferred": 122,
+              "fixedByInternal": 21,
+              "lostByInternal": 19,
+              "nondeferred": 454,
+              "nondeferredErrorRate": 0.07929515418502203,
+              "nondeferredErrors": 36,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 248,
+              "deferred": 60,
+              "fixedByInternal": 9,
+              "lostByInternal": 11,
+              "nondeferred": 228,
+              "nondeferredErrorRate": 0.07017543859649122,
+              "nondeferredErrors": 16,
+              "total": 288
+            },
+            "7": {
+              "correct": 248,
+              "deferred": 56,
+              "fixedByInternal": 10,
+              "lostByInternal": 12,
+              "nondeferred": 232,
+              "nondeferredErrorRate": 0.11206896551724138,
+              "nondeferredErrors": 26,
+              "total": 288
+            },
+            "8": {
+              "correct": 246,
+              "deferred": 52,
+              "fixedByInternal": 17,
+              "lostByInternal": 7,
+              "nondeferred": 236,
+              "nondeferredErrorRate": 0.09322033898305085,
+              "nondeferredErrors": 22,
+              "total": 288
+            },
+            "9": {
+              "correct": 244,
+              "deferred": 58,
+              "fixedByInternal": 4,
+              "lostByInternal": 4,
+              "nondeferred": 230,
+              "nondeferredErrorRate": 0.08695652173913043,
+              "nondeferredErrors": 20,
+              "total": 288
+            }
+          },
+          "correct": 986,
+          "deferDisagreementsInternal": 171,
+          "deferred": 226,
+          "fixedByInternal": 40,
+          "languageDisagreements": 0,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 738,
+              "deferred": 166,
+              "fixedByInternal": 31,
+              "lostByInternal": 23,
+              "nondeferred": 698,
+              "nondeferredErrorRate": 0.09742120343839542,
+              "nondeferredErrors": 68,
+              "total": 864
+            },
+            "7": {
+              "correct": 738,
+              "deferred": 170,
+              "fixedByInternal": 30,
+              "lostByInternal": 22,
+              "nondeferred": 694,
+              "nondeferredErrorRate": 0.08357348703170028,
+              "nondeferredErrors": 58,
+              "total": 864
+            },
+            "8": {
+              "correct": 740,
+              "deferred": 174,
+              "fixedByInternal": 23,
+              "lostByInternal": 27,
+              "nondeferred": 690,
+              "nondeferredErrorRate": 0.08985507246376812,
+              "nondeferredErrors": 62,
+              "total": 864
+            },
+            "9": {
+              "correct": 742,
+              "deferred": 168,
+              "fixedByInternal": 36,
+              "lostByInternal": 30,
+              "nondeferred": 696,
+              "nondeferredErrorRate": 0.09195402298850575,
+              "nondeferredErrors": 64,
+              "total": 864
+            }
+          },
+          "lostByInternal": 34,
+          "nondeferred": 926,
+          "nondeferredErrorRate": 0.09071274298056156,
+          "nondeferredErrors": 84,
+          "pairedCorrect": 493,
+          "total": 1152
+        }
+      },
+      "selectionBrierGap": 0.0012254281452591526,
+      "stats": {
+        "brier": {
+          "before": 0.1713438923087873,
+          "counts": 0.09816967805033311,
+          "direct": 0.10931456545067054,
+          "edited": 0.4686254396006977,
+          "fixed": 0.122895103951609,
+          "folded": 0.10411029691293223,
+          "hierarchy": 0.09729933892419303,
+          "hierarchyAtInternal": 0.09852476706945218,
+          "internal": 0.10411029691293223,
+          "restored": 0.10411029691293223,
+          "reverse": 0.11023860930477117,
+          "uniform": 0.10637427335263745,
+          "withdrawn": 0.1713438923087873,
+          "zero": 0.10720561060392053
+        },
+        "excessTrust": 40,
+        "lawDefer": 290,
+        "maxFoldErrorSameAction": 6.661338147750939e-16,
+        "meanConfidence": {
+          "before": 0.7737540921609226,
+          "counts": 0.8552735289101749,
+          "direct": 0.8514373641411734,
+          "edited": 0.7637714188330982,
+          "fixed": 0.8330230004337954,
+          "folded": 0.8509385725878975,
+          "hierarchy": 0.8541645270348052,
+          "hierarchyAtInternal": 0.851842142181759,
+          "internal": 0.8509385725878975,
+          "restored": 0.8509385725878975,
+          "reverse": 0.8639317527580886,
+          "uniform": 0.8391933030565343,
+          "withdrawn": 0.7737540921609226,
+          "zero": 0.8567145724560538
+        },
+        "restored": true,
+        "withdrawn": true
+      },
+      "withdrawn": true
+    },
+    "992202": {
+      "activeImprovement": false,
+      "choices": {
+        "counts": {
+          "counts": [
+            296,
+            608,
+            248
+          ],
+          "disagreeInternal": 127,
+          "languageDisagreements": 0
+        },
+        "direct": {
+          "counts": [
+            264,
+            680,
+            208
+          ],
+          "disagreeInternal": 80,
+          "languageDisagreements": 0
+        },
+        "fixed": {
+          "counts": [
+            0,
+            1152,
+            0
+          ],
+          "disagreeInternal": 481,
+          "languageDisagreements": 0
+        },
+        "folded": {
+          "counts": [
+            270,
+            671,
+            211
+          ],
+          "disagreeInternal": 0,
+          "languageDisagreements": 30
+        },
+        "hierarchy": {
+          "counts": [
+            278,
+            640,
+            234
+          ],
+          "disagreeInternal": 82,
+          "languageDisagreements": 0
+        },
+        "internal": {
+          "counts": [
+            270,
+            671,
+            211
+          ],
+          "disagreeInternal": 0,
+          "languageDisagreements": 30
+        },
+        "reverse": {
+          "counts": [
+            303,
+            600,
+            249
+          ],
+          "disagreeInternal": 222,
+          "languageDisagreements": 33
+        },
+        "uniform": {
+          "counts": [
+            298,
+            606,
+            248
+          ],
+          "disagreeInternal": 181,
+          "languageDisagreements": 0
+        },
+        "zero": {
+          "counts": [
+            318,
+            570,
+            264
+          ],
+          "disagreeInternal": 197,
+          "languageDisagreements": 0
+        }
+      },
+      "criteria": {
+        "fixedAccuracy": true,
+        "fixedBrier": true,
+        "restored": true,
+        "uniformAccuracy": true,
+        "uniformBrier": false,
+        "withdrawn": true
+      },
+      "readoutBrierGap": 0.003528374108069221,
+      "restored": true,
+      "scores": {
+        "before": {
+          "bitDisagreementsInternal": 285,
+          "brier": 0.16565193816718782,
+          "brierRange": [
+            0.10563151041666667,
+            0.2756618923611111
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 429,
+              "deferred": 256,
+              "fixedByInternal": 103,
+              "lostByInternal": 37,
+              "nondeferred": 320,
+              "nondeferredErrorRate": 0.1375,
+              "nondeferredErrors": 44,
+              "total": 576
+            },
+            "ko": {
+              "correct": 425,
+              "deferred": 257,
+              "fixedByInternal": 108,
+              "lostByInternal": 37,
+              "nondeferred": 319,
+              "nondeferredErrorRate": 0.14420062695924765,
+              "nondeferredErrors": 46,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 157,
+              "deferred": 243,
+              "fixedByInternal": 91,
+              "lostByInternal": 37,
+              "nondeferred": 45,
+              "nondeferredErrorRate": 0.3111111111111111,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "invert": {
+              "correct": 245,
+              "deferred": 40,
+              "fixedByInternal": 25,
+              "lostByInternal": 5,
+              "nondeferred": 248,
+              "nondeferredErrorRate": 0.12903225806451613,
+              "nondeferredErrors": 32,
+              "total": 288
+            },
+            "keep": {
+              "correct": 254,
+              "deferred": 54,
+              "fixedByInternal": 25,
+              "lostByInternal": 12,
+              "nondeferred": 234,
+              "nondeferredErrorRate": 0.09829059829059829,
+              "nondeferredErrors": 23,
+              "total": 288
+            },
+            "swap": {
+              "correct": 198,
+              "deferred": 176,
+              "fixedByInternal": 70,
+              "lostByInternal": 20,
+              "nondeferred": 112,
+              "nondeferredErrorRate": 0.1875,
+              "nondeferredErrors": 21,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 440,
+              "deferred": 218,
+              "fixedByInternal": 97,
+              "lostByInternal": 43,
+              "nondeferred": 358,
+              "nondeferredErrorRate": 0.13687150837988826,
+              "nondeferredErrors": 49,
+              "total": 576
+            },
+            "7": {
+              "correct": 414,
+              "deferred": 295,
+              "fixedByInternal": 114,
+              "lostByInternal": 31,
+              "nondeferred": 281,
+              "nondeferredErrorRate": 0.14590747330960854,
+              "nondeferredErrors": 41,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 213,
+              "deferred": 127,
+              "fixedByInternal": 57,
+              "lostByInternal": 26,
+              "nondeferred": 161,
+              "nondeferredErrorRate": 0.12422360248447205,
+              "nondeferredErrors": 20,
+              "total": 288
+            },
+            "7": {
+              "correct": 217,
+              "deferred": 124,
+              "fixedByInternal": 43,
+              "lostByInternal": 16,
+              "nondeferred": 164,
+              "nondeferredErrorRate": 0.12804878048780488,
+              "nondeferredErrors": 21,
+              "total": 288
+            },
+            "8": {
+              "correct": 221,
+              "deferred": 124,
+              "fixedByInternal": 51,
+              "lostByInternal": 15,
+              "nondeferred": 164,
+              "nondeferredErrorRate": 0.0975609756097561,
+              "nondeferredErrors": 16,
+              "total": 288
+            },
+            "9": {
+              "correct": 203,
+              "deferred": 138,
+              "fixedByInternal": 60,
+              "lostByInternal": 17,
+              "nondeferred": 150,
+              "nondeferredErrorRate": 0.22,
+              "nondeferredErrors": 33,
+              "total": 288
+            }
+          },
+          "correct": 854,
+          "deferDisagreementsInternal": 367,
+          "deferred": 513,
+          "fixedByInternal": 211,
+          "languageDisagreements": 14,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 641,
+              "deferred": 386,
+              "fixedByInternal": 154,
+              "lostByInternal": 48,
+              "nondeferred": 478,
+              "nondeferredErrorRate": 0.14644351464435146,
+              "nondeferredErrors": 70,
+              "total": 864
+            },
+            "7": {
+              "correct": 637,
+              "deferred": 389,
+              "fixedByInternal": 168,
+              "lostByInternal": 58,
+              "nondeferred": 475,
+              "nondeferredErrorRate": 0.14526315789473684,
+              "nondeferredErrors": 69,
+              "total": 864
+            },
+            "8": {
+              "correct": 633,
+              "deferred": 389,
+              "fixedByInternal": 160,
+              "lostByInternal": 59,
+              "nondeferred": 475,
+              "nondeferredErrorRate": 0.15578947368421053,
+              "nondeferredErrors": 74,
+              "total": 864
+            },
+            "9": {
+              "correct": 651,
+              "deferred": 375,
+              "fixedByInternal": 151,
+              "lostByInternal": 57,
+              "nondeferred": 489,
+              "nondeferredErrorRate": 0.1165644171779141,
+              "nondeferredErrors": 57,
+              "total": 864
+            }
+          },
+          "lostByInternal": 74,
+          "nondeferred": 639,
+          "nondeferredErrorRate": 0.14084507042253522,
+          "nondeferredErrors": 90,
+          "pairedCorrect": 420,
+          "total": 1152
+        },
+        "counts": {
+          "bitDisagreementsInternal": 45,
+          "brier": 0.09816967805033311,
+          "brierRange": [
+            0.060546875,
+            0.1833767361111111
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 500,
+              "deferred": 138,
+              "fixedByInternal": 8,
+              "lostByInternal": 13,
+              "nondeferred": 438,
+              "nondeferredErrorRate": 0.0730593607305936,
+              "nondeferredErrors": 32,
+              "total": 576
+            },
+            "ko": {
+              "correct": 500,
+              "deferred": 138,
+              "fixedByInternal": 10,
+              "lostByInternal": 14,
+              "nondeferred": 438,
+              "nondeferredErrorRate": 0.0730593607305936,
+              "nondeferredErrors": 32,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 216,
+              "deferred": 108,
+              "fixedByInternal": 5,
+              "lostByInternal": 10,
+              "nondeferred": 180,
+              "nondeferredErrorRate": 0.18888888888888888,
+              "nondeferredErrors": 34,
+              "total": 288
+            },
+            "invert": {
+              "correct": 264,
+              "deferred": 36,
+              "fixedByInternal": 2,
+              "lostByInternal": 1,
+              "nondeferred": 252,
+              "nondeferredErrorRate": 0.03968253968253968,
+              "nondeferredErrors": 10,
+              "total": 288
+            },
+            "keep": {
+              "correct": 268,
+              "deferred": 34,
+              "fixedByInternal": 0,
+              "lostByInternal": 1,
+              "nondeferred": 254,
+              "nondeferredErrorRate": 0.05511811023622047,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "swap": {
+              "correct": 252,
+              "deferred": 98,
+              "fixedByInternal": 11,
+              "lostByInternal": 15,
+              "nondeferred": 190,
+              "nondeferredErrorRate": 0.031578947368421054,
+              "nondeferredErrors": 6,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 490,
+              "deferred": 130,
+              "fixedByInternal": 16,
+              "lostByInternal": 12,
+              "nondeferred": 446,
+              "nondeferredErrorRate": 0.07623318385650224,
+              "nondeferredErrors": 34,
+              "total": 576
+            },
+            "7": {
+              "correct": 510,
+              "deferred": 146,
+              "fixedByInternal": 2,
+              "lostByInternal": 15,
+              "nondeferred": 430,
+              "nondeferredErrorRate": 0.06976744186046512,
+              "nondeferredErrors": 30,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 246,
+              "deferred": 90,
+              "fixedByInternal": 4,
+              "lostByInternal": 6,
+              "nondeferred": 198,
+              "nondeferredErrorRate": 0.0707070707070707,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "7": {
+              "correct": 250,
+              "deferred": 62,
+              "fixedByInternal": 5,
+              "lostByInternal": 11,
+              "nondeferred": 226,
+              "nondeferredErrorRate": 0.07964601769911504,
+              "nondeferredErrors": 18,
+              "total": 288
+            },
+            "8": {
+              "correct": 258,
+              "deferred": 58,
+              "fixedByInternal": 8,
+              "lostByInternal": 9,
+              "nondeferred": 230,
+              "nondeferredErrorRate": 0.06086956521739131,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "9": {
+              "correct": 246,
+              "deferred": 66,
+              "fixedByInternal": 1,
+              "lostByInternal": 1,
+              "nondeferred": 222,
+              "nondeferredErrorRate": 0.08108108108108109,
+              "nondeferredErrors": 18,
+              "total": 288
+            }
+          },
+          "correct": 1000,
+          "deferDisagreementsInternal": 120,
+          "deferred": 276,
+          "fixedByInternal": 18,
+          "languageDisagreements": 0,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 754,
+              "deferred": 186,
+              "fixedByInternal": 14,
+              "lostByInternal": 21,
+              "nondeferred": 678,
+              "nondeferredErrorRate": 0.07374631268436578,
+              "nondeferredErrors": 50,
+              "total": 864
+            },
+            "7": {
+              "correct": 750,
+              "deferred": 214,
+              "fixedByInternal": 13,
+              "lostByInternal": 16,
+              "nondeferred": 650,
+              "nondeferredErrorRate": 0.07076923076923076,
+              "nondeferredErrors": 46,
+              "total": 864
+            },
+            "8": {
+              "correct": 742,
+              "deferred": 218,
+              "fixedByInternal": 10,
+              "lostByInternal": 18,
+              "nondeferred": 646,
+              "nondeferredErrorRate": 0.07739938080495357,
+              "nondeferredErrors": 50,
+              "total": 864
+            },
+            "9": {
+              "correct": 754,
+              "deferred": 210,
+              "fixedByInternal": 17,
+              "lostByInternal": 26,
+              "nondeferred": 654,
+              "nondeferredErrorRate": 0.07033639143730887,
+              "nondeferredErrors": 46,
+              "total": 864
+            }
+          },
+          "lostByInternal": 27,
+          "nondeferred": 876,
+          "nondeferredErrorRate": 0.0730593607305936,
+          "nondeferredErrors": 64,
+          "pairedCorrect": 500,
+          "total": 1152
+        },
+        "direct": {
+          "bitDisagreementsInternal": 29,
+          "brier": 0.10824874874633458,
+          "brierRange": [
+            0.06673177083333333,
+            0.1962890625
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 493,
+              "deferred": 156,
+              "fixedByInternal": 9,
+              "lostByInternal": 7,
+              "nondeferred": 420,
+              "nondeferredErrorRate": 0.08333333333333333,
+              "nondeferredErrors": 35,
+              "total": 576
+            },
+            "ko": {
+              "correct": 493,
+              "deferred": 156,
+              "fixedByInternal": 8,
+              "lostByInternal": 5,
+              "nondeferred": 420,
+              "nondeferredErrorRate": 0.08333333333333333,
+              "nondeferredErrors": 35,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 210,
+              "deferred": 146,
+              "fixedByInternal": 6,
+              "lostByInternal": 5,
+              "nondeferred": 142,
+              "nondeferredErrorRate": 0.18309859154929578,
+              "nondeferredErrors": 26,
+              "total": 288
+            },
+            "invert": {
+              "correct": 262,
+              "deferred": 34,
+              "fixedByInternal": 3,
+              "lostByInternal": 0,
+              "nondeferred": 254,
+              "nondeferredErrorRate": 0.05511811023622047,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "keep": {
+              "correct": 266,
+              "deferred": 36,
+              "fixedByInternal": 3,
+              "lostByInternal": 2,
+              "nondeferred": 252,
+              "nondeferredErrorRate": 0.05555555555555555,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "swap": {
+              "correct": 248,
+              "deferred": 96,
+              "fixedByInternal": 5,
+              "lostByInternal": 5,
+              "nondeferred": 192,
+              "nondeferredErrorRate": 0.08333333333333333,
+              "nondeferredErrors": 16,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 496,
+              "deferred": 156,
+              "fixedByInternal": 6,
+              "lostByInternal": 8,
+              "nondeferred": 420,
+              "nondeferredErrorRate": 0.07142857142857142,
+              "nondeferredErrors": 30,
+              "total": 576
+            },
+            "7": {
+              "correct": 490,
+              "deferred": 156,
+              "fixedByInternal": 11,
+              "lostByInternal": 4,
+              "nondeferred": 420,
+              "nondeferredErrorRate": 0.09523809523809523,
+              "nondeferredErrors": 40,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 242,
+              "deferred": 86,
+              "fixedByInternal": 6,
+              "lostByInternal": 4,
+              "nondeferred": 202,
+              "nondeferredErrorRate": 0.06930693069306931,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "7": {
+              "correct": 240,
+              "deferred": 70,
+              "fixedByInternal": 4,
+              "lostByInternal": 0,
+              "nondeferred": 218,
+              "nondeferredErrorRate": 0.10091743119266056,
+              "nondeferredErrors": 22,
+              "total": 288
+            },
+            "8": {
+              "correct": 258,
+              "deferred": 74,
+              "fixedByInternal": 5,
+              "lostByInternal": 6,
+              "nondeferred": 214,
+              "nondeferredErrorRate": 0.056074766355140186,
+              "nondeferredErrors": 12,
+              "total": 288
+            },
+            "9": {
+              "correct": 246,
+              "deferred": 82,
+              "fixedByInternal": 2,
+              "lostByInternal": 2,
+              "nondeferred": 206,
+              "nondeferredErrorRate": 0.10679611650485436,
+              "nondeferredErrors": 22,
+              "total": 288
+            }
+          },
+          "correct": 986,
+          "deferDisagreementsInternal": 94,
+          "deferred": 312,
+          "fixedByInternal": 17,
+          "languageDisagreements": 0,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 744,
+              "deferred": 226,
+              "fixedByInternal": 11,
+              "lostByInternal": 8,
+              "nondeferred": 638,
+              "nondeferredErrorRate": 0.0877742946708464,
+              "nondeferredErrors": 56,
+              "total": 864
+            },
+            "7": {
+              "correct": 746,
+              "deferred": 242,
+              "fixedByInternal": 13,
+              "lostByInternal": 12,
+              "nondeferred": 622,
+              "nondeferredErrorRate": 0.07717041800643087,
+              "nondeferredErrors": 48,
+              "total": 864
+            },
+            "8": {
+              "correct": 728,
+              "deferred": 238,
+              "fixedByInternal": 12,
+              "lostByInternal": 6,
+              "nondeferred": 626,
+              "nondeferredErrorRate": 0.0926517571884984,
+              "nondeferredErrors": 58,
+              "total": 864
+            },
+            "9": {
+              "correct": 740,
+              "deferred": 230,
+              "fixedByInternal": 15,
+              "lostByInternal": 10,
+              "nondeferred": 634,
+              "nondeferredErrorRate": 0.07570977917981073,
+              "nondeferredErrors": 48,
+              "total": 864
+            }
+          },
+          "lostByInternal": 12,
+          "nondeferred": 840,
+          "nondeferredErrorRate": 0.08333333333333333,
+          "nondeferredErrors": 70,
+          "pairedCorrect": 493,
+          "total": 1152
+        },
+        "edited": {
+          "bitDisagreementsInternal": 929,
+          "brier": 0.45963616159643234,
+          "brierRange": [
+            0.3069661458333333,
+            0.6149088541666666
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 158,
+              "deferred": 277,
+              "fixedByInternal": 399,
+              "lostByInternal": 62,
+              "nondeferred": 299,
+              "nondeferredErrorRate": 0.7224080267558528,
+              "nondeferredErrors": 216,
+              "total": 576
+            },
+            "ko": {
+              "correct": 152,
+              "deferred": 287,
+              "fixedByInternal": 406,
+              "lostByInternal": 62,
+              "nondeferred": 289,
+              "nondeferredErrorRate": 0.7335640138408305,
+              "nondeferredErrors": 212,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 86,
+              "deferred": 135,
+              "fixedByInternal": 185,
+              "lostByInternal": 60,
+              "nondeferred": 153,
+              "nondeferredErrorRate": 0.6601307189542484,
+              "nondeferredErrors": 101,
+              "total": 288
+            },
+            "invert": {
+              "correct": 74,
+              "deferred": 152,
+              "fixedByInternal": 207,
+              "lostByInternal": 16,
+              "nondeferred": 136,
+              "nondeferredErrorRate": 0.7720588235294118,
+              "nondeferredErrors": 105,
+              "total": 288
+            },
+            "keep": {
+              "correct": 59,
+              "deferred": 154,
+              "fixedByInternal": 224,
+              "lostByInternal": 16,
+              "nondeferred": 134,
+              "nondeferredErrorRate": 0.8134328358208955,
+              "nondeferredErrors": 109,
+              "total": 288
+            },
+            "swap": {
+              "correct": 91,
+              "deferred": 123,
+              "fixedByInternal": 189,
+              "lostByInternal": 32,
+              "nondeferred": 165,
+              "nondeferredErrorRate": 0.6848484848484848,
+              "nondeferredErrors": 113,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 165,
+              "deferred": 275,
+              "fixedByInternal": 388,
+              "lostByInternal": 59,
+              "nondeferred": 301,
+              "nondeferredErrorRate": 0.6877076411960132,
+              "nondeferredErrors": 207,
+              "total": 576
+            },
+            "7": {
+              "correct": 145,
+              "deferred": 289,
+              "fixedByInternal": 417,
+              "lostByInternal": 65,
+              "nondeferred": 287,
+              "nondeferredErrorRate": 0.7700348432055749,
+              "nondeferredErrors": 221,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 82,
+              "deferred": 148,
+              "fixedByInternal": 197,
+              "lostByInternal": 35,
+              "nondeferred": 140,
+              "nondeferredErrorRate": 0.7071428571428572,
+              "nondeferredErrors": 99,
+              "total": 288
+            },
+            "7": {
+              "correct": 79,
+              "deferred": 146,
+              "fixedByInternal": 195,
+              "lostByInternal": 30,
+              "nondeferred": 142,
+              "nondeferredErrorRate": 0.7323943661971831,
+              "nondeferredErrors": 104,
+              "total": 288
+            },
+            "8": {
+              "correct": 75,
+              "deferred": 136,
+              "fixedByInternal": 209,
+              "lostByInternal": 27,
+              "nondeferred": 152,
+              "nondeferredErrorRate": 0.7105263157894737,
+              "nondeferredErrors": 108,
+              "total": 288
+            },
+            "9": {
+              "correct": 74,
+              "deferred": 134,
+              "fixedByInternal": 204,
+              "lostByInternal": 32,
+              "nondeferred": 154,
+              "nondeferredErrorRate": 0.7597402597402597,
+              "nondeferredErrors": 117,
+              "total": 288
+            }
+          },
+          "correct": 310,
+          "deferDisagreementsInternal": 748,
+          "deferred": 564,
+          "fixedByInternal": 805,
+          "languageDisagreements": 14,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 228,
+              "deferred": 416,
+              "fixedByInternal": 608,
+              "lostByInternal": 89,
+              "nondeferred": 448,
+              "nondeferredErrorRate": 0.734375,
+              "nondeferredErrors": 329,
+              "total": 864
+            },
+            "7": {
+              "correct": 231,
+              "deferred": 418,
+              "fixedByInternal": 610,
+              "lostByInternal": 94,
+              "nondeferred": 446,
+              "nondeferredErrorRate": 0.726457399103139,
+              "nondeferredErrors": 324,
+              "total": 864
+            },
+            "8": {
+              "correct": 235,
+              "deferred": 428,
+              "fixedByInternal": 596,
+              "lostByInternal": 97,
+              "nondeferred": 436,
+              "nondeferredErrorRate": 0.7339449541284404,
+              "nondeferredErrors": 320,
+              "total": 864
+            },
+            "9": {
+              "correct": 236,
+              "deferred": 430,
+              "fixedByInternal": 601,
+              "lostByInternal": 92,
+              "nondeferred": 434,
+              "nondeferredErrorRate": 0.716589861751152,
+              "nondeferredErrors": 311,
+              "total": 864
+            }
+          },
+          "lostByInternal": 124,
+          "nondeferred": 588,
+          "nondeferredErrorRate": 0.7278911564625851,
+          "nondeferredErrors": 428,
+          "pairedCorrect": 148,
+          "total": 1152
+        },
+        "fixed": {
+          "bitDisagreementsInternal": 77,
+          "brier": 0.11852607011410907,
+          "brierRange": [
+            0.0725368923611111,
+            0.20762803819444445
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 485,
+              "deferred": 164,
+              "fixedByInternal": 24,
+              "lostByInternal": 14,
+              "nondeferred": 412,
+              "nondeferredErrorRate": 0.0970873786407767,
+              "nondeferredErrors": 40,
+              "total": 576
+            },
+            "ko": {
+              "correct": 487,
+              "deferred": 171,
+              "fixedByInternal": 24,
+              "lostByInternal": 15,
+              "nondeferred": 405,
+              "nondeferredErrorRate": 0.09135802469135802,
+              "nondeferredErrors": 37,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 212,
+              "deferred": 161,
+              "fixedByInternal": 11,
+              "lostByInternal": 12,
+              "nondeferred": 127,
+              "nondeferredErrorRate": 0.11811023622047244,
+              "nondeferredErrors": 15,
+              "total": 288
+            },
+            "invert": {
+              "correct": 261,
+              "deferred": 22,
+              "fixedByInternal": 8,
+              "lostByInternal": 4,
+              "nondeferred": 266,
+              "nondeferredErrorRate": 0.08270676691729323,
+              "nondeferredErrors": 22,
+              "total": 288
+            },
+            "keep": {
+              "correct": 263,
+              "deferred": 43,
+              "fixedByInternal": 8,
+              "lostByInternal": 4,
+              "nondeferred": 245,
+              "nondeferredErrorRate": 0.06938775510204082,
+              "nondeferredErrors": 17,
+              "total": 288
+            },
+            "swap": {
+              "correct": 236,
+              "deferred": 109,
+              "fixedByInternal": 21,
+              "lostByInternal": 9,
+              "nondeferred": 179,
+              "nondeferredErrorRate": 0.12849162011173185,
+              "nondeferredErrors": 23,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 474,
+              "deferred": 172,
+              "fixedByInternal": 35,
+              "lostByInternal": 15,
+              "nondeferred": 404,
+              "nondeferredErrorRate": 0.11138613861386139,
+              "nondeferredErrors": 45,
+              "total": 576
+            },
+            "7": {
+              "correct": 498,
+              "deferred": 163,
+              "fixedByInternal": 13,
+              "lostByInternal": 14,
+              "nondeferred": 413,
+              "nondeferredErrorRate": 0.0774818401937046,
+              "nondeferredErrors": 32,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 237,
+              "deferred": 97,
+              "fixedByInternal": 16,
+              "lostByInternal": 9,
+              "nondeferred": 191,
+              "nondeferredErrorRate": 0.06806282722513089,
+              "nondeferredErrors": 13,
+              "total": 288
+            },
+            "7": {
+              "correct": 239,
+              "deferred": 90,
+              "fixedByInternal": 8,
+              "lostByInternal": 3,
+              "nondeferred": 198,
+              "nondeferredErrorRate": 0.1111111111111111,
+              "nondeferredErrors": 22,
+              "total": 288
+            },
+            "8": {
+              "correct": 254,
+              "deferred": 66,
+              "fixedByInternal": 9,
+              "lostByInternal": 6,
+              "nondeferred": 222,
+              "nondeferredErrorRate": 0.07207207207207207,
+              "nondeferredErrors": 16,
+              "total": 288
+            },
+            "9": {
+              "correct": 242,
+              "deferred": 82,
+              "fixedByInternal": 15,
+              "lostByInternal": 11,
+              "nondeferred": 206,
+              "nondeferredErrorRate": 0.1262135922330097,
+              "nondeferredErrors": 26,
+              "total": 288
+            }
+          },
+          "correct": 972,
+          "deferDisagreementsInternal": 131,
+          "deferred": 335,
+          "fixedByInternal": 48,
+          "languageDisagreements": 6,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 735,
+              "deferred": 238,
+              "fixedByInternal": 32,
+              "lostByInternal": 20,
+              "nondeferred": 626,
+              "nondeferredErrorRate": 0.10223642172523961,
+              "nondeferredErrors": 64,
+              "total": 864
+            },
+            "7": {
+              "correct": 733,
+              "deferred": 245,
+              "fixedByInternal": 40,
+              "lostByInternal": 26,
+              "nondeferred": 619,
+              "nondeferredErrorRate": 0.0888529886914378,
+              "nondeferredErrors": 55,
+              "total": 864
+            },
+            "8": {
+              "correct": 718,
+              "deferred": 269,
+              "fixedByInternal": 39,
+              "lostByInternal": 23,
+              "nondeferred": 595,
+              "nondeferredErrorRate": 0.10252100840336134,
+              "nondeferredErrors": 61,
+              "total": 864
+            },
+            "9": {
+              "correct": 730,
+              "deferred": 253,
+              "fixedByInternal": 33,
+              "lostByInternal": 18,
+              "nondeferred": 611,
+              "nondeferredErrorRate": 0.08346972176759411,
+              "nondeferredErrors": 51,
+              "total": 864
+            }
+          },
+          "lostByInternal": 29,
+          "nondeferred": 817,
+          "nondeferredErrorRate": 0.09424724602203183,
+          "nondeferredErrors": 77,
+          "pairedCorrect": 483,
+          "total": 1152
+        },
+        "folded": {
+          "bitDisagreementsInternal": 0,
+          "brier": 0.10341941660897429,
+          "brierRange": [
+            0.0647243923611111,
+            0.19178602430555555
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 495,
+              "deferred": 145,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 431,
+              "nondeferredErrorRate": 0.08352668213457076,
+              "nondeferredErrors": 36,
+              "total": 576
+            },
+            "ko": {
+              "correct": 496,
+              "deferred": 151,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 425,
+              "nondeferredErrorRate": 0.07764705882352942,
+              "nondeferredErrors": 33,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 211,
+              "deferred": 134,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 154,
+              "nondeferredErrorRate": 0.16883116883116883,
+              "nondeferredErrors": 26,
+              "total": 288
+            },
+            "invert": {
+              "correct": 265,
+              "deferred": 29,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 259,
+              "nondeferredErrorRate": 0.05019305019305019,
+              "nondeferredErrors": 13,
+              "total": 288
+            },
+            "keep": {
+              "correct": 267,
+              "deferred": 40,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 248,
+              "nondeferredErrorRate": 0.056451612903225805,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "swap": {
+              "correct": 248,
+              "deferred": 93,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 195,
+              "nondeferredErrorRate": 0.08205128205128205,
+              "nondeferredErrors": 16,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 494,
+              "deferred": 140,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 436,
+              "nondeferredErrorRate": 0.08027522935779817,
+              "nondeferredErrors": 35,
+              "total": 576
+            },
+            "7": {
+              "correct": 497,
+              "deferred": 156,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 420,
+              "nondeferredErrorRate": 0.08095238095238096,
+              "nondeferredErrors": 34,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 244,
+              "deferred": 80,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 208,
+              "nondeferredErrorRate": 0.0673076923076923,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "7": {
+              "correct": 244,
+              "deferred": 73,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 215,
+              "nondeferredErrorRate": 0.09302325581395349,
+              "nondeferredErrors": 20,
+              "total": 288
+            },
+            "8": {
+              "correct": 257,
+              "deferred": 62,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 226,
+              "nondeferredErrorRate": 0.06637168141592921,
+              "nondeferredErrors": 15,
+              "total": 288
+            },
+            "9": {
+              "correct": 246,
+              "deferred": 81,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 207,
+              "nondeferredErrorRate": 0.0966183574879227,
+              "nondeferredErrors": 20,
+              "total": 288
+            }
+          },
+          "correct": 991,
+          "deferDisagreementsInternal": 0,
+          "deferred": 296,
+          "fixedByInternal": 0,
+          "languageDisagreements": 11,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 747,
+              "deferred": 216,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 648,
+              "nondeferredErrorRate": 0.08487654320987655,
+              "nondeferredErrors": 55,
+              "total": 864
+            },
+            "7": {
+              "correct": 747,
+              "deferred": 223,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 641,
+              "nondeferredErrorRate": 0.07644305772230889,
+              "nondeferredErrors": 49,
+              "total": 864
+            },
+            "8": {
+              "correct": 734,
+              "deferred": 234,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 630,
+              "nondeferredErrorRate": 0.08571428571428572,
+              "nondeferredErrors": 54,
+              "total": 864
+            },
+            "9": {
+              "correct": 745,
+              "deferred": 215,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 649,
+              "nondeferredErrorRate": 0.07550077041602465,
+              "nondeferredErrors": 49,
+              "total": 864
+            }
+          },
+          "lostByInternal": 0,
+          "nondeferred": 856,
+          "nondeferredErrorRate": 0.08060747663551401,
+          "nondeferredErrors": 69,
+          "pairedCorrect": 490,
+          "total": 1152
+        },
+        "hierarchy": {
+          "bitDisagreementsInternal": 27,
+          "brier": 0.09729933892419303,
+          "brierRange": [
+            0.06032986111111111,
+            0.18359375
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 498,
+              "deferred": 142,
+              "fixedByInternal": 4,
+              "lostByInternal": 7,
+              "nondeferred": 434,
+              "nondeferredErrorRate": 0.06912442396313365,
+              "nondeferredErrors": 30,
+              "total": 576
+            },
+            "ko": {
+              "correct": 498,
+              "deferred": 142,
+              "fixedByInternal": 7,
+              "lostByInternal": 9,
+              "nondeferred": 434,
+              "nondeferredErrorRate": 0.06912442396313365,
+              "nondeferredErrors": 30,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 214,
+              "deferred": 120,
+              "fixedByInternal": 5,
+              "lostByInternal": 8,
+              "nondeferred": 168,
+              "nondeferredErrorRate": 0.19047619047619047,
+              "nondeferredErrors": 32,
+              "total": 288
+            },
+            "invert": {
+              "correct": 266,
+              "deferred": 34,
+              "fixedByInternal": 0,
+              "lostByInternal": 1,
+              "nondeferred": 254,
+              "nondeferredErrorRate": 0.03937007874015748,
+              "nondeferredErrors": 10,
+              "total": 288
+            },
+            "keep": {
+              "correct": 264,
+              "deferred": 30,
+              "fixedByInternal": 3,
+              "lostByInternal": 0,
+              "nondeferred": 258,
+              "nondeferredErrorRate": 0.05426356589147287,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "swap": {
+              "correct": 252,
+              "deferred": 100,
+              "fixedByInternal": 3,
+              "lostByInternal": 7,
+              "nondeferred": 188,
+              "nondeferredErrorRate": 0.02127659574468085,
+              "nondeferredErrors": 4,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 492,
+              "deferred": 152,
+              "fixedByInternal": 6,
+              "lostByInternal": 4,
+              "nondeferred": 424,
+              "nondeferredErrorRate": 0.0660377358490566,
+              "nondeferredErrors": 28,
+              "total": 576
+            },
+            "7": {
+              "correct": 504,
+              "deferred": 132,
+              "fixedByInternal": 5,
+              "lostByInternal": 12,
+              "nondeferred": 444,
+              "nondeferredErrorRate": 0.07207207207207207,
+              "nondeferredErrors": 32,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 246,
+              "deferred": 82,
+              "fixedByInternal": 4,
+              "lostByInternal": 6,
+              "nondeferred": 206,
+              "nondeferredErrorRate": 0.04854368932038835,
+              "nondeferredErrors": 10,
+              "total": 288
+            },
+            "7": {
+              "correct": 244,
+              "deferred": 60,
+              "fixedByInternal": 3,
+              "lostByInternal": 3,
+              "nondeferred": 228,
+              "nondeferredErrorRate": 0.08771929824561403,
+              "nondeferredErrors": 20,
+              "total": 288
+            },
+            "8": {
+              "correct": 260,
+              "deferred": 64,
+              "fixedByInternal": 3,
+              "lostByInternal": 6,
+              "nondeferred": 224,
+              "nondeferredErrorRate": 0.0625,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "9": {
+              "correct": 246,
+              "deferred": 78,
+              "fixedByInternal": 1,
+              "lostByInternal": 1,
+              "nondeferred": 210,
+              "nondeferredErrorRate": 0.0761904761904762,
+              "nondeferredErrors": 16,
+              "total": 288
+            }
+          },
+          "correct": 996,
+          "deferDisagreementsInternal": 102,
+          "deferred": 284,
+          "fixedByInternal": 11,
+          "languageDisagreements": 0,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 750,
+              "deferred": 202,
+              "fixedByInternal": 7,
+              "lostByInternal": 10,
+              "nondeferred": 662,
+              "nondeferredErrorRate": 0.0755287009063444,
+              "nondeferredErrors": 50,
+              "total": 864
+            },
+            "7": {
+              "correct": 752,
+              "deferred": 224,
+              "fixedByInternal": 8,
+              "lostByInternal": 13,
+              "nondeferred": 640,
+              "nondeferredErrorRate": 0.0625,
+              "nondeferredErrors": 40,
+              "total": 864
+            },
+            "8": {
+              "correct": 736,
+              "deferred": 220,
+              "fixedByInternal": 8,
+              "lostByInternal": 10,
+              "nondeferred": 644,
+              "nondeferredErrorRate": 0.07142857142857142,
+              "nondeferredErrors": 46,
+              "total": 864
+            },
+            "9": {
+              "correct": 750,
+              "deferred": 206,
+              "fixedByInternal": 10,
+              "lostByInternal": 15,
+              "nondeferred": 658,
+              "nondeferredErrorRate": 0.0668693009118541,
+              "nondeferredErrors": 44,
+              "total": 864
+            }
+          },
+          "lostByInternal": 16,
+          "nondeferred": 868,
+          "nondeferredErrorRate": 0.06912442396313365,
+          "nondeferredErrors": 60,
+          "pairedCorrect": 498,
+          "total": 1152
+        },
+        "hierarchyAtInternal": {
+          "bitDisagreementsInternal": 22,
+          "brier": 0.09989104250090507,
+          "brierRange": [
+            0.06190321180555555,
+            0.18636067708333334
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 494,
+              "deferred": 143,
+              "fixedByInternal": 5,
+              "lostByInternal": 4,
+              "nondeferred": 433,
+              "nondeferredErrorRate": 0.06928406466512702,
+              "nondeferredErrors": 30,
+              "total": 576
+            },
+            "ko": {
+              "correct": 495,
+              "deferred": 143,
+              "fixedByInternal": 7,
+              "lostByInternal": 6,
+              "nondeferred": 433,
+              "nondeferredErrorRate": 0.07159353348729793,
+              "nondeferredErrors": 31,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 210,
+              "deferred": 122,
+              "fixedByInternal": 9,
+              "lostByInternal": 8,
+              "nondeferred": 166,
+              "nondeferredErrorRate": 0.18072289156626506,
+              "nondeferredErrors": 30,
+              "total": 288
+            },
+            "invert": {
+              "correct": 266,
+              "deferred": 36,
+              "fixedByInternal": 0,
+              "lostByInternal": 1,
+              "nondeferred": 252,
+              "nondeferredErrorRate": 0.03968253968253968,
+              "nondeferredErrors": 10,
+              "total": 288
+            },
+            "keep": {
+              "correct": 264,
+              "deferred": 31,
+              "fixedByInternal": 3,
+              "lostByInternal": 0,
+              "nondeferred": 257,
+              "nondeferredErrorRate": 0.054474708171206226,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "swap": {
+              "correct": 249,
+              "deferred": 97,
+              "fixedByInternal": 0,
+              "lostByInternal": 1,
+              "nondeferred": 191,
+              "nondeferredErrorRate": 0.03664921465968586,
+              "nondeferredErrors": 7,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 496,
+              "deferred": 152,
+              "fixedByInternal": 3,
+              "lostByInternal": 5,
+              "nondeferred": 424,
+              "nondeferredErrorRate": 0.06132075471698113,
+              "nondeferredErrors": 26,
+              "total": 576
+            },
+            "7": {
+              "correct": 493,
+              "deferred": 134,
+              "fixedByInternal": 9,
+              "lostByInternal": 5,
+              "nondeferred": 442,
+              "nondeferredErrorRate": 0.07918552036199095,
+              "nondeferredErrors": 35,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 241,
+              "deferred": 82,
+              "fixedByInternal": 5,
+              "lostByInternal": 2,
+              "nondeferred": 206,
+              "nondeferredErrorRate": 0.04854368932038835,
+              "nondeferredErrors": 10,
+              "total": 288
+            },
+            "7": {
+              "correct": 244,
+              "deferred": 61,
+              "fixedByInternal": 3,
+              "lostByInternal": 3,
+              "nondeferred": 227,
+              "nondeferredErrorRate": 0.09691629955947137,
+              "nondeferredErrors": 22,
+              "total": 288
+            },
+            "8": {
+              "correct": 257,
+              "deferred": 64,
+              "fixedByInternal": 4,
+              "lostByInternal": 4,
+              "nondeferred": 224,
+              "nondeferredErrorRate": 0.05803571428571429,
+              "nondeferredErrors": 13,
+              "total": 288
+            },
+            "9": {
+              "correct": 247,
+              "deferred": 79,
+              "fixedByInternal": 0,
+              "lostByInternal": 1,
+              "nondeferred": 209,
+              "nondeferredErrorRate": 0.07655502392344497,
+              "nondeferredErrors": 16,
+              "total": 288
+            }
+          },
+          "correct": 989,
+          "deferDisagreementsInternal": 86,
+          "deferred": 286,
+          "fixedByInternal": 12,
+          "languageDisagreements": 5,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 748,
+              "deferred": 204,
+              "fixedByInternal": 7,
+              "lostByInternal": 8,
+              "nondeferred": 660,
+              "nondeferredErrorRate": 0.07727272727272727,
+              "nondeferredErrors": 51,
+              "total": 864
+            },
+            "7": {
+              "correct": 745,
+              "deferred": 225,
+              "fixedByInternal": 9,
+              "lostByInternal": 7,
+              "nondeferred": 639,
+              "nondeferredErrorRate": 0.06103286384976526,
+              "nondeferredErrors": 39,
+              "total": 864
+            },
+            "8": {
+              "correct": 732,
+              "deferred": 222,
+              "fixedByInternal": 8,
+              "lostByInternal": 6,
+              "nondeferred": 642,
+              "nondeferredErrorRate": 0.07476635514018691,
+              "nondeferredErrors": 48,
+              "total": 864
+            },
+            "9": {
+              "correct": 742,
+              "deferred": 207,
+              "fixedByInternal": 12,
+              "lostByInternal": 9,
+              "nondeferred": 657,
+              "nondeferredErrorRate": 0.0684931506849315,
+              "nondeferredErrors": 45,
+              "total": 864
+            }
+          },
+          "lostByInternal": 10,
+          "nondeferred": 866,
+          "nondeferredErrorRate": 0.07043879907621248,
+          "nondeferredErrors": 61,
+          "pairedCorrect": 492,
+          "total": 1152
+        },
+        "internal": {
+          "bitDisagreementsInternal": 0,
+          "brier": 0.10341941660897429,
+          "brierRange": [
+            0.0647243923611111,
+            0.19178602430555555
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 495,
+              "deferred": 145,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 431,
+              "nondeferredErrorRate": 0.08352668213457076,
+              "nondeferredErrors": 36,
+              "total": 576
+            },
+            "ko": {
+              "correct": 496,
+              "deferred": 151,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 425,
+              "nondeferredErrorRate": 0.07764705882352942,
+              "nondeferredErrors": 33,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 211,
+              "deferred": 134,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 154,
+              "nondeferredErrorRate": 0.16883116883116883,
+              "nondeferredErrors": 26,
+              "total": 288
+            },
+            "invert": {
+              "correct": 265,
+              "deferred": 29,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 259,
+              "nondeferredErrorRate": 0.05019305019305019,
+              "nondeferredErrors": 13,
+              "total": 288
+            },
+            "keep": {
+              "correct": 267,
+              "deferred": 40,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 248,
+              "nondeferredErrorRate": 0.056451612903225805,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "swap": {
+              "correct": 248,
+              "deferred": 93,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 195,
+              "nondeferredErrorRate": 0.08205128205128205,
+              "nondeferredErrors": 16,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 494,
+              "deferred": 140,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 436,
+              "nondeferredErrorRate": 0.08027522935779817,
+              "nondeferredErrors": 35,
+              "total": 576
+            },
+            "7": {
+              "correct": 497,
+              "deferred": 156,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 420,
+              "nondeferredErrorRate": 0.08095238095238096,
+              "nondeferredErrors": 34,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 244,
+              "deferred": 80,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 208,
+              "nondeferredErrorRate": 0.0673076923076923,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "7": {
+              "correct": 244,
+              "deferred": 73,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 215,
+              "nondeferredErrorRate": 0.09302325581395349,
+              "nondeferredErrors": 20,
+              "total": 288
+            },
+            "8": {
+              "correct": 257,
+              "deferred": 62,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 226,
+              "nondeferredErrorRate": 0.06637168141592921,
+              "nondeferredErrors": 15,
+              "total": 288
+            },
+            "9": {
+              "correct": 246,
+              "deferred": 81,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 207,
+              "nondeferredErrorRate": 0.0966183574879227,
+              "nondeferredErrors": 20,
+              "total": 288
+            }
+          },
+          "correct": 991,
+          "deferDisagreementsInternal": 0,
+          "deferred": 296,
+          "fixedByInternal": 0,
+          "languageDisagreements": 11,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 747,
+              "deferred": 216,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 648,
+              "nondeferredErrorRate": 0.08487654320987655,
+              "nondeferredErrors": 55,
+              "total": 864
+            },
+            "7": {
+              "correct": 747,
+              "deferred": 223,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 641,
+              "nondeferredErrorRate": 0.07644305772230889,
+              "nondeferredErrors": 49,
+              "total": 864
+            },
+            "8": {
+              "correct": 734,
+              "deferred": 234,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 630,
+              "nondeferredErrorRate": 0.08571428571428572,
+              "nondeferredErrors": 54,
+              "total": 864
+            },
+            "9": {
+              "correct": 745,
+              "deferred": 215,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 649,
+              "nondeferredErrorRate": 0.07550077041602465,
+              "nondeferredErrors": 49,
+              "total": 864
+            }
+          },
+          "lostByInternal": 0,
+          "nondeferred": 856,
+          "nondeferredErrorRate": 0.08060747663551401,
+          "nondeferredErrors": 69,
+          "pairedCorrect": 490,
+          "total": 1152
+        },
+        "restored": {
+          "bitDisagreementsInternal": 0,
+          "brier": 0.10341941660897429,
+          "brierRange": [
+            0.0647243923611111,
+            0.19178602430555555
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 495,
+              "deferred": 145,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 431,
+              "nondeferredErrorRate": 0.08352668213457076,
+              "nondeferredErrors": 36,
+              "total": 576
+            },
+            "ko": {
+              "correct": 496,
+              "deferred": 151,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 425,
+              "nondeferredErrorRate": 0.07764705882352942,
+              "nondeferredErrors": 33,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 211,
+              "deferred": 134,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 154,
+              "nondeferredErrorRate": 0.16883116883116883,
+              "nondeferredErrors": 26,
+              "total": 288
+            },
+            "invert": {
+              "correct": 265,
+              "deferred": 29,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 259,
+              "nondeferredErrorRate": 0.05019305019305019,
+              "nondeferredErrors": 13,
+              "total": 288
+            },
+            "keep": {
+              "correct": 267,
+              "deferred": 40,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 248,
+              "nondeferredErrorRate": 0.056451612903225805,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "swap": {
+              "correct": 248,
+              "deferred": 93,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 195,
+              "nondeferredErrorRate": 0.08205128205128205,
+              "nondeferredErrors": 16,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 494,
+              "deferred": 140,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 436,
+              "nondeferredErrorRate": 0.08027522935779817,
+              "nondeferredErrors": 35,
+              "total": 576
+            },
+            "7": {
+              "correct": 497,
+              "deferred": 156,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 420,
+              "nondeferredErrorRate": 0.08095238095238096,
+              "nondeferredErrors": 34,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 244,
+              "deferred": 80,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 208,
+              "nondeferredErrorRate": 0.0673076923076923,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "7": {
+              "correct": 244,
+              "deferred": 73,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 215,
+              "nondeferredErrorRate": 0.09302325581395349,
+              "nondeferredErrors": 20,
+              "total": 288
+            },
+            "8": {
+              "correct": 257,
+              "deferred": 62,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 226,
+              "nondeferredErrorRate": 0.06637168141592921,
+              "nondeferredErrors": 15,
+              "total": 288
+            },
+            "9": {
+              "correct": 246,
+              "deferred": 81,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 207,
+              "nondeferredErrorRate": 0.0966183574879227,
+              "nondeferredErrors": 20,
+              "total": 288
+            }
+          },
+          "correct": 991,
+          "deferDisagreementsInternal": 0,
+          "deferred": 296,
+          "fixedByInternal": 0,
+          "languageDisagreements": 11,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 747,
+              "deferred": 216,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 648,
+              "nondeferredErrorRate": 0.08487654320987655,
+              "nondeferredErrors": 55,
+              "total": 864
+            },
+            "7": {
+              "correct": 747,
+              "deferred": 223,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 641,
+              "nondeferredErrorRate": 0.07644305772230889,
+              "nondeferredErrors": 49,
+              "total": 864
+            },
+            "8": {
+              "correct": 734,
+              "deferred": 234,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 630,
+              "nondeferredErrorRate": 0.08571428571428572,
+              "nondeferredErrors": 54,
+              "total": 864
+            },
+            "9": {
+              "correct": 745,
+              "deferred": 215,
+              "fixedByInternal": 0,
+              "lostByInternal": 0,
+              "nondeferred": 649,
+              "nondeferredErrorRate": 0.07550077041602465,
+              "nondeferredErrors": 49,
+              "total": 864
+            }
+          },
+          "lostByInternal": 0,
+          "nondeferred": 856,
+          "nondeferredErrorRate": 0.08060747663551401,
+          "nondeferredErrors": 69,
+          "pairedCorrect": 490,
+          "total": 1152
+        },
+        "reverse": {
+          "bitDisagreementsInternal": 84,
+          "brier": 0.11193956432945866,
+          "brierRange": [
+            0.0685763888888889,
+            0.1994357638888889
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 493,
+              "deferred": 144,
+              "fixedByInternal": 20,
+              "lostByInternal": 18,
+              "nondeferred": 432,
+              "nondeferredErrorRate": 0.09490740740740741,
+              "nondeferredErrors": 41,
+              "total": 576
+            },
+            "ko": {
+              "correct": 494,
+              "deferred": 169,
+              "fixedByInternal": 24,
+              "lostByInternal": 22,
+              "nondeferred": 407,
+              "nondeferredErrorRate": 0.085995085995086,
+              "nondeferredErrors": 35,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 212,
+              "deferred": 92,
+              "fixedByInternal": 13,
+              "lostByInternal": 14,
+              "nondeferred": 196,
+              "nondeferredErrorRate": 0.23979591836734693,
+              "nondeferredErrors": 47,
+              "total": 288
+            },
+            "invert": {
+              "correct": 267,
+              "deferred": 31,
+              "fixedByInternal": 1,
+              "lostByInternal": 3,
+              "nondeferred": 257,
+              "nondeferredErrorRate": 0.054474708171206226,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "keep": {
+              "correct": 257,
+              "deferred": 91,
+              "fixedByInternal": 12,
+              "lostByInternal": 2,
+              "nondeferred": 197,
+              "nondeferredErrorRate": 0.04568527918781726,
+              "nondeferredErrors": 9,
+              "total": 288
+            },
+            "swap": {
+              "correct": 251,
+              "deferred": 99,
+              "fixedByInternal": 18,
+              "lostByInternal": 21,
+              "nondeferred": 189,
+              "nondeferredErrorRate": 0.031746031746031744,
+              "nondeferredErrors": 6,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 485,
+              "deferred": 160,
+              "fixedByInternal": 25,
+              "lostByInternal": 16,
+              "nondeferred": 416,
+              "nondeferredErrorRate": 0.10576923076923077,
+              "nondeferredErrors": 44,
+              "total": 576
+            },
+            "7": {
+              "correct": 502,
+              "deferred": 153,
+              "fixedByInternal": 19,
+              "lostByInternal": 24,
+              "nondeferred": 423,
+              "nondeferredErrorRate": 0.07565011820330969,
+              "nondeferredErrors": 32,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 247,
+              "deferred": 85,
+              "fixedByInternal": 10,
+              "lostByInternal": 13,
+              "nondeferred": 203,
+              "nondeferredErrorRate": 0.059113300492610835,
+              "nondeferredErrors": 12,
+              "total": 288
+            },
+            "7": {
+              "correct": 250,
+              "deferred": 84,
+              "fixedByInternal": 10,
+              "lostByInternal": 16,
+              "nondeferred": 204,
+              "nondeferredErrorRate": 0.08823529411764706,
+              "nondeferredErrors": 18,
+              "total": 288
+            },
+            "8": {
+              "correct": 248,
+              "deferred": 75,
+              "fixedByInternal": 17,
+              "lostByInternal": 8,
+              "nondeferred": 213,
+              "nondeferredErrorRate": 0.0892018779342723,
+              "nondeferredErrors": 19,
+              "total": 288
+            },
+            "9": {
+              "correct": 242,
+              "deferred": 69,
+              "fixedByInternal": 7,
+              "lostByInternal": 3,
+              "nondeferred": 219,
+              "nondeferredErrorRate": 0.1232876712328767,
+              "nondeferredErrors": 27,
+              "total": 288
+            }
+          },
+          "correct": 987,
+          "deferDisagreementsInternal": 221,
+          "deferred": 313,
+          "fixedByInternal": 44,
+          "languageDisagreements": 17,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 740,
+              "deferred": 228,
+              "fixedByInternal": 34,
+              "lostByInternal": 27,
+              "nondeferred": 636,
+              "nondeferredErrorRate": 0.10062893081761007,
+              "nondeferredErrors": 64,
+              "total": 864
+            },
+            "7": {
+              "correct": 737,
+              "deferred": 229,
+              "fixedByInternal": 34,
+              "lostByInternal": 24,
+              "nondeferred": 635,
+              "nondeferredErrorRate": 0.09133858267716535,
+              "nondeferredErrors": 58,
+              "total": 864
+            },
+            "8": {
+              "correct": 739,
+              "deferred": 238,
+              "fixedByInternal": 27,
+              "lostByInternal": 32,
+              "nondeferred": 626,
+              "nondeferredErrorRate": 0.09105431309904154,
+              "nondeferredErrors": 57,
+              "total": 864
+            },
+            "9": {
+              "correct": 745,
+              "deferred": 244,
+              "fixedByInternal": 37,
+              "lostByInternal": 37,
+              "nondeferred": 620,
+              "nondeferredErrorRate": 0.07903225806451612,
+              "nondeferredErrors": 49,
+              "total": 864
+            }
+          },
+          "lostByInternal": 40,
+          "nondeferred": 839,
+          "nondeferredErrorRate": 0.09058402860548272,
+          "nondeferredErrors": 76,
+          "pairedCorrect": 485,
+          "total": 1152
+        },
+        "uniform": {
+          "bitDisagreementsInternal": 71,
+          "brier": 0.10637427335263745,
+          "brierRange": [
+            0.06532118055555555,
+            0.1916232638888889
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 494,
+              "deferred": 140,
+              "fixedByInternal": 17,
+              "lostByInternal": 16,
+              "nondeferred": 436,
+              "nondeferredErrorRate": 0.08256880733944955,
+              "nondeferredErrors": 36,
+              "total": 576
+            },
+            "ko": {
+              "correct": 494,
+              "deferred": 140,
+              "fixedByInternal": 20,
+              "lostByInternal": 18,
+              "nondeferred": 436,
+              "nondeferredErrorRate": 0.08256880733944955,
+              "nondeferredErrors": 36,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 214,
+              "deferred": 94,
+              "fixedByInternal": 11,
+              "lostByInternal": 14,
+              "nondeferred": 194,
+              "nondeferredErrorRate": 0.21649484536082475,
+              "nondeferredErrors": 42,
+              "total": 288
+            },
+            "invert": {
+              "correct": 266,
+              "deferred": 32,
+              "fixedByInternal": 0,
+              "lostByInternal": 1,
+              "nondeferred": 256,
+              "nondeferredErrorRate": 0.0390625,
+              "nondeferredErrors": 10,
+              "total": 288
+            },
+            "keep": {
+              "correct": 264,
+              "deferred": 58,
+              "fixedByInternal": 3,
+              "lostByInternal": 0,
+              "nondeferred": 230,
+              "nondeferredErrorRate": 0.05217391304347826,
+              "nondeferredErrors": 12,
+              "total": 288
+            },
+            "swap": {
+              "correct": 244,
+              "deferred": 96,
+              "fixedByInternal": 23,
+              "lostByInternal": 19,
+              "nondeferred": 192,
+              "nondeferredErrorRate": 0.041666666666666664,
+              "nondeferredErrors": 8,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 490,
+              "deferred": 150,
+              "fixedByInternal": 18,
+              "lostByInternal": 14,
+              "nondeferred": 426,
+              "nondeferredErrorRate": 0.09389671361502347,
+              "nondeferredErrors": 40,
+              "total": 576
+            },
+            "7": {
+              "correct": 498,
+              "deferred": 130,
+              "fixedByInternal": 19,
+              "lostByInternal": 20,
+              "nondeferred": 446,
+              "nondeferredErrorRate": 0.07174887892376682,
+              "nondeferredErrors": 32,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 248,
+              "deferred": 74,
+              "fixedByInternal": 8,
+              "lostByInternal": 12,
+              "nondeferred": 214,
+              "nondeferredErrorRate": 0.06542056074766354,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "7": {
+              "correct": 250,
+              "deferred": 72,
+              "fixedByInternal": 7,
+              "lostByInternal": 13,
+              "nondeferred": 216,
+              "nondeferredErrorRate": 0.09259259259259259,
+              "nondeferredErrors": 20,
+              "total": 288
+            },
+            "8": {
+              "correct": 246,
+              "deferred": 68,
+              "fixedByInternal": 17,
+              "lostByInternal": 6,
+              "nondeferred": 220,
+              "nondeferredErrorRate": 0.08181818181818182,
+              "nondeferredErrors": 18,
+              "total": 288
+            },
+            "9": {
+              "correct": 244,
+              "deferred": 66,
+              "fixedByInternal": 5,
+              "lostByInternal": 3,
+              "nondeferred": 222,
+              "nondeferredErrorRate": 0.09009009009009009,
+              "nondeferredErrors": 20,
+              "total": 288
+            }
+          },
+          "correct": 988,
+          "deferDisagreementsInternal": 186,
+          "deferred": 280,
+          "fixedByInternal": 37,
+          "languageDisagreements": 0,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 740,
+              "deferred": 206,
+              "fixedByInternal": 29,
+              "lostByInternal": 22,
+              "nondeferred": 658,
+              "nondeferredErrorRate": 0.08814589665653495,
+              "nondeferredErrors": 58,
+              "total": 864
+            },
+            "7": {
+              "correct": 738,
+              "deferred": 208,
+              "fixedByInternal": 30,
+              "lostByInternal": 21,
+              "nondeferred": 656,
+              "nondeferredErrorRate": 0.07926829268292683,
+              "nondeferredErrors": 52,
+              "total": 864
+            },
+            "8": {
+              "correct": 742,
+              "deferred": 212,
+              "fixedByInternal": 20,
+              "lostByInternal": 28,
+              "nondeferred": 652,
+              "nondeferredErrorRate": 0.08282208588957055,
+              "nondeferredErrors": 54,
+              "total": 864
+            },
+            "9": {
+              "correct": 744,
+              "deferred": 214,
+              "fixedByInternal": 32,
+              "lostByInternal": 31,
+              "nondeferred": 650,
+              "nondeferredErrorRate": 0.08,
+              "nondeferredErrors": 52,
+              "total": 864
+            }
+          },
+          "lostByInternal": 34,
+          "nondeferred": 872,
+          "nondeferredErrorRate": 0.08256880733944955,
+          "nondeferredErrors": 72,
+          "pairedCorrect": 494,
+          "total": 1152
+        },
+        "withdrawn": {
+          "bitDisagreementsInternal": 285,
+          "brier": 0.16565193816718782,
+          "brierRange": [
+            0.10563151041666667,
+            0.2756618923611111
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 429,
+              "deferred": 256,
+              "fixedByInternal": 103,
+              "lostByInternal": 37,
+              "nondeferred": 320,
+              "nondeferredErrorRate": 0.1375,
+              "nondeferredErrors": 44,
+              "total": 576
+            },
+            "ko": {
+              "correct": 425,
+              "deferred": 257,
+              "fixedByInternal": 108,
+              "lostByInternal": 37,
+              "nondeferred": 319,
+              "nondeferredErrorRate": 0.14420062695924765,
+              "nondeferredErrors": 46,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 157,
+              "deferred": 243,
+              "fixedByInternal": 91,
+              "lostByInternal": 37,
+              "nondeferred": 45,
+              "nondeferredErrorRate": 0.3111111111111111,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "invert": {
+              "correct": 245,
+              "deferred": 40,
+              "fixedByInternal": 25,
+              "lostByInternal": 5,
+              "nondeferred": 248,
+              "nondeferredErrorRate": 0.12903225806451613,
+              "nondeferredErrors": 32,
+              "total": 288
+            },
+            "keep": {
+              "correct": 254,
+              "deferred": 54,
+              "fixedByInternal": 25,
+              "lostByInternal": 12,
+              "nondeferred": 234,
+              "nondeferredErrorRate": 0.09829059829059829,
+              "nondeferredErrors": 23,
+              "total": 288
+            },
+            "swap": {
+              "correct": 198,
+              "deferred": 176,
+              "fixedByInternal": 70,
+              "lostByInternal": 20,
+              "nondeferred": 112,
+              "nondeferredErrorRate": 0.1875,
+              "nondeferredErrors": 21,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 440,
+              "deferred": 218,
+              "fixedByInternal": 97,
+              "lostByInternal": 43,
+              "nondeferred": 358,
+              "nondeferredErrorRate": 0.13687150837988826,
+              "nondeferredErrors": 49,
+              "total": 576
+            },
+            "7": {
+              "correct": 414,
+              "deferred": 295,
+              "fixedByInternal": 114,
+              "lostByInternal": 31,
+              "nondeferred": 281,
+              "nondeferredErrorRate": 0.14590747330960854,
+              "nondeferredErrors": 41,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 213,
+              "deferred": 127,
+              "fixedByInternal": 57,
+              "lostByInternal": 26,
+              "nondeferred": 161,
+              "nondeferredErrorRate": 0.12422360248447205,
+              "nondeferredErrors": 20,
+              "total": 288
+            },
+            "7": {
+              "correct": 217,
+              "deferred": 124,
+              "fixedByInternal": 43,
+              "lostByInternal": 16,
+              "nondeferred": 164,
+              "nondeferredErrorRate": 0.12804878048780488,
+              "nondeferredErrors": 21,
+              "total": 288
+            },
+            "8": {
+              "correct": 221,
+              "deferred": 124,
+              "fixedByInternal": 51,
+              "lostByInternal": 15,
+              "nondeferred": 164,
+              "nondeferredErrorRate": 0.0975609756097561,
+              "nondeferredErrors": 16,
+              "total": 288
+            },
+            "9": {
+              "correct": 203,
+              "deferred": 138,
+              "fixedByInternal": 60,
+              "lostByInternal": 17,
+              "nondeferred": 150,
+              "nondeferredErrorRate": 0.22,
+              "nondeferredErrors": 33,
+              "total": 288
+            }
+          },
+          "correct": 854,
+          "deferDisagreementsInternal": 367,
+          "deferred": 513,
+          "fixedByInternal": 211,
+          "languageDisagreements": 14,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 641,
+              "deferred": 386,
+              "fixedByInternal": 154,
+              "lostByInternal": 48,
+              "nondeferred": 478,
+              "nondeferredErrorRate": 0.14644351464435146,
+              "nondeferredErrors": 70,
+              "total": 864
+            },
+            "7": {
+              "correct": 637,
+              "deferred": 389,
+              "fixedByInternal": 168,
+              "lostByInternal": 58,
+              "nondeferred": 475,
+              "nondeferredErrorRate": 0.14526315789473684,
+              "nondeferredErrors": 69,
+              "total": 864
+            },
+            "8": {
+              "correct": 633,
+              "deferred": 389,
+              "fixedByInternal": 160,
+              "lostByInternal": 59,
+              "nondeferred": 475,
+              "nondeferredErrorRate": 0.15578947368421053,
+              "nondeferredErrors": 74,
+              "total": 864
+            },
+            "9": {
+              "correct": 651,
+              "deferred": 375,
+              "fixedByInternal": 151,
+              "lostByInternal": 57,
+              "nondeferred": 489,
+              "nondeferredErrorRate": 0.1165644171779141,
+              "nondeferredErrors": 57,
+              "total": 864
+            }
+          },
+          "lostByInternal": 74,
+          "nondeferred": 639,
+          "nondeferredErrorRate": 0.14084507042253522,
+          "nondeferredErrors": 90,
+          "pairedCorrect": 420,
+          "total": 1152
+        },
+        "zero": {
+          "bitDisagreementsInternal": 69,
+          "brier": 0.10546790884370218,
+          "brierRange": [
+            0.06586371527777778,
+            0.1919487847222222
+          ],
+          "byLanguage": {
+            "en": {
+              "correct": 497,
+              "deferred": 136,
+              "fixedByInternal": 15,
+              "lostByInternal": 17,
+              "nondeferred": 440,
+              "nondeferredErrorRate": 0.08863636363636364,
+              "nondeferredErrors": 39,
+              "total": 576
+            },
+            "ko": {
+              "correct": 497,
+              "deferred": 136,
+              "fixedByInternal": 18,
+              "lostByInternal": 19,
+              "nondeferred": 440,
+              "nondeferredErrorRate": 0.08863636363636364,
+              "nondeferredErrors": 39,
+              "total": 576
+            }
+          },
+          "byMode": {
+            "fresh": {
+              "correct": 214,
+              "deferred": 90,
+              "fixedByInternal": 11,
+              "lostByInternal": 14,
+              "nondeferred": 198,
+              "nondeferredErrorRate": 0.24242424242424243,
+              "nondeferredErrors": 48,
+              "total": 288
+            },
+            "invert": {
+              "correct": 266,
+              "deferred": 30,
+              "fixedByInternal": 0,
+              "lostByInternal": 1,
+              "nondeferred": 258,
+              "nondeferredErrorRate": 0.046511627906976744,
+              "nondeferredErrors": 12,
+              "total": 288
+            },
+            "keep": {
+              "correct": 264,
+              "deferred": 58,
+              "fixedByInternal": 3,
+              "lostByInternal": 0,
+              "nondeferred": 230,
+              "nondeferredErrorRate": 0.05217391304347826,
+              "nondeferredErrors": 12,
+              "total": 288
+            },
+            "swap": {
+              "correct": 250,
+              "deferred": 94,
+              "fixedByInternal": 19,
+              "lostByInternal": 21,
+              "nondeferred": 194,
+              "nondeferredErrorRate": 0.030927835051546393,
+              "nondeferredErrors": 6,
+              "total": 288
+            }
+          },
+          "byN": {
+            "5": {
+              "correct": 492,
+              "deferred": 146,
+              "fixedByInternal": 18,
+              "lostByInternal": 16,
+              "nondeferred": 430,
+              "nondeferredErrorRate": 0.10697674418604651,
+              "nondeferredErrors": 46,
+              "total": 576
+            },
+            "7": {
+              "correct": 502,
+              "deferred": 126,
+              "fixedByInternal": 15,
+              "lostByInternal": 20,
+              "nondeferred": 450,
+              "nondeferredErrorRate": 0.07111111111111111,
+              "nondeferredErrors": 32,
+              "total": 576
+            }
+          },
+          "byTool": {
+            "6": {
+              "correct": 250,
+              "deferred": 74,
+              "fixedByInternal": 6,
+              "lostByInternal": 12,
+              "nondeferred": 214,
+              "nondeferredErrorRate": 0.06542056074766354,
+              "nondeferredErrors": 14,
+              "total": 288
+            },
+            "7": {
+              "correct": 252,
+              "deferred": 72,
+              "fixedByInternal": 5,
+              "lostByInternal": 13,
+              "nondeferred": 216,
+              "nondeferredErrorRate": 0.08333333333333333,
+              "nondeferredErrors": 18,
+              "total": 288
+            },
+            "8": {
+              "correct": 248,
+              "deferred": 66,
+              "fixedByInternal": 17,
+              "lostByInternal": 8,
+              "nondeferred": 222,
+              "nondeferredErrorRate": 0.09009009009009009,
+              "nondeferredErrors": 20,
+              "total": 288
+            },
+            "9": {
+              "correct": 244,
+              "deferred": 60,
+              "fixedByInternal": 5,
+              "lostByInternal": 3,
+              "nondeferred": 228,
+              "nondeferredErrorRate": 0.11403508771929824,
+              "nondeferredErrors": 26,
+              "total": 288
+            }
+          },
+          "correct": 994,
+          "deferDisagreementsInternal": 190,
+          "deferred": 272,
+          "fixedByInternal": 33,
+          "languageDisagreements": 0,
+          "leaveOneToolOut": {
+            "6": {
+              "correct": 744,
+              "deferred": 198,
+              "fixedByInternal": 27,
+              "lostByInternal": 24,
+              "nondeferred": 666,
+              "nondeferredErrorRate": 0.0960960960960961,
+              "nondeferredErrors": 64,
+              "total": 864
+            },
+            "7": {
+              "correct": 742,
+              "deferred": 200,
+              "fixedByInternal": 28,
+              "lostByInternal": 23,
+              "nondeferred": 664,
+              "nondeferredErrorRate": 0.09036144578313253,
+              "nondeferredErrors": 60,
+              "total": 864
+            },
+            "8": {
+              "correct": 746,
+              "deferred": 206,
+              "fixedByInternal": 16,
+              "lostByInternal": 28,
+              "nondeferred": 658,
+              "nondeferredErrorRate": 0.08814589665653495,
+              "nondeferredErrors": 58,
+              "total": 864
+            },
+            "9": {
+              "correct": 750,
+              "deferred": 212,
+              "fixedByInternal": 28,
+              "lostByInternal": 33,
+              "nondeferred": 652,
+              "nondeferredErrorRate": 0.07975460122699386,
+              "nondeferredErrors": 52,
+              "total": 864
+            }
+          },
+          "lostByInternal": 36,
+          "nondeferred": 880,
+          "nondeferredErrorRate": 0.08863636363636364,
+          "nondeferredErrors": 78,
+          "pairedCorrect": 497,
+          "total": 1152
+        }
+      },
+      "selectionBrierGap": 0.00259170357671204,
+      "stats": {
+        "brier": {
+          "before": 0.16565193816718782,
+          "counts": 0.09816967805033311,
+          "direct": 0.10824874874633458,
+          "edited": 0.45963616159643234,
+          "fixed": 0.11852607011410907,
+          "folded": 0.10341941660897429,
+          "hierarchy": 0.09729933892419303,
+          "hierarchyAtInternal": 0.09989104250090507,
+          "internal": 0.10341941660897429,
+          "restored": 0.10341941660897429,
+          "reverse": 0.11193956432945866,
+          "uniform": 0.10637427335263745,
+          "withdrawn": 0.16565193816718782,
+          "zero": 0.10546790884370218
+        },
+        "excessTrust": 38,
+        "lawDefer": 286,
+        "maxFoldErrorSameAction": 5.551115123125783e-16,
+        "meanConfidence": {
+          "before": 0.7704957364301315,
+          "counts": 0.8552735289101749,
+          "direct": 0.8487293568314491,
+          "edited": 0.7542810506087403,
+          "fixed": 0.8341731633775383,
+          "folded": 0.8513501697280703,
+          "hierarchy": 0.8541645270348052,
+          "hierarchyAtInternal": 0.8540944543448775,
+          "internal": 0.8513501697280703,
+          "restored": 0.8513501697280703,
+          "reverse": 0.842168931597144,
+          "uniform": 0.8391933030565343,
+          "withdrawn": 0.7704957364301315,
+          "zero": 0.85954455152927
+        },
+        "restored": true,
+        "withdrawn": true
+      },
+      "withdrawn": true
+    }
+  }
+}

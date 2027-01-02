@@ -1,0 +1,9 @@
+import unittest
+
+import rtm_repair_memodaydory_maplemerlin as r
+
+
+class NewWires(unittest.TestCase):
+    def test_new(self):
+        self.assertEqual(len(r.SEEDS), 6)
+        self.assertTrue(set(r.SEEDS).isdisjoint(r.base.SEEDS))

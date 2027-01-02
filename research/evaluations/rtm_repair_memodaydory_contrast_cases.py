@@ -1,0 +1,148 @@
+"""Eight fictional software tools with paired English and Korean descriptions."""
+
+ROWS = (
+    (
+        (
+            "Does the transit API list platform 4 for the next train?",
+            "Is the wait until departure under ten minutes?",
+            "The next train leaves from platform 4 in 6 minutes.",
+            "The next train leaves from platform 4 in 18 minutes.",
+            "The next train leaves from platform 7 in 6 minutes.",
+            "The next train leaves from platform 7 in 18 minutes.",
+        ),
+        (
+            "교통 API에 따르면 다음 열차는 4번 승강장에서 출발하나요?",
+            "출발까지 남은 시간이 10분 미만인가요?",
+            "다음 열차는 4번 승강장에서 6분 뒤에 출발합니다.",
+            "다음 열차는 4번 승강장에서 18분 뒤에 출발합니다.",
+            "다음 열차는 7번 승강장에서 6분 뒤에 출발합니다.",
+            "다음 열차는 7번 승강장에서 18분 뒤에 출발합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the terrain API give elevations in meters?",
+            "Are coordinates shown to exactly four decimal places?",
+            "The API shows coordinates to four decimal places and elevations in meters.",
+            "The API shows coordinates to six decimal places and elevations in meters.",
+            "The API shows coordinates to four decimal places and elevations in feet.",
+            "The API shows coordinates to six decimal places and elevations in feet.",
+        ),
+        (
+            "지형 API가 고도를 미터 단위로 표시하나요?",
+            "좌표의 소수점 아래 자릿수가 정확히 네 자리인가요?",
+            "좌표는 소수점 아래 네 자리까지, 고도는 미터 단위로 표시합니다.",
+            "좌표는 소수점 아래 여섯 자리까지, 고도는 미터 단위로 표시합니다.",
+            "좌표는 소수점 아래 네 자리까지, 고도는 피트 단위로 표시합니다.",
+            "좌표는 소수점 아래 여섯 자리까지, 고도는 피트 단위로 표시합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP printing tool default to double-sided printing?",
+            "Is A4 the default paper size?",
+            "The default is double-sided printing on A4 paper.",
+            "The default is double-sided printing on Letter paper.",
+            "The default is single-sided printing on A4 paper.",
+            "The default is single-sided printing on Letter paper.",
+        ),
+        (
+            "MCP 인쇄 도구의 기본 설정이 양면 인쇄인가요?",
+            "기본 용지 크기가 A4인가요?",
+            "기본 설정에서는 A4 용지에 양면으로 인쇄합니다.",
+            "기본 설정에서는 레터 용지에 양면으로 인쇄합니다.",
+            "기본 설정에서는 A4 용지에 단면으로 인쇄합니다.",
+            "기본 설정에서는 레터 용지에 단면으로 인쇄합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP room finder list a projector in Room 3?",
+            "Can Room 3 seat at least twelve people?",
+            "Room 3 seats 16 people and has a projector.",
+            "Room 3 seats 8 people and has a projector.",
+            "Room 3 seats 16 people and lacks a projector.",
+            "Room 3 seats 8 people and lacks a projector.",
+        ),
+        (
+            "MCP 회의실 검색 도구에 따르면 3번 회의실에 프로젝터가 있나요?",
+            "3번 회의실에 적어도 12명이 앉을 수 있나요?",
+            "3번 회의실은 16인실이며 프로젝터가 있습니다.",
+            "3번 회의실은 8인실이며 프로젝터가 있습니다.",
+            "3번 회의실은 16인실이며 프로젝터가 없습니다.",
+            "3번 회의실은 8인실이며 프로젝터가 없습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the barcode library put the digits below the bars?",
+            "Are the bars black?",
+            "The digits appear below the black bars.",
+            "The digits appear below the blue bars.",
+            "The digits appear above the black bars.",
+            "The digits appear above the blue bars.",
+        ),
+        (
+            "바코드 라이브러리가 숫자를 막대 아래에 표시하나요?",
+            "막대 색상이 검은색인가요?",
+            "숫자는 검은색 막대 아래에 표시됩니다.",
+            "숫자는 파란색 막대 아래에 표시됩니다.",
+            "숫자는 검은색 막대 위에 표시됩니다.",
+            "숫자는 파란색 막대 위에 표시됩니다.",
+        ),
+    ),
+    (
+        (
+            "Does the formatting library put the currency code before the amount?",
+            "Are there exactly two digits after the decimal point?",
+            "The displayed price is USD 12.50.",
+            "The displayed price is USD 12.5.",
+            "The displayed price is 12.50 USD.",
+            "The displayed price is 12.5 USD.",
+        ),
+        (
+            "서식 라이브러리가 통화 코드를 금액 앞에 표시하나요?",
+            "소수점 아래 자릿수가 정확히 두 자리인가요?",
+            "가격은 USD 12.50으로 표시됩니다.",
+            "가격은 USD 12.5로 표시됩니다.",
+            "가격은 12.50 USD로 표시됩니다.",
+            "가격은 12.5 USD로 표시됩니다.",
+        ),
+    ),
+    (
+        (
+            "Does the web framework write logs only to a file?",
+            "Is the minimum log level WARNING?",
+            "Logs go only to a file with the minimum level set to WARNING.",
+            "Logs go only to a file with the minimum level set to INFO.",
+            "Logs go only to the console with the minimum level set to WARNING.",
+            "Logs go only to the console with the minimum level set to INFO.",
+        ),
+        (
+            "웹 프레임워크가 로그를 파일에만 기록하나요?",
+            "최소 로그 레벨이 WARNING인가요?",
+            "로그는 파일에만 기록하며 최소 로그 레벨은 WARNING입니다.",
+            "로그는 파일에만 기록하며 최소 로그 레벨은 INFO입니다.",
+            "로그는 콘솔에만 출력하며 최소 로그 레벨은 WARNING입니다.",
+            "로그는 콘솔에만 출력하며 최소 로그 레벨은 INFO입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the UI framework place the toolbar at the bottom of the screen?",
+            "Is each label directly below its icon?",
+            "Labels sit directly below the icons on the toolbar at the bottom of the screen.",
+            "Labels sit beside the icons on the toolbar at the bottom of the screen.",
+            "Labels sit directly below the icons on the toolbar at the top of the screen.",
+            "Labels sit beside the icons on the toolbar at the top of the screen.",
+        ),
+        (
+            "UI 프레임워크가 도구 모음을 화면 하단에 배치하나요?",
+            "각 아이콘의 이름이 아이콘 바로 아래에 표시되나요?",
+            "화면 하단의 도구 모음에서 각 아이콘 바로 아래에 이름이 표시됩니다.",
+            "화면 하단의 도구 모음에서 각 아이콘 바로 옆에 이름이 표시됩니다.",
+            "화면 상단의 도구 모음에서 각 아이콘 바로 아래에 이름이 표시됩니다.",
+            "화면 상단의 도구 모음에서 각 아이콘 바로 옆에 이름이 표시됩니다.",
+        ),
+    ),
+)

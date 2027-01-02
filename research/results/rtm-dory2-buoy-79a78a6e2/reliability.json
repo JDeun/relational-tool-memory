@@ -1,0 +1,170 @@
+{
+  "0": {
+    "after": {
+      "accuracyGap": 0.0,
+      "brierGap": 0.0,
+      "confidenceGap": 0.0,
+      "correct": {
+        "accuracy": 0.972,
+        "brier": 0.015806082321719286,
+        "confidence": 0.972,
+        "overconfidence": 0.0
+      },
+      "independent": {
+        "accuracy": 0.972,
+        "brier": 0.015806082321719286,
+        "confidence": 0.972,
+        "overconfidence": 0.0
+      },
+      "maxProbabilityError": 0.0,
+      "overconfidenceGap": 0.0
+    },
+    "before": {
+      "accuracyGap": 0.0,
+      "brierGap": 0.0,
+      "confidenceGap": 0.0,
+      "correct": {
+        "accuracy": 0.972,
+        "brier": 0.0252986301369863,
+        "confidence": 0.972,
+        "overconfidence": 0.0
+      },
+      "independent": {
+        "accuracy": 0.972,
+        "brier": 0.0252986301369863,
+        "confidence": 0.972,
+        "overconfidence": 0.0
+      },
+      "maxProbabilityError": 0.0,
+      "overconfidenceGap": 0.0
+    },
+    "flipProbability": 0.0,
+    "marginalError": 0.1
+  },
+  "1": {
+    "after": {
+      "accuracyGap": -0.11,
+      "brierGap": 0.02514746960105764,
+      "confidenceGap": -0.022407031111286474,
+      "correct": {
+        "accuracy": 0.9,
+        "brier": 0.08144716371815622,
+        "confidence": 0.9,
+        "overconfidence": 0.0
+      },
+      "independent": {
+        "accuracy": 0.79,
+        "brier": 0.10659463331921386,
+        "confidence": 0.8775929688887135,
+        "overconfidence": 0.08759296888871353
+      },
+      "maxProbabilityError": 0.33600791485310544,
+      "overconfidenceGap": 0.08759296888871353
+    },
+    "before": {
+      "accuracyGap": 0.0,
+      "brierGap": 0.023054524350340715,
+      "confidenceGap": 0.12972972972972974,
+      "correct": {
+        "accuracy": 0.736,
+        "brier": 0.19382465753424657,
+        "confidence": 0.736,
+        "overconfidence": 0.0
+      },
+      "independent": {
+        "accuracy": 0.736,
+        "brier": 0.2168791818845873,
+        "confidence": 0.8657297297297297,
+        "overconfidence": 0.12972972972972974
+      },
+      "maxProbabilityError": 0.17771195853387634,
+      "overconfidenceGap": 0.12972972972972974
+    },
+    "flipProbability": 0.25,
+    "marginalError": 0.3
+  },
+  "2": {
+    "after": {
+      "accuracyGap": 0.0,
+      "brierGap": 0.0,
+      "confidenceGap": 0.0,
+      "correct": {
+        "accuracy": 0.9,
+        "brier": 0.09,
+        "confidence": 0.9,
+        "overconfidence": 0.0
+      },
+      "independent": {
+        "accuracy": 0.9,
+        "brier": 0.09,
+        "confidence": 0.9,
+        "overconfidence": 0.0
+      },
+      "maxProbabilityError": 0.0,
+      "overconfidenceGap": 0.0
+    },
+    "before": {
+      "accuracyGap": 0.0,
+      "brierGap": 0.0,
+      "confidenceGap": 0.0,
+      "correct": {
+        "accuracy": 0.5,
+        "brier": 0.25,
+        "confidence": 0.5,
+        "overconfidence": 0.0
+      },
+      "independent": {
+        "accuracy": 0.5,
+        "brier": 0.25,
+        "confidence": 0.5,
+        "overconfidence": 0.0
+      },
+      "maxProbabilityError": 0.0,
+      "overconfidenceGap": 0.0
+    },
+    "flipProbability": 0.5,
+    "marginalError": 0.5
+  },
+  "3": {
+    "after": {
+      "accuracyGap": -0.019,
+      "brierGap": 0.028692424178989283,
+      "confidenceGap": 0.05391493554284087,
+      "correct": {
+        "accuracy": 0.9,
+        "brier": 0.06529719890898025,
+        "confidence": 0.9,
+        "overconfidence": 0.0
+      },
+      "independent": {
+        "accuracy": 0.881,
+        "brier": 0.09398962308796953,
+        "confidence": 0.9539149355428409,
+        "overconfidence": 0.07291493554284087
+      },
+      "maxProbabilityError": 0.44151451157749166,
+      "overconfidenceGap": 0.07291493554284087
+    },
+    "before": {
+      "accuracyGap": 0.0,
+      "brierGap": 0.008936532382264733,
+      "confidenceGap": 0.08076923076923077,
+      "correct": {
+        "accuracy": 0.854,
+        "brier": 0.1236054794520548,
+        "confidence": 0.854,
+        "overconfidence": 0.0
+      },
+      "independent": {
+        "accuracy": 0.854,
+        "brier": 0.13254201183431952,
+        "confidence": 0.9347692307692308,
+        "overconfidence": 0.08076923076923077
+      },
+      "maxProbabilityError": 0.11064278187565858,
+      "overconfidenceGap": 0.08076923076923077
+    },
+    "flipProbability": 0.875,
+    "marginalError": 0.8
+  }
+}

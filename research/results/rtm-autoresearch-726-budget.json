@@ -1,0 +1,170 @@
+{
+  "brier": {
+    "gain": 0.16878234039027923,
+    "hash": 0.17747835532274592,
+    "offMatched": 0.42668164971539235,
+    "old": 0.17020006304091922,
+    "on": 0.16889454735330797,
+    "uncertainty": 0.1748843511506742
+  },
+  "cases": 2048,
+  "internal": {
+    "726": {
+      "gain": {
+        "gain": -0.00016347551350097292,
+        "interval": [
+          -0.0005446917597770519,
+          0.000219559150597573
+        ],
+        "novel": 0.00019930738810786572,
+        "pass": false
+      },
+      "offMatched": {
+        "gain": 0.24845613482991163,
+        "interval": [
+          0.23144002035187342,
+          0.26499071451049805
+        ],
+        "novel": 0.268539506494728,
+        "pass": true
+      },
+      "old": {
+        "gain": 0.001851009280251851,
+        "interval": [
+          9.06952935459762e-05,
+          0.003614481310449085
+        ],
+        "novel": 0.0009098011754992695,
+        "pass": false
+      }
+    },
+    "727": {
+      "gain": {
+        "gain": -6.0938412556442843e-05,
+        "interval": [
+          -0.0004806938797250436,
+          0.0003517836798694041
+        ],
+        "novel": -0.00042244999747905875,
+        "pass": false
+      },
+      "offMatched": {
+        "gain": 0.2671180698942571,
+        "interval": [
+          0.2545744963618349,
+          0.27962997963285996
+        ],
+        "novel": 0.2993162363252389,
+        "pass": true
+      },
+      "old": {
+        "gain": 0.0007600220949706277,
+        "interval": [
+          -0.0004373290517551022,
+          0.0019480919439602792
+        ],
+        "novel": 0.0022659526384667906,
+        "pass": false
+      }
+    }
+  },
+  "internalPass": false,
+  "ordinary": {
+    "ARC-Challenge": {
+      "afterCorrect": 41,
+      "afterLogLoss": 1.3165276646614075,
+      "beforeCorrect": 41,
+      "beforeLogLoss": 1.3165276646614075,
+      "cases": 128,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/eng_Latn": {
+      "afterCorrect": 27,
+      "afterLogLoss": 1.2534287571907043,
+      "beforeCorrect": 27,
+      "beforeLogLoss": 1.2534287571907043,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/jpn_Jpan": {
+      "afterCorrect": 17,
+      "afterLogLoss": 1.4527498483657837,
+      "beforeCorrect": 17,
+      "beforeLogLoss": 1.4527498483657837,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/kor_Hang": {
+      "afterCorrect": 20,
+      "afterLogLoss": 1.3918286263942719,
+      "beforeCorrect": 20,
+      "beforeLogLoss": 1.3918286263942719,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/spa_Latn": {
+      "afterCorrect": 19,
+      "afterLogLoss": 1.3880422413349152,
+      "beforeCorrect": 19,
+      "beforeLogLoss": 1.3880422413349152,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "MMLU": {
+      "afterCorrect": 82,
+      "afterLogLoss": 1.2896144620159216,
+      "beforeCorrect": 82,
+      "beforeLogLoss": 1.2896144620159216,
+      "cases": 228,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    }
+  },
+  "ordinaryPreserved": true,
+  "policy": {
+    "hash": {
+      "gain": 0.008696014932466665,
+      "interval": [
+        0.006063329580191785,
+        0.011330208907411793
+      ],
+      "novel": 0.007732421663079116,
+      "pass": true,
+      "perRun": [
+        0.011944020500464973,
+        0.0054480093644683585
+      ]
+    },
+    "uncertainty": {
+      "gain": 0.006102010760394953,
+      "interval": [
+        0.003696563964379265,
+        0.008521953096368428
+      ],
+      "novel": 0.00426388198821743,
+      "pass": true,
+      "perRun": [
+        0.007917569032781319,
+        0.004286452488008587
+      ]
+    }
+  },
+  "policyPass": true,
+  "releaseEligible": false,
+  "runs": [
+    726,
+    727
+  ],
+  "seal": "72285c50c891ce0025fffab3c581a00c75a83d59737af1586e10ee87d6a0aaf1",
+  "selected": {
+    "gain": 1024,
+    "hash": 1024,
+    "uncertainty": 1024
+  },
+  "uniqueProbes": 1783
+}

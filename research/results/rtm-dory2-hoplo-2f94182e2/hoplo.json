@@ -1,0 +1,739 @@
+{
+  "cases": [
+    {
+      "depth_mass": [
+        [
+          0,
+          0,
+          "4041955021487/8796093022208"
+        ],
+        [
+          0,
+          1,
+          "788555297991/17592186044416"
+        ],
+        [
+          0,
+          3,
+          "168795479/2147483648"
+        ],
+        [
+          1,
+          1,
+          "944932431323/17592186044416"
+        ],
+        [
+          1,
+          3,
+          "49469036825/1099511627776"
+        ],
+        [
+          2,
+          2,
+          "74200569/1073741824"
+        ],
+        [
+          3,
+          3,
+          "34480044263/1099511627776"
+        ],
+        [
+          4,
+          4,
+          "913889/4194304"
+        ]
+      ],
+      "examples": {
+        "ambiguous": {
+          "answers": [
+            -1,
+            1
+          ],
+          "depths": [
+            4,
+            4
+          ],
+          "edited": [
+            [
+              -1,
+              1
+            ],
+            [],
+            [
+              1
+            ],
+            []
+          ],
+          "log": [
+            [
+              1,
+              1
+            ],
+            [],
+            [
+              1
+            ],
+            []
+          ],
+          "probability": "913889/4194304",
+          "states": 7
+        },
+        "answer_only": {
+          "answers": [
+            -1
+          ],
+          "depths": [
+            0,
+            3
+          ],
+          "edited": [
+            [
+              -1,
+              1
+            ],
+            [],
+            [
+              -1
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          "log": [
+            [
+              1,
+              1
+            ],
+            [],
+            [
+              -1
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          "probability": "53850105575/1099511627776",
+          "states": 5
+        },
+        "sufficient": {
+          "answers": [
+            1
+          ],
+          "depths": [
+            0,
+            0
+          ],
+          "edited": [
+            [
+              -1,
+              -1
+            ],
+            [
+              1,
+              1
+            ],
+            [],
+            [
+              1
+            ]
+          ],
+          "log": [
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              1
+            ],
+            [],
+            [
+              1
+            ]
+          ],
+          "probability": "19963539379/549755813888",
+          "states": 1
+        }
+      },
+      "masses": {
+        "also_state": 0,
+        "ambiguous": "7336948139483/17592186044416",
+        "answer_certified_despite_missing": "2171327861959/17592186044416",
+        "answer_only": "2171327861959/17592186044416",
+        "eligible": "1",
+        "missing": "4754138000721/8796093022208",
+        "no_x": 0,
+        "sufficient": "4041955021487/8796093022208",
+        "total": "1"
+      },
+      "mean_worst_given_x": [
+        "21155396543163/17592186044416",
+        "13837639355729/8796093022208"
+      ],
+      "model": {
+        "bias": "15/16",
+        "cost": "1/48",
+        "initial": "11/16",
+        "kind": "single",
+        "rho": "2/3"
+      },
+      "paths": {
+        "also_state": 0,
+        "ambiguous": 15,
+        "answer_certified_despite_missing": 7,
+        "answer_only": 7,
+        "eligible": 85,
+        "missing": 22,
+        "no_x": 0,
+        "sufficient": 63,
+        "total": 85
+      },
+      "symbolic_completions": 256
+    },
+    {
+      "depth_mass": [
+        [
+          0,
+          0,
+          "3883191960425/17592186044416"
+        ],
+        [
+          0,
+          1,
+          "829055635639/17592186044416"
+        ],
+        [
+          0,
+          2,
+          "148048909657/17592186044416"
+        ],
+        [
+          0,
+          3,
+          "57033008973/549755813888"
+        ],
+        [
+          1,
+          1,
+          "783548137591/17592186044416"
+        ],
+        [
+          2,
+          2,
+          "158560809313/1099511627776"
+        ],
+        [
+          2,
+          3,
+          "163963049/2147483648"
+        ],
+        [
+          3,
+          3,
+          "16957956019/549755813888"
+        ],
+        [
+          4,
+          4,
+          "2718197/8388608"
+        ]
+      ],
+      "examples": {
+        "ambiguous": {
+          "answers": [
+            -1,
+            1
+          ],
+          "depths": [
+            4,
+            4
+          ],
+          "edited": [
+            [
+              -1,
+              1
+            ],
+            [],
+            [
+              1
+            ],
+            []
+          ],
+          "log": [
+            [
+              1,
+              1
+            ],
+            [],
+            [
+              1
+            ],
+            []
+          ],
+          "probability": "913889/4194304",
+          "states": 7
+        },
+        "answer_only": {
+          "answers": [
+            -1
+          ],
+          "depths": [
+            0,
+            3
+          ],
+          "edited": [
+            [
+              -1,
+              1
+            ],
+            [],
+            [
+              -1
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          "log": [
+            [
+              1,
+              1
+            ],
+            [],
+            [
+              -1
+            ],
+            [
+              -1,
+              1
+            ]
+          ],
+          "probability": "53850105575/1099511627776",
+          "states": 5
+        },
+        "sufficient": {
+          "answers": [
+            1
+          ],
+          "depths": [
+            0,
+            0
+          ],
+          "edited": [
+            [
+              -1,
+              -1
+            ],
+            [
+              1,
+              1
+            ],
+            [],
+            [
+              1
+            ]
+          ],
+          "log": [
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              1
+            ],
+            [],
+            [
+              1
+            ]
+          ],
+          "probability": "19963539379/549755813888",
+          "states": 1
+        }
+      },
+      "masses": {
+        "also_state": 0,
+        "ambiguous": "10906833251559/17592186044416",
+        "answer_certified_despite_missing": "175135052027/1099511627776",
+        "answer_only": "175135052027/1099511627776",
+        "eligible": "1",
+        "missing": "13708994083991/17592186044416",
+        "no_x": 0,
+        "sufficient": "3883191960425/17592186044416",
+        "total": "1"
+      },
+      "mean_worst_given_x": [
+        "32973717508023/17592186044416",
+        "19979113829/8589934592"
+      ],
+      "model": {
+        "bias": "15/16",
+        "cost": "1/24",
+        "initial": "11/16",
+        "kind": "single",
+        "rho": "2/3"
+      },
+      "paths": {
+        "also_state": 0,
+        "ambiguous": 19,
+        "answer_certified_despite_missing": 10,
+        "answer_only": 10,
+        "eligible": 54,
+        "missing": 29,
+        "no_x": 0,
+        "sufficient": 25,
+        "total": 54
+      },
+      "symbolic_completions": 256
+    },
+    {
+      "depth_mass": [
+        [
+          0,
+          0,
+          "393823032299/1099511627776"
+        ],
+        [
+          1,
+          1,
+          "2358174300247/17592186044416"
+        ],
+        [
+          2,
+          2,
+          "623015533929/17592186044416"
+        ],
+        [
+          2,
+          3,
+          "18763477075/549755813888"
+        ],
+        [
+          3,
+          3,
+          "71894392339/1099511627776"
+        ],
+        [
+          4,
+          4,
+          "649919/4194304"
+        ],
+        [
+          5,
+          5,
+          "913889/4194304"
+        ]
+      ],
+      "examples": {
+        "ambiguous": {
+          "answers": [
+            -1,
+            1
+          ],
+          "depths": [
+            5,
+            5
+          ],
+          "edited": [
+            [
+              -1,
+              1
+            ],
+            [],
+            [
+              1
+            ],
+            []
+          ],
+          "log": [
+            [
+              1,
+              1
+            ],
+            [],
+            [
+              1
+            ],
+            []
+          ],
+          "probability": "913889/4194304",
+          "states": 15
+        },
+        "sufficient": {
+          "answers": [
+            1
+          ],
+          "depths": [
+            0,
+            0
+          ],
+          "edited": [
+            [
+              -1,
+              -1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "log": [
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "probability": "72977508375625/18014398509481984",
+          "states": 1
+        }
+      },
+      "masses": {
+        "also_state": 0,
+        "ambiguous": "705688595477/1099511627776",
+        "answer_certified_despite_missing": 0,
+        "answer_only": 0,
+        "eligible": "1",
+        "missing": "705688595477/1099511627776",
+        "no_x": 0,
+        "sufficient": "393823032299/1099511627776",
+        "total": "1"
+      },
+      "mean_worst_given_x": [
+        "38325471619961/17592186044416",
+        "38925902886361/17592186044416"
+      ],
+      "model": {
+        "bias": "15/16",
+        "cost": "1/48",
+        "initial": "11/16",
+        "kind": "common",
+        "rho": "2/3"
+      },
+      "paths": {
+        "also_state": 0,
+        "ambiguous": 15,
+        "answer_certified_despite_missing": 0,
+        "answer_only": 0,
+        "eligible": 99,
+        "missing": 15,
+        "no_x": 0,
+        "sufficient": 84,
+        "total": 99
+      },
+      "symbolic_completions": 256
+    },
+    {
+      "depth_mass": [
+        [
+          0,
+          0,
+          "2466538681881/8796093022208"
+        ],
+        [
+          0,
+          1,
+          "67657035891/549755813888"
+        ],
+        [
+          1,
+          1,
+          "5096892557317/17592186044416"
+        ],
+        [
+          2,
+          2,
+          "4382362738025/17592186044416"
+        ],
+        [
+          2,
+          3,
+          "12949905325/549755813888"
+        ],
+        [
+          3,
+          3,
+          "18763477075/549755813888"
+        ]
+      ],
+      "examples": {
+        "ambiguous": {
+          "answers": [
+            -1,
+            1
+          ],
+          "depths": [
+            2,
+            2
+          ],
+          "edited": [
+            [
+              -1,
+              1
+            ],
+            [],
+            [
+              1
+            ],
+            []
+          ],
+          "log": [
+            [
+              1,
+              1
+            ],
+            [],
+            [
+              1
+            ],
+            []
+          ],
+          "probability": "913889/4194304",
+          "states": 3
+        },
+        "answer_only": {
+          "answers": [
+            -1
+          ],
+          "depths": [
+            0,
+            1
+          ],
+          "edited": [
+            [
+              -1,
+              1
+            ],
+            [],
+            [
+              -1
+            ],
+            [
+              -1
+            ]
+          ],
+          "log": [
+            [
+              1,
+              1
+            ],
+            [],
+            [
+              -1
+            ],
+            [
+              -1
+            ]
+          ],
+          "probability": "1447709767/17179869184",
+          "states": 2
+        },
+        "sufficient": {
+          "answers": [
+            -1
+          ],
+          "depths": [
+            0,
+            0
+          ],
+          "edited": [
+            [
+              -1,
+              -1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              -1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "log": [
+            [
+              1,
+              -1
+            ],
+            [
+              1,
+              -1
+            ],
+            [
+              -1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "probability": "32097963244375/18014398509481984",
+          "states": 1
+        }
+      },
+      "masses": {
+        "also_state": 0,
+        "ambiguous": "5247041766071/8796093022208",
+        "answer_certified_despite_missing": "67657035891/549755813888",
+        "answer_only": "67657035891/549755813888",
+        "eligible": "1",
+        "missing": "6329554340327/8796093022208",
+        "no_x": 0,
+        "sufficient": "2466538681881/8796093022208",
+        "total": "1"
+      },
+      "mean_worst_given_x": [
+        "16491705773367/17592186044416",
+        "19071127892279/17592186044416"
+      ],
+      "model": {
+        "bias": "15/16",
+        "cost": "1/24",
+        "initial": "11/16",
+        "kind": "common",
+        "rho": "2/3"
+      },
+      "paths": {
+        "also_state": 0,
+        "ambiguous": 17,
+        "answer_certified_despite_missing": 2,
+        "answer_only": 2,
+        "eligible": 56,
+        "missing": 19,
+        "no_x": 0,
+        "sufficient": 37,
+        "total": 56
+      },
+      "symbolic_completions": 256
+    }
+  ],
+  "proof": "Shannon expansion of a fully specified finite-valued truth table.\n\nIf all outputs agree, no new bit is needed. Otherwise any deterministic\nprocedure must ask a first bit. For each possible first bit the larger\nof the two optimal subtree depths is necessary and sufficient. Taking\nthe best first bit attains the minimax depth.\n",
+  "scope": "HOPLO. Certifying a revised action tree with partially observed receipts.\n\nOnly a mathematical completion variable is assigned to a missing sign.\nEvery such completion has positive support: the measurement channels have\nstrictly positive noise. No actual replay reads a counterfactual observation.\nThe decision complexity is for accessing individual archived signs in any\norder, per history, with no error allowed. It is not a production latency.\n"
+}

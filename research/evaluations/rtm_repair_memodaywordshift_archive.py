@@ -1,0 +1,148 @@
+"""Bilingual requests for services at a fictional municipal archive."""
+
+ROWS = (
+    (
+        (
+            "Will my reader card still work nine months after issue?",
+            "Do I have to pay for my first reader card?",
+            "Access lasts a year from the issue date. The archive charges a fee for the first reader card.",
+            "Access lasts a year from the issue date. The archive issues the first reader card for free.",
+            "Access expires six months after issue. The archive charges a fee for the first reader card.",
+            "Access expires six months after issue. The archive issues the first reader card for free.",
+        ),
+        (
+            "열람증을 발급받고 아홉 달 뒤에도 쓸 수 있나요?",
+            "처음 열람증을 만들 때 돈을 내야 하나요?",
+            "발급일부터 일 년 동안 유효합니다. 첫 열람증 발급에는 수수료가 있습니다.",
+            "발급일부터 일 년 동안 유효합니다. 첫 열람증은 무료로 발급합니다.",
+            "발급일부터 여섯 달이 지나면 만료됩니다. 첫 열람증 발급에는 수수료가 있습니다.",
+            "발급일부터 여섯 달이 지나면 만료됩니다. 첫 열람증은 무료로 발급합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I call to reserve a study desk?",
+            "Can I use a study desk for three hours on one reservation?",
+            "Each study desk slot lasts four hours. We take bookings by phone or online.",
+            "Each study desk slot lasts two hours. We take bookings by phone or online.",
+            "Each study desk slot lasts four hours. We take bookings online only.",
+            "Each study desk slot lasts two hours. We take bookings online only.",
+        ),
+        (
+            "전화로 열람석을 잡을 수 있나요?",
+            "열람석을 한 번 예약하면 세 시간 동안 앉아 있을 수 있나요?",
+            "열람석 이용 시간은 회당 네 시간입니다. 유선과 인터넷으로 신청을 받습니다.",
+            "열람석 이용 시간은 회당 두 시간입니다. 유선과 인터넷으로 신청을 받습니다.",
+            "열람석 이용 시간은 회당 네 시간입니다. 인터넷으로만 신청을 받습니다.",
+            "열람석 이용 시간은 회당 두 시간입니다. 인터넷으로만 신청을 받습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I order four map prints at once?",
+            "Can I pay for map prints with cash?",
+            "The limit per order is five sheets. We accept notes and coins as well as cards for map prints.",
+            "The limit per order is five sheets. We accept only cards for map prints.",
+            "The limit per order is three sheets. We accept notes and coins as well as cards for map prints.",
+            "The limit per order is three sheets. We accept only cards for map prints.",
+        ),
+        (
+            "지도 출력물 네 장을 한꺼번에 주문할 수 있나요?",
+            "지도 출력물 값을 현금으로 낼 수 있나요?",
+            "한 번에 다섯 장까지 신청할 수 있습니다. 지도 출력물 결제에는 지폐와 동전도 받습니다.",
+            "한 번에 다섯 장까지 신청할 수 있습니다. 지도 출력물 결제에는 카드만 받습니다.",
+            "한 번에 세 장까지 신청할 수 있습니다. 지도 출력물 결제에는 지폐와 동전도 받습니다.",
+            "한 번에 세 장까지 신청할 수 있습니다. 지도 출력물 결제에는 카드만 받습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I search the old city directories by family name?",
+            "Can I browse the old city directories from home?",
+            "The old city directories are open to everyone on the public website. The index supports both surname and street searches.",
+            "The old city directories are available only inside the reading room. The index supports both surname and street searches.",
+            "The old city directories are open to everyone on the public website. The index supports street searches only.",
+            "The old city directories are available only inside the reading room. The index supports street searches only.",
+        ),
+        (
+            "옛 시내 명부에서 성씨로 사람을 찾을 수 있나요?",
+            "집에서 옛 시내 명부를 볼 수 있나요?",
+            "옛 시내 명부는 누구나 인터넷에서 열람할 수 있습니다. 색인은 성과 도로명 모두로 검색할 수 있습니다.",
+            "옛 시내 명부는 열람실 안에서만 볼 수 있습니다. 색인은 성과 도로명 모두로 검색할 수 있습니다.",
+            "옛 시내 명부는 누구나 인터넷에서 열람할 수 있습니다. 색인은 도로명으로만 검색할 수 있습니다.",
+            "옛 시내 명부는 열람실 안에서만 볼 수 있습니다. 색인은 도로명으로만 검색할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "May I photograph council minutes with my phone?",
+            "May I take council minutes home?",
+            "Visitors may use a smartphone camera to copy the pages. We lend council minutes for overnight use at home.",
+            "Visitors may use a smartphone camera to copy the pages. Council minutes must stay in the building.",
+            "Visitors may not use a smartphone camera to copy the pages. We lend council minutes for overnight use at home.",
+            "Visitors may not use a smartphone camera to copy the pages. Council minutes must stay in the building.",
+        ),
+        (
+            "회의록을 휴대폰으로 찍어도 되나요?",
+            "회의록을 집으로 가져가도 되나요?",
+            "개인 스마트폰을 이용한 지면 촬영을 허용합니다. 회의록은 집에서 보도록 하루 동안 빌려줍니다.",
+            "개인 스마트폰을 이용한 지면 촬영을 허용합니다. 회의록은 건물 밖으로 반출할 수 없습니다.",
+            "개인 스마트폰을 이용한 지면 촬영을 금지합니다. 회의록은 집에서 보도록 하루 동안 빌려줍니다.",
+            "개인 스마트폰을 이용한 지면 촬영을 금지합니다. 회의록은 건물 밖으로 반출할 수 없습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I read what was said in each recorded interview?",
+            "Can two of us listen to an interview together in one booth?",
+            "Each interview listening booth admits two people. Every recording comes with a written transcript.",
+            "Each interview listening booth admits just one person. Every recording comes with a written transcript.",
+            "Each interview listening booth admits two people. The collection consists of audio alone with no written transcripts.",
+            "Each interview listening booth admits just one person. The collection consists of audio alone with no written transcripts.",
+        ),
+        (
+            "녹음된 인터뷰마다 대화 내용을 글로도 볼 수 있나요?",
+            "인터뷰 청취실 한 칸에서 둘이 같이 들을 수 있나요?",
+            "인터뷰 청취실은 칸마다 두 명까지 입장할 수 있습니다. 모든 음성 자료에는 녹취록이 딸려 있습니다.",
+            "인터뷰 청취실은 칸마다 한 명만 입장할 수 있습니다. 모든 음성 자료에는 녹취록이 딸려 있습니다.",
+            "인터뷰 청취실은 칸마다 두 명까지 입장할 수 있습니다. 녹취록 없이 음성 자료만 제공합니다.",
+            "인터뷰 청취실은 칸마다 한 명만 입장할 수 있습니다. 녹취록 없이 음성 자료만 제공합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I request six archive boxes in one day?",
+            "Will I get a text when my archive boxes are ready?",
+            "Readers may order up to eight boxes daily. We send an SMS when archive boxes reach the desk.",
+            "Readers may order up to eight boxes daily. We send only an email when archive boxes reach the desk.",
+            "Readers may order up to four boxes daily. We send an SMS when archive boxes reach the desk.",
+            "Readers may order up to four boxes daily. We send only an email when archive boxes reach the desk.",
+        ),
+        (
+            "하루에 기록물 상자 여섯 개를 신청할 수 있나요?",
+            "기록물 상자가 준비되면 문자로 알려 주나요?",
+            "일일 청구 한도는 한 사람당 여덟 상자입니다. 기록물 상자가 창구에 도착하면 휴대폰 문자 메시지를 보냅니다.",
+            "일일 청구 한도는 한 사람당 여덟 상자입니다. 기록물 상자가 창구에 도착하면 이메일로만 안내합니다.",
+            "일일 청구 한도는 한 사람당 네 상자입니다. 기록물 상자가 창구에 도착하면 휴대폰 문자 메시지를 보냅니다.",
+            "일일 청구 한도는 한 사람당 네 상자입니다. 기록물 상자가 창구에 도착하면 이메일로만 안내합니다.",
+        ),
+    ),
+    (
+        (
+            "Can a group of twelve join a single vault tour?",
+            "Can I take the vault tour in English?",
+            "Guides offer vault tours in Korean and English. We admit up to fifteen visitors per group.",
+            "Guides offer vault tours in Korean only. We admit up to fifteen visitors per group.",
+            "Guides offer vault tours in Korean and English. We admit up to ten visitors per group.",
+            "Guides offer vault tours in Korean only. We admit up to ten visitors per group.",
+        ),
+        (
+            "열두 명이 한 팀으로 수장고 견학을 할 수 있나요?",
+            "수장고 견학 때 영어로 설명을 들을 수 있나요?",
+            "수장고 견학 안내는 한국어와 영어로 진행합니다. 한 팀의 정원은 열다섯 명입니다.",
+            "수장고 견학 안내는 한국어로만 진행합니다. 한 팀의 정원은 열다섯 명입니다.",
+            "수장고 견학 안내는 한국어와 영어로 진행합니다. 한 팀의 정원은 열 명입니다.",
+            "수장고 견학 안내는 한국어로만 진행합니다. 한 팀의 정원은 열 명입니다.",
+        ),
+    ),
+)

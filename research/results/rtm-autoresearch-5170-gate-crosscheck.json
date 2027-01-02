@@ -1,0 +1,90 @@
+{
+  "registration": "080f6a653e1d65cbbe381c7a7dd0b839d6fe7a94",
+  "results": {
+    "Gemma4388/direct": {
+      "checks": 1152,
+      "maxError": 1.0842021724855044e-19
+    },
+    "Gemma4388/internal": {
+      "checks": 1152,
+      "maxError": 1.6263032587282567e-19
+    },
+    "Gemma4388/linearized": {
+      "checks": 1152,
+      "maxError": 1.0842021724855044e-19
+    },
+    "Gemma4388/mlp": {
+      "checks": 1152,
+      "maxError": 1.0842021724855044e-19
+    },
+    "Gemma4388/off": {
+      "checks": 1152,
+      "maxError": 1.0842021724855044e-19
+    },
+    "Gemma4388/relationOff": {
+      "checks": 1152,
+      "maxError": 1.0842021724855044e-19
+    },
+    "Gemma4388/untied": {
+      "checks": 1152,
+      "maxError": 2.168404344971009e-19
+    },
+    "Qwen4388/direct": {
+      "checks": 1152,
+      "maxError": 1.0842021724855044e-19
+    },
+    "Qwen4388/internal": {
+      "checks": 1152,
+      "maxError": 1.0842021724855044e-19
+    },
+    "Qwen4388/linearized": {
+      "checks": 1152,
+      "maxError": 2.168404344971009e-19
+    },
+    "Qwen4388/mlp": {
+      "checks": 1152,
+      "maxError": 1.0842021724855044e-19
+    },
+    "Qwen4388/off": {
+      "checks": 1152,
+      "maxError": 1.6263032587282567e-19
+    },
+    "Qwen4388/relationOff": {
+      "checks": 1152,
+      "maxError": 1.0842021724855044e-19
+    },
+    "Qwen4388/untied": {
+      "checks": 1152,
+      "maxError": 2.168404344971009e-19
+    },
+    "Qwen4476/direct": {
+      "checks": 1152,
+      "maxError": 5.421010862427522e-20
+    },
+    "Qwen4476/internal": {
+      "checks": 1152,
+      "maxError": 1.0842021724855044e-19
+    },
+    "Qwen4476/linearized": {
+      "checks": 1152,
+      "maxError": 1.6263032587282567e-19
+    },
+    "Qwen4476/mlp": {
+      "checks": 1152,
+      "maxError": 4.336808689942018e-19
+    },
+    "Qwen4476/off": {
+      "checks": 1152,
+      "maxError": 1.0842021724855044e-19
+    },
+    "Qwen4476/relationOff": {
+      "checks": 1152,
+      "maxError": 1.0842021724855044e-19
+    },
+    "Qwen4476/untied": {
+      "checks": 1152,
+      "maxError": 1.0842021724855044e-19
+    }
+  },
+  "source": "2c76a0b9e221ab33f040c1ebcb5cfc302c615df03d4a04dc1c154986c001f9e1"
+}

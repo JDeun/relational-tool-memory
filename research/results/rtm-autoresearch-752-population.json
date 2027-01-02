@@ -1,0 +1,75 @@
+{
+  "advance": true,
+  "cases": 2048,
+  "rearrangements": 512,
+  "results": [
+    {
+      "brier": {
+        "adaptive": 0.17826058673137762,
+        "half": 0.17945692019874737,
+        "high": 0.1827382835224245,
+        "known": 0.17787812378005335
+      },
+      "fractionOriginal": 0.0,
+      "gain": 0.0011963334673697479,
+      "meanLastEight": 0.04910002106455608,
+      "pass": true,
+      "probabilityOriginal": 0.0
+    },
+    {
+      "brier": {
+        "adaptive": 0.1770657769084435,
+        "half": 0.17712352351109945,
+        "high": 0.17906347224094737,
+        "known": 0.17702220684146722
+      },
+      "fractionOriginal": 0.24969482421875,
+      "gain": 5.774660265595033e-05,
+      "meanLastEight": 0.22554667064500356,
+      "pass": true,
+      "probabilityOriginal": 0.25
+    },
+    {
+      "brier": {
+        "adaptive": 0.17488971520060032,
+        "half": 0.17476880554002788,
+        "high": 0.17530506773271687,
+        "known": 0.17476880554002788
+      },
+      "fractionOriginal": 0.50152587890625,
+      "gain": -0.00012090966057243246,
+      "meanLastEight": 0.46537862265100594,
+      "pass": true,
+      "probabilityOriginal": 0.5
+    },
+    {
+      "brier": {
+        "adaptive": 0.17189640578154078,
+        "half": 0.1724102353120765,
+        "high": 0.1716133117209993,
+        "known": 0.1716651736426998
+      },
+      "fractionOriginal": 0.75408935546875,
+      "gain": 0.0005138295305357199,
+      "meanLastEight": 0.7129085153394626,
+      "pass": true,
+      "probabilityOriginal": 0.75
+    },
+    {
+      "brier": {
+        "adaptive": 0.1680645733190081,
+        "half": 0.17012925982924032,
+        "high": 0.16796870174890804,
+        "known": 0.16759162735294597
+      },
+      "fractionOriginal": 1.0,
+      "gain": 0.0020646865102322276,
+      "meanLastEight": 0.9574029530265121,
+      "pass": true,
+      "probabilityOriginal": 1.0
+    }
+  ],
+  "run": 752,
+  "scopes": 32,
+  "seal": "a3d715c364ab4596394d6d5a8c578e8d5f80ac9e0fb643c6cbf606677083e45e"
+}

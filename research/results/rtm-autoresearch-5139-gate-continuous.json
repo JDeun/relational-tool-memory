@@ -1,0 +1,178 @@
+{
+  "order": [
+    "cleanExpected",
+    "cleanSurprising",
+    "faultExpected",
+    "faultSurprising"
+  ],
+  "registration": "5f65c6a5eb3d239c7d38cbc00126de17710ea2ef",
+  "results": {
+    "F": {
+      "both": {
+        "maximizer": [
+          "0",
+          "0",
+          "1",
+          "5403653683548646/7825577172478627"
+        ],
+        "rows": [
+          "usual/fourth/matchedReturn",
+          "usual/fourth/matchedReturn"
+        ],
+        "status": "infeasible",
+        "upper": "-6812100547726057333693121772982105853519/4960048799912430899083629995499907920875749376",
+        "upperFloat": -1.3733938560939813e-06,
+        "weight": "0"
+      },
+      "safe": {
+        "maximizer": [
+          "0",
+          "0",
+          "1",
+          "189192260829790/298882666379771"
+        ],
+        "rows": [
+          "usual/alarm/matchedReturn",
+          "usual/alarm/matchedReturn"
+        ],
+        "status": "infeasible",
+        "upper": "-2898949267490171061366274419669604449287/189439395717065174039096976134664442712424448",
+        "upperFloat": -1.530277932167742e-05,
+        "weight": "0"
+      }
+    },
+    "Gemma4388": {
+      "both": {
+        "maximizer": [
+          "2968355559904130600/5740900903393426631",
+          "1",
+          "1",
+          "1"
+        ],
+        "rows": [
+          "average",
+          "shifted/alarm/fault"
+        ],
+        "status": "infeasible",
+        "upper": "-21362371107720784876806427624917870151299/3638728238018730841038246553896033577112990384128",
+        "upperFloat": -5.870834453785009e-09,
+        "weight": "1/128"
+      },
+      "safe": {
+        "maximizer": [
+          "0",
+          "0",
+          "1",
+          "1864729491506769/2924785339509650"
+        ],
+        "rows": [
+          "usual/fourth/matchedReturn",
+          "usual/fourth/matchedReturn"
+        ],
+        "status": "infeasible",
+        "upper": "-253624817314265388050627364062978919501/926901472792033383958154826597706392770969600",
+        "upperFloat": -2.73626512373846e-07,
+        "weight": "0"
+      }
+    },
+    "Qwen4388": {
+      "both": {
+        "maximizer": [
+          "1475428384634794238/2857244341796198765",
+          "1",
+          "1",
+          "1"
+        ],
+        "rows": [
+          "average",
+          "shifted/alarm/fault"
+        ],
+        "status": "infeasible",
+        "upper": "-249058745279651107653587423582285082725377/1810993752438331804114748565662750510453956280320",
+        "upperFloat": -1.3752601020534558e-07,
+        "weight": "1/128"
+      },
+      "safe": {
+        "maximizer": [
+          "0",
+          "0",
+          "1",
+          "5216408479242217/8703694529156986"
+        ],
+        "rows": [
+          "usual/fourth/matchedReturn",
+          "usual/fourth/matchedReturn"
+        ],
+        "status": "infeasible",
+        "upper": "-1262337128407024590134995978413305693585/2758310898522252447572807230247804009325789184",
+        "upperFloat": -4.5764860265871903e-07,
+        "weight": "0"
+      }
+    },
+    "Qwen4476": {
+      "both": {
+        "maximizer": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "rows": [
+          "average",
+          "average"
+        ],
+        "status": "infeasible",
+        "upper": "-2888575209387967042661/633825300114114700748351602688",
+        "upperFloat": -4.557368108953531e-09,
+        "weight": "0"
+      },
+      "safe": {
+        "maximizer": [
+          "18529871337442795/19638489396946916",
+          "0",
+          "1",
+          "79715911717755567/135590654128592324"
+        ],
+        "rows": [
+          "usual/alarm/fault",
+          "usual/fourth/matchedReturn"
+        ],
+        "status": "infeasible",
+        "upper": "-27977790906395850658737031969194361822972822898012020461/105484202197670418529055018651819787913016217403458267184627712",
+        "upperFloat": -2.6523204729716135e-07,
+        "weight": "15/16"
+      }
+    },
+    "odds": {
+      "both": {
+        "minSlack": "6338247158475675/633825300114114700748351602688",
+        "scale": [
+          "1",
+          "1",
+          "1",
+          "1"
+        ],
+        "status": "feasible"
+      },
+      "safe": {
+        "maximizer": [
+          "0",
+          "0",
+          "1",
+          "5403653683548646/7825577172478627"
+        ],
+        "rows": [
+          "usual/fourth/matchedReturn",
+          "usual/fourth/matchedReturn"
+        ],
+        "status": "infeasible",
+        "upper": "-22958033693083195023394669878541071208015/4960048799912430899083629995499907920875749376",
+        "upperFloat": -4.628590285944065e-06,
+        "weight": "0"
+      }
+    }
+  },
+  "run": 5139,
+  "source": "cd8922962655229307a151256a29f1f5e73fd66fcd0c7aa8ad64860e6b4c1831",
+  "tolerance": "6338253001141147/633825300114114700748351602688"
+}

@@ -1,0 +1,3474 @@
+{
+  "bySeed": [
+    {
+      "arms": {
+        "base": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 9.43689570931383e-16,
+          "maxReadError": 1.1657341758564144e-15,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        },
+        "branchOnly": {
+          "countsByPosition": [
+            [
+              5,
+              5,
+              4,
+              1,
+              3,
+              3,
+              1,
+              2,
+              4,
+              4,
+              3,
+              2,
+              5,
+              4,
+              3,
+              3
+            ],
+            [
+              4,
+              4,
+              5,
+              2,
+              3,
+              5,
+              3,
+              4,
+              2,
+              3,
+              3,
+              6,
+              4,
+              5,
+              3,
+              4
+            ]
+          ],
+          "directMlpTokens": [
+            52,
+            60
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 1.6653345369377348e-15,
+          "maxReadError": 6.661338147750939e-16,
+          "mlpTokens": [
+            52,
+            60
+          ]
+        },
+        "minus": {
+          "countsByPosition": [
+            [
+              0,
+              4,
+              3,
+              2,
+              3,
+              3,
+              1,
+              2,
+              4,
+              4,
+              3,
+              2,
+              5,
+              4,
+              3,
+              3
+            ],
+            [
+              0,
+              4,
+              5,
+              3,
+              3,
+              5,
+              3,
+              3,
+              2,
+              3,
+              4,
+              6,
+              4,
+              5,
+              3,
+              4
+            ]
+          ],
+          "directMlpTokens": [
+            46,
+            57
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 1.2212453270876722e-15,
+          "maxReadError": 1.1379786002407855e-15,
+          "mlpTokens": [
+            46,
+            57
+          ]
+        },
+        "minusFull": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 2.4702462297909733e-15,
+          "maxReadError": 2.3314683517128287e-15,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        },
+        "plus": {
+          "countsByPosition": [
+            [
+              8,
+              4,
+              3,
+              3,
+              3,
+              3,
+              1,
+              2,
+              4,
+              4,
+              3,
+              2,
+              5,
+              4,
+              3,
+              3
+            ],
+            [
+              8,
+              3,
+              4,
+              3,
+              4,
+              6,
+              2,
+              4,
+              3,
+              3,
+              4,
+              6,
+              4,
+              5,
+              3,
+              4
+            ]
+          ],
+          "directMlpTokens": [
+            55,
+            66
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 1.6653345369377348e-15,
+          "maxReadError": 9.159339953157541e-16,
+          "mlpTokens": [
+            55,
+            66
+          ]
+        },
+        "plusFull": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 7.771561172376096e-16,
+          "maxReadError": 2.4980018054066022e-15,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        }
+      },
+      "flip": {
+        "firstMaskChanges": [
+          8,
+          8
+        ],
+        "laterMaskChanges": [
+          3,
+          11
+        ],
+        "laterRowsChanged": [
+          3,
+          7
+        ],
+        "maxReadDelta": 0.007445593284537644,
+        "readRowsChanged": 8
+      },
+      "late": {
+        "minus": {
+          "bestConstantMaxError": 0.5570781960328814,
+          "sameDirectionMaxError": 0.7529789519934427
+        },
+        "plus": {
+          "bestConstantMaxError": 0.5579981511933183,
+          "sameDirectionMaxError": 1.257615088557789
+        }
+      },
+      "replay": {
+        "base": 1,
+        "branchOnly": 1,
+        "minus": 1,
+        "plus": 1
+      },
+      "seed": 993301,
+      "vsBranchOnly": {
+        "minus": {
+          "firstMaskChanges": [
+            5,
+            4
+          ],
+          "laterMaskChanges": [
+            5,
+            9
+          ],
+          "laterRowsChanged": [
+            5,
+            6
+          ],
+          "maxReadDelta": 0.006135544586313206,
+          "readRowsChanged": 8
+        },
+        "plus": {
+          "firstMaskChanges": [
+            3,
+            4
+          ],
+          "laterMaskChanges": [
+            6,
+            8
+          ],
+          "laterRowsChanged": [
+            4,
+            5
+          ],
+          "maxReadDelta": 0.005490352286481204,
+          "readRowsChanged": 8
+        }
+      },
+      "vsWriteOnly": {
+        "minus": {
+          "firstMaskChanges": [
+            8,
+            8
+          ],
+          "laterMaskChanges": [
+            74,
+            63
+          ],
+          "laterRowsChanged": [
+            8,
+            8
+          ],
+          "maxReadDelta": 1.0048333813042294,
+          "readRowsChanged": 8
+        },
+        "plus": {
+          "firstMaskChanges": [
+            0,
+            0
+          ],
+          "laterMaskChanges": [
+            73,
+            62
+          ],
+          "laterRowsChanged": [
+            8,
+            8
+          ],
+          "maxReadDelta": 1.0042221968321479,
+          "readRowsChanged": 8
+        }
+      }
+    },
+    {
+      "arms": {
+        "base": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 1.3877787807814457e-15,
+          "maxReadError": 9.43689570931383e-16,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        },
+        "branchOnly": {
+          "countsByPosition": [
+            [
+              6,
+              2,
+              4,
+              6,
+              3,
+              5,
+              2,
+              2,
+              5,
+              4,
+              2,
+              4,
+              5,
+              4,
+              3,
+              3
+            ],
+            [
+              5,
+              2,
+              4,
+              5,
+              5,
+              5,
+              4,
+              3,
+              5,
+              4,
+              2,
+              3,
+              7,
+              4,
+              2,
+              3
+            ]
+          ],
+          "directMlpTokens": [
+            60,
+            63
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 1.3322676295501878e-15,
+          "maxReadError": 1.8041124150158794e-15,
+          "mlpTokens": [
+            60,
+            63
+          ]
+        },
+        "minus": {
+          "countsByPosition": [
+            [
+              0,
+              2,
+              5,
+              5,
+              3,
+              5,
+              2,
+              2,
+              5,
+              4,
+              2,
+              4,
+              5,
+              4,
+              3,
+              3
+            ],
+            [
+              0,
+              1,
+              7,
+              4,
+              3,
+              5,
+              3,
+              3,
+              6,
+              4,
+              2,
+              3,
+              7,
+              4,
+              2,
+              3
+            ]
+          ],
+          "directMlpTokens": [
+            54,
+            57
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 5.551115123125783e-16,
+          "maxReadError": 9.992007221626409e-16,
+          "mlpTokens": [
+            54,
+            57
+          ]
+        },
+        "minusFull": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 1.1102230246251565e-15,
+          "maxReadError": 7.771561172376096e-16,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        },
+        "plus": {
+          "countsByPosition": [
+            [
+              8,
+              1,
+              5,
+              6,
+              4,
+              5,
+              2,
+              2,
+              5,
+              4,
+              2,
+              4,
+              5,
+              4,
+              3,
+              3
+            ],
+            [
+              8,
+              3,
+              6,
+              4,
+              5,
+              4,
+              1,
+              3,
+              5,
+              4,
+              2,
+              3,
+              7,
+              4,
+              2,
+              3
+            ]
+          ],
+          "directMlpTokens": [
+            63,
+            64
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 1.8388068845354155e-15,
+          "maxReadError": 2.1094237467877974e-15,
+          "mlpTokens": [
+            63,
+            64
+          ]
+        },
+        "plusFull": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 1.0547118733938987e-15,
+          "maxReadError": 7.771561172376096e-16,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        }
+      },
+      "flip": {
+        "firstMaskChanges": [
+          8,
+          8
+        ],
+        "laterMaskChanges": [
+          7,
+          13
+        ],
+        "laterRowsChanged": [
+          5,
+          7
+        ],
+        "maxReadDelta": 0.0365238989831938,
+        "readRowsChanged": 8
+      },
+      "late": {
+        "minus": {
+          "bestConstantMaxError": 0.7105978825156674,
+          "sameDirectionMaxError": 1.1077662630539395
+        },
+        "plus": {
+          "bestConstantMaxError": 0.7080637774886016,
+          "sameDirectionMaxError": 1.1245086760935106
+        }
+      },
+      "replay": {
+        "base": 1,
+        "branchOnly": 1,
+        "minus": 1,
+        "plus": 1
+      },
+      "seed": 993302,
+      "vsBranchOnly": {
+        "minus": {
+          "firstMaskChanges": [
+            6,
+            5
+          ],
+          "laterMaskChanges": [
+            6,
+            9
+          ],
+          "laterRowsChanged": [
+            5,
+            6
+          ],
+          "maxReadDelta": 0.025788017453420853,
+          "readRowsChanged": 8
+        },
+        "plus": {
+          "firstMaskChanges": [
+            2,
+            3
+          ],
+          "laterMaskChanges": [
+            7,
+            12
+          ],
+          "laterRowsChanged": [
+            5,
+            6
+          ],
+          "maxReadDelta": 0.011311782782065516,
+          "readRowsChanged": 8
+        }
+      },
+      "vsWriteOnly": {
+        "minus": {
+          "firstMaskChanges": [
+            8,
+            8
+          ],
+          "laterMaskChanges": [
+            66,
+            63
+          ],
+          "laterRowsChanged": [
+            8,
+            8
+          ],
+          "maxReadDelta": 0.8743250234304079,
+          "readRowsChanged": 8
+        },
+        "plus": {
+          "firstMaskChanges": [
+            0,
+            0
+          ],
+          "laterMaskChanges": [
+            65,
+            64
+          ],
+          "laterRowsChanged": [
+            8,
+            8
+          ],
+          "maxReadDelta": 0.8807230154039355,
+          "readRowsChanged": 8
+        }
+      }
+    },
+    {
+      "arms": {
+        "base": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 6.661338147750939e-16,
+          "maxReadError": 1.0547118733938987e-15,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        },
+        "branchOnly": {
+          "countsByPosition": [
+            [
+              5,
+              6,
+              3,
+              5,
+              2,
+              3,
+              3,
+              4,
+              0,
+              7,
+              6,
+              5,
+              5,
+              6,
+              5,
+              4
+            ],
+            [
+              4,
+              6,
+              3,
+              5,
+              4,
+              3,
+              4,
+              5,
+              0,
+              4,
+              5,
+              4,
+              5,
+              3,
+              3,
+              6
+            ]
+          ],
+          "directMlpTokens": [
+            69,
+            64
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 6.661338147750939e-16,
+          "maxReadError": 6.106226635438361e-16,
+          "mlpTokens": [
+            69,
+            64
+          ]
+        },
+        "minus": {
+          "countsByPosition": [
+            [
+              0,
+              7,
+              2,
+              6,
+              2,
+              3,
+              3,
+              4,
+              0,
+              7,
+              6,
+              5,
+              5,
+              6,
+              5,
+              4
+            ],
+            [
+              0,
+              7,
+              2,
+              6,
+              1,
+              1,
+              6,
+              6,
+              0,
+              4,
+              5,
+              4,
+              5,
+              3,
+              3,
+              6
+            ]
+          ],
+          "directMlpTokens": [
+            65,
+            59
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 4.996003610813204e-16,
+          "maxReadError": 5.551115123125783e-16,
+          "mlpTokens": [
+            65,
+            59
+          ]
+        },
+        "minusFull": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 3.0531133177191805e-15,
+          "maxReadError": 8.881784197001252e-16,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        },
+        "plus": {
+          "countsByPosition": [
+            [
+              8,
+              7,
+              3,
+              7,
+              3,
+              3,
+              3,
+              4,
+              0,
+              7,
+              6,
+              5,
+              5,
+              6,
+              5,
+              4
+            ],
+            [
+              8,
+              6,
+              4,
+              8,
+              2,
+              2,
+              4,
+              5,
+              0,
+              4,
+              5,
+              4,
+              5,
+              3,
+              3,
+              6
+            ]
+          ],
+          "directMlpTokens": [
+            76,
+            69
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 6.661338147750939e-16,
+          "maxReadError": 8.326672684688674e-16,
+          "mlpTokens": [
+            76,
+            69
+          ]
+        },
+        "plusFull": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 9.43689570931383e-16,
+          "maxReadError": 4.996003610813204e-16,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        }
+      },
+      "flip": {
+        "firstMaskChanges": [
+          8,
+          8
+        ],
+        "laterMaskChanges": [
+          7,
+          18
+        ],
+        "laterRowsChanged": [
+          6,
+          8
+        ],
+        "maxReadDelta": 0.004645464473087779,
+        "readRowsChanged": 8
+      },
+      "late": {
+        "minus": {
+          "bestConstantMaxError": 0.4784265341407631,
+          "sameDirectionMaxError": 1.0399567343170066
+        },
+        "plus": {
+          "bestConstantMaxError": 0.47864926202390706,
+          "sameDirectionMaxError": 0.7200425301099556
+        }
+      },
+      "replay": {
+        "base": 1,
+        "branchOnly": 1,
+        "minus": 1,
+        "plus": 1
+      },
+      "seed": 993303,
+      "vsBranchOnly": {
+        "minus": {
+          "firstMaskChanges": [
+            5,
+            4
+          ],
+          "laterMaskChanges": [
+            3,
+            17
+          ],
+          "laterRowsChanged": [
+            3,
+            8
+          ],
+          "maxReadDelta": 0.003324372325881564,
+          "readRowsChanged": 8
+        },
+        "plus": {
+          "firstMaskChanges": [
+            3,
+            4
+          ],
+          "laterMaskChanges": [
+            8,
+            13
+          ],
+          "laterRowsChanged": [
+            6,
+            7
+          ],
+          "maxReadDelta": 0.002923457086893233,
+          "readRowsChanged": 8
+        }
+      },
+      "vsWriteOnly": {
+        "minus": {
+          "firstMaskChanges": [
+            8,
+            8
+          ],
+          "laterMaskChanges": [
+            55,
+            61
+          ],
+          "laterRowsChanged": [
+            8,
+            8
+          ],
+          "maxReadDelta": 0.7901034877334285,
+          "readRowsChanged": 8
+        },
+        "plus": {
+          "firstMaskChanges": [
+            0,
+            0
+          ],
+          "laterMaskChanges": [
+            52,
+            59
+          ],
+          "laterRowsChanged": [
+            8,
+            8
+          ],
+          "maxReadDelta": 0.7900941297649415,
+          "readRowsChanged": 8
+        }
+      }
+    },
+    {
+      "arms": {
+        "base": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 7.771561172376096e-16,
+          "maxReadError": 1.942890293094024e-15,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        },
+        "branchOnly": {
+          "countsByPosition": [
+            [
+              5,
+              5,
+              5,
+              5,
+              5,
+              3,
+              4,
+              5,
+              2,
+              4,
+              4,
+              2,
+              5,
+              4,
+              3,
+              2
+            ],
+            [
+              5,
+              4,
+              6,
+              4,
+              4,
+              4,
+              2,
+              3,
+              1,
+              4,
+              3,
+              4,
+              4,
+              5,
+              5,
+              4
+            ]
+          ],
+          "directMlpTokens": [
+            63,
+            62
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 7.771561172376096e-16,
+          "maxReadError": 7.771561172376096e-16,
+          "mlpTokens": [
+            63,
+            62
+          ]
+        },
+        "minus": {
+          "countsByPosition": [
+            [
+              0,
+              4,
+              7,
+              4,
+              5,
+              4,
+              4,
+              5,
+              2,
+              4,
+              4,
+              2,
+              5,
+              4,
+              3,
+              2
+            ],
+            [
+              0,
+              4,
+              4,
+              3,
+              4,
+              3,
+              1,
+              4,
+              1,
+              4,
+              3,
+              4,
+              4,
+              5,
+              5,
+              4
+            ]
+          ],
+          "directMlpTokens": [
+            59,
+            53
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 1.6653345369377348e-15,
+          "maxReadError": 9.992007221626409e-16,
+          "mlpTokens": [
+            59,
+            53
+          ]
+        },
+        "minusFull": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 1.6653345369377348e-15,
+          "maxReadError": 1.0547118733938987e-15,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        },
+        "plus": {
+          "countsByPosition": [
+            [
+              8,
+              3,
+              4,
+              5,
+              4,
+              3,
+              4,
+              5,
+              2,
+              4,
+              4,
+              2,
+              5,
+              4,
+              3,
+              2
+            ],
+            [
+              8,
+              0,
+              4,
+              4,
+              5,
+              3,
+              3,
+              3,
+              1,
+              4,
+              3,
+              4,
+              4,
+              5,
+              5,
+              4
+            ]
+          ],
+          "directMlpTokens": [
+            62,
+            60
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 4.996003610813204e-16,
+          "maxReadError": 1.3600232051658168e-15,
+          "mlpTokens": [
+            62,
+            60
+          ]
+        },
+        "plusFull": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 1.1102230246251565e-15,
+          "maxReadError": 1.915134717478395e-15,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        }
+      },
+      "flip": {
+        "firstMaskChanges": [
+          8,
+          8
+        ],
+        "laterMaskChanges": [
+          11,
+          21
+        ],
+        "laterRowsChanged": [
+          6,
+          8
+        ],
+        "maxReadDelta": 0.009223096572145012,
+        "readRowsChanged": 8
+      },
+      "late": {
+        "minus": {
+          "bestConstantMaxError": 0.861431123531559,
+          "sameDirectionMaxError": 1.3536025171431447
+        },
+        "plus": {
+          "bestConstantMaxError": 0.8629897811802212,
+          "sameDirectionMaxError": 1.0111866158951741
+        }
+      },
+      "replay": {
+        "base": 1,
+        "branchOnly": 1,
+        "minus": 1,
+        "plus": 1
+      },
+      "seed": 993304,
+      "vsBranchOnly": {
+        "minus": {
+          "firstMaskChanges": [
+            5,
+            5
+          ],
+          "laterMaskChanges": [
+            9,
+            14
+          ],
+          "laterRowsChanged": [
+            6,
+            8
+          ],
+          "maxReadDelta": 0.010099626172414888,
+          "readRowsChanged": 8
+        },
+        "plus": {
+          "firstMaskChanges": [
+            3,
+            3
+          ],
+          "laterMaskChanges": [
+            8,
+            15
+          ],
+          "laterRowsChanged": [
+            6,
+            6
+          ],
+          "maxReadDelta": 0.005893021647921937,
+          "readRowsChanged": 8
+        }
+      },
+      "vsWriteOnly": {
+        "minus": {
+          "firstMaskChanges": [
+            8,
+            8
+          ],
+          "laterMaskChanges": [
+            61,
+            67
+          ],
+          "laterRowsChanged": [
+            8,
+            8
+          ],
+          "maxReadDelta": 1.1008930864428175,
+          "readRowsChanged": 8
+        },
+        "plus": {
+          "firstMaskChanges": [
+            0,
+            0
+          ],
+          "laterMaskChanges": [
+            66,
+            68
+          ],
+          "laterRowsChanged": [
+            8,
+            8
+          ],
+          "maxReadDelta": 1.0940338939315888,
+          "readRowsChanged": 8
+        }
+      }
+    },
+    {
+      "arms": {
+        "base": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 6.661338147750939e-16,
+          "maxReadError": 5.551115123125783e-16,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        },
+        "branchOnly": {
+          "countsByPosition": [
+            [
+              4,
+              2,
+              2,
+              4,
+              3,
+              4,
+              3,
+              5,
+              3,
+              3,
+              3,
+              6,
+              5,
+              3,
+              1,
+              1
+            ],
+            [
+              6,
+              3,
+              2,
+              5,
+              1,
+              2,
+              5,
+              3,
+              2,
+              1,
+              0,
+              5,
+              4,
+              4,
+              4,
+              3
+            ]
+          ],
+          "directMlpTokens": [
+            52,
+            50
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 5.551115123125783e-16,
+          "maxReadError": 1.304512053934559e-15,
+          "mlpTokens": [
+            52,
+            50
+          ]
+        },
+        "minus": {
+          "countsByPosition": [
+            [
+              0,
+              1,
+              4,
+              5,
+              3,
+              3,
+              3,
+              5,
+              3,
+              3,
+              3,
+              6,
+              5,
+              3,
+              1,
+              1
+            ],
+            [
+              0,
+              4,
+              6,
+              4,
+              3,
+              3,
+              6,
+              4,
+              2,
+              0,
+              0,
+              5,
+              4,
+              4,
+              4,
+              3
+            ]
+          ],
+          "directMlpTokens": [
+            49,
+            52
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 4.440892098500626e-16,
+          "maxReadError": 4.996003610813204e-16,
+          "mlpTokens": [
+            49,
+            52
+          ]
+        },
+        "minusFull": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 7.771561172376096e-16,
+          "maxReadError": 8.881784197001252e-16,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        },
+        "plus": {
+          "countsByPosition": [
+            [
+              8,
+              2,
+              1,
+              4,
+              3,
+              3,
+              3,
+              5,
+              3,
+              3,
+              3,
+              6,
+              5,
+              3,
+              1,
+              1
+            ],
+            [
+              8,
+              0,
+              2,
+              2,
+              2,
+              3,
+              6,
+              3,
+              2,
+              1,
+              0,
+              5,
+              4,
+              4,
+              4,
+              3
+            ]
+          ],
+          "directMlpTokens": [
+            54,
+            49
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 2.0539125955565396e-15,
+          "maxReadError": 6.661338147750939e-16,
+          "mlpTokens": [
+            54,
+            49
+          ]
+        },
+        "plusFull": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 2.0539125955565396e-15,
+          "maxReadError": 8.881784197001252e-16,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        }
+      },
+      "flip": {
+        "firstMaskChanges": [
+          8,
+          8
+        ],
+        "laterMaskChanges": [
+          11,
+          19
+        ],
+        "laterRowsChanged": [
+          8,
+          8
+        ],
+        "maxReadDelta": 0.010469587031340488,
+        "readRowsChanged": 8
+      },
+      "late": {
+        "minus": {
+          "bestConstantMaxError": 0.5410582394488668,
+          "sameDirectionMaxError": 1.2239412006220987
+        },
+        "plus": {
+          "bestConstantMaxError": 0.5410436750867644,
+          "sameDirectionMaxError": 0.9616987298908585
+        }
+      },
+      "replay": {
+        "base": 1,
+        "branchOnly": 1,
+        "minus": 1,
+        "plus": 1
+      },
+      "seed": 993305,
+      "vsBranchOnly": {
+        "minus": {
+          "firstMaskChanges": [
+            4,
+            6
+          ],
+          "laterMaskChanges": [
+            7,
+            16
+          ],
+          "laterRowsChanged": [
+            6,
+            6
+          ],
+          "maxReadDelta": 0.017544468791179157,
+          "readRowsChanged": 8
+        },
+        "plus": {
+          "firstMaskChanges": [
+            4,
+            2
+          ],
+          "laterMaskChanges": [
+            8,
+            15
+          ],
+          "laterRowsChanged": [
+            6,
+            8
+          ],
+          "maxReadDelta": 0.010878685985389491,
+          "readRowsChanged": 8
+        }
+      },
+      "vsWriteOnly": {
+        "minus": {
+          "firstMaskChanges": [
+            8,
+            8
+          ],
+          "laterMaskChanges": [
+            71,
+            68
+          ],
+          "laterRowsChanged": [
+            8,
+            8
+          ],
+          "maxReadDelta": 0.9732726847247872,
+          "readRowsChanged": 8
+        },
+        "plus": {
+          "firstMaskChanges": [
+            0,
+            0
+          ],
+          "laterMaskChanges": [
+            74,
+            79
+          ],
+          "laterRowsChanged": [
+            8,
+            8
+          ],
+          "maxReadDelta": 0.9718746351239208,
+          "readRowsChanged": 8
+        }
+      }
+    },
+    {
+      "arms": {
+        "base": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 7.771561172376096e-16,
+          "maxReadError": 8.881784197001252e-16,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        },
+        "branchOnly": {
+          "countsByPosition": [
+            [
+              2,
+              3,
+              4,
+              3,
+              3,
+              3,
+              4,
+              4,
+              6,
+              5,
+              3,
+              6,
+              2,
+              3,
+              5,
+              3
+            ],
+            [
+              3,
+              3,
+              5,
+              2,
+              5,
+              4,
+              2,
+              5,
+              4,
+              4,
+              3,
+              6,
+              4,
+              3,
+              5,
+              4
+            ]
+          ],
+          "directMlpTokens": [
+            59,
+            62
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 6.938893903907228e-16,
+          "maxReadError": 1.1518563880486e-15,
+          "mlpTokens": [
+            59,
+            62
+          ]
+        },
+        "minus": {
+          "countsByPosition": [
+            [
+              0,
+              2,
+              3,
+              3,
+              4,
+              3,
+              4,
+              4,
+              6,
+              5,
+              3,
+              6,
+              2,
+              3,
+              5,
+              3
+            ],
+            [
+              0,
+              2,
+              4,
+              3,
+              3,
+              2,
+              3,
+              4,
+              5,
+              4,
+              3,
+              6,
+              4,
+              3,
+              5,
+              4
+            ]
+          ],
+          "directMlpTokens": [
+            56,
+            55
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 7.771561172376096e-16,
+          "maxReadError": 1.124100812432971e-15,
+          "mlpTokens": [
+            56,
+            55
+          ]
+        },
+        "minusFull": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 8.881784197001252e-16,
+          "maxReadError": 8.326672684688674e-16,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        },
+        "plus": {
+          "countsByPosition": [
+            [
+              8,
+              2,
+              2,
+              3,
+              3,
+              3,
+              4,
+              4,
+              6,
+              5,
+              3,
+              6,
+              2,
+              3,
+              5,
+              3
+            ],
+            [
+              8,
+              1,
+              6,
+              3,
+              4,
+              3,
+              3,
+              5,
+              4,
+              4,
+              3,
+              6,
+              4,
+              3,
+              5,
+              4
+            ]
+          ],
+          "directMlpTokens": [
+            62,
+            66
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 7.771561172376096e-16,
+          "maxReadError": 9.43689570931383e-16,
+          "mlpTokens": [
+            62,
+            66
+          ]
+        },
+        "plusFull": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 8.673617379884035e-16,
+          "maxReadError": 1.1657341758564144e-15,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        }
+      },
+      "flip": {
+        "firstMaskChanges": [
+          8,
+          8
+        ],
+        "laterMaskChanges": [
+          10,
+          19
+        ],
+        "laterRowsChanged": [
+          8,
+          7
+        ],
+        "maxReadDelta": 0.00877673727203232,
+        "readRowsChanged": 8
+      },
+      "late": {
+        "minus": {
+          "bestConstantMaxError": 0.9118511179412109,
+          "sameDirectionMaxError": 1.7383954225629543
+        },
+        "plus": {
+          "bestConstantMaxError": 0.9117578528451535,
+          "sameDirectionMaxError": 1.4844584898157578
+        }
+      },
+      "replay": {
+        "base": 1,
+        "branchOnly": 1,
+        "minus": 1,
+        "plus": 1
+      },
+      "seed": 993306,
+      "vsBranchOnly": {
+        "minus": {
+          "firstMaskChanges": [
+            2,
+            3
+          ],
+          "laterMaskChanges": [
+            9,
+            16
+          ],
+          "laterRowsChanged": [
+            6,
+            8
+          ],
+          "maxReadDelta": 0.004077942814429969,
+          "readRowsChanged": 8
+        },
+        "plus": {
+          "firstMaskChanges": [
+            6,
+            5
+          ],
+          "laterMaskChanges": [
+            7,
+            19
+          ],
+          "laterRowsChanged": [
+            5,
+            8
+          ],
+          "maxReadDelta": 0.008265701352348609,
+          "readRowsChanged": 8
+        }
+      },
+      "vsWriteOnly": {
+        "minus": {
+          "firstMaskChanges": [
+            8,
+            8
+          ],
+          "laterMaskChanges": [
+            64,
+            65
+          ],
+          "laterRowsChanged": [
+            8,
+            8
+          ],
+          "maxReadDelta": 1.4887709517986523,
+          "readRowsChanged": 8
+        },
+        "plus": {
+          "firstMaskChanges": [
+            0,
+            0
+          ],
+          "laterMaskChanges": [
+            66,
+            62
+          ],
+          "laterRowsChanged": [
+            8,
+            8
+          ],
+          "maxReadDelta": 1.4874155451377413,
+          "readRowsChanged": 8
+        }
+      }
+    },
+    {
+      "arms": {
+        "base": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 9.43689570931383e-16,
+          "maxReadError": 1.2212453270876722e-15,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        },
+        "branchOnly": {
+          "countsByPosition": [
+            [
+              2,
+              4,
+              3,
+              7,
+              4,
+              4,
+              4,
+              4,
+              5,
+              3,
+              5,
+              4,
+              4,
+              5,
+              4,
+              4
+            ],
+            [
+              5,
+              3,
+              3,
+              6,
+              6,
+              4,
+              3,
+              4,
+              5,
+              4,
+              4,
+              6,
+              5,
+              5,
+              5,
+              5
+            ]
+          ],
+          "directMlpTokens": [
+            66,
+            73
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 5.551115123125783e-16,
+          "maxReadError": 8.326672684688674e-16,
+          "mlpTokens": [
+            66,
+            73
+          ]
+        },
+        "minus": {
+          "countsByPosition": [
+            [
+              0,
+              3,
+              3,
+              6,
+              4,
+              4,
+              4,
+              4,
+              5,
+              3,
+              5,
+              4,
+              4,
+              5,
+              4,
+              4
+            ],
+            [
+              0,
+              5,
+              3,
+              7,
+              5,
+              4,
+              4,
+              5,
+              5,
+              4,
+              4,
+              6,
+              5,
+              5,
+              5,
+              5
+            ]
+          ],
+          "directMlpTokens": [
+            62,
+            72
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 5.551115123125783e-16,
+          "maxReadError": 1.5543122344752192e-15,
+          "mlpTokens": [
+            62,
+            72
+          ]
+        },
+        "minusFull": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 8.881784197001252e-16,
+          "maxReadError": 1.915134717478395e-15,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        },
+        "plus": {
+          "countsByPosition": [
+            [
+              8,
+              2,
+              3,
+              4,
+              3,
+              4,
+              4,
+              4,
+              5,
+              3,
+              5,
+              4,
+              4,
+              5,
+              4,
+              4
+            ],
+            [
+              8,
+              4,
+              4,
+              5,
+              5,
+              3,
+              4,
+              5,
+              5,
+              4,
+              4,
+              6,
+              5,
+              5,
+              5,
+              5
+            ]
+          ],
+          "directMlpTokens": [
+            66,
+            77
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 6.38378239159465e-16,
+          "maxReadError": 6.106226635438361e-16,
+          "mlpTokens": [
+            66,
+            77
+          ]
+        },
+        "plusFull": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 1.4988010832439613e-15,
+          "maxReadError": 1.0547118733938987e-15,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        }
+      },
+      "flip": {
+        "firstMaskChanges": [
+          8,
+          8
+        ],
+        "laterMaskChanges": [
+          14,
+          21
+        ],
+        "laterRowsChanged": [
+          8,
+          8
+        ],
+        "maxReadDelta": 0.007761109066251631,
+        "readRowsChanged": 8
+      },
+      "late": {
+        "minus": {
+          "bestConstantMaxError": 0.955175100709951,
+          "sameDirectionMaxError": 1.2260815585848621
+        },
+        "plus": {
+          "bestConstantMaxError": 0.9546720250274834,
+          "sameDirectionMaxError": 1.258619172211861
+        }
+      },
+      "replay": {
+        "base": 1,
+        "branchOnly": 1,
+        "minus": 1,
+        "plus": 1
+      },
+      "seed": 993307,
+      "vsBranchOnly": {
+        "minus": {
+          "firstMaskChanges": [
+            2,
+            5
+          ],
+          "laterMaskChanges": [
+            10,
+            18
+          ],
+          "laterRowsChanged": [
+            8,
+            8
+          ],
+          "maxReadDelta": 0.0048992599318737895,
+          "readRowsChanged": 8
+        },
+        "plus": {
+          "firstMaskChanges": [
+            6,
+            3
+          ],
+          "laterMaskChanges": [
+            8,
+            17
+          ],
+          "laterRowsChanged": [
+            4,
+            8
+          ],
+          "maxReadDelta": 0.01038728884697429,
+          "readRowsChanged": 8
+        }
+      },
+      "vsWriteOnly": {
+        "minus": {
+          "firstMaskChanges": [
+            8,
+            8
+          ],
+          "laterMaskChanges": [
+            58,
+            48
+          ],
+          "laterRowsChanged": [
+            8,
+            8
+          ],
+          "maxReadDelta": 1.009343280595086,
+          "readRowsChanged": 8
+        },
+        "plus": {
+          "firstMaskChanges": [
+            0,
+            0
+          ],
+          "laterMaskChanges": [
+            62,
+            51
+          ],
+          "laterRowsChanged": [
+            8,
+            8
+          ],
+          "maxReadDelta": 1.0094653648117586,
+          "readRowsChanged": 8
+        }
+      }
+    },
+    {
+      "arms": {
+        "base": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 7.771561172376096e-16,
+          "maxReadError": 1.3877787807814457e-15,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        },
+        "branchOnly": {
+          "countsByPosition": [
+            [
+              5,
+              5,
+              3,
+              6,
+              5,
+              6,
+              5,
+              8,
+              6,
+              7,
+              6,
+              5,
+              5,
+              6,
+              6,
+              6
+            ],
+            [
+              5,
+              4,
+              2,
+              6,
+              3,
+              6,
+              4,
+              7,
+              6,
+              7,
+              3,
+              5,
+              4,
+              5,
+              5,
+              5
+            ]
+          ],
+          "directMlpTokens": [
+            90,
+            77
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 6.661338147750939e-16,
+          "maxReadError": 7.771561172376096e-16,
+          "mlpTokens": [
+            90,
+            77
+          ]
+        },
+        "minus": {
+          "countsByPosition": [
+            [
+              0,
+              3,
+              4,
+              5,
+              4,
+              6,
+              5,
+              8,
+              6,
+              7,
+              6,
+              5,
+              5,
+              6,
+              6,
+              6
+            ],
+            [
+              0,
+              7,
+              5,
+              5,
+              6,
+              4,
+              4,
+              6,
+              6,
+              7,
+              3,
+              5,
+              4,
+              5,
+              5,
+              5
+            ]
+          ],
+          "directMlpTokens": [
+            82,
+            77
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 7.771561172376096e-16,
+          "maxReadError": 8.881784197001252e-16,
+          "mlpTokens": [
+            82,
+            77
+          ]
+        },
+        "minusFull": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 1.0547118733938987e-15,
+          "maxReadError": 1.0547118733938987e-15,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        },
+        "plus": {
+          "countsByPosition": [
+            [
+              8,
+              0,
+              4,
+              8,
+              5,
+              6,
+              5,
+              8,
+              6,
+              7,
+              6,
+              5,
+              5,
+              6,
+              6,
+              6
+            ],
+            [
+              8,
+              3,
+              5,
+              8,
+              4,
+              7,
+              3,
+              5,
+              4,
+              7,
+              3,
+              5,
+              4,
+              5,
+              5,
+              5
+            ]
+          ],
+          "directMlpTokens": [
+            91,
+            81
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 6.661338147750939e-16,
+          "maxReadError": 7.771561172376096e-16,
+          "mlpTokens": [
+            91,
+            81
+          ]
+        },
+        "plusFull": {
+          "countsByPosition": [
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ],
+            [
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8,
+              8
+            ]
+          ],
+          "directMlpTokens": [
+            128,
+            128
+          ],
+          "maskDifferences": [
+            0,
+            0
+          ],
+          "maxLayer2Error": 7.216449660063518e-16,
+          "maxReadError": 7.771561172376096e-16,
+          "mlpTokens": [
+            128,
+            128
+          ]
+        }
+      },
+      "flip": {
+        "firstMaskChanges": [
+          8,
+          8
+        ],
+        "laterMaskChanges": [
+          7,
+          22
+        ],
+        "laterRowsChanged": [
+          5,
+          8
+        ],
+        "maxReadDelta": 0.014836823097861968,
+        "readRowsChanged": 8
+      },
+      "late": {
+        "minus": {
+          "bestConstantMaxError": 1.0283785306425235,
+          "sameDirectionMaxError": 1.3036750859587716
+        },
+        "plus": {
+          "bestConstantMaxError": 1.0206537580076336,
+          "sameDirectionMaxError": 1.2382451522284135
+        }
+      },
+      "replay": {
+        "base": 1,
+        "branchOnly": 1,
+        "minus": 1,
+        "plus": 1
+      },
+      "seed": 993308,
+      "vsBranchOnly": {
+        "minus": {
+          "firstMaskChanges": [
+            5,
+            5
+          ],
+          "laterMaskChanges": [
+            9,
+            19
+          ],
+          "laterRowsChanged": [
+            5,
+            8
+          ],
+          "maxReadDelta": 0.006602086964026421,
+          "readRowsChanged": 8
+        },
+        "plus": {
+          "firstMaskChanges": [
+            3,
+            3
+          ],
+          "laterMaskChanges": [
+            8,
+            23
+          ],
+          "laterRowsChanged": [
+            6,
+            8
+          ],
+          "maxReadDelta": 0.011314438959950684,
+          "readRowsChanged": 8
+        }
+      },
+      "vsWriteOnly": {
+        "minus": {
+          "firstMaskChanges": [
+            8,
+            8
+          ],
+          "laterMaskChanges": [
+            38,
+            43
+          ],
+          "laterRowsChanged": [
+            8,
+            8
+          ],
+          "maxReadDelta": 1.0549162817498463,
+          "readRowsChanged": 8
+        },
+        "plus": {
+          "firstMaskChanges": [
+            0,
+            0
+          ],
+          "laterMaskChanges": [
+            37,
+            47
+          ],
+          "laterRowsChanged": [
+            8,
+            8
+          ],
+          "maxReadDelta": 1.0518065749391603,
+          "readRowsChanged": 8
+        }
+      }
+    }
+  ],
+  "summary": {
+    "allArmMlpSlotsCompared": 12288,
+    "allReplayed": 1,
+    "bestConstantMaxError": 1.0283785306425235,
+    "directSignedMlpTokens": [
+      1002,
+      1014
+    ],
+    "excludeAsDirectTie": 1,
+    "flipFirstMaskChanges": [
+      64,
+      64
+    ],
+    "flipLaterMaskChanges": [
+      70,
+      144
+    ],
+    "flipMaxReadDelta": 0.0365238989831938,
+    "flipReadRowsChanged": 64,
+    "lateMaxError": 1.7383954225629543,
+    "laterSlotsPerStage": 960,
+    "maskDifferences": [
+      0,
+      0
+    ],
+    "maxLayer2Error": 3.0531133177191805e-15,
+    "maxReadError": 2.4980018054066022e-15,
+    "rows": 64,
+    "seeds": 8,
+    "signedMlpSlots": 4096,
+    "signedMlpTokens": [
+      1002,
+      1014
+    ],
+    "signedMlpTokensSaved": 2080,
+    "signedRows": 128,
+    "tolerance": 1e-09
+  }
+}

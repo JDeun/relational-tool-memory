@@ -1,0 +1,196 @@
+{
+  "bins": 6,
+  "histograms": 1287,
+  "n": 8,
+  "policy_labels": "action followed by answers for outcomes 0/1 or one stop answer, joint bits FZ",
+  "prior": "uniform over sigma = -1, 0, 1",
+  "rows": [
+    {
+      "candidates": 10,
+      "endpoints": [
+        {
+          "chosen": "Z 0/1",
+          "maximizers": [
+            "Z 0/1"
+          ],
+          "probability": "0",
+          "t": "-1"
+        },
+        {
+          "chosen": "stop 0",
+          "maximizers": [
+            "stop 0",
+            "stop 1",
+            "Z 0/1"
+          ],
+          "probability": "0",
+          "t": "-1/9"
+        },
+        {
+          "chosen": "stop 0",
+          "maximizers": [
+            "stop 0",
+            "stop 1",
+            "Z 1/0"
+          ],
+          "probability": "0",
+          "t": "1/9"
+        },
+        {
+          "chosen": "Z 1/0",
+          "maximizers": [
+            "Z 1/0"
+          ],
+          "probability": "0",
+          "t": "1"
+        }
+      ],
+      "intervals": [
+        {
+          "hi": "-1/9",
+          "histograms": 505,
+          "include_hi": false,
+          "include_lo": true,
+          "length": "8/9",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "probability": "213047093440991508056751/604462909807314587353088"
+        },
+        {
+          "hi": "1/9",
+          "histograms": 277,
+          "include_hi": true,
+          "include_lo": true,
+          "length": "2/9",
+          "lo": "-1/9",
+          "policy": "stop 0",
+          "probability": "89184361462665785619793/302231454903657293676544"
+        },
+        {
+          "hi": "1",
+          "histograms": 505,
+          "include_hi": true,
+          "include_lo": false,
+          "length": "8/9",
+          "lo": "1/9",
+          "policy": "Z 1/0",
+          "probability": "213047093440991508056751/604462909807314587353088"
+        }
+      ],
+      "kind": "F"
+    },
+    {
+      "candidates": 10,
+      "endpoints": [
+        {
+          "chosen": "Z 0/1",
+          "maximizers": [
+            "Z 0/1"
+          ],
+          "probability": "0",
+          "t": "-1"
+        },
+        {
+          "chosen": "Z 0/1",
+          "maximizers": [
+            "Z 0/1"
+          ],
+          "probability": "0",
+          "t": "1"
+        }
+      ],
+      "intervals": [
+        {
+          "hi": "1",
+          "histograms": 1287,
+          "include_hi": true,
+          "include_lo": true,
+          "length": "2",
+          "lo": "-1",
+          "policy": "Z 0/1",
+          "probability": "1"
+        }
+      ],
+      "kind": "Z"
+    },
+    {
+      "candidates": 36,
+      "endpoints": [
+        {
+          "chosen": "Z 00/11",
+          "maximizers": [
+            "Z 00/11"
+          ],
+          "probability": "0",
+          "t": "-1"
+        },
+        {
+          "chosen": "Z 00/11",
+          "maximizers": [
+            "Z 00/11",
+            "E 00/01",
+            "E 00/10",
+            "E 11/01",
+            "E 11/10"
+          ],
+          "probability": "0",
+          "t": "-1/2"
+        },
+        {
+          "chosen": "Z 10/01",
+          "maximizers": [
+            "Z 10/01",
+            "E 00/01",
+            "E 00/10",
+            "E 11/01",
+            "E 11/10"
+          ],
+          "probability": "0",
+          "t": "1/2"
+        },
+        {
+          "chosen": "Z 10/01",
+          "maximizers": [
+            "Z 10/01"
+          ],
+          "probability": "0",
+          "t": "1"
+        }
+      ],
+      "intervals": [
+        {
+          "hi": "-1/2",
+          "histograms": 152,
+          "include_hi": true,
+          "include_lo": true,
+          "length": "1/2",
+          "lo": "-1",
+          "policy": "Z 00/11",
+          "probability": "13839049430227385162783/302231454903657293676544"
+        },
+        {
+          "hi": "1/2",
+          "histograms": 983,
+          "include_hi": false,
+          "include_lo": false,
+          "length": "1",
+          "lo": "-1/2",
+          "policy": "E 00/01",
+          "probability": "137276678021601261675489/151115727451828646838272"
+        },
+        {
+          "hi": "1",
+          "histograms": 152,
+          "include_hi": true,
+          "include_lo": true,
+          "length": "1/2",
+          "lo": "1/2",
+          "policy": "Z 10/01",
+          "probability": "13839049430227385162783/302231454903657293676544"
+        }
+      ],
+      "kind": "joint"
+    }
+  ],
+  "study": "FELUCCA"
+}

@@ -1,0 +1,794 @@
+"""A memory head learns how strongly to pool other devices before probing."""
+
+import copy
+import json
+from functools import partial
+
+import numpy as np
+import rtm_repair_memodaydory_bronzechukar as anchor
+import rtm_repair_memodaydory_tinamourail as common
+import rtm_repair_memodaydory_wheatrobin as fit
+import torch
+from rtm_repair_memodaydory_bronzerail import (
+    base,
+    cell,
+    core,
+    d,
+    decode,
+    g,
+    layer,
+    layer3,
+    live,
+    model,
+    prior,
+    request,
+    restart,
+    schedule,
+    update,
+    world,
+    z,
+)
+from rtm_repair_memodaydory_wheatjacana import data, decide, learn_region, literal
+
+SEEDS = range(144101001, 144101005)
+RATES = (0.035, 0.145, 0.205, 0.275)
+ARMS = (
+    "memory",
+    "external",
+    "table",
+    "full",
+    "raw",
+    "adapter",
+    "old",
+    "matched",
+    "quarter",
+    "long",
+    "ee",
+    "hh",
+    "random",
+    "always",
+    "soft",
+    "past",
+    "legacygate",
+    "slot",
+    "reversegate",
+    "ratio",
+    "joint",
+    "pooled",
+    "winner",
+    "local",
+    "stable",
+    "learn_both",
+    "learn_action",
+    "prior_both",
+    "standard",
+    "together",
+    "cross_read",
+    "all_readers",
+    "action_read",
+    "paired_heads",
+    "same_request",
+    "same_read",
+    "pair_answer",
+    "pair_action",
+    "immediate",
+    "unfiltered",
+    "power0",
+    "powerhalf",
+    "power1",
+    "power_read",
+    "power_act",
+    "cv",
+    "flipped",
+    "reset",
+    "forget",
+    "negative",
+    "remove",
+    "reverse",
+    "output",
+)
+EXISTING = (
+    "raw",
+    "adapter",
+    "old",
+    "matched",
+    "quarter",
+    "long",
+    "hh",
+    "random",
+    "remove",
+    "legacygate",
+    "slot",
+    "ee",
+    "joint",
+)
+
+
+def consensus(arr):
+    # path, region, request, readout
+    delta = arr - arr[:, :, :, 1:2]
+    floor = (delta.sum(0) - delta.max(0)).min(axis=1)
+    return [int(v.argmax()) if v.max() > 0 else 1 for v in floor]
+
+
+def attach(par):
+    anchor.attach(par)
+    par["answer"] = anchor.optimize({"paired": par["switch"]["fixed"]})
+    par["cross"] = consensus(np.asarray(par["switch"]["cross"]))
+    return acquisition(par)
+
+
+def tempered(values, rule, channel=None):
+    # Use the original region, even where the chosen power is zero.
+    a, p, region = values
+    levels = np.asarray(rule, dtype=int)[region]
+    tau = levels * 0.5
+    if channel is not None:
+        channel[:] = tau
+        tau = channel
+    if np.any((tau != 0) & (tau != 0.5) & (tau != 1)):
+        raise ValueError("invalid power")
+    base = 0.5 / len(p) + 0.5 * p
+    if np.all(tau == 1.0):
+        y = a * base
+    elif np.all(tau == 0.5):
+        y = np.sqrt(a) * base
+    elif not np.any(tau):
+        y = np.broadcast_to(base, a.shape)
+    else:
+        y = a.copy()
+        y[tau == 0] = 1.0
+        np.sqrt(y, out=y, where=tau[:, None] == 0.5)
+        y *= base
+    return y / y.sum(1, keepdims=True), region, levels
+
+
+def explicit_power(parts, w, x, rule):
+    # Independent direct implementation, matching the literal baseline's slot prior.
+    n = x.shape[1]
+    u = np.full(n, 1.0 / n)
+    mass = w[1:].sum()
+    prior = sum(w[k] * parts[k] for k in (1, 2, 3)) / mass if mass > 0.0 else u
+    out = []
+    regions = []
+    selected = []
+    for i in range(len(x)):
+        row = np.delete(x, i, 0).prod(0)
+        if row.sum() <= 0:
+            raise ValueError("empty evidence")
+        ratio = (row * prior).sum() / (row * u).sum()
+        area = 2 * int(np.round(ratio, 12) > 1) + int(
+            np.round((row / row.sum()).max(), 12) > 0.5
+        )
+        k = rule[area]
+        power = np.ones_like(row) if k == 0 else np.sqrt(row) if k == 1 else row
+        y = power * (u + prior)
+        out.append(y / y.sum())
+        regions.append(area)
+        selected.append(k)
+    return np.stack(out), np.asarray(regions), np.asarray(selected)
+
+
+def learn_power(scores):
+    # trajectories x regions x power choices, index 2 is ordinary shared evidence
+    t = np.asarray(scores, dtype=np.int64)
+    assert t.shape == (24, 4, 3)
+    d = t - t[:, :, 2:3]
+    bottom = d.sum(0) - d.max(0)
+    rule = [2 - int(row[::-1].argmax()) if row.max() > 0 else 2 for row in bottom]
+    return rule, bottom.tolist()
+
+
+def learn_switch(system, par, seed, rate):
+    net, rho, k, wires = system[3:]
+    rng = np.random.default_rng(seed + 20000)
+    sr = np.random.default_rng(seed + 60000)
+    pre = common.core.setup(net)
+    rows = np.zeros((24, 4, 3), dtype=int)
+
+    cross = np.zeros((24, 4, 3, 3), int)
+    sizes = np.zeros((24, 4), dtype=int)
+    counts = []
+    power_hits = np.zeros_like(rows)
+    square = np.zeros_like(rows, dtype=float)
+    for i in range(24):
+        u = (15 * i + 1) % 22
+        v = (u + 5) % 22
+        h = (u + 14) % 22
+        old, notes = common.layer.history(rng, wires, u, rate)
+        ctx = common.restart(common.layer.start(net, k, old, notes, par), par)
+        for mode in (u, v, h, u if i % 2 else h):
+            dev, cue, event, rank = fit.soft_sample(rng, sr, system, mode, rate)
+            x = common.world.likelihood(common.g.evidence(net, k, event, cue), par)
+            values = data(common.world.slots(ctx), common.decode(ctx[3]), x)
+            view = common.core.prepare(pre, event)
+            banks = []
+            tabs = []
+            for j in (0, 1, 2):
+                vals, region, _ = decide(values, [j] * 4)
+                tab = common.live.predict(vals, rho, cue, par, True)
+                tabs.append(tab)
+                banks.append(common.core.Channel(pre, view, tab))
+            requests = [common.request(bank, dev, event, rank) for bank in banks]
+            power_banks = []
+            for k0 in range(3):
+                vals, r, _ = tempered(values, [k0] * 4)
+                np.testing.assert_array_equal(r, region)
+                t = common.live.predict(vals, rho, cue, par, True)
+                power_banks.append(common.core.Channel(pre, view, t))
+                if k0 == 2:
+                    np.testing.assert_array_equal(t, tabs[1])
+            trial_requests = [
+                common.request(cell, dev, event, rank) for cell in power_banks
+            ]
+            np.testing.assert_array_equal(trial_requests[2], requests[1])
+            records = {}
+            for q in requests + trial_requests:
+                if q.tobytes() not in records:
+                    records[q.tobytes()] = common.z.execute(dev, event, q)
+            counts.append(fit.fit.count(requests + trial_requests))
+            assert len(records) == counts[-1][1]
+            truth, side, seen = common.g.c.query(dev, dev.task)
+            sizes[i] += np.bincount(region, minlength=4)
+            for j, (q, bank) in enumerate(zip(requests, banks, strict=True)):
+                rec = records[q.tobytes()]
+                val = bank.update(rec).round(12)
+                pred = common.g.c.infer(common.g.c.take(val, dev.task), side, seen)
+                hit = (pred == truth).all(-1).sum(1)
+                np.add.at(rows[i, :, j], region, hit)
+                for l, q0 in enumerate(requests):
+                    if np.array_equal(q, q0):
+                        fixed_hit = hit
+                    else:
+                        resp = records[q0.tobytes()]
+                        other = (
+                            common.core.Channel(pre, view, tabs[j])
+                            .update(resp)
+                            .round(12)
+                        )
+                        alt = common.g.c.infer(
+                            common.g.c.take(other, dev.task), side, seen
+                        )
+                        fixed_hit = (alt == truth).all(-1).sum(1)
+                        same = q == q0
+                        np.testing.assert_array_equal(alt[same], pred[same])
+                    np.add.at(cross[i, :, l, j], region, fixed_hit)
+            for k0, (cell0, q0) in enumerate(
+                zip(power_banks, trial_requests, strict=True)
+            ):
+                val = cell0.update(records[q0.tobytes()]).round(12)
+                sign = common.g.c.take(val, dev.task)
+                pred = common.g.c.infer(sign, side, seen)
+                hit = (pred == truth).all(-1).sum(1)
+                sq = ((sign - truth.prod(-1)) ** 2).sum(-1)
+                np.add.at(power_hits[i, :, k0], region, hit)
+                np.add.at(square[i, :, k0], region, sq)
+            like = common.g.evidence(net, k, records[requests[1].tobytes()], cue)
+            ctx = common.advance("external", ctx, None, like, par, banks[1], 0)
+    assert sizes.sum() == 1536 and (rows <= 4 * sizes[:, :, None]).all()
+    fixed = cross[:, :, 1, :]
+    np.testing.assert_array_equal(rows, np.diagonal(cross, axis1=2, axis2=3))
+    local = [learn_region(rows[:, j]) for j in range(4)]
+    pooled = learn_region(rows.sum(1))
+    np.testing.assert_array_equal(rows[:, :, 1], fixed[:, :, 1])
+    assert (fixed <= 4 * sizes[:, :, None]).all()
+    np.testing.assert_array_equal(power_hits[:, :, 2], rows[:, :, 1])
+    return {
+        "power_hits": power_hits.tolist(),
+        "square": square.tolist(),
+        "cross": cross.tolist(),
+        "fixed": fixed.tolist(),
+        "groups": local,
+        "pooled": pooled,
+        "rule": [r["choice"] for r in local],
+        "devices": sizes.tolist(),
+        "paired": rows.tolist(),
+        "counts": counts,
+    }
+
+
+def train(system, D, seed, rate):
+    par = fit.train_routes(system, D, seed, rate)
+    par["switch"] = learn_switch(system, par, seed, rate)
+    return attach(par)
+
+
+def choose_pair(counts, diagonal=False):
+    # (training trajectory, region, request, interpretation)
+    raw = np.asarray(counts, dtype=np.int64)
+    if raw.ndim != 4 or raw.shape[1:] != (4, 3, 3) or len(raw) < 2:
+        raise ValueError("expected training paths and four 3x3 tables")
+    gain = raw - raw[:, :, 1:2, 1:2]
+    score = gain.sum(axis=0) - gain.max(axis=0)
+    options = [(j, j) for j in range(3)]
+    if not diagonal:
+        options.extend((a, r) for a in range(3) for r in range(3) if a != r)
+    cols = []
+    for band in score:
+        best = max(options, key=lambda pair, band=band: int(band[pair]))
+        cols.append(best if band[best] > 0 else (1, 1))
+    return np.array(cols, dtype=np.int64), score
+
+
+def heldout_pair(counts):
+    counts = np.asarray(counts, dtype=np.int64)
+    assert counts.shape == (24, 4, 3, 3)
+    full, _ = choose_pair(counts)
+    same, _ = choose_pair(counts, True)
+    zone = np.arange(4)
+    folds = []
+    for loc in range(6):
+        mask = np.arange(24) // 4 == loc
+        kept = counts[~mask]
+        test = counts[mask].sum(0)
+        a, _ = choose_pair(kept)
+        b, _ = choose_pair(kept, True)
+        folds.append(test[zone, a[:, 0], a[:, 1]] - test[zone, b[:, 0], b[:, 1]])
+    d = np.stack(folds)
+    margin = d.sum(0) - d.max(0)
+    safer = np.where((margin > 0)[:, None], full, same)
+    return safer, d, margin
+
+
+def acquisition(par):
+    counts = np.asarray(par["switch"]["cross"], dtype=np.int64)
+    par["acquire"] = anchor.optimize({"paired": counts[:, :, :, 1]})
+    par["all_readers"] = consensus(counts.swapaxes(2, 3))
+    pair, bounds = choose_pair(counts)
+    same, _ = choose_pair(counts, True)
+    np.testing.assert_array_equal(same[:, 0], par["robust"])
+    par["paired_request"], par["paired_read"] = pair.T.tolist()
+    par["bounds"] = bounds.tolist()
+    safer, held, low = heldout_pair(counts)
+    par["cv_request"], par["cv_read"] = safer.T.tolist()
+    par["held"] = held.tolist()
+    par["held_floor"] = low.tolist()
+    par["power"], par["power_floor"] = learn_power(par["switch"]["power_hits"])
+    return par
+
+
+def policies(par, name):
+    fixed = par["answer"]
+    task = par["acquire"]
+    half = [1] * 4
+    if name == "unfiltered":
+        return par["paired_request"], par["paired_read"]
+    a, r = par["cv_request"], par["cv_read"]
+    special = {
+        "same_request": (a, a),
+        "same_read": (r, r),
+        "pair_action": (a, half),
+        "pair_answer": (half, r),
+        "immediate": (task, half),
+        "standard": (half, fixed),
+        "cross_read": (half, par["cross"]),
+        "learn_both": (fixed, fixed),
+        "learn_action": (fixed, half),
+        "prior_both": (par["robust"], par["robust"]),
+        "action_read": (half, task),
+        "paired_heads": (task, fixed),
+        "together": (task, task),
+        "all_readers": (par["all_readers"], half),
+        "flipped": (a[::-1], r[::-1]),
+    }
+    if name in special:
+        return special[name]
+    if name in (
+        "always",
+        "past",
+        "soft",
+        "ratio",
+        "pooled",
+        "winner",
+        "local",
+        "stable",
+        "reversegate",
+    ):
+        old = anchor.rule_for(par, name)
+        return old, old
+    return a, r
+
+
+def matches(params, name):
+    return name in ("table", "full", "external")
+
+
+def power_pair(par, name):
+    if name not in (
+        "memory",
+        "external",
+        "table",
+        "full",
+        "reset",
+        "forget",
+        "negative",
+        "reverse",
+        "output",
+        "flipped",
+        "power0",
+        "powerhalf",
+        "power1",
+        "power_read",
+        "power_act",
+    ):
+        return None
+    tau = par["power"]
+    if name == "power_read":
+        return [2] * 4, tau
+    if name == "power_act":
+        return tau, [2] * 4
+    if name == "flipped":
+        tau = tau[::-1]
+    if name in ("power0", "powerhalf", "power1"):
+        tau = [{"power0": 0, "powerhalf": 1, "power1": 2}[name]] * 4
+    return tau, tau
+
+
+def build(name, system, par, pre, view, ctx, cue, first, row, s, q, draw=None):
+    if name in EXISTING:
+        tab, bank = anchor.build(
+            name, system, par, pre, view, ctx, cue, first, row, s, q, draw
+        )
+        return tab, bank, tab, bank
+    parts = world.slots(ctx)
+    x = world.likelihood(first, par)
+    if name == "memory":
+        bank = base.mem.Recurrent(pre, view, ctx[3])
+        w = decode(bank.trace)
+    else:
+        w = decode(-ctx[3] if name == "negative" else ctx[3])
+        if name == "forget":
+            w = np.full(4, 0.25)
+        if name == "reset":
+            w = np.asarray(par["init_weights"])
+    if name == "reverse":
+        cue = cue * np.array([-1, 1, 1, 1])
+    power = power_pair(par, name)
+    action, rule = power if power is not None else policies(par, name)
+    values = None if name == "table" else data(parts, w, x)
+
+    def posterior(r, channel=None):
+        if power is not None:
+            if name == "table":
+                return explicit_power(parts, w, x, r)
+            return tempered(values, r, channel)
+        if name == "table":
+            return literal(parts, w, x, r)
+        return decide(values, r, channel)
+
+    def project(vals):
+        if name == "table":
+            return model.data.task.table(None, system[5], vals, cue, par)
+        return live.predict(vals, system[4], cue, par, True)
+
+    channel = bank.s[:, 3, 0, 0] if name == "memory" else None
+    act_values, region, levels = posterior(action, channel)
+    action_tab = project(act_values)
+    if name == "memory":
+        bank.install(action_tab)
+    else:
+        bank = core.Channel(pre, view, action_tab)
+    bank.branch = "rr"
+    bank.region, bank.levels = region, levels
+    if np.array_equal(np.asarray(rule)[region], levels):
+        return action_tab, bank, action_tab, bank
+    vals, _, _ = posterior(rule)
+    if np.array_equal(vals, act_values):
+        return action_tab, bank, action_tab, bank
+    tab = project(vals)
+    if name == "memory":
+        # Preserve the actual score path. The recurrent state is reinstalled only
+        # after selection, at the point indicated in the calling block.
+        return tab, bank, action_tab, bank
+    reader = core.Channel(pre, view, tab)
+    reader.branch = "rr"
+    reader.region, reader.levels = region, levels
+    return tab, reader, action_tab, bank
+
+
+def advance(name, ctx, first, like, par, bank, index):
+    method = (
+        name
+        if name in ("memory", "table") or (name in EXISTING and name != "joint")
+        else "external"
+    )
+    return common.advance(method, ctx, first, like, par, bank, index)
+
+
+def block(system, tokens, st, p, anchor, params, arms, primary, fixed, reader):
+    net, _rho, k = system[3:6]
+    dev, obs, event, x, adapt, row, vec, s, q = tokens
+    _, pre, coin = reader
+    index, draw = next(coin)
+    coin_draw = float(draw)
+    rank = anchor
+    inputs = model.cue(vec, x, params)
+    assert np.array_equal(inputs, obs)
+    view = core.prepare(pre, event)
+    first = g.evidence(net, k, event, obs)
+    records, out, actlog = {}, {}, {}
+    err = 0.0
+    counts = []
+    for name in arms:
+        ctx = st[name]
+        cue = (
+            adapt if name == "adapter" else obs if name in ("table", "raw") else inputs
+        )
+        tab, bank, action_tab, action_bank = build(
+            name, system, params, pre, view, ctx, cue, first, row, s, q, coin_draw
+        )
+        if name == "memory":
+            ratio = bank.levels.copy()
+            area = bank.region.copy()
+            np.testing.assert_array_equal(bank.s[:, 3, 0, 0], 0.5 * ratio)
+            counts = np.bincount(ratio, minlength=3).tolist()
+        if matches(params, name):
+            np.testing.assert_array_equal(bank.levels, ratio)
+            np.testing.assert_array_equal(bank.region, area)
+        if fixed or name == "output":
+            j = event.j
+        elif name == "full":
+            post = cell.direct(cell.posterior(net, event), action_tab)
+            j = world.prev.world.best(
+                world.prev.world.tied(event, cell.score(net, post, dev, event)), rank
+            )
+        else:
+            j = world.prev.world.best(
+                world.prev.world.tied(event, action_bank.score(dev.task, event)), rank
+            )
+        if name == "memory":
+            _, blank, _, blank_action = build(
+                "forget", system, params, pre, view, ctx, cue, first, row, s, q
+            )
+            candidate = request(blank_action, dev, event, rank)
+            other = event.j if fixed else candidate
+            saved = ctx
+            before = bank.read().copy()
+            alt_prior = blank_action.read().copy()
+        actlog[name] = j
+        sig = j.tobytes()
+        if sig not in records:
+            rec = z.execute(dev, event, j)
+            records[sig] = rec, g.evidence(net, k, rec, obs)
+        rec, like = records[sig]
+        if name == "memory":
+            if tab is not action_tab:
+                bank.install(tab)
+            miss = rec.z == 0
+
+        if name == "full":
+            val = cell.answer(net, cell.direct(cell.posterior(net, rec), tab))
+        else:
+            val = update(name, bank, rec)
+        out[name] = val.round(12)
+        if matches(params, name):
+            assert np.array_equal(j, actlog["memory"])
+            assert np.array_equal(
+                g.c.take(out[name], dev.task) >= 0,
+                g.c.take(out["memory"], dev.task) >= 0,
+            )
+            err = max(err, float(abs(out[name] - out["memory"]).max()))
+        st[name] = advance(name, ctx, first, like, params, bank, index)
+        if name == "power1":
+            np.testing.assert_array_equal(out[name], out["soft"])
+            np.testing.assert_array_equal(j, actlog["soft"])
+        if fixed and name in (
+            "soft",
+            "power0",
+            "powerhalf",
+            "power1",
+            "power_act",
+            "power_read",
+            "cv",
+        ):
+            if name == "power_read":
+                np.testing.assert_array_equal(out[name], out["memory"])
+            assert np.array_equal(j, actlog["memory"])
+            for a, b in zip(st[name], st["memory"], strict=True):
+                np.testing.assert_array_equal(a, b)
+        if name == "memory":
+            assert np.array_equal(bank.trace, st[name][3])
+        if matches(params, name):
+            assert abs(st[name][3] - st["memory"][3]).max() < 1.0e-10
+    assert err < 1e-10
+    observed = records.get(other.tobytes())
+    rec = observed[0] if observed is not None else z.execute(dev, event, other)
+    truth, side, reading = g.c.query(dev, dev.task)
+
+    def good(vals):
+        return (
+            g.c.infer(g.c.take(vals.round(12), dev.task), side, reading) == truth
+        ).all(-1)
+
+    mine = good(out["memory"])
+    alt = good(blank.update(rec))
+    diff = other != actlog["memory"]
+    equal = (before == alt_prior).all(1)
+    audit = [
+        int(x.sum())
+        for mask in (diff, ~diff)
+        for x in (mask, mask[:, None] & mine & ~alt, mask[:, None] & alt & ~mine)
+    ]
+    audit.extend([int(equal.sum()), int((saved[3] != st["memory"][3]).sum())])
+    assert sum(counts) == len(miss)
+    changed = actlog["ee"] != actlog["memory"]
+    different = (g.c.take(out["memory"], dev.task) >= 0) != (
+        g.c.take(out["ee"], dev.task) >= 0
+    )
+    audit.extend(
+        [
+            index,
+            *counts,
+            int(changed.sum()),
+            int(different.sum()),
+            int((different & ~changed[:, None]).sum()),
+        ]
+    )
+    return (*d.e.grade(dev, out, actlog, primary, err), miss, audit)
+
+
+def batch(system, rng, mode, rate):
+    base, head, d0, _, _, _, wires = system
+    dev, obs = layer.data.draw(rng, wires, mode, rate)
+    event = g.start(rng, dev)
+    event = event._replace(
+        due=event.due * rng.choice([0.405, 0.765, 0.925], len(event.i))
+    )
+    x, _ = g.l.extended(rng, obs, 8)
+    u, v, row, _, s, q = layer3.representation(base, head, x)
+    return (
+        dev,
+        obs,
+        event,
+        x[:, -1, :4].numpy(),
+        (u @ d0).sign().numpy(),
+        row,
+        v.numpy(),
+        s,
+        q,
+    )
+
+
+def assess(
+    system,
+    rng,
+    u,
+    v,
+    shift,
+    cut,
+    params,
+    rate,
+    fixed,
+    sr,
+    arms=ARMS,
+    primary="memory",
+    executor=block,
+):
+    net, _, k, wires = system[3:]
+    old, g0 = layer.history(rng, wires, u, rate)
+    p = layer.start(net, k, old, g0, params)
+    anchor = None
+    start = restart(p, params)
+    st = {
+        n: (
+            (g.reset(p, 35), 0.5)
+            if n in ("raw", "adapter")
+            else prior.restart(p, params["old"])
+            if n == "old"
+            else start
+        )
+        for n in arms
+    }
+    stable, duration = 2, 2
+
+    def step(state, tokens):
+        return executor(system, tokens, state, p, anchor, params, arms, primary, fixed)
+
+    prefix = []
+    for mode in [u] * stable + [v] + [shift] * duration:
+        anchor = world.ranks(sr)
+        prefix.append(step(st, batch(system, rng, mode, rate)))
+    states = [st.copy(), st.copy()]
+    groups = []
+    for m in [np.where(np.arange(d.N) < cut, shift, u), u]:
+        other = copy.deepcopy(rng)
+        anchor = world.ranks(sr)
+        after = batch(system, rng, m, rate)
+        stay = batch(system, other, shift, rate)
+        assert rng.bit_generator.state == other.bit_generator.state
+        groups.extend([step(states[0], after), step(states[1], stay)])
+        if len(groups) == 2 and cut == d.N:
+            assert np.array_equal(states[0]["random"][3], states[1]["random"][3])
+    for name in arms:
+        for x, y in zip(groups[0][5][name], groups[1][5][name], strict=True):
+            assert np.array_equal(x[:cut], y[:cut])
+    rows = [live.split(groups[i], groups[i + 2], cut, arms, primary) for i in range(2)]
+    total = d.g.o.total(rows)
+
+    pos = 0 if cut == 0 else 2
+    audit = np.array([groups[pos][7], groups[pos + 1][7]]).sum(0).tolist()
+    total.update(
+        changes=audit,
+        stages=[
+            {
+                name: [
+                    int(ok[:, :, 0].sum()),
+                    int(ok[:, :, 1].sum()),
+                    int(ok.all(-1).sum()),
+                ]
+                for name, ok in t[1].items()
+            }
+            for t in prefix
+        ],
+        actions=[
+            {name: int((j != t[3][primary]).sum()) for name, j in t[3].items()}
+            for t in prefix
+        ],
+        prefix_events=[a[7][8:] for a in prefix],
+        timeline=[a[7][8:] for a in prefix + groups],
+        cut=int(cut),
+        error=max(p[4] for p in prefix + groups),
+        timing=[stable, duration],
+    )
+    return total
+
+
+def trial(seed, rate):
+    rng = np.random.default_rng(seed)
+    system, D = live.prepare(seed, rng)
+    with torch.no_grad():
+        params = train(system, D, seed, rate)
+        params["old"] = prior.train(
+            system, D, np.random.default_rng(seed + 30000), rate
+        )
+        assert params["old"]["eps"] == params["eps"]
+        sr = np.random.default_rng(seed + 10000)
+        reader = (D, core.setup(system[3]))
+        coin = np.random.default_rng(seed + 70000)
+        cuts = rng.permutation([0, 16] * 6)
+        picked = []
+        same = []
+        for (u, v, w), cut in zip(
+            [(23 + i, 23 + (i + 2) % 12, 23 + (i + 9) % 12) for i in range(12)],
+            cuts,
+            strict=True,
+        ):
+            other = copy.deepcopy(rng)
+            sr2 = copy.deepcopy(sr)
+            plan = list(zip([0, 1, 2, 3, 4, 5, 5, 6, 6], schedule(coin), strict=True))
+            left, right = iter(plan), iter(plan)
+            run = partial(block, reader=(*reader, left))
+            paired = partial(block, reader=(*reader, right))
+            picked.append(
+                assess(system, rng, u, v, w, cut, params, rate, False, sr, executor=run)
+            )
+            same.append(
+                assess(
+                    system,
+                    other,
+                    u,
+                    v,
+                    w,
+                    cut,
+                    params,
+                    rate,
+                    True,
+                    sr2,
+                    executor=paired,
+                )
+            )
+            assert rng.bit_generator.state == other.bit_generator.state
+            assert next(left, None) is None and next(right, None) is None
+        return (picked, params), (same, params)
+
+
+def study(seeds=SEEDS):
+    torch.set_num_threads(1)
+    a, b = zip(*(trial(s, r) for s, r in zip(seeds, RATES, strict=True)), strict=True)
+    out = d.d.report(a, seeds, ARMS)
+    out["shared"] = d.d.report(b, seeds, ARMS)
+    return out
+
+
+if __name__ == "__main__":
+    print(json.dumps(study(), sort_keys=True, allow_nan=False))

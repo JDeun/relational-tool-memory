@@ -1,0 +1,148 @@
+"""Independent affirmative release clauses for physical industries."""
+
+PAIRS = (
+    (
+        "the forestry harvester exporting log dimensions",
+        "the sawmill optimizer loading log dimensions",
+        "switched to a revised measurement format",
+        "continued using the familiar measurement format",
+    ),
+    (
+        "the paving machine transmitting asphalt thickness readings",
+        "the road inspection van collecting asphalt thickness readings",
+        "adopted a new layout for thickness readings",
+        "retained the existing layout for thickness readings",
+    ),
+    (
+        "the dredging vessel submitting channel clearance charts",
+        "the coastal engineering office importing channel clearance charts",
+        "moved to the latest chart format",
+        "stayed with the previous chart format",
+    ),
+    (
+        "the orchard grader printing fruit quality labels",
+        "the packing shed scanner reading fruit quality labels",
+        "began using a redesigned label template",
+        "kept using the regular label template",
+    ),
+    (
+        "the solar inverter streaming panel output figures",
+        "the array monitor decoding panel output figures",
+        "transitioned to a fresh packet structure",
+        "maintained the original packet structure",
+    ),
+    (
+        "the snow groomer uploading trail coverage maps",
+        "the resort maintenance tablet downloading trail coverage maps",
+        "now uses a different map file type",
+        "still uses the same map file type",
+    ),
+    (
+        "the trawler radio broadcasting catch declarations",
+        "the landing station receiving catch declarations",
+        "changed the field order for declarations",
+        "preserved the field order for declarations",
+    ),
+    (
+        "the drilling rig generating borehole profiles",
+        "the geology workstation opening borehole profiles",
+        "replaced the former profile encoding with a newer standard",
+        "carried the former profile encoding into this release",
+    ),
+    (
+        "the concrete supplier issuing mix specifications",
+        "the mobile batching plant interpreting mix specifications",
+        "started following an updated specification layout",
+        "remained on the established specification layout",
+    ),
+    (
+        "the roof designer sending truss cutting plans",
+        "the framing shop terminal importing truss cutting plans",
+        "converted to a new drawing standard",
+        "held to the existing drawing standard",
+    ),
+    (
+        "the apiary scale reporting hive weights",
+        "the beekeeper dashboard ingesting hive weights",
+        "introduced a different weight record structure",
+        "continued with the customary weight record structure",
+    ),
+    (
+        "the irrigation scheduler distributing valve timetables",
+        "the field controller parsing valve timetables",
+        "migrated to a revised schedule syntax",
+        "kept the earlier schedule syntax in service",
+    ),
+    (
+        "the oyster raft probe relaying oxygen samples",
+        "the shore laboratory reading oxygen samples",
+        "put the replacement sample format into use",
+        "kept the standard sample format in use",
+    ),
+    (
+        "the bridge sensor transmitting cable tension logs",
+        "the structural monitoring unit decoding cable tension logs",
+        "changed over to the new byte sequence",
+        "stuck with the customary byte sequence",
+    ),
+    (
+        "the groundskeeper console exporting fairway mowing routes",
+        "the robotic mower loading fairway mowing routes",
+        "adopted the redesigned route file structure",
+        "followed the same route file structure as before",
+    ),
+    (
+        "the crane operator posting lift manifests",
+        "the rigging supervisor retrieving lift manifests",
+        "switched to a different column arrangement for manifests",
+        "kept the usual column arrangement for manifests",
+    ),
+    (
+        "the salt pond gauge emitting brine concentration readings",
+        "the evaporation plant console collecting brine concentration readings",
+        "selected a revised data format for readings",
+        "retained the prior data format for readings",
+    ),
+    (
+        "the tunnel cutter forwarding rock hardness records",
+        "the excavation planner processing incoming rock hardness records",
+        "implemented the revised record specification",
+        "continued to follow the earlier record specification",
+    ),
+    (
+        "the foundry planner releasing mold designs",
+        "the sand printer importing mold designs",
+        "began handling designs in a new format",
+        "continued handling designs in the established format",
+    ),
+    (
+        "the paper mill stamping reel identification codes",
+        "the converting line scanning reel identification codes",
+        "shifted to the replacement code pattern",
+        "stayed with the original code pattern",
+    ),
+    (
+        "the milking station uploading milk yield summaries",
+        "the herd management console retrieving milk yield summaries",
+        "now follows a revised summary template",
+        "still follows the familiar summary template",
+    ),
+    (
+        "the turf nursery creating sod shipment tags",
+        "the landscaping crew scanning sod shipment tags",
+        "made the transition to a new tag layout",
+        "retained the customary tag layout for this season",
+    ),
+    (
+        "the cable plow sending trench depth reports",
+        "the field survey terminal reading trench depth reports",
+        "took up the new reporting format",
+        "stayed on the original reporting format",
+    ),
+    (
+        "the demolition crew filing salvage inventories",
+        "the materials yard importing salvage inventories",
+        "began working with a revised inventory schema",
+        "continued working with the prior inventory schema",
+    ),
+)

@@ -1,0 +1,124 @@
+{
+  "advance": false,
+  "heldTargets": 1024,
+  "newTargets": 0,
+  "results": [
+    {
+      "bounds": [
+        -0.0008469707743436089,
+        0.0010030159794561547
+      ],
+      "breakdown": {
+        "matched": {
+          "checkOnly": 0.008912740933909775,
+          "n": 512,
+          "vsBase": 0.0007301901040890854
+        },
+        "mismatched": {
+          "checkOnly": 0.004549018023897084,
+          "n": 512,
+          "vsBase": -0.00025554059109107925
+        },
+        "novel": {
+          "checkOnly": 0.008055233299380961,
+          "n": 512,
+          "vsBase": -0.0003161195810197926
+        }
+      },
+      "brier": {
+        "anchored": 0.1895286933259978,
+        "base": 0.18976601808249685,
+        "bilinear": 0.18963470632367352,
+        "direct": 0.1901232615570766,
+        "frozen": 0.20848195084721358,
+        "initial": 0.18976601808249685,
+        "internal": 0.2086167019751286,
+        "off": 0.26763031339875454,
+        "prior": 0.19649689756140026,
+        "restored": 0.1895286933259978,
+        "retracted": 0.19649689756140026,
+        "withdrawn": 0.21256806916817977
+      },
+      "costs": {
+        "direct": {
+          "peakBytes": 3038131712,
+          "trainSeconds": 0.2581163551658392
+        },
+        "internal": {
+          "peakBytes": 3843858432,
+          "trainSeconds": 17.142560326028615
+        }
+      },
+      "maxDiff": {
+        "initial": 0.0,
+        "logitRestore": 0.0,
+        "logitWithdraw": 0.0,
+        "restored": 0.0,
+        "retracted": 0.0
+      },
+      "model": "olmo-1b",
+      "ordinaryPreserved": true,
+      "pass": false,
+      "sha256": "1596f3c948befefe2945561a2a98075e084ababe89613952a0ed5119ad7ef3e9"
+    },
+    {
+      "bounds": [
+        -0.0008512923247081439,
+        0.0007925691741349017
+      ],
+      "breakdown": {
+        "matched": {
+          "checkOnly": 0.008912740933909775,
+          "n": 512,
+          "vsBase": 0.000515168466077944
+        },
+        "mismatched": {
+          "checkOnly": 0.004549018023897084,
+          "n": 512,
+          "vsBase": -0.00028613820966411145
+        },
+        "novel": {
+          "checkOnly": 0.008055233299380961,
+          "n": 512,
+          "vsBase": 2.3417281100300558e-05
+        }
+      },
+      "brier": {
+        "anchored": 0.18965150295428992,
+        "base": 0.18976601808249685,
+        "bilinear": 0.18963470632367352,
+        "direct": 0.1901232615570766,
+        "frozen": 0.20878105220308413,
+        "initial": 0.18976601808249685,
+        "internal": 0.20810038082474164,
+        "off": 0.27632519261148847,
+        "prior": 0.19649689756140026,
+        "restored": 0.18965150295428992,
+        "retracted": 0.19649689756140026,
+        "withdrawn": 0.21385723996797423
+      },
+      "costs": {
+        "direct": {
+          "peakBytes": 4494805504,
+          "trainSeconds": 0.23640235839411616
+        },
+        "internal": {
+          "peakBytes": 9680875008,
+          "trainSeconds": 70.06921787187457
+        }
+      },
+      "maxDiff": {
+        "initial": 0.0,
+        "logitRestore": 0.0,
+        "logitWithdraw": 0.0,
+        "restored": 0.0,
+        "retracted": 0.0
+      },
+      "model": "qwen-2b",
+      "ordinaryPreserved": true,
+      "pass": false,
+      "sha256": "1607efa5b3e1f8d45d58c1f80a19d0ff7855242cee027d10d71749f4a7a13006"
+    }
+  ],
+  "run": 843
+}

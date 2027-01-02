@@ -1,0 +1,137 @@
+{
+  "held": 24576,
+  "inputs": "c11c61e2e1edbd8a3f9cf61ec86763432a69469fff1599f6af193cae63faf6ea",
+  "newTargets": 0,
+  "run": 1100,
+  "train": 8192,
+  "versions": {
+    "803": {
+      "errors": {
+        "before": 1.9984014443252818e-15,
+        "joint": 2.886579864025407e-15,
+        "posterior": 2.886579864025407e-15
+      },
+      "factors": "c94d056b56abb37da027997d89c3c9f11d13310e17ea8dfbf0695836ec495f47"
+    },
+    "806": {
+      "errors": {
+        "before": 1.7763568394002505e-15,
+        "joint": 2.1649348980190553e-15,
+        "posterior": 2.1649348980190553e-15
+      },
+      "factors": "3e34e3ea917a5f00c237ae781b5db47a8e2d4e9afa93319c2a45bbb6ef2e215a"
+    },
+    "820": {
+      "errors": {
+        "before": 1.887379141862766e-15,
+        "joint": 3.4416913763379853e-15,
+        "posterior": 3.4416913763379853e-15
+      },
+      "factors": "a19e67f94ed2da63a183ea0c68cfe339c76aac21a5758a59e58c67a2a0b1bda7"
+    },
+    "825": {
+      "errors": {
+        "before": 1.887379141862766e-15,
+        "joint": 1.7763568394002505e-15,
+        "posterior": 1.7763568394002505e-15
+      },
+      "factors": "df1d3376d9e046134c5ca65b9eb29cb6978ce1ea40062cb649e5ebf6d4657bc9"
+    },
+    "827": {
+      "errors": {
+        "before": 2.220446049250313e-15,
+        "joint": 2.3314683517128287e-15,
+        "posterior": 2.3314683517128287e-15
+      },
+      "factors": "b2c7c7d8f4a0713e8b901a88890f6fb1189788aff9ae85425138fa92e60c7592"
+    },
+    "828": {
+      "errors": {
+        "before": 1.7763568394002505e-15,
+        "joint": 1.27675647831893e-15,
+        "posterior": 1.27675647831893e-15
+      },
+      "factors": "9500f920e743302f0d30b35ee2faf63007f2b2a44daba7671ac8ef9cac61917d"
+    },
+    "829": {
+      "errors": {
+        "before": 2.220446049250313e-15,
+        "joint": 2.6645352591003757e-15,
+        "posterior": 2.6645352591003757e-15
+      },
+      "factors": "6d5bab87688f963b545013e8e71585676d0632d09da08fb96f880ee0adb67a51"
+    },
+    "830": {
+      "errors": {
+        "before": 1.3877787807814457e-15,
+        "joint": 1.887379141862766e-15,
+        "posterior": 1.887379141862766e-15
+      },
+      "factors": "c7f395814dad44246cfb841bdd4d55a70896e1a5b1d09deea7b698a785310534"
+    },
+    "848": {
+      "errors": {
+        "before": 2.3314683517128287e-15,
+        "joint": 3.552713678800501e-15,
+        "posterior": 3.552713678800501e-15
+      },
+      "factors": "92b2e6776aefac5503849fc48a3b3a54769c9e08f1e571220a4c96425f162d93"
+    },
+    "849": {
+      "errors": {
+        "before": 2.55351295663786e-15,
+        "joint": 2.1094237467877974e-15,
+        "posterior": 2.1094237467877974e-15
+      },
+      "factors": "20f2fef8d127402f7dff9606ba36d04795f61be6b1887a78e6a0a864d56847e7"
+    },
+    "850": {
+      "errors": {
+        "before": 1.887379141862766e-15,
+        "joint": 1.3322676295501878e-15,
+        "posterior": 1.3322676295501878e-15
+      },
+      "factors": "3747a081d22c102219e69c2344e621b9cff0d0ad16dfa2e9c3d4037b55a2ecc2"
+    },
+    "851": {
+      "errors": {
+        "before": 2.55351295663786e-15,
+        "joint": 2.3314683517128287e-15,
+        "posterior": 2.3314683517128287e-15
+      },
+      "factors": "68e6dc22bead51341d10effed9f9f911bd6bbe52f7a7d835bdfbede7b0af278c"
+    },
+    "886": {
+      "errors": {
+        "before": 1.5543122344752192e-15,
+        "joint": 3.941291737419306e-15,
+        "posterior": 3.941291737419306e-15
+      },
+      "factors": "7cd4722ad70caa8555243bf581cf95ce5750b23e2176fbdfcd8b4ac1b5b5a79b"
+    },
+    "887": {
+      "errors": {
+        "before": 1.7763568394002505e-15,
+        "joint": 2.1094237467877974e-15,
+        "posterior": 2.1094237467877974e-15
+      },
+      "factors": "2b1e2c8500864364e6bfd8966fca68bc8e15fc3b60e754ad2e08c349dc4e7834"
+    },
+    "888": {
+      "errors": {
+        "before": 2.6645352591003757e-15,
+        "joint": 1.7763568394002505e-15,
+        "posterior": 1.7763568394002505e-15
+      },
+      "factors": "28bf5c735360a46c86d19f3545ccf5a861fa7ee17ed2bb2752e186b335603168"
+    },
+    "889": {
+      "errors": {
+        "before": 1.6653345369377348e-15,
+        "joint": 5.6066262743570405e-15,
+        "posterior": 5.6066262743570405e-15
+      },
+      "factors": "2d1c8d9c07ff52f40b13845b6880d6a5dfd48c62793070d3ada0f758b223d39d"
+    }
+  }
+}

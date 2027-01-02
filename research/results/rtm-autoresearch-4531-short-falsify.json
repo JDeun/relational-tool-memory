@@ -1,0 +1,34 @@
+{
+  "arms": [
+    "internal",
+    "direct"
+  ],
+  "beforeSeventhMaxDifference": 0.0,
+  "changedRequestsMax": [
+    [
+      1173,
+      1171
+    ],
+    [
+      1169,
+      1157
+    ]
+  ],
+  "changedRequestsMin": [
+    [
+      1158,
+      1030
+    ],
+    [
+      1132,
+      1139
+    ]
+  ],
+  "detected": 10,
+  "order": [
+    "Qwen4388",
+    "Qwen4476"
+  ],
+  "panel": 3456,
+  "settings": 10
+}

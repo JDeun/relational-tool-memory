@@ -1,0 +1,9192 @@
+{
+  "conditional": {
+    "correctSelectionErrors": 193,
+    "correctSelectionHits": 3903,
+    "wrongSelectionErrors": 0,
+    "wrongSelectionHits": 0
+  },
+  "correctMarkers": {
+    "embedding": 2048,
+    "l0": 2048,
+    "l2": 2048,
+    "l4": 2032
+  },
+  "edits": {
+    "fixed": 58,
+    "lost": 6,
+    "movedRequired": 53,
+    "required": 64,
+    "rows": 256,
+    "scores": 256,
+    "states": 256,
+    "unwanted": 11,
+    "writes": 256
+  },
+  "measures": {
+    "embedding_binary": {
+      "bothExpressions": 2031,
+      "flipBoth": 506,
+      "hits": 4079,
+      "holdBoth": 1526,
+      "pairs": 2032
+    },
+    "embedding_direct": {
+      "bothExpressions": 2031,
+      "flipBoth": 506,
+      "hits": 4079,
+      "holdBoth": 1526,
+      "pairs": 2032
+    },
+    "embedding_hardRidge": {
+      "bothExpressions": 2031,
+      "flipBoth": 503,
+      "hits": 4079,
+      "holdBoth": 1529,
+      "pairs": 2032
+    },
+    "embedding_ridge": {
+      "bothExpressions": 2031,
+      "flipBoth": 503,
+      "hits": 4079,
+      "holdBoth": 1529,
+      "pairs": 2032
+    },
+    "hardWrite": {
+      "bothExpressions": 1865,
+      "flipBoth": 443,
+      "hits": 3905,
+      "holdBoth": 1431,
+      "pairs": 1874
+    },
+    "internal": {
+      "bothExpressions": 1864,
+      "flipBoth": 441,
+      "hits": 3903,
+      "holdBoth": 1431,
+      "pairs": 1872
+    },
+    "l0_binary": {
+      "bothExpressions": 1951,
+      "flipBoth": 488,
+      "hits": 3995,
+      "holdBoth": 1473,
+      "pairs": 1961
+    },
+    "l0_direct": {
+      "bothExpressions": 1948,
+      "flipBoth": 485,
+      "hits": 3993,
+      "holdBoth": 1474,
+      "pairs": 1959
+    },
+    "l0_hardRidge": {
+      "bothExpressions": 1944,
+      "flipBoth": 480,
+      "hits": 3987,
+      "holdBoth": 1473,
+      "pairs": 1953
+    },
+    "l0_ridge": {
+      "bothExpressions": 1944,
+      "flipBoth": 480,
+      "hits": 3987,
+      "holdBoth": 1473,
+      "pairs": 1953
+    },
+    "l2_binary": {
+      "bothExpressions": 1855,
+      "flipBoth": 446,
+      "hits": 3893,
+      "holdBoth": 1415,
+      "pairs": 1861
+    },
+    "l2_direct": {
+      "bothExpressions": 1855,
+      "flipBoth": 440,
+      "hits": 3890,
+      "holdBoth": 1419,
+      "pairs": 1859
+    },
+    "l2_hardRidge": {
+      "bothExpressions": 1857,
+      "flipBoth": 437,
+      "hits": 3896,
+      "holdBoth": 1430,
+      "pairs": 1867
+    },
+    "l2_ridge": {
+      "bothExpressions": 1859,
+      "flipBoth": 433,
+      "hits": 3898,
+      "holdBoth": 1435,
+      "pairs": 1868
+    },
+    "l4_binary": {
+      "bothExpressions": 1742,
+      "flipBoth": 397,
+      "hits": 3765,
+      "holdBoth": 1364,
+      "pairs": 1761
+    },
+    "l4_direct": {
+      "bothExpressions": 1735,
+      "flipBoth": 381,
+      "hits": 3758,
+      "holdBoth": 1375,
+      "pairs": 1756
+    },
+    "l4_hardRidge": {
+      "bothExpressions": 1736,
+      "flipBoth": 389,
+      "hits": 3763,
+      "holdBoth": 1367,
+      "pairs": 1756
+    },
+    "l4_ridge": {
+      "bothExpressions": 1746,
+      "flipBoth": 389,
+      "hits": 3770,
+      "holdBoth": 1373,
+      "pairs": 1762
+    },
+    "mean": {
+      "bothExpressions": 1627,
+      "flipBoth": 0,
+      "hits": 3512,
+      "holdBoth": 1500,
+      "pairs": 1500
+    },
+    "opposite": {
+      "bothExpressions": 1424,
+      "flipBoth": 1,
+      "hits": 3023,
+      "holdBoth": 1431,
+      "pairs": 1432
+    },
+    "output": {
+      "bothExpressions": 1830,
+      "flipBoth": 416,
+      "hits": 3868,
+      "holdBoth": 1432,
+      "pairs": 1848
+    },
+    "post": {
+      "bothExpressions": 1863,
+      "flipBoth": 438,
+      "hits": 3903,
+      "holdBoth": 1435,
+      "pairs": 1873
+    },
+    "removed": {
+      "bothExpressions": 1327,
+      "flipBoth": 0,
+      "hits": 3090,
+      "holdBoth": 1289,
+      "pairs": 1289
+    },
+    "triangle": {
+      "bothExpressions": 1864,
+      "flipBoth": 441,
+      "hits": 3903,
+      "holdBoth": 1431,
+      "pairs": 1872
+    },
+    "unmodified": {
+      "bothExpressions": 1300,
+      "flipBoth": 0,
+      "hits": 3096,
+      "holdBoth": 1292,
+      "pairs": 1292
+    }
+  },
+  "restoration": true,
+  "seeds": {
+    "1483101": {
+      "comparisons": {
+        "embedding_binary": {
+          "byEdit": [
+            [
+              0,
+              13
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              17
+            ],
+            [
+              1,
+              16
+            ]
+          ],
+          "fixedLost": [
+            1,
+            33
+          ],
+          "minSituation": -33,
+          "minTool": -31,
+          "net": -32
+        },
+        "embedding_direct": {
+          "byEdit": [
+            [
+              0,
+              13
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              17
+            ],
+            [
+              1,
+              16
+            ]
+          ],
+          "fixedLost": [
+            1,
+            33
+          ],
+          "minSituation": -33,
+          "minTool": -31,
+          "net": -32
+        },
+        "embedding_hardRidge": {
+          "byEdit": [
+            [
+              0,
+              13
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              17
+            ],
+            [
+              1,
+              16
+            ]
+          ],
+          "fixedLost": [
+            1,
+            33
+          ],
+          "minSituation": -33,
+          "minTool": -31,
+          "net": -32
+        },
+        "embedding_ridge": {
+          "byEdit": [
+            [
+              0,
+              13
+            ],
+            [
+              1,
+              10
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              17
+            ],
+            [
+              1,
+              16
+            ]
+          ],
+          "fixedLost": [
+            1,
+            33
+          ],
+          "minSituation": -33,
+          "minTool": -31,
+          "net": -32
+        },
+        "hardWrite": {
+          "byEdit": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "fixedLost": [
+            0,
+            0
+          ],
+          "minSituation": 0,
+          "minTool": 0,
+          "net": 0
+        },
+        "l0_binary": {
+          "byEdit": [
+            [
+              1,
+              12
+            ],
+            [
+              2,
+              7
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              4,
+              13
+            ],
+            [
+              3,
+              14
+            ]
+          ],
+          "fixedLost": [
+            7,
+            27
+          ],
+          "minSituation": -21,
+          "minTool": -20,
+          "net": -20
+        },
+        "l0_direct": {
+          "byEdit": [
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              3,
+              11
+            ],
+            [
+              3,
+              14
+            ]
+          ],
+          "fixedLost": [
+            6,
+            25
+          ],
+          "minSituation": -20,
+          "minTool": -19,
+          "net": -19
+        },
+        "l0_hardRidge": {
+          "byEdit": [
+            [
+              1,
+              11
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              4,
+              12
+            ],
+            [
+              2,
+              12
+            ]
+          ],
+          "fixedLost": [
+            6,
+            24
+          ],
+          "minSituation": -19,
+          "minTool": -18,
+          "net": -18
+        },
+        "l0_ridge": {
+          "byEdit": [
+            [
+              1,
+              10
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              4,
+              11
+            ],
+            [
+              2,
+              12
+            ]
+          ],
+          "fixedLost": [
+            6,
+            23
+          ],
+          "minSituation": -18,
+          "minTool": -17,
+          "net": -17
+        },
+        "l2_binary": {
+          "byEdit": [
+            [
+              3,
+              7
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              5,
+              12
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "fixedLost": [
+            7,
+            18
+          ],
+          "minSituation": -12,
+          "minTool": -13,
+          "net": -11
+        },
+        "l2_direct": {
+          "byEdit": [
+            [
+              3,
+              7
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              5,
+              12
+            ],
+            [
+              2,
+              6
+            ]
+          ],
+          "fixedLost": [
+            7,
+            18
+          ],
+          "minSituation": -12,
+          "minTool": -13,
+          "net": -11
+        },
+        "l2_hardRidge": {
+          "byEdit": [
+            [
+              6,
+              6
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              5,
+              11
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "fixedLost": [
+            11,
+            17
+          ],
+          "minSituation": -8,
+          "minTool": -7,
+          "net": -6
+        },
+        "l2_ridge": {
+          "byEdit": [
+            [
+              6,
+              6
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              5,
+              10
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "fixedLost": [
+            11,
+            16
+          ],
+          "minSituation": -7,
+          "minTool": -6,
+          "net": -5
+        },
+        "l4_binary": {
+          "byEdit": [
+            [
+              16,
+              7
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              9,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              15,
+              12
+            ],
+            [
+              22,
+              8
+            ]
+          ],
+          "fixedLost": [
+            37,
+            20
+          ],
+          "minSituation": 14,
+          "minTool": 12,
+          "net": 17
+        },
+        "l4_direct": {
+          "byEdit": [
+            [
+              16,
+              6
+            ],
+            [
+              6,
+              5
+            ],
+            [
+              5,
+              4
+            ],
+            [
+              9,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              14,
+              12
+            ],
+            [
+              22,
+              7
+            ]
+          ],
+          "fixedLost": [
+            36,
+            19
+          ],
+          "minSituation": 15,
+          "minTool": 13,
+          "net": 17
+        },
+        "l4_hardRidge": {
+          "byEdit": [
+            [
+              12,
+              8
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              8,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              14,
+              13
+            ],
+            [
+              15,
+              8
+            ]
+          ],
+          "fixedLost": [
+            29,
+            21
+          ],
+          "minSituation": 6,
+          "minTool": 4,
+          "net": 8
+        },
+        "l4_ridge": {
+          "byEdit": [
+            [
+              9,
+              8
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              8,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              11,
+              13
+            ],
+            [
+              13,
+              8
+            ]
+          ],
+          "fixedLost": [
+            24,
+            21
+          ],
+          "minSituation": 1,
+          "minTool": 0,
+          "net": 3
+        },
+        "mean": {
+          "byEdit": [
+            [
+              24,
+              5
+            ],
+            [
+              26,
+              1
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              24,
+              6
+            ],
+            [
+              28,
+              6
+            ]
+          ],
+          "fixedLost": [
+            52,
+            12
+          ],
+          "minSituation": 38,
+          "minTool": 32,
+          "net": 40
+        },
+        "opposite": {
+          "byEdit": [
+            [
+              50,
+              4
+            ],
+            [
+              51,
+              3
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              52,
+              8
+            ],
+            [
+              57,
+              7
+            ]
+          ],
+          "fixedLost": [
+            109,
+            15
+          ],
+          "minSituation": 90,
+          "minTool": 80,
+          "net": 94
+        },
+        "output": {
+          "byEdit": [
+            [
+              9,
+              7
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              1,
+              4
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              6,
+              11
+            ],
+            [
+              8,
+              7
+            ]
+          ],
+          "fixedLost": [
+            14,
+            18
+          ],
+          "minSituation": -6,
+          "minTool": -6,
+          "net": -4
+        },
+        "post": {
+          "byEdit": [
+            [
+              6,
+              6
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              5,
+              11
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "fixedLost": [
+            11,
+            17
+          ],
+          "minSituation": -8,
+          "minTool": -7,
+          "net": -6
+        },
+        "removed": {
+          "byEdit": [
+            [
+              45,
+              2
+            ],
+            [
+              42,
+              1
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "byOrder": [
+            [
+              50,
+              6
+            ],
+            [
+              41,
+              7
+            ]
+          ],
+          "fixedLost": [
+            91,
+            13
+          ],
+          "minSituation": 74,
+          "minTool": 64,
+          "net": 78
+        },
+        "triangle": {
+          "byEdit": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "fixedLost": [
+            0,
+            0
+          ],
+          "minSituation": 0,
+          "minTool": 0,
+          "net": 0
+        },
+        "unmodified": {
+          "byEdit": [
+            [
+              55,
+              4
+            ],
+            [
+              46,
+              3
+            ],
+            [
+              2,
+              5
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "byOrder": [
+            [
+              47,
+              7
+            ],
+            [
+              56,
+              10
+            ]
+          ],
+          "fixedLost": [
+            103,
+            17
+          ],
+          "minSituation": 82,
+          "minTool": 70,
+          "net": 86
+        }
+      },
+      "conditional": {
+        "correctSelectionErrors": 34,
+        "correctSelectionHits": 478,
+        "wrongSelectionErrors": 0,
+        "wrongSelectionHits": 0
+      },
+      "correctMarkers": {
+        "embedding": 256,
+        "l0": 256,
+        "l2": 256,
+        "l4": 254
+      },
+      "edits": {
+        "fixed": 7,
+        "lost": 1,
+        "movedRequired": 6,
+        "required": 8,
+        "rows": 32,
+        "scores": 32,
+        "states": 32,
+        "unwanted": 2,
+        "writes": 32
+      },
+      "measures": {
+        "embedding_binary": {
+          "bothExpressions": 254,
+          "flipBoth": 63,
+          "hits": 510,
+          "holdBoth": 191,
+          "pairs": 254
+        },
+        "embedding_direct": {
+          "bothExpressions": 254,
+          "flipBoth": 63,
+          "hits": 510,
+          "holdBoth": 191,
+          "pairs": 254
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 254,
+          "flipBoth": 62,
+          "hits": 510,
+          "holdBoth": 192,
+          "pairs": 254
+        },
+        "embedding_ridge": {
+          "bothExpressions": 254,
+          "flipBoth": 62,
+          "hits": 510,
+          "holdBoth": 192,
+          "pairs": 254
+        },
+        "hardWrite": {
+          "bothExpressions": 223,
+          "flipBoth": 48,
+          "hits": 478,
+          "holdBoth": 177,
+          "pairs": 225
+        },
+        "internal": {
+          "bothExpressions": 223,
+          "flipBoth": 48,
+          "hits": 478,
+          "holdBoth": 177,
+          "pairs": 225
+        },
+        "l0_binary": {
+          "bothExpressions": 243,
+          "flipBoth": 60,
+          "hits": 498,
+          "holdBoth": 183,
+          "pairs": 243
+        },
+        "l0_direct": {
+          "bothExpressions": 241,
+          "flipBoth": 58,
+          "hits": 497,
+          "holdBoth": 184,
+          "pairs": 242
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 240,
+          "flipBoth": 59,
+          "hits": 496,
+          "holdBoth": 182,
+          "pairs": 241
+        },
+        "l0_ridge": {
+          "bothExpressions": 239,
+          "flipBoth": 58,
+          "hits": 495,
+          "holdBoth": 182,
+          "pairs": 240
+        },
+        "l2_binary": {
+          "bothExpressions": 233,
+          "flipBoth": 55,
+          "hits": 489,
+          "holdBoth": 178,
+          "pairs": 233
+        },
+        "l2_direct": {
+          "bothExpressions": 233,
+          "flipBoth": 55,
+          "hits": 489,
+          "holdBoth": 178,
+          "pairs": 233
+        },
+        "l2_hardRidge": {
+          "bothExpressions": 229,
+          "flipBoth": 48,
+          "hits": 484,
+          "holdBoth": 181,
+          "pairs": 229
+        },
+        "l2_ridge": {
+          "bothExpressions": 228,
+          "flipBoth": 48,
+          "hits": 483,
+          "holdBoth": 180,
+          "pairs": 228
+        },
+        "l4_binary": {
+          "bothExpressions": 210,
+          "flipBoth": 41,
+          "hits": 461,
+          "holdBoth": 169,
+          "pairs": 210
+        },
+        "l4_direct": {
+          "bothExpressions": 209,
+          "flipBoth": 40,
+          "hits": 461,
+          "holdBoth": 170,
+          "pairs": 210
+        },
+        "l4_hardRidge": {
+          "bothExpressions": 216,
+          "flipBoth": 46,
+          "hits": 470,
+          "holdBoth": 172,
+          "pairs": 218
+        },
+        "l4_ridge": {
+          "bothExpressions": 221,
+          "flipBoth": 47,
+          "hits": 475,
+          "holdBoth": 175,
+          "pairs": 222
+        },
+        "mean": {
+          "bothExpressions": 203,
+          "flipBoth": 0,
+          "hits": 438,
+          "holdBoth": 187,
+          "pairs": 187
+        },
+        "opposite": {
+          "bothExpressions": 176,
+          "flipBoth": 1,
+          "hits": 384,
+          "holdBoth": 177,
+          "pairs": 178
+        },
+        "output": {
+          "bothExpressions": 226,
+          "flipBoth": 45,
+          "hits": 482,
+          "holdBoth": 182,
+          "pairs": 227
+        },
+        "post": {
+          "bothExpressions": 229,
+          "flipBoth": 48,
+          "hits": 484,
+          "holdBoth": 181,
+          "pairs": 229
+        },
+        "removed": {
+          "bothExpressions": 173,
+          "flipBoth": 0,
+          "hits": 400,
+          "holdBoth": 168,
+          "pairs": 168
+        },
+        "triangle": {
+          "bothExpressions": 223,
+          "flipBoth": 48,
+          "hits": 478,
+          "holdBoth": 177,
+          "pairs": 225
+        },
+        "unmodified": {
+          "bothExpressions": 160,
+          "flipBoth": 0,
+          "hits": 392,
+          "holdBoth": 164,
+          "pairs": 164
+        }
+      },
+      "pass": false,
+      "triangularError": 8.881784197001252e-16,
+      "wins": {
+        "embedding_binary": false,
+        "embedding_direct": false,
+        "embedding_hardRidge": false,
+        "embedding_ridge": false,
+        "hardWrite": false,
+        "l0_binary": false,
+        "l0_direct": false,
+        "l0_hardRidge": false,
+        "l0_ridge": false,
+        "l2_binary": false,
+        "l2_direct": false,
+        "l2_hardRidge": false,
+        "l2_ridge": false,
+        "l4_binary": true,
+        "l4_direct": true,
+        "l4_hardRidge": true,
+        "l4_ridge": false,
+        "mean": false,
+        "opposite": false,
+        "output": false,
+        "post": false,
+        "removed": true,
+        "triangle": false,
+        "unmodified": true
+      }
+    },
+    "1483102": {
+      "comparisons": {
+        "embedding_binary": {
+          "byEdit": [
+            [
+              1,
+              9
+            ],
+            [
+              0,
+              11
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              2,
+              16
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "fixedLost": [
+            2,
+            24
+          ],
+          "minSituation": -23,
+          "minTool": -22,
+          "net": -22
+        },
+        "embedding_direct": {
+          "byEdit": [
+            [
+              1,
+              9
+            ],
+            [
+              0,
+              11
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              2,
+              16
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "fixedLost": [
+            2,
+            24
+          ],
+          "minSituation": -23,
+          "minTool": -22,
+          "net": -22
+        },
+        "embedding_hardRidge": {
+          "byEdit": [
+            [
+              1,
+              9
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "byOrder": [
+            [
+              2,
+              16
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "fixedLost": [
+            2,
+            25
+          ],
+          "minSituation": -24,
+          "minTool": -23,
+          "net": -23
+        },
+        "embedding_ridge": {
+          "byEdit": [
+            [
+              1,
+              9
+            ],
+            [
+              1,
+              11
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "byOrder": [
+            [
+              2,
+              16
+            ],
+            [
+              0,
+              9
+            ]
+          ],
+          "fixedLost": [
+            2,
+            25
+          ],
+          "minSituation": -24,
+          "minTool": -23,
+          "net": -23
+        },
+        "hardWrite": {
+          "byEdit": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "fixedLost": [
+            0,
+            0
+          ],
+          "minSituation": 0,
+          "minTool": 0,
+          "net": 0
+        },
+        "l0_binary": {
+          "byEdit": [
+            [
+              3,
+              9
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              7,
+              8
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "fixedLost": [
+            12,
+            14
+          ],
+          "minSituation": -4,
+          "minTool": -7,
+          "net": -2
+        },
+        "l0_direct": {
+          "byEdit": [
+            [
+              3,
+              9
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              7,
+              8
+            ],
+            [
+              5,
+              6
+            ]
+          ],
+          "fixedLost": [
+            12,
+            14
+          ],
+          "minSituation": -4,
+          "minTool": -7,
+          "net": -2
+        },
+        "l0_hardRidge": {
+          "byEdit": [
+            [
+              3,
+              8
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              3,
+              8
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "fixedLost": [
+            6,
+            14
+          ],
+          "minSituation": -9,
+          "minTool": -10,
+          "net": -8
+        },
+        "l0_ridge": {
+          "byEdit": [
+            [
+              3,
+              8
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              3,
+              8
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "fixedLost": [
+            6,
+            14
+          ],
+          "minSituation": -9,
+          "minTool": -10,
+          "net": -8
+        },
+        "l2_binary": {
+          "byEdit": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              5,
+              5
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "fixedLost": [
+            8,
+            8
+          ],
+          "minSituation": -2,
+          "minTool": -2,
+          "net": 0
+        },
+        "l2_direct": {
+          "byEdit": [
+            [
+              2,
+              4
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              5,
+              0
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              5,
+              5
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "fixedLost": [
+            9,
+            8
+          ],
+          "minSituation": -2,
+          "minTool": -2,
+          "net": 1
+        },
+        "l2_hardRidge": {
+          "byEdit": [
+            [
+              6,
+              3
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              6,
+              2
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "fixedLost": [
+            10,
+            6
+          ],
+          "minSituation": 2,
+          "minTool": 0,
+          "net": 4
+        },
+        "l2_ridge": {
+          "byEdit": [
+            [
+              6,
+              3
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              7,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "fixedLost": [
+            11,
+            7
+          ],
+          "minSituation": 2,
+          "minTool": 0,
+          "net": 4
+        },
+        "l4_binary": {
+          "byEdit": [
+            [
+              8,
+              3
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              11,
+              4
+            ],
+            [
+              20,
+              4
+            ]
+          ],
+          "fixedLost": [
+            31,
+            8
+          ],
+          "minSituation": 21,
+          "minTool": 17,
+          "net": 23
+        },
+        "l4_direct": {
+          "byEdit": [
+            [
+              8,
+              3
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              8,
+              0
+            ],
+            [
+              6,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              12,
+              4
+            ],
+            [
+              19,
+              4
+            ]
+          ],
+          "fixedLost": [
+            31,
+            8
+          ],
+          "minSituation": 21,
+          "minTool": 17,
+          "net": 23
+        },
+        "l4_hardRidge": {
+          "byEdit": [
+            [
+              13,
+              1
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              9,
+              2
+            ],
+            [
+              22,
+              3
+            ]
+          ],
+          "fixedLost": [
+            31,
+            5
+          ],
+          "minSituation": 24,
+          "minTool": 21,
+          "net": 26
+        },
+        "l4_ridge": {
+          "byEdit": [
+            [
+              13,
+              1
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              7,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              11,
+              2
+            ],
+            [
+              22,
+              3
+            ]
+          ],
+          "fixedLost": [
+            33,
+            5
+          ],
+          "minSituation": 26,
+          "minTool": 22,
+          "net": 28
+        },
+        "mean": {
+          "byEdit": [
+            [
+              29,
+              3
+            ],
+            [
+              30,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              28,
+              5
+            ],
+            [
+              31,
+              2
+            ]
+          ],
+          "fixedLost": [
+            59,
+            7
+          ],
+          "minSituation": 50,
+          "minTool": 44,
+          "net": 52
+        },
+        "opposite": {
+          "byEdit": [
+            [
+              61,
+              3
+            ],
+            [
+              59,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              60,
+              6
+            ],
+            [
+              63,
+              3
+            ]
+          ],
+          "fixedLost": [
+            123,
+            9
+          ],
+          "minSituation": 110,
+          "minTool": 98,
+          "net": 114
+        },
+        "output": {
+          "byEdit": [
+            [
+              3,
+              5
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              5,
+              5
+            ],
+            [
+              5,
+              2
+            ]
+          ],
+          "fixedLost": [
+            10,
+            7
+          ],
+          "minSituation": 2,
+          "minTool": 1,
+          "net": 3
+        },
+        "post": {
+          "byEdit": [
+            [
+              6,
+              3
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              7,
+              2
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "fixedLost": [
+            11,
+            6
+          ],
+          "minSituation": 3,
+          "minTool": 1,
+          "net": 5
+        },
+        "removed": {
+          "byEdit": [
+            [
+              49,
+              1
+            ],
+            [
+              55,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "byOrder": [
+            [
+              47,
+              2
+            ],
+            [
+              57,
+              4
+            ]
+          ],
+          "fixedLost": [
+            104,
+            6
+          ],
+          "minSituation": 94,
+          "minTool": 82,
+          "net": 98
+        },
+        "triangle": {
+          "byEdit": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "fixedLost": [
+            0,
+            0
+          ],
+          "minSituation": 0,
+          "minTool": 0,
+          "net": 0
+        },
+        "unmodified": {
+          "byEdit": [
+            [
+              52,
+              4
+            ],
+            [
+              54,
+              3
+            ],
+            [
+              10,
+              0
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "byOrder": [
+            [
+              61,
+              8
+            ],
+            [
+              55,
+              4
+            ]
+          ],
+          "fixedLost": [
+            116,
+            12
+          ],
+          "minSituation": 100,
+          "minTool": 82,
+          "net": 104
+        }
+      },
+      "conditional": {
+        "correctSelectionErrors": 26,
+        "correctSelectionHits": 486,
+        "wrongSelectionErrors": 0,
+        "wrongSelectionHits": 0
+      },
+      "correctMarkers": {
+        "embedding": 256,
+        "l0": 256,
+        "l2": 256,
+        "l4": 250
+      },
+      "edits": {
+        "fixed": 7,
+        "lost": 0,
+        "movedRequired": 7,
+        "required": 8,
+        "rows": 32,
+        "scores": 32,
+        "states": 32,
+        "unwanted": 0,
+        "writes": 32
+      },
+      "measures": {
+        "embedding_binary": {
+          "bothExpressions": 252,
+          "flipBoth": 63,
+          "hits": 508,
+          "holdBoth": 189,
+          "pairs": 252
+        },
+        "embedding_direct": {
+          "bothExpressions": 252,
+          "flipBoth": 63,
+          "hits": 508,
+          "holdBoth": 189,
+          "pairs": 252
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 253,
+          "flipBoth": 63,
+          "hits": 509,
+          "holdBoth": 190,
+          "pairs": 253
+        },
+        "embedding_ridge": {
+          "bothExpressions": 253,
+          "flipBoth": 63,
+          "hits": 509,
+          "holdBoth": 190,
+          "pairs": 253
+        },
+        "hardWrite": {
+          "bothExpressions": 232,
+          "flipBoth": 57,
+          "hits": 486,
+          "holdBoth": 178,
+          "pairs": 235
+        },
+        "internal": {
+          "bothExpressions": 232,
+          "flipBoth": 57,
+          "hits": 486,
+          "holdBoth": 178,
+          "pairs": 235
+        },
+        "l0_binary": {
+          "bothExpressions": 233,
+          "flipBoth": 60,
+          "hits": 488,
+          "holdBoth": 177,
+          "pairs": 237
+        },
+        "l0_direct": {
+          "bothExpressions": 233,
+          "flipBoth": 60,
+          "hits": 488,
+          "holdBoth": 177,
+          "pairs": 237
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 238,
+          "flipBoth": 60,
+          "hits": 494,
+          "holdBoth": 183,
+          "pairs": 243
+        },
+        "l0_ridge": {
+          "bothExpressions": 238,
+          "flipBoth": 60,
+          "hits": 494,
+          "holdBoth": 183,
+          "pairs": 243
+        },
+        "l2_binary": {
+          "bothExpressions": 233,
+          "flipBoth": 56,
+          "hits": 486,
+          "holdBoth": 178,
+          "pairs": 234
+        },
+        "l2_direct": {
+          "bothExpressions": 233,
+          "flipBoth": 56,
+          "hits": 485,
+          "holdBoth": 178,
+          "pairs": 234
+        },
+        "l2_hardRidge": {
+          "bothExpressions": 227,
+          "flipBoth": 53,
+          "hits": 482,
+          "holdBoth": 178,
+          "pairs": 231
+        },
+        "l2_ridge": {
+          "bothExpressions": 228,
+          "flipBoth": 52,
+          "hits": 482,
+          "holdBoth": 179,
+          "pairs": 231
+        },
+        "l4_binary": {
+          "bothExpressions": 211,
+          "flipBoth": 51,
+          "hits": 463,
+          "holdBoth": 166,
+          "pairs": 217
+        },
+        "l4_direct": {
+          "bothExpressions": 210,
+          "flipBoth": 50,
+          "hits": 463,
+          "holdBoth": 168,
+          "pairs": 218
+        },
+        "l4_hardRidge": {
+          "bothExpressions": 208,
+          "flipBoth": 48,
+          "hits": 460,
+          "holdBoth": 167,
+          "pairs": 215
+        },
+        "l4_ridge": {
+          "bothExpressions": 206,
+          "flipBoth": 47,
+          "hits": 458,
+          "holdBoth": 167,
+          "pairs": 214
+        },
+        "mean": {
+          "bothExpressions": 200,
+          "flipBoth": 0,
+          "hits": 434,
+          "holdBoth": 185,
+          "pairs": 185
+        },
+        "opposite": {
+          "bothExpressions": 175,
+          "flipBoth": 0,
+          "hits": 372,
+          "holdBoth": 178,
+          "pairs": 178
+        },
+        "output": {
+          "bothExpressions": 230,
+          "flipBoth": 51,
+          "hits": 483,
+          "holdBoth": 182,
+          "pairs": 233
+        },
+        "post": {
+          "bothExpressions": 227,
+          "flipBoth": 52,
+          "hits": 481,
+          "holdBoth": 178,
+          "pairs": 230
+        },
+        "removed": {
+          "bothExpressions": 171,
+          "flipBoth": 0,
+          "hits": 388,
+          "holdBoth": 162,
+          "pairs": 162
+        },
+        "triangle": {
+          "bothExpressions": 232,
+          "flipBoth": 57,
+          "hits": 486,
+          "holdBoth": 178,
+          "pairs": 235
+        },
+        "unmodified": {
+          "bothExpressions": 168,
+          "flipBoth": 0,
+          "hits": 382,
+          "holdBoth": 159,
+          "pairs": 159
+        }
+      },
+      "pass": false,
+      "triangularError": 6.661338147750939e-16,
+      "wins": {
+        "embedding_binary": false,
+        "embedding_direct": false,
+        "embedding_hardRidge": false,
+        "embedding_ridge": false,
+        "hardWrite": false,
+        "l0_binary": false,
+        "l0_direct": false,
+        "l0_hardRidge": false,
+        "l0_ridge": false,
+        "l2_binary": false,
+        "l2_direct": false,
+        "l2_hardRidge": false,
+        "l2_ridge": false,
+        "l4_binary": true,
+        "l4_direct": true,
+        "l4_hardRidge": true,
+        "l4_ridge": true,
+        "mean": false,
+        "opposite": false,
+        "output": false,
+        "post": false,
+        "removed": true,
+        "triangle": false,
+        "unmodified": true
+      }
+    },
+    "1483103": {
+      "comparisons": {
+        "embedding_binary": {
+          "byEdit": [
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              9
+            ],
+            [
+              2,
+              8
+            ]
+          ],
+          "fixedLost": [
+            2,
+            17
+          ],
+          "minSituation": -17,
+          "minTool": -16,
+          "net": -15
+        },
+        "embedding_direct": {
+          "byEdit": [
+            [
+              0,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              9
+            ],
+            [
+              2,
+              8
+            ]
+          ],
+          "fixedLost": [
+            2,
+            17
+          ],
+          "minSituation": -17,
+          "minTool": -16,
+          "net": -15
+        },
+        "embedding_hardRidge": {
+          "byEdit": [
+            [
+              1,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              9
+            ],
+            [
+              3,
+              8
+            ]
+          ],
+          "fixedLost": [
+            3,
+            17
+          ],
+          "minSituation": -16,
+          "minTool": -15,
+          "net": -14
+        },
+        "embedding_ridge": {
+          "byEdit": [
+            [
+              1,
+              6
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              9
+            ],
+            [
+              3,
+              8
+            ]
+          ],
+          "fixedLost": [
+            3,
+            17
+          ],
+          "minSituation": -16,
+          "minTool": -15,
+          "net": -14
+        },
+        "hardWrite": {
+          "byEdit": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "fixedLost": [
+            0,
+            0
+          ],
+          "minSituation": 0,
+          "minTool": 0,
+          "net": 0
+        },
+        "l0_binary": {
+          "byEdit": [
+            [
+              1,
+              5
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              1,
+              7
+            ],
+            [
+              7,
+              4
+            ]
+          ],
+          "fixedLost": [
+            8,
+            11
+          ],
+          "minSituation": -5,
+          "minTool": -5,
+          "net": -3
+        },
+        "l0_direct": {
+          "byEdit": [
+            [
+              1,
+              5
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              1,
+              7
+            ],
+            [
+              7,
+              4
+            ]
+          ],
+          "fixedLost": [
+            8,
+            11
+          ],
+          "minSituation": -5,
+          "minTool": -5,
+          "net": -3
+        },
+        "l0_hardRidge": {
+          "byEdit": [
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              6,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              3,
+              7
+            ],
+            [
+              6,
+              3
+            ]
+          ],
+          "fixedLost": [
+            9,
+            10
+          ],
+          "minSituation": -3,
+          "minTool": -3,
+          "net": -1
+        },
+        "l0_ridge": {
+          "byEdit": [
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              3,
+              7
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "fixedLost": [
+            7,
+            9
+          ],
+          "minSituation": -4,
+          "minTool": -4,
+          "net": -2
+        },
+        "l2_binary": {
+          "byEdit": [
+            [
+              4,
+              3
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              10,
+              5
+            ],
+            [
+              10,
+              3
+            ]
+          ],
+          "fixedLost": [
+            20,
+            8
+          ],
+          "minSituation": 10,
+          "minTool": 7,
+          "net": 12
+        },
+        "l2_direct": {
+          "byEdit": [
+            [
+              4,
+              3
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              3
+            ]
+          ],
+          "fixedLost": [
+            18,
+            8
+          ],
+          "minSituation": 8,
+          "minTool": 5,
+          "net": 10
+        },
+        "l2_hardRidge": {
+          "byEdit": [
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              7,
+              6
+            ],
+            [
+              5,
+              4
+            ]
+          ],
+          "fixedLost": [
+            12,
+            10
+          ],
+          "minSituation": 1,
+          "minTool": 0,
+          "net": 2
+        },
+        "l2_ridge": {
+          "byEdit": [
+            [
+              5,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              5,
+              6
+            ],
+            [
+              6,
+              4
+            ]
+          ],
+          "fixedLost": [
+            11,
+            10
+          ],
+          "minSituation": 0,
+          "minTool": -2,
+          "net": 1
+        },
+        "l4_binary": {
+          "byEdit": [
+            [
+              7,
+              4
+            ],
+            [
+              11,
+              4
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              9,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              18,
+              5
+            ],
+            [
+              11,
+              7
+            ]
+          ],
+          "fixedLost": [
+            29,
+            12
+          ],
+          "minSituation": 15,
+          "minTool": 12,
+          "net": 17
+        },
+        "l4_direct": {
+          "byEdit": [
+            [
+              7,
+              4
+            ],
+            [
+              11,
+              4
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              8,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              17,
+              5
+            ],
+            [
+              11,
+              7
+            ]
+          ],
+          "fixedLost": [
+            28,
+            12
+          ],
+          "minSituation": 14,
+          "minTool": 11,
+          "net": 16
+        },
+        "l4_hardRidge": {
+          "byEdit": [
+            [
+              11,
+              4
+            ],
+            [
+              14,
+              4
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              10,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              18,
+              5
+            ],
+            [
+              19,
+              7
+            ]
+          ],
+          "fixedLost": [
+            37,
+            12
+          ],
+          "minSituation": 23,
+          "minTool": 19,
+          "net": 25
+        },
+        "l4_ridge": {
+          "byEdit": [
+            [
+              12,
+              4
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              10,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              19,
+              5
+            ],
+            [
+              17,
+              7
+            ]
+          ],
+          "fixedLost": [
+            36,
+            12
+          ],
+          "minSituation": 22,
+          "minTool": 17,
+          "net": 24
+        },
+        "mean": {
+          "byEdit": [
+            [
+              29,
+              2
+            ],
+            [
+              30,
+              5
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              30,
+              7
+            ],
+            [
+              29,
+              4
+            ]
+          ],
+          "fixedLost": [
+            59,
+            11
+          ],
+          "minSituation": 46,
+          "minTool": 40,
+          "net": 48
+        },
+        "opposite": {
+          "byEdit": [
+            [
+              59,
+              3
+            ],
+            [
+              63,
+              3
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              65,
+              5
+            ],
+            [
+              61,
+              5
+            ]
+          ],
+          "fixedLost": [
+            126,
+            10
+          ],
+          "minSituation": 112,
+          "minTool": 100,
+          "net": 116
+        },
+        "output": {
+          "byEdit": [
+            [
+              5,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              4,
+              6
+            ],
+            [
+              9,
+              4
+            ]
+          ],
+          "fixedLost": [
+            13,
+            10
+          ],
+          "minSituation": 1,
+          "minTool": 0,
+          "net": 3
+        },
+        "post": {
+          "byEdit": [
+            [
+              4,
+              4
+            ],
+            [
+              3,
+              4
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              5,
+              6
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "fixedLost": [
+            9,
+            10
+          ],
+          "minSituation": -2,
+          "minTool": -3,
+          "net": -1
+        },
+        "removed": {
+          "byEdit": [
+            [
+              58,
+              1
+            ],
+            [
+              68,
+              1
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              64,
+              1
+            ],
+            [
+              62,
+              5
+            ]
+          ],
+          "fixedLost": [
+            126,
+            6
+          ],
+          "minSituation": 116,
+          "minTool": 102,
+          "net": 120
+        },
+        "triangle": {
+          "byEdit": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "fixedLost": [
+            0,
+            0
+          ],
+          "minSituation": 0,
+          "minTool": 0,
+          "net": 0
+        },
+        "unmodified": {
+          "byEdit": [
+            [
+              49,
+              4
+            ],
+            [
+              51,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              47,
+              2
+            ],
+            [
+              57,
+              6
+            ]
+          ],
+          "fixedLost": [
+            104,
+            8
+          ],
+          "minSituation": 92,
+          "minTool": 80,
+          "net": 96
+        }
+      },
+      "conditional": {
+        "correctSelectionErrors": 18,
+        "correctSelectionHits": 494,
+        "wrongSelectionErrors": 0,
+        "wrongSelectionHits": 0
+      },
+      "correctMarkers": {
+        "embedding": 256,
+        "l0": 256,
+        "l2": 256,
+        "l4": 255
+      },
+      "edits": {
+        "fixed": 7,
+        "lost": 2,
+        "movedRequired": 7,
+        "required": 8,
+        "rows": 32,
+        "scores": 32,
+        "states": 32,
+        "unwanted": 2,
+        "writes": 32
+      },
+      "measures": {
+        "embedding_binary": {
+          "bothExpressions": 253,
+          "flipBoth": 63,
+          "hits": 509,
+          "holdBoth": 191,
+          "pairs": 254
+        },
+        "embedding_direct": {
+          "bothExpressions": 253,
+          "flipBoth": 63,
+          "hits": 509,
+          "holdBoth": 191,
+          "pairs": 254
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 252,
+          "flipBoth": 63,
+          "hits": 508,
+          "holdBoth": 190,
+          "pairs": 253
+        },
+        "embedding_ridge": {
+          "bothExpressions": 252,
+          "flipBoth": 63,
+          "hits": 508,
+          "holdBoth": 190,
+          "pairs": 253
+        },
+        "hardWrite": {
+          "bothExpressions": 239,
+          "flipBoth": 58,
+          "hits": 494,
+          "holdBoth": 181,
+          "pairs": 239
+        },
+        "internal": {
+          "bothExpressions": 239,
+          "flipBoth": 58,
+          "hits": 494,
+          "holdBoth": 181,
+          "pairs": 239
+        },
+        "l0_binary": {
+          "bothExpressions": 241,
+          "flipBoth": 60,
+          "hits": 497,
+          "holdBoth": 183,
+          "pairs": 243
+        },
+        "l0_direct": {
+          "bothExpressions": 241,
+          "flipBoth": 60,
+          "hits": 497,
+          "holdBoth": 183,
+          "pairs": 243
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 240,
+          "flipBoth": 59,
+          "hits": 495,
+          "holdBoth": 181,
+          "pairs": 240
+        },
+        "l0_ridge": {
+          "bothExpressions": 241,
+          "flipBoth": 59,
+          "hits": 496,
+          "holdBoth": 182,
+          "pairs": 241
+        },
+        "l2_binary": {
+          "bothExpressions": 227,
+          "flipBoth": 58,
+          "hits": 482,
+          "holdBoth": 170,
+          "pairs": 228
+        },
+        "l2_direct": {
+          "bothExpressions": 229,
+          "flipBoth": 58,
+          "hits": 484,
+          "holdBoth": 172,
+          "pairs": 230
+        },
+        "l2_hardRidge": {
+          "bothExpressions": 237,
+          "flipBoth": 59,
+          "hits": 492,
+          "holdBoth": 178,
+          "pairs": 237
+        },
+        "l2_ridge": {
+          "bothExpressions": 237,
+          "flipBoth": 57,
+          "hits": 493,
+          "holdBoth": 181,
+          "pairs": 238
+        },
+        "l4_binary": {
+          "bothExpressions": 223,
+          "flipBoth": 56,
+          "hits": 477,
+          "holdBoth": 171,
+          "pairs": 227
+        },
+        "l4_direct": {
+          "bothExpressions": 224,
+          "flipBoth": 56,
+          "hits": 478,
+          "holdBoth": 172,
+          "pairs": 228
+        },
+        "l4_hardRidge": {
+          "bothExpressions": 216,
+          "flipBoth": 51,
+          "hits": 469,
+          "holdBoth": 167,
+          "pairs": 218
+        },
+        "l4_ridge": {
+          "bothExpressions": 217,
+          "flipBoth": 51,
+          "hits": 470,
+          "holdBoth": 169,
+          "pairs": 220
+        },
+        "mean": {
+          "bothExpressions": 209,
+          "flipBoth": 0,
+          "hits": 446,
+          "holdBoth": 191,
+          "pairs": 191
+        },
+        "opposite": {
+          "bothExpressions": 181,
+          "flipBoth": 0,
+          "hits": 378,
+          "holdBoth": 181,
+          "pairs": 181
+        },
+        "output": {
+          "bothExpressions": 237,
+          "flipBoth": 56,
+          "hits": 491,
+          "holdBoth": 181,
+          "pairs": 237
+        },
+        "post": {
+          "bothExpressions": 239,
+          "flipBoth": 58,
+          "hits": 495,
+          "holdBoth": 182,
+          "pairs": 240
+        },
+        "removed": {
+          "bothExpressions": 153,
+          "flipBoth": 0,
+          "hits": 374,
+          "holdBoth": 155,
+          "pairs": 155
+        },
+        "triangle": {
+          "bothExpressions": 239,
+          "flipBoth": 58,
+          "hits": 494,
+          "holdBoth": 181,
+          "pairs": 239
+        },
+        "unmodified": {
+          "bothExpressions": 167,
+          "flipBoth": 0,
+          "hits": 398,
+          "holdBoth": 167,
+          "pairs": 167
+        }
+      },
+      "pass": false,
+      "triangularError": 6.661338147750939e-16,
+      "wins": {
+        "embedding_binary": false,
+        "embedding_direct": false,
+        "embedding_hardRidge": false,
+        "embedding_ridge": false,
+        "hardWrite": false,
+        "l0_binary": false,
+        "l0_direct": false,
+        "l0_hardRidge": false,
+        "l0_ridge": false,
+        "l2_binary": false,
+        "l2_direct": false,
+        "l2_hardRidge": false,
+        "l2_ridge": false,
+        "l4_binary": true,
+        "l4_direct": true,
+        "l4_hardRidge": true,
+        "l4_ridge": true,
+        "mean": false,
+        "opposite": false,
+        "output": false,
+        "post": false,
+        "removed": true,
+        "triangle": false,
+        "unmodified": true
+      }
+    },
+    "1483104": {
+      "comparisons": {
+        "embedding_binary": {
+          "byEdit": [
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              14
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "fixedLost": [
+            0,
+            20
+          ],
+          "minSituation": -20,
+          "minTool": -19,
+          "net": -20
+        },
+        "embedding_direct": {
+          "byEdit": [
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              14
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "fixedLost": [
+            0,
+            20
+          ],
+          "minSituation": -20,
+          "minTool": -19,
+          "net": -20
+        },
+        "embedding_hardRidge": {
+          "byEdit": [
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              14
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "fixedLost": [
+            0,
+            20
+          ],
+          "minSituation": -20,
+          "minTool": -18,
+          "net": -20
+        },
+        "embedding_ridge": {
+          "byEdit": [
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              8
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              14
+            ],
+            [
+              0,
+              6
+            ]
+          ],
+          "fixedLost": [
+            0,
+            20
+          ],
+          "minSituation": -20,
+          "minTool": -18,
+          "net": -20
+        },
+        "hardWrite": {
+          "byEdit": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "fixedLost": [
+            0,
+            1
+          ],
+          "minSituation": -1,
+          "minTool": -1,
+          "net": -1
+        },
+        "l0_binary": {
+          "byEdit": [
+            [
+              0,
+              8
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              1,
+              13
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "fixedLost": [
+            4,
+            19
+          ],
+          "minSituation": -16,
+          "minTool": -15,
+          "net": -15
+        },
+        "l0_direct": {
+          "byEdit": [
+            [
+              0,
+              7
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              0,
+              5
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              1,
+              12
+            ],
+            [
+              3,
+              6
+            ]
+          ],
+          "fixedLost": [
+            4,
+            18
+          ],
+          "minSituation": -15,
+          "minTool": -14,
+          "net": -14
+        },
+        "l0_hardRidge": {
+          "byEdit": [
+            [
+              1,
+              8
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              3,
+              13
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "fixedLost": [
+            7,
+            18
+          ],
+          "minSituation": -12,
+          "minTool": -12,
+          "net": -11
+        },
+        "l0_ridge": {
+          "byEdit": [
+            [
+              1,
+              8
+            ],
+            [
+              4,
+              6
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              3,
+              13
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "fixedLost": [
+            7,
+            18
+          ],
+          "minSituation": -12,
+          "minTool": -12,
+          "net": -11
+        },
+        "l2_binary": {
+          "byEdit": [
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              6,
+              6
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "fixedLost": [
+            8,
+            11
+          ],
+          "minSituation": -5,
+          "minTool": -4,
+          "net": -3
+        },
+        "l2_direct": {
+          "byEdit": [
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              6,
+              6
+            ],
+            [
+              2,
+              5
+            ]
+          ],
+          "fixedLost": [
+            8,
+            11
+          ],
+          "minSituation": -5,
+          "minTool": -4,
+          "net": -3
+        },
+        "l2_hardRidge": {
+          "byEdit": [
+            [
+              3,
+              6
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              6,
+              6
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "fixedLost": [
+            8,
+            10
+          ],
+          "minSituation": -4,
+          "minTool": -4,
+          "net": -2
+        },
+        "l2_ridge": {
+          "byEdit": [
+            [
+              3,
+              6
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              6,
+              6
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "fixedLost": [
+            8,
+            10
+          ],
+          "minSituation": -4,
+          "minTool": -4,
+          "net": -2
+        },
+        "l4_binary": {
+          "byEdit": [
+            [
+              12,
+              7
+            ],
+            [
+              16,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              20,
+              8
+            ],
+            [
+              17,
+              4
+            ]
+          ],
+          "fixedLost": [
+            37,
+            12
+          ],
+          "minSituation": 23,
+          "minTool": 17,
+          "net": 25
+        },
+        "l4_direct": {
+          "byEdit": [
+            [
+              14,
+              6
+            ],
+            [
+              15,
+              3
+            ],
+            [
+              3,
+              2
+            ],
+            [
+              4,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              20,
+              8
+            ],
+            [
+              16,
+              3
+            ]
+          ],
+          "fixedLost": [
+            36,
+            11
+          ],
+          "minSituation": 23,
+          "minTool": 16,
+          "net": 25
+        },
+        "l4_hardRidge": {
+          "byEdit": [
+            [
+              13,
+              7
+            ],
+            [
+              14,
+              4
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              19,
+              9
+            ],
+            [
+              15,
+              4
+            ]
+          ],
+          "fixedLost": [
+            34,
+            13
+          ],
+          "minSituation": 19,
+          "minTool": 13,
+          "net": 21
+        },
+        "l4_ridge": {
+          "byEdit": [
+            [
+              12,
+              6
+            ],
+            [
+              15,
+              4
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              6,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              19,
+              9
+            ],
+            [
+              16,
+              3
+            ]
+          ],
+          "fixedLost": [
+            35,
+            12
+          ],
+          "minSituation": 21,
+          "minTool": 14,
+          "net": 23
+        },
+        "mean": {
+          "byEdit": [
+            [
+              29,
+              1
+            ],
+            [
+              30,
+              4
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              30,
+              7
+            ],
+            [
+              29,
+              1
+            ]
+          ],
+          "fixedLost": [
+            59,
+            8
+          ],
+          "minSituation": 49,
+          "minTool": 43,
+          "net": 51
+        },
+        "opposite": {
+          "byEdit": [
+            [
+              58,
+              2
+            ],
+            [
+              63,
+              5
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              66,
+              8
+            ],
+            [
+              58,
+              2
+            ]
+          ],
+          "fixedLost": [
+            124,
+            10
+          ],
+          "minSituation": 110,
+          "minTool": 98,
+          "net": 114
+        },
+        "output": {
+          "byEdit": [
+            [
+              9,
+              8
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              1,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              10,
+              8
+            ],
+            [
+              5,
+              4
+            ]
+          ],
+          "fixedLost": [
+            15,
+            12
+          ],
+          "minSituation": 1,
+          "minTool": 2,
+          "net": 3
+        },
+        "post": {
+          "byEdit": [
+            [
+              3,
+              6
+            ],
+            [
+              5,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              6,
+              6
+            ],
+            [
+              2,
+              4
+            ]
+          ],
+          "fixedLost": [
+            8,
+            10
+          ],
+          "minSituation": -4,
+          "minTool": -4,
+          "net": -2
+        },
+        "removed": {
+          "byEdit": [
+            [
+              53,
+              1
+            ],
+            [
+              63,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              57,
+              2
+            ],
+            [
+              60,
+              2
+            ]
+          ],
+          "fixedLost": [
+            117,
+            4
+          ],
+          "minSituation": 109,
+          "minTool": 94,
+          "net": 113
+        },
+        "triangle": {
+          "byEdit": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "fixedLost": [
+            0,
+            0
+          ],
+          "minSituation": 0,
+          "minTool": 0,
+          "net": 0
+        },
+        "unmodified": {
+          "byEdit": [
+            [
+              52,
+              4
+            ],
+            [
+              63,
+              1
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              56,
+              5
+            ],
+            [
+              62,
+              2
+            ]
+          ],
+          "fixedLost": [
+            118,
+            7
+          ],
+          "minSituation": 107,
+          "minTool": 93,
+          "net": 111
+        }
+      },
+      "conditional": {
+        "correctSelectionErrors": 21,
+        "correctSelectionHits": 491,
+        "wrongSelectionErrors": 0,
+        "wrongSelectionHits": 0
+      },
+      "correctMarkers": {
+        "embedding": 256,
+        "l0": 256,
+        "l2": 256,
+        "l4": 251
+      },
+      "edits": {
+        "fixed": 9,
+        "lost": 1,
+        "movedRequired": 8,
+        "required": 8,
+        "rows": 32,
+        "scores": 32,
+        "states": 32,
+        "unwanted": 2,
+        "writes": 32
+      },
+      "measures": {
+        "embedding_binary": {
+          "bothExpressions": 255,
+          "flipBoth": 63,
+          "hits": 511,
+          "holdBoth": 192,
+          "pairs": 255
+        },
+        "embedding_direct": {
+          "bothExpressions": 255,
+          "flipBoth": 63,
+          "hits": 511,
+          "holdBoth": 192,
+          "pairs": 255
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 255,
+          "flipBoth": 63,
+          "hits": 511,
+          "holdBoth": 192,
+          "pairs": 255
+        },
+        "embedding_ridge": {
+          "bothExpressions": 255,
+          "flipBoth": 63,
+          "hits": 511,
+          "holdBoth": 192,
+          "pairs": 255
+        },
+        "hardWrite": {
+          "bothExpressions": 236,
+          "flipBoth": 57,
+          "hits": 492,
+          "holdBoth": 181,
+          "pairs": 238
+        },
+        "internal": {
+          "bothExpressions": 235,
+          "flipBoth": 57,
+          "hits": 491,
+          "holdBoth": 180,
+          "pairs": 237
+        },
+        "l0_binary": {
+          "bothExpressions": 250,
+          "flipBoth": 62,
+          "hits": 506,
+          "holdBoth": 188,
+          "pairs": 250
+        },
+        "l0_direct": {
+          "bothExpressions": 249,
+          "flipBoth": 61,
+          "hits": 505,
+          "holdBoth": 188,
+          "pairs": 249
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 246,
+          "flipBoth": 61,
+          "hits": 502,
+          "holdBoth": 186,
+          "pairs": 247
+        },
+        "l0_ridge": {
+          "bothExpressions": 246,
+          "flipBoth": 61,
+          "hits": 502,
+          "holdBoth": 186,
+          "pairs": 247
+        },
+        "l2_binary": {
+          "bothExpressions": 239,
+          "flipBoth": 57,
+          "hits": 494,
+          "holdBoth": 182,
+          "pairs": 239
+        },
+        "l2_direct": {
+          "bothExpressions": 239,
+          "flipBoth": 57,
+          "hits": 494,
+          "holdBoth": 182,
+          "pairs": 239
+        },
+        "l2_hardRidge": {
+          "bothExpressions": 238,
+          "flipBoth": 58,
+          "hits": 493,
+          "holdBoth": 181,
+          "pairs": 239
+        },
+        "l2_ridge": {
+          "bothExpressions": 238,
+          "flipBoth": 58,
+          "hits": 493,
+          "holdBoth": 181,
+          "pairs": 239
+        },
+        "l4_binary": {
+          "bothExpressions": 214,
+          "flipBoth": 46,
+          "hits": 466,
+          "holdBoth": 166,
+          "pairs": 212
+        },
+        "l4_direct": {
+          "bothExpressions": 214,
+          "flipBoth": 42,
+          "hits": 466,
+          "holdBoth": 170,
+          "pairs": 212
+        },
+        "l4_hardRidge": {
+          "bothExpressions": 217,
+          "flipBoth": 44,
+          "hits": 470,
+          "holdBoth": 173,
+          "pairs": 217
+        },
+        "l4_ridge": {
+          "bothExpressions": 216,
+          "flipBoth": 42,
+          "hits": 468,
+          "holdBoth": 173,
+          "pairs": 215
+        },
+        "mean": {
+          "bothExpressions": 200,
+          "flipBoth": 0,
+          "hits": 440,
+          "holdBoth": 188,
+          "pairs": 188
+        },
+        "opposite": {
+          "bothExpressions": 178,
+          "flipBoth": 0,
+          "hits": 377,
+          "holdBoth": 180,
+          "pairs": 180
+        },
+        "output": {
+          "bothExpressions": 233,
+          "flipBoth": 53,
+          "hits": 488,
+          "holdBoth": 181,
+          "pairs": 234
+        },
+        "post": {
+          "bothExpressions": 238,
+          "flipBoth": 58,
+          "hits": 493,
+          "holdBoth": 181,
+          "pairs": 239
+        },
+        "removed": {
+          "bothExpressions": 155,
+          "flipBoth": 0,
+          "hits": 378,
+          "holdBoth": 157,
+          "pairs": 157
+        },
+        "triangle": {
+          "bothExpressions": 235,
+          "flipBoth": 57,
+          "hits": 491,
+          "holdBoth": 180,
+          "pairs": 237
+        },
+        "unmodified": {
+          "bothExpressions": 162,
+          "flipBoth": 0,
+          "hits": 380,
+          "holdBoth": 158,
+          "pairs": 158
+        }
+      },
+      "pass": false,
+      "triangularError": 7.771561172376096e-16,
+      "wins": {
+        "embedding_binary": false,
+        "embedding_direct": false,
+        "embedding_hardRidge": false,
+        "embedding_ridge": false,
+        "hardWrite": false,
+        "l0_binary": false,
+        "l0_direct": false,
+        "l0_hardRidge": false,
+        "l0_ridge": false,
+        "l2_binary": false,
+        "l2_direct": false,
+        "l2_hardRidge": false,
+        "l2_ridge": false,
+        "l4_binary": true,
+        "l4_direct": true,
+        "l4_hardRidge": true,
+        "l4_ridge": true,
+        "mean": false,
+        "opposite": false,
+        "output": false,
+        "post": false,
+        "removed": true,
+        "triangle": false,
+        "unmodified": true
+      }
+    },
+    "1483105": {
+      "comparisons": {
+        "embedding_binary": {
+          "byEdit": [
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              13
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              17
+            ],
+            [
+              0,
+              15
+            ]
+          ],
+          "fixedLost": [
+            0,
+            32
+          ],
+          "minSituation": -32,
+          "minTool": -30,
+          "net": -32
+        },
+        "embedding_direct": {
+          "byEdit": [
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              13
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              17
+            ],
+            [
+              0,
+              15
+            ]
+          ],
+          "fixedLost": [
+            0,
+            32
+          ],
+          "minSituation": -32,
+          "minTool": -30,
+          "net": -32
+        },
+        "embedding_hardRidge": {
+          "byEdit": [
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              14
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              18
+            ],
+            [
+              0,
+              15
+            ]
+          ],
+          "fixedLost": [
+            0,
+            33
+          ],
+          "minSituation": -33,
+          "minTool": -31,
+          "net": -33
+        },
+        "embedding_ridge": {
+          "byEdit": [
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              14
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              18
+            ],
+            [
+              0,
+              15
+            ]
+          ],
+          "fixedLost": [
+            0,
+            33
+          ],
+          "minSituation": -33,
+          "minTool": -31,
+          "net": -33
+        },
+        "hardWrite": {
+          "byEdit": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "fixedLost": [
+            0,
+            1
+          ],
+          "minSituation": -1,
+          "minTool": -1,
+          "net": -1
+        },
+        "l0_binary": {
+          "byEdit": [
+            [
+              1,
+              8
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              4,
+              15
+            ],
+            [
+              0,
+              12
+            ]
+          ],
+          "fixedLost": [
+            4,
+            27
+          ],
+          "minSituation": -25,
+          "minTool": -23,
+          "net": -23
+        },
+        "l0_direct": {
+          "byEdit": [
+            [
+              1,
+              8
+            ],
+            [
+              0,
+              12
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              4,
+              15
+            ],
+            [
+              0,
+              12
+            ]
+          ],
+          "fixedLost": [
+            4,
+            27
+          ],
+          "minSituation": -25,
+          "minTool": -23,
+          "net": -23
+        },
+        "l0_hardRidge": {
+          "byEdit": [
+            [
+              5,
+              8
+            ],
+            [
+              0,
+              13
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              4,
+              16
+            ],
+            [
+              4,
+              12
+            ]
+          ],
+          "fixedLost": [
+            8,
+            28
+          ],
+          "minSituation": -22,
+          "minTool": -20,
+          "net": -20
+        },
+        "l0_ridge": {
+          "byEdit": [
+            [
+              5,
+              8
+            ],
+            [
+              0,
+              13
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              4,
+              16
+            ],
+            [
+              4,
+              12
+            ]
+          ],
+          "fixedLost": [
+            8,
+            28
+          ],
+          "minSituation": -22,
+          "minTool": -20,
+          "net": -20
+        },
+        "l2_binary": {
+          "byEdit": [
+            [
+              7,
+              5
+            ],
+            [
+              10,
+              6
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              14,
+              6
+            ],
+            [
+              6,
+              9
+            ]
+          ],
+          "fixedLost": [
+            20,
+            15
+          ],
+          "minSituation": 3,
+          "minTool": 2,
+          "net": 5
+        },
+        "l2_direct": {
+          "byEdit": [
+            [
+              9,
+              5
+            ],
+            [
+              11,
+              6
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              15,
+              6
+            ],
+            [
+              7,
+              9
+            ]
+          ],
+          "fixedLost": [
+            22,
+            15
+          ],
+          "minSituation": 5,
+          "minTool": 3,
+          "net": 7
+        },
+        "l2_hardRidge": {
+          "byEdit": [
+            [
+              10,
+              4
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              14,
+              8
+            ],
+            [
+              8,
+              8
+            ]
+          ],
+          "fixedLost": [
+            22,
+            16
+          ],
+          "minSituation": 4,
+          "minTool": 3,
+          "net": 6
+        },
+        "l2_ridge": {
+          "byEdit": [
+            [
+              10,
+              4
+            ],
+            [
+              9,
+              9
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              14,
+              8
+            ],
+            [
+              8,
+              9
+            ]
+          ],
+          "fixedLost": [
+            22,
+            17
+          ],
+          "minSituation": 3,
+          "minTool": 0,
+          "net": 5
+        },
+        "l4_binary": {
+          "byEdit": [
+            [
+              12,
+              7
+            ],
+            [
+              11,
+              7
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              14,
+              10
+            ],
+            [
+              10,
+              10
+            ]
+          ],
+          "fixedLost": [
+            24,
+            20
+          ],
+          "minSituation": 2,
+          "minTool": 1,
+          "net": 4
+        },
+        "l4_direct": {
+          "byEdit": [
+            [
+              14,
+              7
+            ],
+            [
+              12,
+              7
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              16,
+              10
+            ],
+            [
+              11,
+              10
+            ]
+          ],
+          "fixedLost": [
+            27,
+            20
+          ],
+          "minSituation": 5,
+          "minTool": 4,
+          "net": 7
+        },
+        "l4_hardRidge": {
+          "byEdit": [
+            [
+              16,
+              4
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              16,
+              9
+            ],
+            [
+              9,
+              9
+            ]
+          ],
+          "fixedLost": [
+            25,
+            18
+          ],
+          "minSituation": 4,
+          "minTool": 4,
+          "net": 7
+        },
+        "l4_ridge": {
+          "byEdit": [
+            [
+              18,
+              4
+            ],
+            [
+              9,
+              8
+            ],
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              18,
+              9
+            ],
+            [
+              11,
+              9
+            ]
+          ],
+          "fixedLost": [
+            29,
+            18
+          ],
+          "minSituation": 8,
+          "minTool": 7,
+          "net": 11
+        },
+        "mean": {
+          "byEdit": [
+            [
+              27,
+              3
+            ],
+            [
+              24,
+              2
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              24,
+              6
+            ],
+            [
+              28,
+              5
+            ]
+          ],
+          "fixedLost": [
+            52,
+            11
+          ],
+          "minSituation": 39,
+          "minTool": 34,
+          "net": 41
+        },
+        "opposite": {
+          "byEdit": [
+            [
+              56,
+              4
+            ],
+            [
+              49,
+              3
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              52,
+              8
+            ],
+            [
+              60,
+              6
+            ]
+          ],
+          "fixedLost": [
+            112,
+            14
+          ],
+          "minSituation": 94,
+          "minTool": 84,
+          "net": 98
+        },
+        "output": {
+          "byEdit": [
+            [
+              13,
+              8
+            ],
+            [
+              8,
+              8
+            ],
+            [
+              9,
+              1
+            ],
+            [
+              5,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              21,
+              11
+            ],
+            [
+              14,
+              9
+            ]
+          ],
+          "fixedLost": [
+            35,
+            20
+          ],
+          "minSituation": 13,
+          "minTool": 9,
+          "net": 15
+        },
+        "post": {
+          "byEdit": [
+            [
+              8,
+              4
+            ],
+            [
+              8,
+              9
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              13,
+              8
+            ],
+            [
+              6,
+              9
+            ]
+          ],
+          "fixedLost": [
+            19,
+            17
+          ],
+          "minSituation": 0,
+          "minTool": -1,
+          "net": 2
+        },
+        "removed": {
+          "byEdit": [
+            [
+              49,
+              3
+            ],
+            [
+              53,
+              1
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              54,
+              6
+            ],
+            [
+              52,
+              5
+            ]
+          ],
+          "fixedLost": [
+            106,
+            11
+          ],
+          "minSituation": 91,
+          "minTool": 80,
+          "net": 95
+        },
+        "triangle": {
+          "byEdit": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "fixedLost": [
+            0,
+            0
+          ],
+          "minSituation": 0,
+          "minTool": 0,
+          "net": 0
+        },
+        "unmodified": {
+          "byEdit": [
+            [
+              50,
+              8
+            ],
+            [
+              48,
+              4
+            ],
+            [
+              5,
+              2
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              50,
+              8
+            ],
+            [
+              53,
+              10
+            ]
+          ],
+          "fixedLost": [
+            103,
+            18
+          ],
+          "minSituation": 81,
+          "minTool": 71,
+          "net": 85
+        }
+      },
+      "conditional": {
+        "correctSelectionErrors": 33,
+        "correctSelectionHits": 479,
+        "wrongSelectionErrors": 0,
+        "wrongSelectionHits": 0
+      },
+      "correctMarkers": {
+        "embedding": 256,
+        "l0": 256,
+        "l2": 256,
+        "l4": 255
+      },
+      "edits": {
+        "fixed": 5,
+        "lost": 2,
+        "movedRequired": 5,
+        "required": 8,
+        "rows": 32,
+        "scores": 32,
+        "states": 32,
+        "unwanted": 2,
+        "writes": 32
+      },
+      "measures": {
+        "embedding_binary": {
+          "bothExpressions": 255,
+          "flipBoth": 64,
+          "hits": 511,
+          "holdBoth": 191,
+          "pairs": 255
+        },
+        "embedding_direct": {
+          "bothExpressions": 255,
+          "flipBoth": 64,
+          "hits": 511,
+          "holdBoth": 191,
+          "pairs": 255
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 256,
+          "flipBoth": 64,
+          "hits": 512,
+          "holdBoth": 192,
+          "pairs": 256
+        },
+        "embedding_ridge": {
+          "bothExpressions": 256,
+          "flipBoth": 64,
+          "hits": 512,
+          "holdBoth": 192,
+          "pairs": 256
+        },
+        "hardWrite": {
+          "bothExpressions": 227,
+          "flipBoth": 50,
+          "hits": 480,
+          "holdBoth": 176,
+          "pairs": 226
+        },
+        "internal": {
+          "bothExpressions": 226,
+          "flipBoth": 49,
+          "hits": 479,
+          "holdBoth": 176,
+          "pairs": 225
+        },
+        "l0_binary": {
+          "bothExpressions": 247,
+          "flipBoth": 61,
+          "hits": 502,
+          "holdBoth": 187,
+          "pairs": 248
+        },
+        "l0_direct": {
+          "bothExpressions": 247,
+          "flipBoth": 61,
+          "hits": 502,
+          "holdBoth": 187,
+          "pairs": 248
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 244,
+          "flipBoth": 59,
+          "hits": 499,
+          "holdBoth": 186,
+          "pairs": 245
+        },
+        "l0_ridge": {
+          "bothExpressions": 244,
+          "flipBoth": 59,
+          "hits": 499,
+          "holdBoth": 186,
+          "pairs": 245
+        },
+        "l2_binary": {
+          "bothExpressions": 220,
+          "flipBoth": 48,
+          "hits": 474,
+          "holdBoth": 172,
+          "pairs": 220
+        },
+        "l2_direct": {
+          "bothExpressions": 219,
+          "flipBoth": 45,
+          "hits": 472,
+          "holdBoth": 173,
+          "pairs": 218
+        },
+        "l2_hardRidge": {
+          "bothExpressions": 220,
+          "flipBoth": 46,
+          "hits": 473,
+          "holdBoth": 174,
+          "pairs": 220
+        },
+        "l2_ridge": {
+          "bothExpressions": 221,
+          "flipBoth": 46,
+          "hits": 474,
+          "holdBoth": 174,
+          "pairs": 220
+        },
+        "l4_binary": {
+          "bothExpressions": 223,
+          "flipBoth": 46,
+          "hits": 475,
+          "holdBoth": 176,
+          "pairs": 222
+        },
+        "l4_direct": {
+          "bothExpressions": 220,
+          "flipBoth": 42,
+          "hits": 472,
+          "holdBoth": 177,
+          "pairs": 219
+        },
+        "l4_hardRidge": {
+          "bothExpressions": 220,
+          "flipBoth": 47,
+          "hits": 472,
+          "holdBoth": 176,
+          "pairs": 223
+        },
+        "l4_ridge": {
+          "bothExpressions": 217,
+          "flipBoth": 44,
+          "hits": 468,
+          "holdBoth": 175,
+          "pairs": 219
+        },
+        "mean": {
+          "bothExpressions": 206,
+          "flipBoth": 0,
+          "hits": 438,
+          "holdBoth": 187,
+          "pairs": 187
+        },
+        "opposite": {
+          "bothExpressions": 177,
+          "flipBoth": 0,
+          "hits": 381,
+          "holdBoth": 176,
+          "pairs": 176
+        },
+        "output": {
+          "bothExpressions": 209,
+          "flipBoth": 45,
+          "hits": 464,
+          "holdBoth": 168,
+          "pairs": 213
+        },
+        "post": {
+          "bothExpressions": 223,
+          "flipBoth": 49,
+          "hits": 477,
+          "holdBoth": 174,
+          "pairs": 223
+        },
+        "removed": {
+          "bothExpressions": 167,
+          "flipBoth": 0,
+          "hits": 384,
+          "holdBoth": 160,
+          "pairs": 160
+        },
+        "triangle": {
+          "bothExpressions": 226,
+          "flipBoth": 49,
+          "hits": 479,
+          "holdBoth": 176,
+          "pairs": 225
+        },
+        "unmodified": {
+          "bothExpressions": 163,
+          "flipBoth": 0,
+          "hits": 394,
+          "holdBoth": 165,
+          "pairs": 165
+        }
+      },
+      "pass": false,
+      "triangularError": 6.661338147750939e-16,
+      "wins": {
+        "embedding_binary": false,
+        "embedding_direct": false,
+        "embedding_hardRidge": false,
+        "embedding_ridge": false,
+        "hardWrite": false,
+        "l0_binary": false,
+        "l0_direct": false,
+        "l0_hardRidge": false,
+        "l0_ridge": false,
+        "l2_binary": true,
+        "l2_direct": true,
+        "l2_hardRidge": true,
+        "l2_ridge": false,
+        "l4_binary": false,
+        "l4_direct": false,
+        "l4_hardRidge": false,
+        "l4_ridge": true,
+        "mean": false,
+        "opposite": false,
+        "output": true,
+        "post": false,
+        "removed": true,
+        "triangle": false,
+        "unmodified": true
+      }
+    },
+    "1483106": {
+      "comparisons": {
+        "embedding_binary": {
+          "byEdit": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              13
+            ],
+            [
+              1,
+              8
+            ]
+          ],
+          "fixedLost": [
+            1,
+            21
+          ],
+          "minSituation": -21,
+          "minTool": -19,
+          "net": -20
+        },
+        "embedding_direct": {
+          "byEdit": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              13
+            ],
+            [
+              1,
+              8
+            ]
+          ],
+          "fixedLost": [
+            1,
+            21
+          ],
+          "minSituation": -21,
+          "minTool": -19,
+          "net": -20
+        },
+        "embedding_hardRidge": {
+          "byEdit": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              13
+            ],
+            [
+              1,
+              8
+            ]
+          ],
+          "fixedLost": [
+            1,
+            21
+          ],
+          "minSituation": -20,
+          "minTool": -19,
+          "net": -20
+        },
+        "embedding_ridge": {
+          "byEdit": [
+            [
+              0,
+              4
+            ],
+            [
+              0,
+              6
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              13
+            ],
+            [
+              1,
+              8
+            ]
+          ],
+          "fixedLost": [
+            1,
+            21
+          ],
+          "minSituation": -20,
+          "minTool": -19,
+          "net": -20
+        },
+        "hardWrite": {
+          "byEdit": [
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              0
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "fixedLost": [
+            1,
+            1
+          ],
+          "minSituation": -1,
+          "minTool": -1,
+          "net": 0
+        },
+        "l0_binary": {
+          "byEdit": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              4
+            ]
+          ],
+          "fixedLost": [
+            7,
+            11
+          ],
+          "minSituation": -5,
+          "minTool": -6,
+          "net": -4
+        },
+        "l0_direct": {
+          "byEdit": [
+            [
+              1,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              2,
+              7
+            ],
+            [
+              5,
+              4
+            ]
+          ],
+          "fixedLost": [
+            7,
+            11
+          ],
+          "minSituation": -5,
+          "minTool": -6,
+          "net": -4
+        },
+        "l0_hardRidge": {
+          "byEdit": [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "fixedLost": [
+            7,
+            9
+          ],
+          "minSituation": -4,
+          "minTool": -4,
+          "net": -2
+        },
+        "l0_ridge": {
+          "byEdit": [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              3,
+              6
+            ],
+            [
+              4,
+              3
+            ]
+          ],
+          "fixedLost": [
+            7,
+            9
+          ],
+          "minSituation": -4,
+          "minTool": -4,
+          "net": -2
+        },
+        "l2_binary": {
+          "byEdit": [
+            [
+              4,
+              2
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              3,
+              3
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          "fixedLost": [
+            11,
+            4
+          ],
+          "minSituation": 5,
+          "minTool": 5,
+          "net": 7
+        },
+        "l2_direct": {
+          "byEdit": [
+            [
+              4,
+              2
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              3,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              3,
+              3
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          "fixedLost": [
+            11,
+            4
+          ],
+          "minSituation": 5,
+          "minTool": 5,
+          "net": 7
+        },
+        "l2_hardRidge": {
+          "byEdit": [
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "fixedLost": [
+            6,
+            5
+          ],
+          "minSituation": 0,
+          "minTool": -1,
+          "net": 1
+        },
+        "l2_ridge": {
+          "byEdit": [
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              2,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              4,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "fixedLost": [
+            7,
+            5
+          ],
+          "minSituation": 1,
+          "minTool": -1,
+          "net": 2
+        },
+        "l4_binary": {
+          "byEdit": [
+            [
+              6,
+              0
+            ],
+            [
+              9,
+              2
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              9,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              18,
+              2
+            ],
+            [
+              14,
+              4
+            ]
+          ],
+          "fixedLost": [
+            32,
+            6
+          ],
+          "minSituation": 23,
+          "minTool": 16,
+          "net": 26
+        },
+        "l4_direct": {
+          "byEdit": [
+            [
+              7,
+              0
+            ],
+            [
+              11,
+              2
+            ],
+            [
+              8,
+              3
+            ],
+            [
+              10,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              20,
+              2
+            ],
+            [
+              16,
+              4
+            ]
+          ],
+          "fixedLost": [
+            36,
+            6
+          ],
+          "minSituation": 27,
+          "minTool": 19,
+          "net": 30
+        },
+        "l4_hardRidge": {
+          "byEdit": [
+            [
+              8,
+              0
+            ],
+            [
+              7,
+              1
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              8,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              13,
+              3
+            ],
+            [
+              16,
+              3
+            ]
+          ],
+          "fixedLost": [
+            29,
+            6
+          ],
+          "minSituation": 20,
+          "minTool": 17,
+          "net": 23
+        },
+        "l4_ridge": {
+          "byEdit": [
+            [
+              7,
+              0
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              8,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              11,
+              3
+            ],
+            [
+              14,
+              3
+            ]
+          ],
+          "fixedLost": [
+            25,
+            6
+          ],
+          "minSituation": 16,
+          "minTool": 14,
+          "net": 19
+        },
+        "mean": {
+          "byEdit": [
+            [
+              30,
+              2
+            ],
+            [
+              34,
+              2
+            ],
+            [
+              2,
+              4
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              33,
+              6
+            ],
+            [
+              34,
+              4
+            ]
+          ],
+          "fixedLost": [
+            67,
+            10
+          ],
+          "minSituation": 55,
+          "minTool": 49,
+          "net": 57
+        },
+        "opposite": {
+          "byEdit": [
+            [
+              62,
+              2
+            ],
+            [
+              68,
+              4
+            ],
+            [
+              6,
+              6
+            ],
+            [
+              3,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              70,
+              8
+            ],
+            [
+              69,
+              7
+            ]
+          ],
+          "fixedLost": [
+            139,
+            15
+          ],
+          "minSituation": 120,
+          "minTool": 108,
+          "net": 124
+        },
+        "output": {
+          "byEdit": [
+            [
+              6,
+              1
+            ],
+            [
+              9,
+              0
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              5,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              7,
+              2
+            ],
+            [
+              16,
+              3
+            ]
+          ],
+          "fixedLost": [
+            23,
+            5
+          ],
+          "minSituation": 16,
+          "minTool": 13,
+          "net": 18
+        },
+        "post": {
+          "byEdit": [
+            [
+              3,
+              1
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              3
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              3,
+              3
+            ],
+            [
+              3,
+              2
+            ]
+          ],
+          "fixedLost": [
+            6,
+            5
+          ],
+          "minSituation": 0,
+          "minTool": -1,
+          "net": 1
+        },
+        "removed": {
+          "byEdit": [
+            [
+              52,
+              0
+            ],
+            [
+              60,
+              0
+            ],
+            [
+              1,
+              7
+            ],
+            [
+              0,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              57,
+              6
+            ],
+            [
+              56,
+              4
+            ]
+          ],
+          "fixedLost": [
+            113,
+            10
+          ],
+          "minSituation": 99,
+          "minTool": 86,
+          "net": 103
+        },
+        "triangle": {
+          "byEdit": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "fixedLost": [
+            0,
+            0
+          ],
+          "minSituation": 0,
+          "minTool": 0,
+          "net": 0
+        },
+        "unmodified": {
+          "byEdit": [
+            [
+              64,
+              0
+            ],
+            [
+              64,
+              0
+            ],
+            [
+              7,
+              5
+            ],
+            [
+              7,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              65,
+              4
+            ],
+            [
+              77,
+              3
+            ]
+          ],
+          "fixedLost": [
+            142,
+            7
+          ],
+          "minSituation": 131,
+          "minTool": 112,
+          "net": 135
+        }
+      },
+      "conditional": {
+        "correctSelectionErrors": 21,
+        "correctSelectionHits": 491,
+        "wrongSelectionErrors": 0,
+        "wrongSelectionHits": 0
+      },
+      "correctMarkers": {
+        "embedding": 256,
+        "l0": 256,
+        "l2": 256,
+        "l4": 256
+      },
+      "edits": {
+        "fixed": 10,
+        "lost": 0,
+        "movedRequired": 8,
+        "required": 8,
+        "rows": 32,
+        "scores": 32,
+        "states": 32,
+        "unwanted": 2,
+        "writes": 32
+      },
+      "measures": {
+        "embedding_binary": {
+          "bothExpressions": 255,
+          "flipBoth": 64,
+          "hits": 511,
+          "holdBoth": 191,
+          "pairs": 255
+        },
+        "embedding_direct": {
+          "bothExpressions": 255,
+          "flipBoth": 64,
+          "hits": 511,
+          "holdBoth": 191,
+          "pairs": 255
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 255,
+          "flipBoth": 64,
+          "hits": 511,
+          "holdBoth": 191,
+          "pairs": 255
+        },
+        "embedding_ridge": {
+          "bothExpressions": 255,
+          "flipBoth": 64,
+          "hits": 511,
+          "holdBoth": 191,
+          "pairs": 255
+        },
+        "hardWrite": {
+          "bothExpressions": 235,
+          "flipBoth": 63,
+          "hits": 491,
+          "holdBoth": 174,
+          "pairs": 237
+        },
+        "internal": {
+          "bothExpressions": 236,
+          "flipBoth": 62,
+          "hits": 491,
+          "holdBoth": 175,
+          "pairs": 237
+        },
+        "l0_binary": {
+          "bothExpressions": 240,
+          "flipBoth": 63,
+          "hits": 495,
+          "holdBoth": 179,
+          "pairs": 242
+        },
+        "l0_direct": {
+          "bothExpressions": 240,
+          "flipBoth": 63,
+          "hits": 495,
+          "holdBoth": 179,
+          "pairs": 242
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 239,
+          "flipBoth": 62,
+          "hits": 493,
+          "holdBoth": 179,
+          "pairs": 241
+        },
+        "l0_ridge": {
+          "bothExpressions": 239,
+          "flipBoth": 62,
+          "hits": 493,
+          "holdBoth": 179,
+          "pairs": 241
+        },
+        "l2_binary": {
+          "bothExpressions": 229,
+          "flipBoth": 59,
+          "hits": 484,
+          "holdBoth": 172,
+          "pairs": 231
+        },
+        "l2_direct": {
+          "bothExpressions": 229,
+          "flipBoth": 59,
+          "hits": 484,
+          "holdBoth": 172,
+          "pairs": 231
+        },
+        "l2_hardRidge": {
+          "bothExpressions": 235,
+          "flipBoth": 60,
+          "hits": 490,
+          "holdBoth": 176,
+          "pairs": 236
+        },
+        "l2_ridge": {
+          "bothExpressions": 234,
+          "flipBoth": 60,
+          "hits": 489,
+          "holdBoth": 175,
+          "pairs": 235
+        },
+        "l4_binary": {
+          "bothExpressions": 212,
+          "flipBoth": 53,
+          "hits": 465,
+          "holdBoth": 165,
+          "pairs": 218
+        },
+        "l4_direct": {
+          "bothExpressions": 210,
+          "flipBoth": 49,
+          "hits": 461,
+          "holdBoth": 166,
+          "pairs": 215
+        },
+        "l4_hardRidge": {
+          "bothExpressions": 214,
+          "flipBoth": 53,
+          "hits": 468,
+          "holdBoth": 166,
+          "pairs": 219
+        },
+        "l4_ridge": {
+          "bothExpressions": 218,
+          "flipBoth": 55,
+          "hits": 472,
+          "holdBoth": 167,
+          "pairs": 222
+        },
+        "mean": {
+          "bothExpressions": 193,
+          "flipBoth": 0,
+          "hits": 434,
+          "holdBoth": 185,
+          "pairs": 185
+        },
+        "opposite": {
+          "bothExpressions": 174,
+          "flipBoth": 0,
+          "hits": 367,
+          "holdBoth": 175,
+          "pairs": 175
+        },
+        "output": {
+          "bothExpressions": 219,
+          "flipBoth": 53,
+          "hits": 473,
+          "holdBoth": 170,
+          "pairs": 223
+        },
+        "post": {
+          "bothExpressions": 235,
+          "flipBoth": 60,
+          "hits": 490,
+          "holdBoth": 176,
+          "pairs": 236
+        },
+        "removed": {
+          "bothExpressions": 164,
+          "flipBoth": 0,
+          "hits": 388,
+          "holdBoth": 162,
+          "pairs": 162
+        },
+        "triangle": {
+          "bothExpressions": 236,
+          "flipBoth": 62,
+          "hits": 491,
+          "holdBoth": 175,
+          "pairs": 237
+        },
+        "unmodified": {
+          "bothExpressions": 144,
+          "flipBoth": 0,
+          "hits": 356,
+          "holdBoth": 146,
+          "pairs": 146
+        }
+      },
+      "pass": false,
+      "triangularError": 6.661338147750939e-16,
+      "wins": {
+        "embedding_binary": false,
+        "embedding_direct": false,
+        "embedding_hardRidge": false,
+        "embedding_ridge": false,
+        "hardWrite": false,
+        "l0_binary": false,
+        "l0_direct": false,
+        "l0_hardRidge": false,
+        "l0_ridge": false,
+        "l2_binary": true,
+        "l2_direct": true,
+        "l2_hardRidge": false,
+        "l2_ridge": false,
+        "l4_binary": true,
+        "l4_direct": true,
+        "l4_hardRidge": true,
+        "l4_ridge": true,
+        "mean": false,
+        "opposite": false,
+        "output": true,
+        "post": false,
+        "removed": true,
+        "triangle": false,
+        "unmodified": true
+      }
+    },
+    "1483107": {
+      "comparisons": {
+        "embedding_binary": {
+          "byEdit": [
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              8
+            ],
+            [
+              2,
+              9
+            ]
+          ],
+          "fixedLost": [
+            2,
+            17
+          ],
+          "minSituation": -16,
+          "minTool": -15,
+          "net": -15
+        },
+        "embedding_direct": {
+          "byEdit": [
+            [
+              0,
+              8
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              1,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              8
+            ],
+            [
+              2,
+              9
+            ]
+          ],
+          "fixedLost": [
+            2,
+            17
+          ],
+          "minSituation": -16,
+          "minTool": -15,
+          "net": -15
+        },
+        "embedding_hardRidge": {
+          "byEdit": [
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "fixedLost": [
+            2,
+            17
+          ],
+          "minSituation": -16,
+          "minTool": -15,
+          "net": -15
+        },
+        "embedding_ridge": {
+          "byEdit": [
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              1,
+              7
+            ],
+            [
+              1,
+              10
+            ]
+          ],
+          "fixedLost": [
+            2,
+            17
+          ],
+          "minSituation": -16,
+          "minTool": -15,
+          "net": -15
+        },
+        "hardWrite": {
+          "byEdit": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "fixedLost": [
+            0,
+            0
+          ],
+          "minSituation": 0,
+          "minTool": 0,
+          "net": 0
+        },
+        "l0_binary": {
+          "byEdit": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              4
+            ],
+            [
+              2,
+              8
+            ]
+          ],
+          "fixedLost": [
+            2,
+            12
+          ],
+          "minSituation": -11,
+          "minTool": -10,
+          "net": -10
+        },
+        "l0_direct": {
+          "byEdit": [
+            [
+              1,
+              3
+            ],
+            [
+              1,
+              5
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              4
+            ],
+            [
+              2,
+              8
+            ]
+          ],
+          "fixedLost": [
+            2,
+            12
+          ],
+          "minSituation": -11,
+          "minTool": -10,
+          "net": -10
+        },
+        "l0_hardRidge": {
+          "byEdit": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              8
+            ]
+          ],
+          "fixedLost": [
+            1,
+            13
+          ],
+          "minSituation": -13,
+          "minTool": -12,
+          "net": -12
+        },
+        "l0_ridge": {
+          "byEdit": [
+            [
+              0,
+              4
+            ],
+            [
+              1,
+              6
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              8
+            ]
+          ],
+          "fixedLost": [
+            1,
+            13
+          ],
+          "minSituation": -13,
+          "minTool": -12,
+          "net": -12
+        },
+        "l2_binary": {
+          "byEdit": [
+            [
+              1,
+              0
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              2,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "fixedLost": [
+            4,
+            6
+          ],
+          "minSituation": -3,
+          "minTool": -3,
+          "net": -2
+        },
+        "l2_direct": {
+          "byEdit": [
+            [
+              4,
+              0
+            ],
+            [
+              3,
+              3
+            ],
+            [
+              0,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              5,
+              3
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "fixedLost": [
+            7,
+            6
+          ],
+          "minSituation": 0,
+          "minTool": -1,
+          "net": 1
+        },
+        "l2_hardRidge": {
+          "byEdit": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              4,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "fixedLost": [
+            7,
+            9
+          ],
+          "minSituation": -3,
+          "minTool": -3,
+          "net": -2
+        },
+        "l2_ridge": {
+          "byEdit": [
+            [
+              2,
+              1
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "fixedLost": [
+            8,
+            9
+          ],
+          "minSituation": -2,
+          "minTool": -3,
+          "net": -1
+        },
+        "l4_binary": {
+          "byEdit": [
+            [
+              6,
+              2
+            ],
+            [
+              11,
+              4
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              14,
+              4
+            ],
+            [
+              8,
+              4
+            ]
+          ],
+          "fixedLost": [
+            22,
+            8
+          ],
+          "minSituation": 12,
+          "minTool": 10,
+          "net": 14
+        },
+        "l4_direct": {
+          "byEdit": [
+            [
+              6,
+              2
+            ],
+            [
+              12,
+              4
+            ],
+            [
+              4,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              15,
+              4
+            ],
+            [
+              7,
+              4
+            ]
+          ],
+          "fixedLost": [
+            22,
+            8
+          ],
+          "minSituation": 12,
+          "minTool": 10,
+          "net": 14
+        },
+        "l4_hardRidge": {
+          "byEdit": [
+            [
+              6,
+              2
+            ],
+            [
+              12,
+              3
+            ],
+            [
+              5,
+              1
+            ],
+            [
+              1,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              12,
+              3
+            ],
+            [
+              12,
+              4
+            ]
+          ],
+          "fixedLost": [
+            24,
+            7
+          ],
+          "minSituation": 15,
+          "minTool": 12,
+          "net": 17
+        },
+        "l4_ridge": {
+          "byEdit": [
+            [
+              6,
+              2
+            ],
+            [
+              11,
+              3
+            ],
+            [
+              6,
+              1
+            ],
+            [
+              0,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              12,
+              3
+            ],
+            [
+              11,
+              4
+            ]
+          ],
+          "fixedLost": [
+            23,
+            7
+          ],
+          "minSituation": 14,
+          "minTool": 11,
+          "net": 16
+        },
+        "mean": {
+          "byEdit": [
+            [
+              29,
+              2
+            ],
+            [
+              29,
+              1
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              29,
+              4
+            ],
+            [
+              30,
+              2
+            ]
+          ],
+          "fixedLost": [
+            59,
+            6
+          ],
+          "minSituation": 51,
+          "minTool": 45,
+          "net": 53
+        },
+        "opposite": {
+          "byEdit": [
+            [
+              59,
+              3
+            ],
+            [
+              58,
+              2
+            ],
+            [
+              2,
+              2
+            ],
+            [
+              2,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              62,
+              4
+            ],
+            [
+              59,
+              5
+            ]
+          ],
+          "fixedLost": [
+            121,
+            9
+          ],
+          "minSituation": 108,
+          "minTool": 96,
+          "net": 112
+        },
+        "output": {
+          "byEdit": [
+            [
+              3,
+              2
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              4,
+              4
+            ],
+            [
+              8,
+              5
+            ]
+          ],
+          "fixedLost": [
+            12,
+            9
+          ],
+          "minSituation": 1,
+          "minTool": 0,
+          "net": 3
+        },
+        "post": {
+          "byEdit": [
+            [
+              1,
+              1
+            ],
+            [
+              3,
+              5
+            ],
+            [
+              2,
+              1
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              4,
+              4
+            ],
+            [
+              3,
+              5
+            ]
+          ],
+          "fixedLost": [
+            7,
+            9
+          ],
+          "minSituation": -3,
+          "minTool": -3,
+          "net": -2
+        },
+        "removed": {
+          "byEdit": [
+            [
+              49,
+              0
+            ],
+            [
+              46,
+              0
+            ],
+            [
+              0,
+              2
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              52,
+              3
+            ],
+            [
+              43,
+              1
+            ]
+          ],
+          "fixedLost": [
+            95,
+            4
+          ],
+          "minSituation": 87,
+          "minTool": 77,
+          "net": 91
+        },
+        "triangle": {
+          "byEdit": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "fixedLost": [
+            0,
+            0
+          ],
+          "minSituation": 0,
+          "minTool": 0,
+          "net": 0
+        },
+        "unmodified": {
+          "byEdit": [
+            [
+              56,
+              3
+            ],
+            [
+              51,
+              1
+            ],
+            [
+              3,
+              1
+            ],
+            [
+              0,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              53,
+              4
+            ],
+            [
+              57,
+              3
+            ]
+          ],
+          "fixedLost": [
+            110,
+            7
+          ],
+          "minSituation": 99,
+          "minTool": 87,
+          "net": 103
+        }
+      },
+      "conditional": {
+        "correctSelectionErrors": 19,
+        "correctSelectionHits": 493,
+        "wrongSelectionErrors": 0,
+        "wrongSelectionHits": 0
+      },
+      "correctMarkers": {
+        "embedding": 256,
+        "l0": 256,
+        "l2": 256,
+        "l4": 255
+      },
+      "edits": {
+        "fixed": 6,
+        "lost": 0,
+        "movedRequired": 6,
+        "required": 8,
+        "rows": 32,
+        "scores": 32,
+        "states": 32,
+        "unwanted": 0,
+        "writes": 32
+      },
+      "measures": {
+        "embedding_binary": {
+          "bothExpressions": 252,
+          "flipBoth": 62,
+          "hits": 508,
+          "holdBoth": 190,
+          "pairs": 252
+        },
+        "embedding_direct": {
+          "bothExpressions": 252,
+          "flipBoth": 62,
+          "hits": 508,
+          "holdBoth": 190,
+          "pairs": 252
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 252,
+          "flipBoth": 61,
+          "hits": 508,
+          "holdBoth": 191,
+          "pairs": 252
+        },
+        "embedding_ridge": {
+          "bothExpressions": 252,
+          "flipBoth": 61,
+          "hits": 508,
+          "holdBoth": 191,
+          "pairs": 252
+        },
+        "hardWrite": {
+          "bothExpressions": 237,
+          "flipBoth": 56,
+          "hits": 493,
+          "holdBoth": 182,
+          "pairs": 238
+        },
+        "internal": {
+          "bothExpressions": 237,
+          "flipBoth": 56,
+          "hits": 493,
+          "holdBoth": 182,
+          "pairs": 238
+        },
+        "l0_binary": {
+          "bothExpressions": 247,
+          "flipBoth": 59,
+          "hits": 503,
+          "holdBoth": 189,
+          "pairs": 248
+        },
+        "l0_direct": {
+          "bothExpressions": 247,
+          "flipBoth": 59,
+          "hits": 503,
+          "holdBoth": 189,
+          "pairs": 248
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 249,
+          "flipBoth": 61,
+          "hits": 505,
+          "holdBoth": 188,
+          "pairs": 249
+        },
+        "l0_ridge": {
+          "bothExpressions": 249,
+          "flipBoth": 61,
+          "hits": 505,
+          "holdBoth": 188,
+          "pairs": 249
+        },
+        "l2_binary": {
+          "bothExpressions": 239,
+          "flipBoth": 55,
+          "hits": 495,
+          "holdBoth": 185,
+          "pairs": 240
+        },
+        "l2_direct": {
+          "bothExpressions": 237,
+          "flipBoth": 52,
+          "hits": 492,
+          "holdBoth": 185,
+          "pairs": 237
+        },
+        "l2_hardRidge": {
+          "bothExpressions": 239,
+          "flipBoth": 56,
+          "hits": 495,
+          "holdBoth": 185,
+          "pairs": 241
+        },
+        "l2_ridge": {
+          "bothExpressions": 238,
+          "flipBoth": 55,
+          "hits": 494,
+          "holdBoth": 185,
+          "pairs": 240
+        },
+        "l4_binary": {
+          "bothExpressions": 226,
+          "flipBoth": 49,
+          "hits": 479,
+          "holdBoth": 178,
+          "pairs": 227
+        },
+        "l4_direct": {
+          "bothExpressions": 226,
+          "flipBoth": 48,
+          "hits": 479,
+          "holdBoth": 179,
+          "pairs": 227
+        },
+        "l4_hardRidge": {
+          "bothExpressions": 222,
+          "flipBoth": 47,
+          "hits": 476,
+          "holdBoth": 176,
+          "pairs": 223
+        },
+        "l4_ridge": {
+          "bothExpressions": 225,
+          "flipBoth": 47,
+          "hits": 477,
+          "holdBoth": 177,
+          "pairs": 224
+        },
+        "mean": {
+          "bothExpressions": 206,
+          "flipBoth": 0,
+          "hits": 440,
+          "holdBoth": 188,
+          "pairs": 188
+        },
+        "opposite": {
+          "bothExpressions": 181,
+          "flipBoth": 0,
+          "hits": 381,
+          "holdBoth": 182,
+          "pairs": 182
+        },
+        "output": {
+          "bothExpressions": 235,
+          "flipBoth": 55,
+          "hits": 490,
+          "holdBoth": 183,
+          "pairs": 238
+        },
+        "post": {
+          "bothExpressions": 239,
+          "flipBoth": 56,
+          "hits": 495,
+          "holdBoth": 185,
+          "pairs": 241
+        },
+        "removed": {
+          "bothExpressions": 182,
+          "flipBoth": 0,
+          "hits": 402,
+          "holdBoth": 169,
+          "pairs": 169
+        },
+        "triangle": {
+          "bothExpressions": 237,
+          "flipBoth": 56,
+          "hits": 493,
+          "holdBoth": 182,
+          "pairs": 238
+        },
+        "unmodified": {
+          "bothExpressions": 165,
+          "flipBoth": 0,
+          "hits": 390,
+          "holdBoth": 163,
+          "pairs": 163
+        }
+      },
+      "pass": false,
+      "triangularError": 6.661338147750939e-16,
+      "wins": {
+        "embedding_binary": false,
+        "embedding_direct": false,
+        "embedding_hardRidge": false,
+        "embedding_ridge": false,
+        "hardWrite": false,
+        "l0_binary": false,
+        "l0_direct": false,
+        "l0_hardRidge": false,
+        "l0_ridge": false,
+        "l2_binary": false,
+        "l2_direct": false,
+        "l2_hardRidge": false,
+        "l2_ridge": false,
+        "l4_binary": true,
+        "l4_direct": true,
+        "l4_hardRidge": true,
+        "l4_ridge": true,
+        "mean": false,
+        "opposite": false,
+        "output": false,
+        "post": false,
+        "removed": true,
+        "triangle": false,
+        "unmodified": true
+      }
+    },
+    "1483108": {
+      "comparisons": {
+        "embedding_binary": {
+          "byEdit": [
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "fixedLost": [
+            0,
+            20
+          ],
+          "minSituation": -20,
+          "minTool": -20,
+          "net": -20
+        },
+        "embedding_direct": {
+          "byEdit": [
+            [
+              0,
+              7
+            ],
+            [
+              0,
+              9
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              12
+            ],
+            [
+              0,
+              8
+            ]
+          ],
+          "fixedLost": [
+            0,
+            20
+          ],
+          "minSituation": -20,
+          "minTool": -20,
+          "net": -20
+        },
+        "embedding_hardRidge": {
+          "byEdit": [
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              12
+            ],
+            [
+              1,
+              8
+            ]
+          ],
+          "fixedLost": [
+            1,
+            20
+          ],
+          "minSituation": -20,
+          "minTool": -19,
+          "net": -19
+        },
+        "embedding_ridge": {
+          "byEdit": [
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              9
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              12
+            ],
+            [
+              1,
+              8
+            ]
+          ],
+          "fixedLost": [
+            1,
+            20
+          ],
+          "minSituation": -20,
+          "minTool": -19,
+          "net": -19
+        },
+        "hardWrite": {
+          "byEdit": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "fixedLost": [
+            0,
+            0
+          ],
+          "minSituation": 0,
+          "minTool": 0,
+          "net": 0
+        },
+        "l0_binary": {
+          "byEdit": [
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              2,
+              12
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "fixedLost": [
+            3,
+            18
+          ],
+          "minSituation": -16,
+          "minTool": -16,
+          "net": -15
+        },
+        "l0_direct": {
+          "byEdit": [
+            [
+              0,
+              7
+            ],
+            [
+              1,
+              8
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              2,
+              3
+            ]
+          ],
+          "byOrder": [
+            [
+              2,
+              12
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "fixedLost": [
+            3,
+            18
+          ],
+          "minSituation": -16,
+          "minTool": -16,
+          "net": -15
+        },
+        "l0_hardRidge": {
+          "byEdit": [
+            [
+              0,
+              6
+            ],
+            [
+              3,
+              7
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              3,
+              10
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          "fixedLost": [
+            5,
+            17
+          ],
+          "minSituation": -13,
+          "minTool": -13,
+          "net": -12
+        },
+        "l0_ridge": {
+          "byEdit": [
+            [
+              0,
+              6
+            ],
+            [
+              2,
+              6
+            ],
+            [
+              1,
+              0
+            ],
+            [
+              1,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              3,
+              10
+            ],
+            [
+              1,
+              6
+            ]
+          ],
+          "fixedLost": [
+            4,
+            16
+          ],
+          "minSituation": -13,
+          "minTool": -13,
+          "net": -12
+        },
+        "l2_binary": {
+          "byEdit": [
+            [
+              1,
+              5
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              8,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "fixedLost": [
+            14,
+            12
+          ],
+          "minSituation": 0,
+          "minTool": -1,
+          "net": 2
+        },
+        "l2_direct": {
+          "byEdit": [
+            [
+              0,
+              5
+            ],
+            [
+              6,
+              3
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              3,
+              4
+            ]
+          ],
+          "byOrder": [
+            [
+              7,
+              6
+            ],
+            [
+              6,
+              6
+            ]
+          ],
+          "fixedLost": [
+            13,
+            12
+          ],
+          "minSituation": -1,
+          "minTool": -2,
+          "net": 1
+        },
+        "l2_hardRidge": {
+          "byEdit": [
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              3
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              9,
+              5
+            ],
+            [
+              4,
+              4
+            ]
+          ],
+          "fixedLost": [
+            13,
+            9
+          ],
+          "minSituation": 2,
+          "minTool": 0,
+          "net": 4
+        },
+        "l2_ridge": {
+          "byEdit": [
+            [
+              2,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              7,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "fixedLost": [
+            11,
+            10
+          ],
+          "minSituation": -1,
+          "minTool": -3,
+          "net": 1
+        },
+        "l4_binary": {
+          "byEdit": [
+            [
+              7,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              14,
+              6
+            ],
+            [
+              9,
+              5
+            ]
+          ],
+          "fixedLost": [
+            23,
+            11
+          ],
+          "minSituation": 10,
+          "minTool": 5,
+          "net": 12
+        },
+        "l4_direct": {
+          "byEdit": [
+            [
+              8,
+              5
+            ],
+            [
+              4,
+              5
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              8,
+              1
+            ]
+          ],
+          "byOrder": [
+            [
+              15,
+              6
+            ],
+            [
+              9,
+              5
+            ]
+          ],
+          "fixedLost": [
+            24,
+            11
+          ],
+          "minSituation": 11,
+          "minTool": 6,
+          "net": 13
+        },
+        "l4_hardRidge": {
+          "byEdit": [
+            [
+              9,
+              5
+            ],
+            [
+              9,
+              5
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              13,
+              7
+            ],
+            [
+              12,
+              5
+            ]
+          ],
+          "fixedLost": [
+            25,
+            12
+          ],
+          "minSituation": 11,
+          "minTool": 8,
+          "net": 13
+        },
+        "l4_ridge": {
+          "byEdit": [
+            [
+              8,
+              5
+            ],
+            [
+              5,
+              5
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              4,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              13,
+              7
+            ],
+            [
+              8,
+              5
+            ]
+          ],
+          "fixedLost": [
+            21,
+            12
+          ],
+          "minSituation": 8,
+          "minTool": 4,
+          "net": 9
+        },
+        "mean": {
+          "byEdit": [
+            [
+              28,
+              1
+            ],
+            [
+              29,
+              2
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "byOrder": [
+            [
+              28,
+              3
+            ],
+            [
+              29,
+              5
+            ]
+          ],
+          "fixedLost": [
+            57,
+            8
+          ],
+          "minSituation": 47,
+          "minTool": 41,
+          "net": 49
+        },
+        "opposite": {
+          "byEdit": [
+            [
+              53,
+              1
+            ],
+            [
+              59,
+              3
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              5,
+              5
+            ]
+          ],
+          "byOrder": [
+            [
+              57,
+              5
+            ],
+            [
+              60,
+              4
+            ]
+          ],
+          "fixedLost": [
+            117,
+            9
+          ],
+          "minSituation": 104,
+          "minTool": 92,
+          "net": 108
+        },
+        "output": {
+          "byEdit": [
+            [
+              1,
+              5
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              3,
+              0
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "byOrder": [
+            [
+              6,
+              7
+            ],
+            [
+              2,
+              7
+            ]
+          ],
+          "fixedLost": [
+            8,
+            14
+          ],
+          "minSituation": -7,
+          "minTool": -9,
+          "net": -6
+        },
+        "post": {
+          "byEdit": [
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              4
+            ],
+            [
+              4,
+              0
+            ],
+            [
+              1,
+              2
+            ]
+          ],
+          "byOrder": [
+            [
+              9,
+              5
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "fixedLost": [
+            13,
+            10
+          ],
+          "minSituation": 1,
+          "minTool": -1,
+          "net": 3
+        },
+        "removed": {
+          "byEdit": [
+            [
+              58,
+              1
+            ],
+            [
+              59,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              4,
+              5
+            ]
+          ],
+          "byOrder": [
+            [
+              56,
+              3
+            ],
+            [
+              65,
+              3
+            ]
+          ],
+          "fixedLost": [
+            121,
+            6
+          ],
+          "minSituation": 111,
+          "minTool": 95,
+          "net": 115
+        },
+        "triangle": {
+          "byEdit": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "byOrder": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "fixedLost": [
+            0,
+            0
+          ],
+          "minSituation": 0,
+          "minTool": 0,
+          "net": 0
+        },
+        "unmodified": {
+          "byEdit": [
+            [
+              49,
+              2
+            ],
+            [
+              47,
+              4
+            ],
+            [
+              2,
+              0
+            ],
+            [
+              0,
+              5
+            ]
+          ],
+          "byOrder": [
+            [
+              46,
+              7
+            ],
+            [
+              52,
+              4
+            ]
+          ],
+          "fixedLost": [
+            98,
+            11
+          ],
+          "minSituation": 83,
+          "minTool": 69,
+          "net": 87
+        }
+      },
+      "conditional": {
+        "correctSelectionErrors": 21,
+        "correctSelectionHits": 491,
+        "wrongSelectionErrors": 0,
+        "wrongSelectionHits": 0
+      },
+      "correctMarkers": {
+        "embedding": 256,
+        "l0": 256,
+        "l2": 256,
+        "l4": 256
+      },
+      "edits": {
+        "fixed": 7,
+        "lost": 0,
+        "movedRequired": 6,
+        "required": 8,
+        "rows": 32,
+        "scores": 32,
+        "states": 32,
+        "unwanted": 1,
+        "writes": 32
+      },
+      "measures": {
+        "embedding_binary": {
+          "bothExpressions": 255,
+          "flipBoth": 64,
+          "hits": 511,
+          "holdBoth": 191,
+          "pairs": 255
+        },
+        "embedding_direct": {
+          "bothExpressions": 255,
+          "flipBoth": 64,
+          "hits": 511,
+          "holdBoth": 191,
+          "pairs": 255
+        },
+        "embedding_hardRidge": {
+          "bothExpressions": 254,
+          "flipBoth": 63,
+          "hits": 510,
+          "holdBoth": 191,
+          "pairs": 254
+        },
+        "embedding_ridge": {
+          "bothExpressions": 254,
+          "flipBoth": 63,
+          "hits": 510,
+          "holdBoth": 191,
+          "pairs": 254
+        },
+        "hardWrite": {
+          "bothExpressions": 236,
+          "flipBoth": 54,
+          "hits": 491,
+          "holdBoth": 182,
+          "pairs": 236
+        },
+        "internal": {
+          "bothExpressions": 236,
+          "flipBoth": 54,
+          "hits": 491,
+          "holdBoth": 182,
+          "pairs": 236
+        },
+        "l0_binary": {
+          "bothExpressions": 250,
+          "flipBoth": 63,
+          "hits": 506,
+          "holdBoth": 187,
+          "pairs": 250
+        },
+        "l0_direct": {
+          "bothExpressions": 250,
+          "flipBoth": 63,
+          "hits": 506,
+          "holdBoth": 187,
+          "pairs": 250
+        },
+        "l0_hardRidge": {
+          "bothExpressions": 248,
+          "flipBoth": 59,
+          "hits": 503,
+          "holdBoth": 188,
+          "pairs": 247
+        },
+        "l0_ridge": {
+          "bothExpressions": 248,
+          "flipBoth": 60,
+          "hits": 503,
+          "holdBoth": 187,
+          "pairs": 247
+        },
+        "l2_binary": {
+          "bothExpressions": 235,
+          "flipBoth": 58,
+          "hits": 489,
+          "holdBoth": 178,
+          "pairs": 236
+        },
+        "l2_direct": {
+          "bothExpressions": 236,
+          "flipBoth": 58,
+          "hits": 490,
+          "holdBoth": 179,
+          "pairs": 237
+        },
+        "l2_hardRidge": {
+          "bothExpressions": 232,
+          "flipBoth": 57,
+          "hits": 487,
+          "holdBoth": 177,
+          "pairs": 234
+        },
+        "l2_ridge": {
+          "bothExpressions": 235,
+          "flipBoth": 57,
+          "hits": 490,
+          "holdBoth": 180,
+          "pairs": 237
+        },
+        "l4_binary": {
+          "bothExpressions": 223,
+          "flipBoth": 55,
+          "hits": 479,
+          "holdBoth": 173,
+          "pairs": 228
+        },
+        "l4_direct": {
+          "bothExpressions": 222,
+          "flipBoth": 54,
+          "hits": 478,
+          "holdBoth": 173,
+          "pairs": 227
+        },
+        "l4_hardRidge": {
+          "bothExpressions": 223,
+          "flipBoth": 53,
+          "hits": 478,
+          "holdBoth": 170,
+          "pairs": 223
+        },
+        "l4_ridge": {
+          "bothExpressions": 226,
+          "flipBoth": 56,
+          "hits": 482,
+          "holdBoth": 170,
+          "pairs": 226
+        },
+        "mean": {
+          "bothExpressions": 210,
+          "flipBoth": 0,
+          "hits": 442,
+          "holdBoth": 189,
+          "pairs": 189
+        },
+        "opposite": {
+          "bothExpressions": 182,
+          "flipBoth": 0,
+          "hits": 383,
+          "holdBoth": 182,
+          "pairs": 182
+        },
+        "output": {
+          "bothExpressions": 241,
+          "flipBoth": 58,
+          "hits": 497,
+          "holdBoth": 185,
+          "pairs": 243
+        },
+        "post": {
+          "bothExpressions": 233,
+          "flipBoth": 57,
+          "hits": 488,
+          "holdBoth": 178,
+          "pairs": 235
+        },
+        "removed": {
+          "bothExpressions": 162,
+          "flipBoth": 0,
+          "hits": 376,
+          "holdBoth": 156,
+          "pairs": 156
+        },
+        "triangle": {
+          "bothExpressions": 236,
+          "flipBoth": 54,
+          "hits": 491,
+          "holdBoth": 182,
+          "pairs": 236
+        },
+        "unmodified": {
+          "bothExpressions": 171,
+          "flipBoth": 0,
+          "hits": 404,
+          "holdBoth": 170,
+          "pairs": 170
+        }
+      },
+      "pass": false,
+      "triangularError": 6.661338147750939e-16,
+      "wins": {
+        "embedding_binary": false,
+        "embedding_direct": false,
+        "embedding_hardRidge": false,
+        "embedding_ridge": false,
+        "hardWrite": false,
+        "l0_binary": false,
+        "l0_direct": false,
+        "l0_hardRidge": false,
+        "l0_ridge": false,
+        "l2_binary": false,
+        "l2_direct": false,
+        "l2_hardRidge": false,
+        "l2_ridge": false,
+        "l4_binary": false,
+        "l4_direct": false,
+        "l4_hardRidge": true,
+        "l4_ridge": false,
+        "mean": false,
+        "opposite": false,
+        "output": false,
+        "post": false,
+        "removed": true,
+        "triangle": false,
+        "unmodified": true
+      }
+    }
+  },
+  "strictPass": false,
+  "wins": {
+    "embedding_binary": 0,
+    "embedding_direct": 0,
+    "embedding_hardRidge": 0,
+    "embedding_ridge": 0,
+    "hardWrite": 0,
+    "l0_binary": 0,
+    "l0_direct": 0,
+    "l0_hardRidge": 0,
+    "l0_ridge": 0,
+    "l2_binary": 2,
+    "l2_direct": 2,
+    "l2_hardRidge": 1,
+    "l2_ridge": 0,
+    "l4_binary": 6,
+    "l4_direct": 6,
+    "l4_hardRidge": 7,
+    "l4_ridge": 6,
+    "mean": 0,
+    "opposite": 0,
+    "output": 2,
+    "post": 0,
+    "removed": 8,
+    "triangle": 0,
+    "unmodified": 8
+  }
+}

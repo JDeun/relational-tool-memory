@@ -1,0 +1,4808 @@
+{
+  "a": {
+    "mixture": [
+      [
+        0.5031245971321427,
+        0.059772412159935936,
+        0.21424211297816623
+      ],
+      [
+        0.49687540286785775,
+        0.2457512340202425,
+        0.7771761137697951
+      ]
+    ],
+    "passed": false,
+    "replica_max": 6.661338147750939e-16,
+    "scores": {
+      "after": {
+        "block": [
+          512,
+          256,
+          256
+        ],
+        "deep": [
+          88,
+          100,
+          32,
+          36
+        ],
+        "drop": [
+          {
+            "both": 245,
+            "expected": 853.9821958897903,
+            "fee": 18.87,
+            "first": 296,
+            "net": 828.13,
+            "probes": 167,
+            "second": 306
+          },
+          {
+            "both": 280,
+            "expected": 859.154951111168,
+            "fee": 19.11,
+            "first": 319,
+            "net": 901.89,
+            "probes": 171,
+            "second": 322
+          },
+          {
+            "both": 289,
+            "expected": 924.652527032196,
+            "fee": 16.75,
+            "first": 324,
+            "net": 929.25,
+            "probes": 139,
+            "second": 333
+          },
+          {
+            "both": 299,
+            "expected": 936.315427830458,
+            "fee": 11.99,
+            "first": 330,
+            "net": 955.01,
+            "probes": 132,
+            "second": 338
+          }
+        ],
+        "enumerated": 1115,
+        "fixed": {
+          "both": 361,
+          "expected": 1019.7010358679947,
+          "fee": 173.95,
+          "first": 412,
+          "net": 1030.05,
+          "probes": 512,
+          "second": 431
+        },
+        "groups": [
+          {
+            "both": 126,
+            "expected": 337.3861713980805,
+            "fee": 3.37,
+            "first": 127,
+            "net": 376.63,
+            "probes": 36,
+            "second": 127
+          },
+          {
+            "both": 91,
+            "expected": 332.2134161767028,
+            "fee": 3.13,
+            "first": 104,
+            "net": 302.87,
+            "probes": 32,
+            "second": 111
+          },
+          {
+            "both": 82,
+            "expected": 266.7158402556747,
+            "fee": 5.49,
+            "first": 99,
+            "net": 275.51,
+            "probes": 64,
+            "second": 100
+          },
+          {
+            "both": 72,
+            "expected": 255.05293945741275,
+            "fee": 10.25,
+            "first": 93,
+            "net": 249.75,
+            "probes": 71,
+            "second": 95
+          }
+        ],
+        "ignore": {
+          "both": 339,
+          "expected": 1117.9350928701588,
+          "fee": 22.24,
+          "first": 395,
+          "net": 1122.76,
+          "probes": 203,
+          "second": 411
+        },
+        "inside": {
+          "both": 371,
+          "expected": 1189.6617625224535,
+          "fee": 22.25,
+          "first": 422,
+          "net": 1201.75,
+          "probes": 212,
+          "second": 431
+        },
+        "mixture": {
+          "both": 367,
+          "expected": 1192.4021311254085,
+          "fee": 20.87,
+          "first": 421,
+          "net": 1195.13,
+          "probes": 198,
+          "second": 428
+        },
+        "never": {
+          "both": 339,
+          "expected": 1140.175092870159,
+          "fee": 0.0,
+          "first": 395,
+          "net": 1145.0,
+          "probes": 0,
+          "second": 411
+        },
+        "own": {
+          "both": 371,
+          "expected": 1191.3683672878706,
+          "fee": 22.24,
+          "first": 423,
+          "net": 1204.76,
+          "probes": 203,
+          "second": 433
+        },
+        "pairs_changed_by_probe": 60,
+        "vs_inside": {
+          "gain_inside": 6,
+          "loss_inside": 6,
+          "pair_changed": 19,
+          "probe_changed": 25
+        }
+      },
+      "entropy": {
+        "block": [
+          512,
+          256,
+          256
+        ],
+        "deep": [
+          13,
+          27,
+          107,
+          109
+        ],
+        "drop": [
+          {
+            "both": 245,
+            "expected": 852.4831101869988,
+            "fee": 18.92,
+            "first": 295,
+            "net": 826.08,
+            "probes": 177,
+            "second": 305
+          },
+          {
+            "both": 281,
+            "expected": 860.3173350572811,
+            "fee": 18.96,
+            "first": 317,
+            "net": 901.04,
+            "probes": 176,
+            "second": 322
+          },
+          {
+            "both": 287,
+            "expected": 922.0406748906097,
+            "fee": 16.01,
+            "first": 322,
+            "net": 922.99,
+            "probes": 142,
+            "second": 330
+          },
+          {
+            "both": 297,
+            "expected": 933.0385467451001,
+            "fee": 12.44,
+            "first": 329,
+            "net": 949.56,
+            "probes": 138,
+            "second": 336
+          }
+        ],
+        "enumerated": 1126,
+        "fixed": {
+          "both": 362,
+          "expected": 1019.9411091799843,
+          "fee": 173.95,
+          "first": 413,
+          "net": 1028.05,
+          "probes": 512,
+          "second": 427
+        },
+        "groups": [
+          {
+            "both": 125,
+            "expected": 336.8101121063311,
+            "fee": 3.19,
+            "first": 126,
+            "net": 373.81,
+            "probes": 34,
+            "second": 126
+          },
+          {
+            "both": 89,
+            "expected": 328.97588723604883,
+            "fee": 3.15,
+            "first": 104,
+            "net": 298.85,
+            "probes": 35,
+            "second": 109
+          },
+          {
+            "both": 83,
+            "expected": 267.25254740272015,
+            "fee": 6.1,
+            "first": 99,
+            "net": 276.9,
+            "probes": 69,
+            "second": 101
+          },
+          {
+            "both": 73,
+            "expected": 256.2546755482298,
+            "fee": 9.67,
+            "first": 92,
+            "net": 250.33,
+            "probes": 73,
+            "second": 95
+          }
+        ],
+        "ignore": {
+          "both": 335,
+          "expected": 1116.1002227161284,
+          "fee": 22.11,
+          "first": 395,
+          "net": 1116.89,
+          "probes": 211,
+          "second": 409
+        },
+        "inside": {
+          "both": 371,
+          "expected": 1189.2441974343567,
+          "fee": 22.25,
+          "first": 421,
+          "net": 1200.75,
+          "probes": 212,
+          "second": 431
+        },
+        "mixture": {
+          "both": 367,
+          "expected": 1191.8694982462132,
+          "fee": 20.87,
+          "first": 420,
+          "net": 1195.13,
+          "probes": 198,
+          "second": 429
+        },
+        "never": {
+          "both": 335,
+          "expected": 1138.2102227161288,
+          "fee": 0.0,
+          "first": 395,
+          "net": 1139.0,
+          "probes": 0,
+          "second": 409
+        },
+        "own": {
+          "both": 370,
+          "expected": 1189.29322229333,
+          "fee": 22.11,
+          "first": 421,
+          "net": 1199.89,
+          "probes": 211,
+          "second": 431
+        },
+        "pairs_changed_by_probe": 62,
+        "vs_inside": {
+          "gain_inside": 2,
+          "loss_inside": 1,
+          "pair_changed": 5,
+          "probe_changed": 8
+        }
+      },
+      "external": {
+        "audit": {
+          "edited": {
+            "changed_depth": 2,
+            "changed_p": 8,
+            "changed_pair": 1,
+            "changed_probe": 1,
+            "gained_retracted": 1,
+            "lost_restored": 0
+          },
+          "other": {
+            "changed_depth": 2,
+            "changed_p": 2,
+            "changed_pair": 0,
+            "changed_probe": 0,
+            "gained_retracted": 0,
+            "lost_restored": 0
+          }
+        },
+        "block": [],
+        "deep": [
+          12,
+          41,
+          95,
+          108
+        ],
+        "drop": [
+          {
+            "both": 246,
+            "expected": 853.482023560243,
+            "fee": 19.02,
+            "first": 295,
+            "net": 825.98,
+            "probes": 177,
+            "second": 304
+          },
+          {
+            "both": 281,
+            "expected": 859.535775068974,
+            "fee": 19.18,
+            "first": 317,
+            "net": 898.82,
+            "probes": 179,
+            "second": 320
+          },
+          {
+            "both": 289,
+            "expected": 923.8536399625013,
+            "fee": 15.97,
+            "first": 322,
+            "net": 927.03,
+            "probes": 141,
+            "second": 332
+          },
+          {
+            "both": 297,
+            "expected": 933.9722881223485,
+            "fee": 12.58,
+            "first": 329,
+            "net": 947.42,
+            "probes": 139,
+            "second": 334
+          }
+        ],
+        "enumerated": 1121,
+        "fixed": {
+          "both": 362,
+          "expected": 1021.4456201833124,
+          "fee": 173.95,
+          "first": 414,
+          "net": 1029.05,
+          "probes": 512,
+          "second": 427
+        },
+        "groups": [
+          {
+            "both": 125,
+            "expected": 336.79921867777927,
+            "fee": 3.23,
+            "first": 126,
+            "net": 373.77,
+            "probes": 35,
+            "second": 126
+          },
+          {
+            "both": 90,
+            "expected": 330.7454671690483,
+            "fee": 3.07,
+            "first": 104,
+            "net": 300.93,
+            "probes": 33,
+            "second": 110
+          },
+          {
+            "both": 82,
+            "expected": 266.4276022755208,
+            "fee": 6.28,
+            "first": 99,
+            "net": 272.72,
+            "probes": 71,
+            "second": 98
+          },
+          {
+            "both": 74,
+            "expected": 256.3089541156738,
+            "fee": 9.67,
+            "first": 92,
+            "net": 252.33,
+            "probes": 73,
+            "second": 96
+          }
+        ],
+        "ignore": {
+          "both": 336,
+          "expected": 1117.718884926133,
+          "fee": 22.25,
+          "first": 395,
+          "net": 1118.75,
+          "probes": 212,
+          "second": 410
+        },
+        "inside": {
+          "both": 371,
+          "expected": 1190.2812422380223,
+          "fee": 22.25,
+          "first": 421,
+          "net": 1199.75,
+          "probes": 212,
+          "second": 430
+        },
+        "mixture": {
+          "both": 367,
+          "expected": 1193.4048897082766,
+          "fee": 20.87,
+          "first": 420,
+          "net": 1195.13,
+          "probes": 198,
+          "second": 429
+        },
+        "never": {
+          "both": 336,
+          "expected": 1139.9688849261331,
+          "fee": 0.0,
+          "first": 395,
+          "net": 1141.0,
+          "probes": 0,
+          "second": 410
+        },
+        "own": {
+          "both": 371,
+          "expected": 1190.2812422380223,
+          "fee": 22.25,
+          "first": 421,
+          "net": 1199.75,
+          "probes": 212,
+          "second": 430
+        },
+        "pairs_changed_by_probe": 64,
+        "vs_inside": {
+          "gain_inside": 0,
+          "loss_inside": 0,
+          "pair_changed": 0,
+          "probe_changed": 0
+        }
+      },
+      "inside": {
+        "audit": {
+          "edited": {
+            "changed_depth": 2,
+            "changed_p": 8,
+            "changed_pair": 1,
+            "changed_probe": 1,
+            "gained_retracted": 1,
+            "lost_restored": 0
+          },
+          "other": {
+            "changed_depth": 2,
+            "changed_p": 2,
+            "changed_pair": 0,
+            "changed_probe": 0,
+            "gained_retracted": 0,
+            "lost_restored": 0
+          }
+        },
+        "block": [
+          512,
+          256,
+          256
+        ],
+        "deep": [
+          12,
+          41,
+          95,
+          108
+        ],
+        "drop": [
+          {
+            "both": 246,
+            "expected": 853.482023560243,
+            "fee": 19.02,
+            "first": 295,
+            "net": 825.98,
+            "probes": 177,
+            "second": 304
+          },
+          {
+            "both": 281,
+            "expected": 859.535775068974,
+            "fee": 19.18,
+            "first": 317,
+            "net": 898.82,
+            "probes": 179,
+            "second": 320
+          },
+          {
+            "both": 289,
+            "expected": 923.8536399625013,
+            "fee": 15.97,
+            "first": 322,
+            "net": 927.03,
+            "probes": 141,
+            "second": 332
+          },
+          {
+            "both": 297,
+            "expected": 933.9722881223485,
+            "fee": 12.58,
+            "first": 329,
+            "net": 947.42,
+            "probes": 139,
+            "second": 334
+          }
+        ],
+        "enumerated": 1121,
+        "fixed": {
+          "both": 362,
+          "expected": 1021.4456201833124,
+          "fee": 173.95,
+          "first": 414,
+          "net": 1029.05,
+          "probes": 512,
+          "second": 427
+        },
+        "groups": [
+          {
+            "both": 125,
+            "expected": 336.79921867777927,
+            "fee": 3.23,
+            "first": 126,
+            "net": 373.77,
+            "probes": 35,
+            "second": 126
+          },
+          {
+            "both": 90,
+            "expected": 330.7454671690483,
+            "fee": 3.07,
+            "first": 104,
+            "net": 300.93,
+            "probes": 33,
+            "second": 110
+          },
+          {
+            "both": 82,
+            "expected": 266.4276022755208,
+            "fee": 6.28,
+            "first": 99,
+            "net": 272.72,
+            "probes": 71,
+            "second": 98
+          },
+          {
+            "both": 74,
+            "expected": 256.3089541156738,
+            "fee": 9.67,
+            "first": 92,
+            "net": 252.33,
+            "probes": 73,
+            "second": 96
+          }
+        ],
+        "ignore": {
+          "both": 336,
+          "expected": 1117.718884926133,
+          "fee": 22.25,
+          "first": 395,
+          "net": 1118.75,
+          "probes": 212,
+          "second": 410
+        },
+        "inside": {
+          "both": 371,
+          "expected": 1190.2812422380223,
+          "fee": 22.25,
+          "first": 421,
+          "net": 1199.75,
+          "probes": 212,
+          "second": 430
+        },
+        "mixture": {
+          "both": 367,
+          "expected": 1193.4048897082766,
+          "fee": 20.87,
+          "first": 420,
+          "net": 1195.13,
+          "probes": 198,
+          "second": 429
+        },
+        "never": {
+          "both": 336,
+          "expected": 1139.9688849261331,
+          "fee": 0.0,
+          "first": 395,
+          "net": 1141.0,
+          "probes": 0,
+          "second": 410
+        },
+        "own": {
+          "both": 371,
+          "expected": 1190.2812422380223,
+          "fee": 22.25,
+          "first": 421,
+          "net": 1199.75,
+          "probes": 212,
+          "second": 430
+        },
+        "pairs_changed_by_probe": 64,
+        "vs_inside": {
+          "gain_inside": 0,
+          "loss_inside": 0,
+          "pair_changed": 0,
+          "probe_changed": 0
+        }
+      },
+      "late": {
+        "block": [
+          512,
+          256,
+          256
+        ],
+        "deep": [
+          10,
+          39,
+          98,
+          109
+        ],
+        "drop": [
+          {
+            "both": 243,
+            "expected": 848.245589869583,
+            "fee": 16.9,
+            "first": 291,
+            "net": 824.1,
+            "probes": 162,
+            "second": 307
+          },
+          {
+            "both": 281,
+            "expected": 856.3318881355331,
+            "fee": 16.97,
+            "first": 314,
+            "net": 904.03,
+            "probes": 164,
+            "second": 326
+          },
+          {
+            "both": 284,
+            "expected": 917.591681175043,
+            "fee": 13.37,
+            "first": 317,
+            "net": 920.63,
+            "probes": 127,
+            "second": 333
+          },
+          {
+            "both": 293,
+            "expected": 928.227442642449,
+            "fee": 11.26,
+            "first": 326,
+            "net": 940.74,
+            "probes": 129,
+            "second": 333
+          }
+        ],
+        "enumerated": 1032,
+        "fixed": {
+          "both": 356,
+          "expected": 1015.2620197047198,
+          "fee": 173.95,
+          "first": 409,
+          "net": 1017.05,
+          "probes": 512,
+          "second": 426
+        },
+        "groups": [
+          {
+            "both": 124,
+            "expected": 335.2199440712865,
+            "fee": 2.6,
+            "first": 125,
+            "net": 372.4,
+            "probes": 32,
+            "second": 126
+          },
+          {
+            "both": 86,
+            "expected": 327.13364580533636,
+            "fee": 2.53,
+            "first": 102,
+            "net": 292.47,
+            "probes": 30,
+            "second": 107
+          },
+          {
+            "both": 83,
+            "expected": 265.8738527658263,
+            "fee": 6.13,
+            "first": 99,
+            "net": 275.87,
+            "probes": 67,
+            "second": 100
+          },
+          {
+            "both": 74,
+            "expected": 255.23809129842024,
+            "fee": 8.24,
+            "first": 90,
+            "net": 255.76,
+            "probes": 65,
+            "second": 100
+          }
+        ],
+        "ignore": {
+          "both": 334,
+          "expected": 1117.2335552319028,
+          "fee": 19.5,
+          "first": 394,
+          "net": 1115.5,
+          "probes": 194,
+          "second": 407
+        },
+        "inside": {
+          "both": 372,
+          "expected": 1186.6115178504517,
+          "fee": 22.25,
+          "first": 418,
+          "net": 1202.75,
+          "probes": 212,
+          "second": 435
+        },
+        "mixture": {
+          "both": 369,
+          "expected": 1189.2365283980816,
+          "fee": 20.87,
+          "first": 417,
+          "net": 1198.13,
+          "probes": 198,
+          "second": 433
+        },
+        "never": {
+          "both": 334,
+          "expected": 1136.7335552319025,
+          "fee": 0.0,
+          "first": 394,
+          "net": 1135.0,
+          "probes": 0,
+          "second": 407
+        },
+        "own": {
+          "both": 367,
+          "expected": 1183.4655339408694,
+          "fee": 19.5,
+          "first": 416,
+          "net": 1196.5,
+          "probes": 194,
+          "second": 433
+        },
+        "pairs_changed_by_probe": 53,
+        "vs_inside": {
+          "gain_inside": 10,
+          "loss_inside": 6,
+          "pair_changed": 22,
+          "probe_changed": 39
+        }
+      },
+      "mixture": {
+        "audit": {
+          "edited": {
+            "changed_depth": 0,
+            "changed_p": 8,
+            "changed_pair": 1,
+            "changed_probe": 1,
+            "gained_retracted": 1,
+            "lost_restored": 0
+          },
+          "other": {
+            "changed_depth": 0,
+            "changed_p": 0,
+            "changed_pair": 0,
+            "changed_probe": 0,
+            "gained_retracted": 0,
+            "lost_restored": 0
+          }
+        },
+        "block": [],
+        "deep": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "drop": [
+          {
+            "both": 245,
+            "expected": 855.5901783989211,
+            "fee": 17.58,
+            "first": 295,
+            "net": 826.42,
+            "probes": 164,
+            "second": 304
+          },
+          {
+            "both": 281,
+            "expected": 860.892044260524,
+            "fee": 18.31,
+            "first": 318,
+            "net": 901.69,
+            "probes": 170,
+            "second": 321
+          },
+          {
+            "both": 288,
+            "expected": 925.8811087965342,
+            "fee": 14.71,
+            "first": 324,
+            "net": 928.29,
+            "probes": 130,
+            "second": 331
+          },
+          {
+            "both": 299,
+            "expected": 937.2534035052244,
+            "fee": 12.01,
+            "first": 329,
+            "net": 952.99,
+            "probes": 130,
+            "second": 337
+          }
+        ],
+        "enumerated": 1091,
+        "fixed": {
+          "both": 364,
+          "expected": 1021.3985618232998,
+          "fee": 173.95,
+          "first": 413,
+          "net": 1033.05,
+          "probes": 512,
+          "second": 430
+        },
+        "groups": [
+          {
+            "both": 126,
+            "expected": 337.61539992148016,
+            "fee": 3.29,
+            "first": 127,
+            "net": 376.71,
+            "probes": 34,
+            "second": 127
+          },
+          {
+            "both": 90,
+            "expected": 332.3135340598772,
+            "fee": 2.56,
+            "first": 104,
+            "net": 301.44,
+            "probes": 28,
+            "second": 110
+          },
+          {
+            "both": 83,
+            "expected": 267.3244695238669,
+            "fee": 6.16,
+            "first": 98,
+            "net": 274.84,
+            "probes": 68,
+            "second": 100
+          },
+          {
+            "both": 72,
+            "expected": 255.95217481517687,
+            "fee": 8.86,
+            "first": 93,
+            "net": 250.14,
+            "probes": 68,
+            "second": 94
+          }
+        ],
+        "ignore": {
+          "both": 341,
+          "expected": 1120.5098336406913,
+          "fee": 20.87,
+          "first": 398,
+          "net": 1131.13,
+          "probes": 198,
+          "second": 413
+        },
+        "inside": {
+          "both": 374,
+          "expected": 1190.6555944717165,
+          "fee": 22.25,
+          "first": 422,
+          "net": 1206.75,
+          "probes": 212,
+          "second": 433
+        },
+        "mixture": {
+          "both": 371,
+          "expected": 1193.2055783204014,
+          "fee": 20.87,
+          "first": 422,
+          "net": 1203.13,
+          "probes": 198,
+          "second": 431
+        },
+        "never": {
+          "both": 341,
+          "expected": 1141.3798336406915,
+          "fee": 0.0,
+          "first": 398,
+          "net": 1152.0,
+          "probes": 0,
+          "second": 413
+        },
+        "own": {
+          "both": 371,
+          "expected": 1193.2055783204014,
+          "fee": 20.87,
+          "first": 422,
+          "net": 1203.13,
+          "probes": 198,
+          "second": 431
+        },
+        "pairs_changed_by_probe": 56,
+        "vs_inside": {
+          "gain_inside": 6,
+          "loss_inside": 6,
+          "pair_changed": 14,
+          "probe_changed": 24
+        }
+      },
+      "no_read": {
+        "audit": {
+          "edited": {
+            "changed_depth": 1,
+            "changed_p": 8,
+            "changed_pair": 0,
+            "changed_probe": 1,
+            "gained_retracted": 0,
+            "lost_restored": 0
+          },
+          "other": {
+            "changed_depth": 1,
+            "changed_p": 1,
+            "changed_pair": 0,
+            "changed_probe": 0,
+            "gained_retracted": 0,
+            "lost_restored": 0
+          }
+        },
+        "block": [
+          512,
+          256,
+          256
+        ],
+        "deep": [
+          31,
+          37,
+          96,
+          92
+        ],
+        "drop": [
+          {
+            "both": 240,
+            "expected": 847.5728952282914,
+            "fee": 19.58,
+            "first": 295,
+            "net": 818.42,
+            "probes": 179,
+            "second": 303
+          },
+          {
+            "both": 281,
+            "expected": 856.4986980673527,
+            "fee": 19.01,
+            "first": 319,
+            "net": 904.99,
+            "probes": 179,
+            "second": 324
+          },
+          {
+            "both": 283,
+            "expected": 916.979152405791,
+            "fee": 16.04,
+            "first": 321,
+            "net": 916.96,
+            "probes": 141,
+            "second": 329
+          },
+          {
+            "both": 291,
+            "expected": 928.3907775007403,
+            "fee": 12.87,
+            "first": 328,
+            "net": 937.13,
+            "probes": 143,
+            "second": 331
+          }
+        ],
+        "enumerated": 1135,
+        "fixed": {
+          "both": 357,
+          "expected": 1015.8791981582942,
+          "fee": 173.95,
+          "first": 411,
+          "net": 1018.05,
+          "probes": 512,
+          "second": 424
+        },
+        "groups": [
+          {
+            "both": 125,
+            "expected": 335.5742791724339,
+            "fee": 2.92,
+            "first": 126,
+            "net": 374.08,
+            "probes": 35,
+            "second": 126
+          },
+          {
+            "both": 84,
+            "expected": 326.6484763333724,
+            "fee": 3.49,
+            "first": 102,
+            "net": 287.51,
+            "probes": 35,
+            "second": 105
+          },
+          {
+            "both": 82,
+            "expected": 266.1680219949341,
+            "fee": 6.46,
+            "first": 100,
+            "net": 275.54,
+            "probes": 73,
+            "second": 100
+          },
+          {
+            "both": 74,
+            "expected": 254.75639689998474,
+            "fee": 9.63,
+            "first": 93,
+            "net": 255.37,
+            "probes": 71,
+            "second": 98
+          }
+        ],
+        "ignore": {
+          "both": 333,
+          "expected": 1111.929917477748,
+          "fee": 22.5,
+          "first": 395,
+          "net": 1108.5,
+          "probes": 214,
+          "second": 403
+        },
+        "inside": {
+          "both": 370,
+          "expected": 1185.6662672575517,
+          "fee": 22.25,
+          "first": 420,
+          "net": 1196.75,
+          "probes": 212,
+          "second": 429
+        },
+        "mixture": {
+          "both": 366,
+          "expected": 1188.7335780562023,
+          "fee": 20.87,
+          "first": 419,
+          "net": 1191.13,
+          "probes": 198,
+          "second": 427
+        },
+        "never": {
+          "both": 333,
+          "expected": 1134.4299174777482,
+          "fee": 0.0,
+          "first": 395,
+          "net": 1131.0,
+          "probes": 0,
+          "second": 403
+        },
+        "own": {
+          "both": 365,
+          "expected": 1183.147174400725,
+          "fee": 22.5,
+          "first": 421,
+          "net": 1192.5,
+          "probes": 214,
+          "second": 429
+        },
+        "pairs_changed_by_probe": 65,
+        "vs_inside": {
+          "gain_inside": 12,
+          "loss_inside": 6,
+          "pair_changed": 27,
+          "probe_changed": 34
+        }
+      },
+      "off": {
+        "block": [
+          512,
+          256,
+          256
+        ],
+        "deep": [
+          20,
+          47,
+          87,
+          102
+        ],
+        "drop": [
+          {
+            "both": 241,
+            "expected": 847.5153018419555,
+            "fee": 17.62,
+            "first": 294,
+            "net": 818.38,
+            "probes": 173,
+            "second": 301
+          },
+          {
+            "both": 281,
+            "expected": 856.947759855467,
+            "fee": 17.71,
+            "first": 317,
+            "net": 902.29,
+            "probes": 173,
+            "second": 322
+          },
+          {
+            "both": 284,
+            "expected": 918.2921507396677,
+            "fee": 14.71,
+            "first": 320,
+            "net": 917.29,
+            "probes": 138,
+            "second": 328
+          },
+          {
+            "both": 292,
+            "expected": 929.8786469202514,
+            "fee": 11.97,
+            "first": 329,
+            "net": 939.03,
+            "probes": 134,
+            "second": 330
+          }
+        ],
+        "enumerated": 1065,
+        "fixed": {
+          "both": 359,
+          "expected": 1014.6672628220514,
+          "fee": 173.95,
+          "first": 414,
+          "net": 1023.05,
+          "probes": 512,
+          "second": 424
+        },
+        "groups": [
+          {
+            "both": 125,
+            "expected": 336.6959846104916,
+            "fee": 3.05,
+            "first": 126,
+            "net": 373.95,
+            "probes": 33,
+            "second": 126
+          },
+          {
+            "both": 85,
+            "expected": 327.2635265969802,
+            "fee": 2.96,
+            "first": 103,
+            "net": 290.04,
+            "probes": 33,
+            "second": 105
+          },
+          {
+            "both": 82,
+            "expected": 265.9191357127795,
+            "fee": 5.96,
+            "first": 100,
+            "net": 275.04,
+            "probes": 68,
+            "second": 99
+          },
+          {
+            "both": 74,
+            "expected": 254.33263953219583,
+            "fee": 8.7,
+            "first": 91,
+            "net": 253.3,
+            "probes": 72,
+            "second": 97
+          }
+        ],
+        "ignore": {
+          "both": 333,
+          "expected": 1113.860376325584,
+          "fee": 20.67,
+          "first": 395,
+          "net": 1108.33,
+          "probes": 206,
+          "second": 401
+        },
+        "inside": {
+          "both": 370,
+          "expected": 1185.9447648844098,
+          "fee": 22.25,
+          "first": 419,
+          "net": 1195.75,
+          "probes": 212,
+          "second": 429
+        },
+        "mixture": {
+          "both": 367,
+          "expected": 1188.7078295968756,
+          "fee": 20.87,
+          "first": 419,
+          "net": 1191.13,
+          "probes": 198,
+          "second": 426
+        },
+        "never": {
+          "both": 333,
+          "expected": 1134.530376325584,
+          "fee": 0.0,
+          "first": 395,
+          "net": 1129.0,
+          "probes": 0,
+          "second": 401
+        },
+        "own": {
+          "both": 366,
+          "expected": 1184.2112864524472,
+          "fee": 20.67,
+          "first": 420,
+          "net": 1192.33,
+          "probes": 206,
+          "second": 427
+        },
+        "pairs_changed_by_probe": 66,
+        "vs_inside": {
+          "gain_inside": 9,
+          "loss_inside": 4,
+          "pair_changed": 23,
+          "probe_changed": 35
+        }
+      },
+      "one": {
+        "block": [
+          512
+        ],
+        "deep": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "drop": [
+          {
+            "both": 238,
+            "expected": 847.2624854060542,
+            "fee": 19.33,
+            "first": 294,
+            "net": 813.67,
+            "probes": 175,
+            "second": 301
+          },
+          {
+            "both": 278,
+            "expected": 857.3368690398208,
+            "fee": 19.03,
+            "first": 318,
+            "net": 897.97,
+            "probes": 174,
+            "second": 321
+          },
+          {
+            "both": 281,
+            "expected": 917.8376619766657,
+            "fee": 16.64,
+            "first": 321,
+            "net": 913.36,
+            "probes": 143,
+            "second": 328
+          },
+          {
+            "both": 292,
+            "expected": 929.7480958289597,
+            "fee": 12.68,
+            "first": 327,
+            "net": 937.32,
+            "probes": 138,
+            "second": 331
+          }
+        ],
+        "enumerated": 1128,
+        "fixed": {
+          "both": 358,
+          "expected": 1018.5106053012323,
+          "fee": 173.95,
+          "first": 412,
+          "net": 1020.05,
+          "probes": 512,
+          "second": 424
+        },
+        "groups": [
+          {
+            "both": 125,
+            "expected": 336.79921867777927,
+            "fee": 3.23,
+            "first": 126,
+            "net": 373.77,
+            "probes": 35,
+            "second": 126
+          },
+          {
+            "both": 85,
+            "expected": 326.7248350440127,
+            "fee": 3.53,
+            "first": 102,
+            "net": 289.47,
+            "probes": 36,
+            "second": 106
+          },
+          {
+            "both": 82,
+            "expected": 266.22404210716775,
+            "fee": 5.92,
+            "first": 99,
+            "net": 274.08,
+            "probes": 67,
+            "second": 99
+          },
+          {
+            "both": 71,
+            "expected": 254.31360825487374,
+            "fee": 9.88,
+            "first": 93,
+            "net": 250.12,
+            "probes": 72,
+            "second": 96
+          }
+        ],
+        "ignore": {
+          "both": 333,
+          "expected": 1114.7263915830717,
+          "fee": 22.56,
+          "first": 393,
+          "net": 1108.44,
+          "probes": 210,
+          "second": 405
+        },
+        "inside": {
+          "both": 367,
+          "expected": 1186.7668743793038,
+          "fee": 22.25,
+          "first": 418,
+          "net": 1189.75,
+          "probes": 212,
+          "second": 427
+        },
+        "mixture": {
+          "both": 365,
+          "expected": 1190.0595606251193,
+          "fee": 20.87,
+          "first": 418,
+          "net": 1189.13,
+          "probes": 198,
+          "second": 427
+        },
+        "never": {
+          "both": 333,
+          "expected": 1137.2863915830721,
+          "fee": 0.0,
+          "first": 393,
+          "net": 1131.0,
+          "probes": 0,
+          "second": 405
+        },
+        "own": {
+          "both": 363,
+          "expected": 1184.0617040838333,
+          "fee": 22.56,
+          "first": 420,
+          "net": 1187.44,
+          "probes": 210,
+          "second": 427
+        },
+        "pairs_changed_by_probe": 62,
+        "vs_inside": {
+          "gain_inside": 11,
+          "loss_inside": 3,
+          "pair_changed": 21,
+          "probe_changed": 30
+        }
+      },
+      "random": {
+        "block": [
+          512,
+          256,
+          256
+        ],
+        "deep": [
+          68,
+          57,
+          61,
+          70
+        ],
+        "drop": [
+          {
+            "both": 242,
+            "expected": 849.6219350460265,
+            "fee": 19.61,
+            "first": 294,
+            "net": 822.39,
+            "probes": 178,
+            "second": 306
+          },
+          {
+            "both": 280,
+            "expected": 859.2105958158425,
+            "fee": 19.31,
+            "first": 317,
+            "net": 901.69,
+            "probes": 177,
+            "second": 324
+          },
+          {
+            "both": 284,
+            "expected": 919.0857774375629,
+            "fee": 16.52,
+            "first": 321,
+            "net": 918.48,
+            "probes": 141,
+            "second": 330
+          },
+          {
+            "both": 295,
+            "expected": 930.873106101544,
+            "fee": 12.42,
+            "first": 328,
+            "net": 946.58,
+            "probes": 134,
+            "second": 336
+          }
+        ],
+        "enumerated": 1095,
+        "fixed": {
+          "both": 360,
+          "expected": 1019.5479998233369,
+          "fee": 173.95,
+          "first": 411,
+          "net": 1023.05,
+          "probes": 512,
+          "second": 426
+        },
+        "groups": [
+          {
+            "both": 125,
+            "expected": 336.6418697542989,
+            "fee": 3.01,
+            "first": 126,
+            "net": 373.99,
+            "probes": 32,
+            "second": 126
+          },
+          {
+            "both": 87,
+            "expected": 327.0532089844828,
+            "fee": 3.31,
+            "first": 103,
+            "net": 294.69,
+            "probes": 33,
+            "second": 108
+          },
+          {
+            "both": 83,
+            "expected": 267.17802736276224,
+            "fee": 6.1,
+            "first": 99,
+            "net": 277.9,
+            "probes": 69,
+            "second": 102
+          },
+          {
+            "both": 72,
+            "expected": 255.39069869878136,
+            "fee": 10.2,
+            "first": 92,
+            "net": 249.8,
+            "probes": 76,
+            "second": 96
+          }
+        ],
+        "ignore": {
+          "both": 334,
+          "expected": 1115.2076616876664,
+          "fee": 22.62,
+          "first": 393,
+          "net": 1111.38,
+          "probes": 210,
+          "second": 407
+        },
+        "inside": {
+          "both": 371,
+          "expected": 1188.7793463307273,
+          "fee": 22.25,
+          "first": 420,
+          "net": 1199.75,
+          "probes": 212,
+          "second": 431
+        },
+        "mixture": {
+          "both": 368,
+          "expected": 1191.1761863820977,
+          "fee": 20.87,
+          "first": 420,
+          "net": 1196.13,
+          "probes": 198,
+          "second": 429
+        },
+        "never": {
+          "both": 334,
+          "expected": 1137.8276616876665,
+          "fee": 0.0,
+          "first": 393,
+          "net": 1134.0,
+          "probes": 0,
+          "second": 407
+        },
+        "own": {
+          "both": 367,
+          "expected": 1186.2638048003253,
+          "fee": 22.62,
+          "first": 420,
+          "net": 1196.38,
+          "probes": 210,
+          "second": 432
+        },
+        "pairs_changed_by_probe": 69,
+        "vs_inside": {
+          "gain_inside": 5,
+          "loss_inside": 1,
+          "pair_changed": 11,
+          "probe_changed": 19
+        }
+      },
+      "reverse": {
+        "block": [
+          512,
+          256,
+          256
+        ],
+        "deep": [
+          56,
+          66,
+          59,
+          75
+        ],
+        "drop": [
+          {
+            "both": 228,
+            "expected": 839.2029624613921,
+            "fee": 15.56,
+            "first": 287,
+            "net": 794.44,
+            "probes": 148,
+            "second": 295
+          },
+          {
+            "both": 270,
+            "expected": 847.8533750603146,
+            "fee": 14.69,
+            "first": 313,
+            "net": 883.31,
+            "probes": 148,
+            "second": 315
+          },
+          {
+            "both": 274,
+            "expected": 910.1723083770335,
+            "fee": 11.64,
+            "first": 314,
+            "net": 900.36,
+            "probes": 111,
+            "second": 324
+          },
+          {
+            "both": 287,
+            "expected": 922.6137563743348,
+            "fee": 10.76,
+            "first": 325,
+            "net": 930.24,
+            "probes": 118,
+            "second": 329
+          }
+        ],
+        "enumerated": 964,
+        "fixed": {
+          "both": 356,
+          "expected": 1006.7788675439836,
+          "fee": 173.95,
+          "first": 409,
+          "net": 1016.05,
+          "probes": 512,
+          "second": 425
+        },
+        "groups": [
+          {
+            "both": 125,
+            "expected": 334.07783829629966,
+            "fee": 1.99,
+            "first": 126,
+            "net": 375.01,
+            "probes": 27,
+            "second": 126
+          },
+          {
+            "both": 83,
+            "expected": 325.427425697377,
+            "fee": 2.86,
+            "first": 100,
+            "net": 286.14,
+            "probes": 27,
+            "second": 106
+          },
+          {
+            "both": 79,
+            "expected": 263.10849238065816,
+            "fee": 5.91,
+            "first": 99,
+            "net": 269.09,
+            "probes": 64,
+            "second": 97
+          },
+          {
+            "both": 66,
+            "expected": 250.66704438335682,
+            "fee": 6.79,
+            "first": 88,
+            "net": 239.21,
+            "probes": 57,
+            "second": 92
+          }
+        ],
+        "ignore": {
+          "both": 327,
+          "expected": 1112.6731716884753,
+          "fee": 17.55,
+          "first": 388,
+          "net": 1099.45,
+          "probes": 175,
+          "second": 402
+        },
+        "inside": {
+          "both": 364,
+          "expected": 1180.0056304935472,
+          "fee": 22.25,
+          "first": 418,
+          "net": 1185.75,
+          "probes": 212,
+          "second": 426
+        },
+        "mixture": {
+          "both": 359,
+          "expected": 1179.5114283105895,
+          "fee": 20.87,
+          "first": 416,
+          "net": 1177.13,
+          "probes": 198,
+          "second": 423
+        },
+        "never": {
+          "both": 327,
+          "expected": 1130.2231716884753,
+          "fee": 0.0,
+          "first": 388,
+          "net": 1117.0,
+          "probes": 0,
+          "second": 402
+        },
+        "own": {
+          "both": 353,
+          "expected": 1173.2808007576918,
+          "fee": 17.55,
+          "first": 413,
+          "net": 1169.45,
+          "probes": 175,
+          "second": 421
+        },
+        "pairs_changed_by_probe": 54,
+        "vs_inside": {
+          "gain_inside": 22,
+          "loss_inside": 4,
+          "pair_changed": 35,
+          "probe_changed": 68
+        }
+      },
+      "single": {
+        "audit": {
+          "edited": {
+            "changed_depth": 0,
+            "changed_p": 8,
+            "changed_pair": 1,
+            "changed_probe": 0,
+            "gained_retracted": 1,
+            "lost_restored": 0
+          },
+          "other": {
+            "changed_depth": 0,
+            "changed_p": 0,
+            "changed_pair": 0,
+            "changed_probe": 0,
+            "gained_retracted": 0,
+            "lost_restored": 0
+          }
+        },
+        "block": [],
+        "deep": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "drop": [
+          {
+            "both": 242,
+            "expected": 851.9706534885897,
+            "fee": 16.15,
+            "first": 293,
+            "net": 823.85,
+            "probes": 151,
+            "second": 305
+          },
+          {
+            "both": 276,
+            "expected": 856.7950597421654,
+            "fee": 18.0,
+            "first": 314,
+            "net": 893.0,
+            "probes": 159,
+            "second": 321
+          },
+          {
+            "both": 287,
+            "expected": 923.6285487609341,
+            "fee": 16.73,
+            "first": 322,
+            "net": 924.27,
+            "probes": 139,
+            "second": 332
+          },
+          {
+            "both": 299,
+            "expected": 935.1827831577923,
+            "fee": 13.59,
+            "first": 331,
+            "net": 954.41,
+            "probes": 136,
+            "second": 338
+          }
+        ],
+        "enumerated": 1101,
+        "fixed": {
+          "both": 360,
+          "expected": 1018.3554072163718,
+          "fee": 173.95,
+          "first": 413,
+          "net": 1027.05,
+          "probes": 512,
+          "second": 428
+        },
+        "groups": [
+          {
+            "both": 126,
+            "expected": 337.22169489457076,
+            "fee": 5.34,
+            "first": 127,
+            "net": 374.66,
+            "probes": 44,
+            "second": 127
+          },
+          {
+            "both": 92,
+            "expected": 332.3972886409951,
+            "fee": 3.49,
+            "first": 106,
+            "net": 305.51,
+            "probes": 36,
+            "second": 111
+          },
+          {
+            "both": 81,
+            "expected": 265.56379962222644,
+            "fee": 4.76,
+            "first": 98,
+            "net": 274.24,
+            "probes": 56,
+            "second": 100
+          },
+          {
+            "both": 69,
+            "expected": 254.00956522536822,
+            "fee": 7.9,
+            "first": 89,
+            "net": 244.1,
+            "probes": 59,
+            "second": 94
+          }
+        ],
+        "ignore": {
+          "both": 338,
+          "expected": 1118.3335306304514,
+          "fee": 21.49,
+          "first": 396,
+          "net": 1122.51,
+          "probes": 195,
+          "second": 410
+        },
+        "inside": {
+          "both": 369,
+          "expected": 1188.6279447410836,
+          "fee": 22.25,
+          "first": 420,
+          "net": 1196.75,
+          "probes": 212,
+          "second": 430
+        },
+        "mixture": {
+          "both": 366,
+          "expected": 1191.505760533282,
+          "fee": 20.87,
+          "first": 419,
+          "net": 1192.13,
+          "probes": 198,
+          "second": 428
+        },
+        "never": {
+          "both": 338,
+          "expected": 1139.8235306304516,
+          "fee": 0.0,
+          "first": 396,
+          "net": 1144.0,
+          "probes": 0,
+          "second": 410
+        },
+        "own": {
+          "both": 368,
+          "expected": 1189.1923483831606,
+          "fee": 21.49,
+          "first": 420,
+          "net": 1198.51,
+          "probes": 195,
+          "second": 432
+        },
+        "pairs_changed_by_probe": 53,
+        "vs_inside": {
+          "gain_inside": 10,
+          "loss_inside": 7,
+          "pair_changed": 25,
+          "probe_changed": 60
+        }
+      },
+      "target_prior": {
+        "block": [],
+        "deep": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "drop": [
+          {
+            "both": 249,
+            "expected": 862.4057222474869,
+            "fee": 18.49,
+            "first": 296,
+            "net": 837.51,
+            "probes": 181,
+            "second": 311
+          },
+          {
+            "both": 280,
+            "expected": 863.751223039827,
+            "fee": 18.7,
+            "first": 316,
+            "net": 902.3,
+            "probes": 184,
+            "second": 325
+          },
+          {
+            "both": 292,
+            "expected": 932.7451327264455,
+            "fee": 15.23,
+            "first": 327,
+            "net": 938.77,
+            "probes": 145,
+            "second": 335
+          },
+          {
+            "both": 298,
+            "expected": 943.5784601887153,
+            "fee": 13.76,
+            "first": 330,
+            "net": 951.24,
+            "probes": 141,
+            "second": 337
+          }
+        ],
+        "enumerated": 1132,
+        "fixed": {
+          "both": 365,
+          "expected": 1029.257802043513,
+          "fee": 173.95,
+          "first": 415,
+          "net": 1034.05,
+          "probes": 512,
+          "second": 428
+        },
+        "groups": [
+          {
+            "both": 124,
+            "expected": 338.4211238200047,
+            "fee": 3.57,
+            "first": 127,
+            "net": 372.43,
+            "probes": 36,
+            "second": 125
+          },
+          {
+            "both": 93,
+            "expected": 337.07562302766456,
+            "fee": 3.36,
+            "first": 107,
+            "net": 307.64,
+            "probes": 33,
+            "second": 111
+          },
+          {
+            "both": 81,
+            "expected": 268.08171334104605,
+            "fee": 6.83,
+            "first": 96,
+            "net": 271.17,
+            "probes": 72,
+            "second": 101
+          },
+          {
+            "both": 75,
+            "expected": 257.2483858787763,
+            "fee": 8.3,
+            "first": 93,
+            "net": 258.7,
+            "probes": 76,
+            "second": 99
+          }
+        ],
+        "ignore": {
+          "both": 340,
+          "expected": 1132.177157230563,
+          "fee": 22.06,
+          "first": 402,
+          "net": 1123.94,
+          "probes": 217,
+          "second": 404
+        },
+        "inside": {
+          "both": 376,
+          "expected": 1196.7149807163016,
+          "fee": 22.25,
+          "first": 423,
+          "net": 1212.75,
+          "probes": 212,
+          "second": 436
+        },
+        "mixture": {
+          "both": 370,
+          "expected": 1197.9953258203927,
+          "fee": 20.87,
+          "first": 420,
+          "net": 1202.13,
+          "probes": 198,
+          "second": 433
+        },
+        "never": {
+          "both": 340,
+          "expected": 1154.2371572305628,
+          "fee": 0.0,
+          "first": 402,
+          "net": 1146.0,
+          "probes": 0,
+          "second": 404
+        },
+        "own": {
+          "both": 373,
+          "expected": 1200.8268460674917,
+          "fee": 22.06,
+          "first": 423,
+          "net": 1209.94,
+          "probes": 217,
+          "second": 436
+        },
+        "pairs_changed_by_probe": 63,
+        "vs_inside": {
+          "gain_inside": 15,
+          "loss_inside": 17,
+          "pair_changed": 36,
+          "probe_changed": 57
+        }
+      },
+      "three": {
+        "block": [
+          512,
+          512,
+          512
+        ],
+        "deep": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "drop": [
+          {
+            "both": 246,
+            "expected": 854.2740322729378,
+            "fee": 19.24,
+            "first": 293,
+            "net": 825.76,
+            "probes": 175,
+            "second": 306
+          },
+          {
+            "both": 281,
+            "expected": 860.2950758206146,
+            "fee": 18.98,
+            "first": 316,
+            "net": 899.02,
+            "probes": 174,
+            "second": 321
+          },
+          {
+            "both": 289,
+            "expected": 923.4409431773079,
+            "fee": 15.45,
+            "first": 321,
+            "net": 927.55,
+            "probes": 133,
+            "second": 333
+          },
+          {
+            "both": 297,
+            "expected": 934.4597825771232,
+            "fee": 12.12,
+            "first": 327,
+            "net": 947.88,
+            "probes": 130,
+            "second": 336
+          }
+        ],
+        "enumerated": 1063,
+        "fixed": {
+          "both": 364,
+          "expected": 1021.4791836122872,
+          "fee": 173.95,
+          "first": 413,
+          "net": 1032.05,
+          "probes": 512,
+          "second": 429
+        },
+        "groups": [
+          {
+            "both": 125,
+            "expected": 336.54924567639,
+            "fee": 2.69,
+            "first": 126,
+            "net": 374.31,
+            "probes": 29,
+            "second": 126
+          },
+          {
+            "both": 90,
+            "expected": 330.52820212871325,
+            "fee": 2.95,
+            "first": 103,
+            "net": 301.05,
+            "probes": 30,
+            "second": 111
+          },
+          {
+            "both": 82,
+            "expected": 267.3823347720198,
+            "fee": 6.48,
+            "first": 98,
+            "net": 272.52,
+            "probes": 71,
+            "second": 99
+          },
+          {
+            "both": 74,
+            "expected": 256.3634953722046,
+            "fee": 9.81,
+            "first": 92,
+            "net": 252.19,
+            "probes": 74,
+            "second": 96
+          }
+        ],
+        "ignore": {
+          "both": 337,
+          "expected": 1117.743133036186,
+          "fee": 21.93,
+          "first": 395,
+          "net": 1121.07,
+          "probes": 204,
+          "second": 411
+        },
+        "inside": {
+          "both": 373,
+          "expected": 1190.7071077544142,
+          "fee": 22.25,
+          "first": 421,
+          "net": 1204.75,
+          "probes": 212,
+          "second": 433
+        },
+        "mixture": {
+          "both": 369,
+          "expected": 1193.3324085662707,
+          "fee": 20.87,
+          "first": 420,
+          "net": 1199.13,
+          "probes": 198,
+          "second": 431
+        },
+        "never": {
+          "both": 337,
+          "expected": 1139.6731330361858,
+          "fee": 0.0,
+          "first": 395,
+          "net": 1143.0,
+          "probes": 0,
+          "second": 411
+        },
+        "own": {
+          "both": 371,
+          "expected": 1190.8232779493278,
+          "fee": 21.93,
+          "first": 419,
+          "net": 1200.07,
+          "probes": 204,
+          "second": 432
+        },
+        "pairs_changed_by_probe": 62,
+        "vs_inside": {
+          "gain_inside": 2,
+          "loss_inside": 2,
+          "pair_changed": 5,
+          "probe_changed": 16
+        }
+      },
+      "two": {
+        "audit": {
+          "edited": {
+            "changed_depth": 0,
+            "changed_p": 8,
+            "changed_pair": 0,
+            "changed_probe": 1,
+            "gained_retracted": 0,
+            "lost_restored": 0
+          },
+          "other": {
+            "changed_depth": 0,
+            "changed_p": 0,
+            "changed_pair": 0,
+            "changed_probe": 0,
+            "gained_retracted": 0,
+            "lost_restored": 0
+          }
+        },
+        "block": [
+          512,
+          512
+        ],
+        "deep": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "drop": [
+          {
+            "both": 243,
+            "expected": 854.5908621921336,
+            "fee": 19.18,
+            "first": 293,
+            "net": 819.82,
+            "probes": 176,
+            "second": 303
+          },
+          {
+            "both": 279,
+            "expected": 859.8196137764328,
+            "fee": 19.34,
+            "first": 316,
+            "net": 895.66,
+            "probes": 178,
+            "second": 320
+          },
+          {
+            "both": 288,
+            "expected": 924.7890075546038,
+            "fee": 15.99,
+            "first": 322,
+            "net": 926.01,
+            "probes": 139,
+            "second": 332
+          },
+          {
+            "both": 297,
+            "expected": 936.6936363920736,
+            "fee": 12.6,
+            "first": 329,
+            "net": 948.4,
+            "probes": 137,
+            "second": 335
+          }
+        ],
+        "enumerated": 1089,
+        "fixed": {
+          "both": 365,
+          "expected": 1021.894780738734,
+          "fee": 173.95,
+          "first": 414,
+          "net": 1036.05,
+          "probes": 512,
+          "second": 431
+        },
+        "groups": [
+          {
+            "both": 126,
+            "expected": 337.3735111129477,
+            "fee": 3.19,
+            "first": 127,
+            "net": 376.81,
+            "probes": 34,
+            "second": 127
+          },
+          {
+            "both": 90,
+            "expected": 332.1447595286485,
+            "fee": 3.03,
+            "first": 104,
+            "net": 300.97,
+            "probes": 32,
+            "second": 110
+          },
+          {
+            "both": 81,
+            "expected": 267.17536575047745,
+            "fee": 6.38,
+            "first": 98,
+            "net": 270.62,
+            "probes": 71,
+            "second": 98
+          },
+          {
+            "both": 72,
+            "expected": 255.2707369130077,
+            "fee": 9.77,
+            "first": 91,
+            "net": 248.23,
+            "probes": 73,
+            "second": 95
+          }
+        ],
+        "ignore": {
+          "both": 336,
+          "expected": 1117.1106877434706,
+          "fee": 22.37,
+          "first": 396,
+          "net": 1116.63,
+          "probes": 210,
+          "second": 407
+        },
+        "inside": {
+          "both": 373,
+          "expected": 1190.7722218784043,
+          "fee": 22.25,
+          "first": 422,
+          "net": 1204.75,
+          "probes": 212,
+          "second": 432
+        },
+        "mixture": {
+          "both": 369,
+          "expected": 1193.3109878626706,
+          "fee": 20.87,
+          "first": 421,
+          "net": 1198.13,
+          "probes": 198,
+          "second": 429
+        },
+        "never": {
+          "both": 336,
+          "expected": 1139.4806877434708,
+          "fee": 0.0,
+          "first": 396,
+          "net": 1139.0,
+          "probes": 0,
+          "second": 407
+        },
+        "own": {
+          "both": 369,
+          "expected": 1191.9643733050816,
+          "fee": 22.37,
+          "first": 420,
+          "net": 1196.63,
+          "probes": 210,
+          "second": 430
+        },
+        "pairs_changed_by_probe": 66,
+        "vs_inside": {
+          "gain_inside": 6,
+          "loss_inside": 4,
+          "pair_changed": 14,
+          "probe_changed": 23
+        }
+      }
+    },
+    "sha256": "b17723d11aafa753eaba3c20c4d69b37f8875418166a35a3b87169c7a8928245",
+    "single": [
+      [
+        1.0,
+        0.15283567516356042,
+        0.3898390629976656
+      ]
+    ],
+    "upper": {
+      "both": {
+        "captured_negative": 3,
+        "captured_positive": 11,
+        "ceiling": 376.0,
+        "gain_negative": 5,
+        "gain_positive": 13
+      },
+      "expected": {
+        "captured_negative": 8,
+        "captured_positive": 26,
+        "ceiling": 1191.9264534978759,
+        "gain_negative": 12,
+        "gain_positive": 40
+      },
+      "net": {
+        "captured_negative": 15,
+        "captured_positive": 16,
+        "ceiling": 1217.8300000000002,
+        "gain_negative": 21,
+        "gain_positive": 28
+      }
+    }
+  },
+  "b": {
+    "mixture": [
+      [
+        0.49131049237021024,
+        0.05957666231159103,
+        0.19396956215141126
+      ],
+      [
+        0.5086895076297888,
+        0.23892035277346796,
+        0.7685037376196906
+      ]
+    ],
+    "passed": false,
+    "replica_max": 5.551115123125783e-16,
+    "scores": {
+      "after": {
+        "block": [
+          512,
+          256,
+          256
+        ],
+        "deep": [
+          68,
+          87,
+          57,
+          44
+        ],
+        "drop": [
+          {
+            "both": 237,
+            "expected": 843.6685404581879,
+            "fee": 17.23,
+            "first": 281,
+            "net": 806.77,
+            "probes": 171,
+            "second": 306
+          },
+          {
+            "both": 258,
+            "expected": 849.2919013715031,
+            "fee": 16.47,
+            "first": 296,
+            "net": 852.53,
+            "probes": 157,
+            "second": 315
+          },
+          {
+            "both": 304,
+            "expected": 932.6987366024633,
+            "fee": 14.13,
+            "first": 331,
+            "net": 960.87,
+            "probes": 134,
+            "second": 340
+          },
+          {
+            "both": 290,
+            "expected": 925.5115814632749,
+            "fee": 12.59,
+            "first": 319,
+            "net": 931.41,
+            "probes": 132,
+            "second": 335
+          }
+        ],
+        "enumerated": 1136,
+        "fixed": {
+          "both": 366,
+          "expected": 1011.489013777705,
+          "fee": 170.67,
+          "first": 412,
+          "net": 1047.33,
+          "probes": 512,
+          "second": 440
+        },
+        "groups": [
+          {
+            "both": 126,
+            "expected": 340.0550461736219,
+            "fee": 2.91,
+            "first": 128,
+            "net": 377.09,
+            "probes": 27,
+            "second": 126
+          },
+          {
+            "both": 105,
+            "expected": 334.4316852603066,
+            "fee": 3.67,
+            "first": 113,
+            "net": 331.33,
+            "probes": 41,
+            "second": 117
+          },
+          {
+            "both": 59,
+            "expected": 251.02485002934637,
+            "fee": 6.01,
+            "first": 78,
+            "net": 222.99,
+            "probes": 64,
+            "second": 92
+          },
+          {
+            "both": 73,
+            "expected": 258.2120051685348,
+            "fee": 7.55,
+            "first": 90,
+            "net": 252.45,
+            "probes": 66,
+            "second": 97
+          }
+        ],
+        "ignore": {
+          "both": 334,
+          "expected": 1114.7167141144332,
+          "fee": 20.14,
+          "first": 384,
+          "net": 1115.86,
+          "probes": 198,
+          "second": 418
+        },
+        "inside": {
+          "both": 365,
+          "expected": 1184.1049635475456,
+          "fee": 18.71,
+          "first": 411,
+          "net": 1191.29,
+          "probes": 196,
+          "second": 434
+        },
+        "mixture": {
+          "both": 367,
+          "expected": 1185.6535339874467,
+          "fee": 18.76,
+          "first": 412,
+          "net": 1195.24,
+          "probes": 192,
+          "second": 435
+        },
+        "never": {
+          "both": 334,
+          "expected": 1134.8567141144333,
+          "fee": 0.0,
+          "first": 384,
+          "net": 1136.0,
+          "probes": 0,
+          "second": 418
+        },
+        "own": {
+          "both": 363,
+          "expected": 1183.7235866318097,
+          "fee": 20.14,
+          "first": 409,
+          "net": 1183.86,
+          "probes": 198,
+          "second": 432
+        },
+        "pairs_changed_by_probe": 60,
+        "vs_inside": {
+          "gain_inside": 3,
+          "loss_inside": 4,
+          "pair_changed": 9,
+          "probe_changed": 21
+        }
+      },
+      "entropy": {
+        "block": [
+          512,
+          256,
+          256
+        ],
+        "deep": [
+          13,
+          36,
+          101,
+          106
+        ],
+        "drop": [
+          {
+            "both": 235,
+            "expected": 842.8316760980276,
+            "fee": 17.11,
+            "first": 283,
+            "net": 806.89,
+            "probes": 176,
+            "second": 306
+          },
+          {
+            "both": 258,
+            "expected": 849.9425969331564,
+            "fee": 15.66,
+            "first": 300,
+            "net": 857.34,
+            "probes": 163,
+            "second": 315
+          },
+          {
+            "both": 303,
+            "expected": 931.834329524028,
+            "fee": 13.48,
+            "first": 330,
+            "net": 960.52,
+            "probes": 144,
+            "second": 341
+          },
+          {
+            "both": 287,
+            "expected": 924.5998395354961,
+            "fee": 12.1,
+            "first": 320,
+            "net": 928.9,
+            "probes": 138,
+            "second": 334
+          }
+        ],
+        "enumerated": 1155,
+        "fixed": {
+          "both": 364,
+          "expected": 1010.1989611533196,
+          "fee": 170.67,
+          "first": 412,
+          "net": 1043.33,
+          "probes": 512,
+          "second": 438
+        },
+        "groups": [
+          {
+            "both": 126,
+            "expected": 340.23780459887513,
+            "fee": 2.34,
+            "first": 128,
+            "net": 377.66,
+            "probes": 31,
+            "second": 126
+          },
+          {
+            "both": 103,
+            "expected": 333.1268837637463,
+            "fee": 3.79,
+            "first": 111,
+            "net": 327.21,
+            "probes": 44,
+            "second": 117
+          },
+          {
+            "both": 58,
+            "expected": 251.23515117287474,
+            "fee": 5.97,
+            "first": 81,
+            "net": 224.03,
+            "probes": 63,
+            "second": 91
+          },
+          {
+            "both": 74,
+            "expected": 258.46964116140657,
+            "fee": 7.35,
+            "first": 91,
+            "net": 255.65,
+            "probes": 69,
+            "second": 98
+          }
+        ],
+        "ignore": {
+          "both": 329,
+          "expected": 1114.415018929063,
+          "fee": 19.45,
+          "first": 383,
+          "net": 1109.55,
+          "probes": 207,
+          "second": 417
+        },
+        "inside": {
+          "both": 361,
+          "expected": 1183.2361234881425,
+          "fee": 18.71,
+          "first": 410,
+          "net": 1184.29,
+          "probes": 196,
+          "second": 432
+        },
+        "mixture": {
+          "both": 363,
+          "expected": 1184.8461253192827,
+          "fee": 18.76,
+          "first": 411,
+          "net": 1188.24,
+          "probes": 192,
+          "second": 433
+        },
+        "never": {
+          "both": 329,
+          "expected": 1133.865018929063,
+          "fee": 0.0,
+          "first": 383,
+          "net": 1129.0,
+          "probes": 0,
+          "second": 417
+        },
+        "own": {
+          "both": 361,
+          "expected": 1183.0694806969027,
+          "fee": 19.45,
+          "first": 411,
+          "net": 1184.55,
+          "probes": 207,
+          "second": 432
+        },
+        "pairs_changed_by_probe": 57,
+        "vs_inside": {
+          "gain_inside": 1,
+          "loss_inside": 0,
+          "pair_changed": 3,
+          "probe_changed": 16
+        }
+      },
+      "external": {
+        "audit": {
+          "edited": {
+            "changed_depth": 3,
+            "changed_p": 8,
+            "changed_pair": 1,
+            "changed_probe": 1,
+            "gained_retracted": 0,
+            "lost_restored": 1
+          },
+          "other": {
+            "changed_depth": 3,
+            "changed_p": 3,
+            "changed_pair": 0,
+            "changed_probe": 0,
+            "gained_retracted": 0,
+            "lost_restored": 0
+          }
+        },
+        "block": [],
+        "deep": [
+          53,
+          82,
+          66,
+          55
+        ],
+        "drop": [
+          {
+            "both": 236,
+            "expected": 844.1331400567326,
+            "fee": 16.99,
+            "first": 283,
+            "net": 807.01,
+            "probes": 173,
+            "second": 305
+          },
+          {
+            "both": 258,
+            "expected": 850.0176899312655,
+            "fee": 15.18,
+            "first": 299,
+            "net": 855.82,
+            "probes": 156,
+            "second": 314
+          },
+          {
+            "both": 304,
+            "expected": 932.9859854175086,
+            "fee": 12.74,
+            "first": 331,
+            "net": 963.26,
+            "probes": 133,
+            "second": 341
+          },
+          {
+            "both": 288,
+            "expected": 926.2783699705494,
+            "fee": 11.22,
+            "first": 320,
+            "net": 929.78,
+            "probes": 126,
+            "second": 333
+          }
+        ],
+        "enumerated": 1134,
+        "fixed": {
+          "both": 365,
+          "expected": 1011.2301808133028,
+          "fee": 170.67,
+          "first": 413,
+          "net": 1045.33,
+          "probes": 512,
+          "second": 438
+        },
+        "groups": [
+          {
+            "both": 126,
+            "expected": 340.33858840195285,
+            "fee": 1.72,
+            "first": 128,
+            "net": 378.28,
+            "probes": 23,
+            "second": 126
+          },
+          {
+            "both": 104,
+            "expected": 334.45403852741987,
+            "fee": 3.53,
+            "first": 112,
+            "net": 329.47,
+            "probes": 40,
+            "second": 117
+          },
+          {
+            "both": 58,
+            "expected": 251.48574304117676,
+            "fee": 5.97,
+            "first": 80,
+            "net": 222.03,
+            "probes": 63,
+            "second": 90
+          },
+          {
+            "both": 74,
+            "expected": 258.193358488136,
+            "fee": 7.49,
+            "first": 91,
+            "net": 255.51,
+            "probes": 70,
+            "second": 98
+          }
+        ],
+        "ignore": {
+          "both": 331,
+          "expected": 1116.9415788586057,
+          "fee": 18.71,
+          "first": 385,
+          "net": 1114.29,
+          "probes": 196,
+          "second": 417
+        },
+        "inside": {
+          "both": 362,
+          "expected": 1184.4717284586854,
+          "fee": 18.71,
+          "first": 411,
+          "net": 1185.29,
+          "probes": 196,
+          "second": 431
+        },
+        "mixture": {
+          "both": 364,
+          "expected": 1186.0817302898254,
+          "fee": 18.76,
+          "first": 412,
+          "net": 1189.24,
+          "probes": 192,
+          "second": 432
+        },
+        "never": {
+          "both": 331,
+          "expected": 1135.6515788586057,
+          "fee": 0.0,
+          "first": 385,
+          "net": 1133.0,
+          "probes": 0,
+          "second": 417
+        },
+        "own": {
+          "both": 362,
+          "expected": 1184.4717284586854,
+          "fee": 18.71,
+          "first": 411,
+          "net": 1185.29,
+          "probes": 196,
+          "second": 431
+        },
+        "pairs_changed_by_probe": 55,
+        "vs_inside": {
+          "gain_inside": 0,
+          "loss_inside": 0,
+          "pair_changed": 0,
+          "probe_changed": 0
+        }
+      },
+      "inside": {
+        "audit": {
+          "edited": {
+            "changed_depth": 3,
+            "changed_p": 8,
+            "changed_pair": 1,
+            "changed_probe": 1,
+            "gained_retracted": 0,
+            "lost_restored": 1
+          },
+          "other": {
+            "changed_depth": 3,
+            "changed_p": 3,
+            "changed_pair": 0,
+            "changed_probe": 0,
+            "gained_retracted": 0,
+            "lost_restored": 0
+          }
+        },
+        "block": [
+          512,
+          256,
+          256
+        ],
+        "deep": [
+          53,
+          82,
+          66,
+          55
+        ],
+        "drop": [
+          {
+            "both": 236,
+            "expected": 844.1331400567326,
+            "fee": 16.99,
+            "first": 283,
+            "net": 807.01,
+            "probes": 173,
+            "second": 305
+          },
+          {
+            "both": 258,
+            "expected": 850.0176899312655,
+            "fee": 15.18,
+            "first": 299,
+            "net": 855.82,
+            "probes": 156,
+            "second": 314
+          },
+          {
+            "both": 304,
+            "expected": 932.9859854175086,
+            "fee": 12.74,
+            "first": 331,
+            "net": 963.26,
+            "probes": 133,
+            "second": 341
+          },
+          {
+            "both": 288,
+            "expected": 926.2783699705494,
+            "fee": 11.22,
+            "first": 320,
+            "net": 929.78,
+            "probes": 126,
+            "second": 333
+          }
+        ],
+        "enumerated": 1134,
+        "fixed": {
+          "both": 365,
+          "expected": 1011.2301808133028,
+          "fee": 170.67,
+          "first": 413,
+          "net": 1045.33,
+          "probes": 512,
+          "second": 438
+        },
+        "groups": [
+          {
+            "both": 126,
+            "expected": 340.33858840195285,
+            "fee": 1.72,
+            "first": 128,
+            "net": 378.28,
+            "probes": 23,
+            "second": 126
+          },
+          {
+            "both": 104,
+            "expected": 334.45403852741987,
+            "fee": 3.53,
+            "first": 112,
+            "net": 329.47,
+            "probes": 40,
+            "second": 117
+          },
+          {
+            "both": 58,
+            "expected": 251.48574304117676,
+            "fee": 5.97,
+            "first": 80,
+            "net": 222.03,
+            "probes": 63,
+            "second": 90
+          },
+          {
+            "both": 74,
+            "expected": 258.193358488136,
+            "fee": 7.49,
+            "first": 91,
+            "net": 255.51,
+            "probes": 70,
+            "second": 98
+          }
+        ],
+        "ignore": {
+          "both": 331,
+          "expected": 1116.9415788586057,
+          "fee": 18.71,
+          "first": 385,
+          "net": 1114.29,
+          "probes": 196,
+          "second": 417
+        },
+        "inside": {
+          "both": 362,
+          "expected": 1184.4717284586854,
+          "fee": 18.71,
+          "first": 411,
+          "net": 1185.29,
+          "probes": 196,
+          "second": 431
+        },
+        "mixture": {
+          "both": 364,
+          "expected": 1186.0817302898254,
+          "fee": 18.76,
+          "first": 412,
+          "net": 1189.24,
+          "probes": 192,
+          "second": 432
+        },
+        "never": {
+          "both": 331,
+          "expected": 1135.6515788586057,
+          "fee": 0.0,
+          "first": 385,
+          "net": 1133.0,
+          "probes": 0,
+          "second": 417
+        },
+        "own": {
+          "both": 362,
+          "expected": 1184.4717284586854,
+          "fee": 18.71,
+          "first": 411,
+          "net": 1185.29,
+          "probes": 196,
+          "second": 431
+        },
+        "pairs_changed_by_probe": 55,
+        "vs_inside": {
+          "gain_inside": 0,
+          "loss_inside": 0,
+          "pair_changed": 0,
+          "probe_changed": 0
+        }
+      },
+      "late": {
+        "block": [
+          512,
+          256,
+          256
+        ],
+        "deep": [
+          49,
+          79,
+          68,
+          60
+        ],
+        "drop": [
+          {
+            "both": 228,
+            "expected": 842.5835255338519,
+            "fee": 16.71,
+            "first": 280,
+            "net": 792.29,
+            "probes": 171,
+            "second": 301
+          },
+          {
+            "both": 253,
+            "expected": 851.1931706592277,
+            "fee": 14.78,
+            "first": 297,
+            "net": 847.22,
+            "probes": 151,
+            "second": 312
+          },
+          {
+            "both": 299,
+            "expected": 931.1529776763981,
+            "fee": 12.65,
+            "first": 328,
+            "net": 953.35,
+            "probes": 128,
+            "second": 339
+          },
+          {
+            "both": 282,
+            "expected": 923.9457261751465,
+            "fee": 10.79,
+            "first": 319,
+            "net": 919.21,
+            "probes": 123,
+            "second": 329
+          }
+        ],
+        "enumerated": 1093,
+        "fixed": {
+          "both": 361,
+          "expected": 1009.5506689764495,
+          "fee": 170.67,
+          "first": 411,
+          "net": 1037.33,
+          "probes": 512,
+          "second": 436
+        },
+        "groups": [
+          {
+            "both": 126,
+            "expected": 340.37494114768947,
+            "fee": 1.6,
+            "first": 128,
+            "net": 378.4,
+            "probes": 20,
+            "second": 126
+          },
+          {
+            "both": 101,
+            "expected": 331.7652960223137,
+            "fee": 3.53,
+            "first": 111,
+            "net": 323.47,
+            "probes": 40,
+            "second": 115
+          },
+          {
+            "both": 55,
+            "expected": 251.8054890051434,
+            "fee": 5.66,
+            "first": 80,
+            "net": 217.34,
+            "probes": 63,
+            "second": 88
+          },
+          {
+            "both": 72,
+            "expected": 259.0127405063949,
+            "fee": 7.52,
+            "first": 89,
+            "net": 251.48,
+            "probes": 68,
+            "second": 98
+          }
+        ],
+        "ignore": {
+          "both": 325,
+          "expected": 1114.6725428640189,
+          "fee": 18.31,
+          "first": 385,
+          "net": 1100.69,
+          "probes": 191,
+          "second": 409
+        },
+        "inside": {
+          "both": 356,
+          "expected": 1182.0966625379383,
+          "fee": 18.71,
+          "first": 410,
+          "net": 1174.29,
+          "probes": 196,
+          "second": 427
+        },
+        "mixture": {
+          "both": 359,
+          "expected": 1183.6993193744256,
+          "fee": 18.76,
+          "first": 411,
+          "net": 1181.24,
+          "probes": 192,
+          "second": 430
+        },
+        "never": {
+          "both": 325,
+          "expected": 1132.9825428640186,
+          "fee": 0.0,
+          "first": 385,
+          "net": 1119.0,
+          "probes": 0,
+          "second": 409
+        },
+        "own": {
+          "both": 354,
+          "expected": 1182.9584666815415,
+          "fee": 18.31,
+          "first": 408,
+          "net": 1170.69,
+          "probes": 191,
+          "second": 427
+        },
+        "pairs_changed_by_probe": 61,
+        "vs_inside": {
+          "gain_inside": 10,
+          "loss_inside": 2,
+          "pair_changed": 19,
+          "probe_changed": 21
+        }
+      },
+      "mixture": {
+        "audit": {
+          "edited": {
+            "changed_depth": 0,
+            "changed_p": 8,
+            "changed_pair": 1,
+            "changed_probe": 1,
+            "gained_retracted": 0,
+            "lost_restored": 1
+          },
+          "other": {
+            "changed_depth": 0,
+            "changed_p": 0,
+            "changed_pair": 0,
+            "changed_probe": 0,
+            "gained_retracted": 0,
+            "lost_restored": 0
+          }
+        },
+        "block": [],
+        "deep": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "drop": [
+          {
+            "both": 240,
+            "expected": 845.1461776892838,
+            "fee": 16.77,
+            "first": 285,
+            "net": 817.23,
+            "probes": 170,
+            "second": 309
+          },
+          {
+            "both": 260,
+            "expected": 851.5135892635503,
+            "fee": 15.23,
+            "first": 299,
+            "net": 861.77,
+            "probes": 152,
+            "second": 318
+          },
+          {
+            "both": 307,
+            "expected": 934.3939776148006,
+            "fee": 13.0,
+            "first": 333,
+            "net": 969.0,
+            "probes": 129,
+            "second": 342
+          },
+          {
+            "both": 291,
+            "expected": 927.3548778771572,
+            "fee": 11.28,
+            "first": 322,
+            "net": 937.72,
+            "probes": 125,
+            "second": 336
+          }
+        ],
+        "enumerated": 1123,
+        "fixed": {
+          "both": 364,
+          "expected": 1012.1208971979389,
+          "fee": 170.67,
+          "first": 414,
+          "net": 1044.33,
+          "probes": 512,
+          "second": 437
+        },
+        "groups": [
+          {
+            "both": 126,
+            "expected": 340.9900297923135,
+            "fee": 1.99,
+            "first": 128,
+            "net": 378.01,
+            "probes": 22,
+            "second": 126
+          },
+          {
+            "both": 106,
+            "expected": 334.62261821804697,
+            "fee": 3.53,
+            "first": 114,
+            "net": 333.47,
+            "probes": 40,
+            "second": 117
+          },
+          {
+            "both": 59,
+            "expected": 251.7422298667966,
+            "fee": 5.76,
+            "first": 80,
+            "net": 226.24,
+            "probes": 63,
+            "second": 93
+          },
+          {
+            "both": 75,
+            "expected": 258.7813296044402,
+            "fee": 7.48,
+            "first": 91,
+            "net": 257.52,
+            "probes": 67,
+            "second": 99
+          }
+        ],
+        "ignore": {
+          "both": 335,
+          "expected": 1117.5187060048193,
+          "fee": 18.76,
+          "first": 387,
+          "net": 1122.24,
+          "probes": 192,
+          "second": 419
+        },
+        "inside": {
+          "both": 363,
+          "expected": 1184.740443171445,
+          "fee": 18.71,
+          "first": 413,
+          "net": 1189.29,
+          "probes": 196,
+          "second": 432
+        },
+        "mixture": {
+          "both": 366,
+          "expected": 1186.1362074815975,
+          "fee": 18.76,
+          "first": 413,
+          "net": 1195.24,
+          "probes": 192,
+          "second": 435
+        },
+        "never": {
+          "both": 335,
+          "expected": 1136.2787060048195,
+          "fee": 0.0,
+          "first": 387,
+          "net": 1141.0,
+          "probes": 0,
+          "second": 419
+        },
+        "own": {
+          "both": 366,
+          "expected": 1186.1362074815975,
+          "fee": 18.76,
+          "first": 413,
+          "net": 1195.24,
+          "probes": 192,
+          "second": 435
+        },
+        "pairs_changed_by_probe": 57,
+        "vs_inside": {
+          "gain_inside": 2,
+          "loss_inside": 6,
+          "pair_changed": 16,
+          "probe_changed": 21
+        }
+      },
+      "no_read": {
+        "audit": {
+          "edited": {
+            "changed_depth": 2,
+            "changed_p": 8,
+            "changed_pair": 1,
+            "changed_probe": 1,
+            "gained_retracted": 0,
+            "lost_restored": 1
+          },
+          "other": {
+            "changed_depth": 2,
+            "changed_p": 2,
+            "changed_pair": 0,
+            "changed_probe": 1,
+            "gained_retracted": 0,
+            "lost_restored": 0
+          }
+        },
+        "block": [
+          512,
+          256,
+          256
+        ],
+        "deep": [
+          74,
+          103,
+          39,
+          40
+        ],
+        "drop": [
+          {
+            "both": 235,
+            "expected": 843.3332192957962,
+            "fee": 16.38,
+            "first": 283,
+            "net": 804.62,
+            "probes": 168,
+            "second": 303
+          },
+          {
+            "both": 258,
+            "expected": 850.0711743139411,
+            "fee": 15.26,
+            "first": 299,
+            "net": 854.74,
+            "probes": 158,
+            "second": 313
+          },
+          {
+            "both": 302,
+            "expected": 931.8766187518006,
+            "fee": 13.29,
+            "first": 330,
+            "net": 957.71,
+            "probes": 134,
+            "second": 339
+          },
+          {
+            "both": 288,
+            "expected": 924.3857453975929,
+            "fee": 11.62,
+            "first": 321,
+            "net": 929.38,
+            "probes": 131,
+            "second": 332
+          }
+        ],
+        "enumerated": 1128,
+        "fixed": {
+          "both": 364,
+          "expected": 1009.6715863785028,
+          "fee": 170.67,
+          "first": 411,
+          "net": 1042.33,
+          "probes": 512,
+          "second": 438
+        },
+        "groups": [
+          {
+            "both": 126,
+            "expected": 339.88903329058076,
+            "fee": 2.47,
+            "first": 128,
+            "net": 377.53,
+            "probes": 29,
+            "second": 126
+          },
+          {
+            "both": 103,
+            "expected": 333.1510782724358,
+            "fee": 3.59,
+            "first": 112,
+            "net": 327.41,
+            "probes": 39,
+            "second": 116
+          },
+          {
+            "both": 59,
+            "expected": 251.34563383457635,
+            "fee": 5.56,
+            "first": 81,
+            "net": 224.44,
+            "probes": 63,
+            "second": 90
+          },
+          {
+            "both": 73,
+            "expected": 258.8365071887841,
+            "fee": 7.23,
+            "first": 90,
+            "net": 252.77,
+            "probes": 66,
+            "second": 97
+          }
+        ],
+        "ignore": {
+          "both": 329,
+          "expected": 1114.5325894073367,
+          "fee": 18.85,
+          "first": 381,
+          "net": 1110.15,
+          "probes": 197,
+          "second": 419
+        },
+        "inside": {
+          "both": 364,
+          "expected": 1183.513280489997,
+          "fee": 18.71,
+          "first": 412,
+          "net": 1190.29,
+          "probes": 196,
+          "second": 433
+        },
+        "mixture": {
+          "both": 365,
+          "expected": 1184.8820994709151,
+          "fee": 18.76,
+          "first": 412,
+          "net": 1193.24,
+          "probes": 192,
+          "second": 435
+        },
+        "never": {
+          "both": 329,
+          "expected": 1133.3825894073366,
+          "fee": 0.0,
+          "first": 381,
+          "net": 1129.0,
+          "probes": 0,
+          "second": 419
+        },
+        "own": {
+          "both": 361,
+          "expected": 1183.222252586377,
+          "fee": 18.85,
+          "first": 411,
+          "net": 1182.15,
+          "probes": 197,
+          "second": 429
+        },
+        "pairs_changed_by_probe": 60,
+        "vs_inside": {
+          "gain_inside": 7,
+          "loss_inside": 6,
+          "pair_changed": 21,
+          "probe_changed": 32
+        }
+      },
+      "off": {
+        "block": [
+          512,
+          256,
+          256
+        ],
+        "deep": [
+          72,
+          93,
+          51,
+          40
+        ],
+        "drop": [
+          {
+            "both": 231,
+            "expected": 839.7644248012233,
+            "fee": 15.89,
+            "first": 283,
+            "net": 796.11,
+            "probes": 163,
+            "second": 298
+          },
+          {
+            "both": 256,
+            "expected": 849.851824022993,
+            "fee": 14.45,
+            "first": 299,
+            "net": 850.55,
+            "probes": 145,
+            "second": 310
+          },
+          {
+            "both": 300,
+            "expected": 927.5332724262217,
+            "fee": 12.77,
+            "first": 330,
+            "net": 954.23,
+            "probes": 123,
+            "second": 337
+          },
+          {
+            "both": 284,
+            "expected": 921.2104765663597,
+            "fee": 10.29,
+            "first": 321,
+            "net": 921.71,
+            "probes": 118,
+            "second": 327
+          }
+        ],
+        "enumerated": 1074,
+        "fixed": {
+          "both": 360,
+          "expected": 1008.7779697302587,
+          "fee": 170.67,
+          "first": 412,
+          "net": 1036.33,
+          "probes": 512,
+          "second": 435
+        },
+        "groups": [
+          {
+            "both": 126,
+            "expected": 339.68890780437596,
+            "fee": 1.91,
+            "first": 128,
+            "net": 378.09,
+            "probes": 20,
+            "second": 126
+          },
+          {
+            "both": 101,
+            "expected": 329.60150858260624,
+            "fee": 3.35,
+            "first": 112,
+            "net": 323.65,
+            "probes": 38,
+            "second": 114
+          },
+          {
+            "both": 57,
+            "expected": 251.92006017937743,
+            "fee": 5.03,
+            "first": 81,
+            "net": 219.97,
+            "probes": 60,
+            "second": 87
+          },
+          {
+            "both": 73,
+            "expected": 258.24285603923954,
+            "fee": 7.51,
+            "first": 90,
+            "net": 252.49,
+            "probes": 65,
+            "second": 97
+          }
+        ],
+        "ignore": {
+          "both": 327,
+          "expected": 1112.6892409740735,
+          "fee": 17.8,
+          "first": 384,
+          "net": 1109.2,
+          "probes": 183,
+          "second": 416
+        },
+        "inside": {
+          "both": 361,
+          "expected": 1181.9617346285838,
+          "fee": 18.71,
+          "first": 413,
+          "net": 1184.29,
+          "probes": 196,
+          "second": 429
+        },
+        "mixture": {
+          "both": 363,
+          "expected": 1183.3612832467682,
+          "fee": 18.76,
+          "first": 414,
+          "net": 1189.24,
+          "probes": 192,
+          "second": 431
+        },
+        "never": {
+          "both": 327,
+          "expected": 1130.4892409740735,
+          "fee": 0.0,
+          "first": 384,
+          "net": 1127.0,
+          "probes": 0,
+          "second": 416
+        },
+        "own": {
+          "both": 357,
+          "expected": 1179.4533326055994,
+          "fee": 17.8,
+          "first": 411,
+          "net": 1174.2,
+          "probes": 183,
+          "second": 424
+        },
+        "pairs_changed_by_probe": 58,
+        "vs_inside": {
+          "gain_inside": 10,
+          "loss_inside": 5,
+          "pair_changed": 21,
+          "probe_changed": 38
+        }
+      },
+      "one": {
+        "block": [
+          512
+        ],
+        "deep": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "drop": [
+          {
+            "both": 234,
+            "expected": 840.8258162915172,
+            "fee": 17.05,
+            "first": 280,
+            "net": 800.95,
+            "probes": 172,
+            "second": 304
+          },
+          {
+            "both": 258,
+            "expected": 849.6662333609477,
+            "fee": 15.99,
+            "first": 296,
+            "net": 853.01,
+            "probes": 161,
+            "second": 315
+          },
+          {
+            "both": 302,
+            "expected": 929.6218809318763,
+            "fee": 13.71,
+            "first": 330,
+            "net": 957.29,
+            "probes": 142,
+            "second": 339
+          },
+          {
+            "both": 286,
+            "expected": 922.3631224556368,
+            "fee": 12.47,
+            "first": 318,
+            "net": 923.53,
+            "probes": 137,
+            "second": 332
+          }
+        ],
+        "enumerated": 1152,
+        "fixed": {
+          "both": 362,
+          "expected": 1007.0159342224134,
+          "fee": 170.67,
+          "first": 409,
+          "net": 1037.33,
+          "probes": 512,
+          "second": 437
+        },
+        "groups": [
+          {
+            "both": 126,
+            "expected": 339.9998680551422,
+            "fee": 2.69,
+            "first": 128,
+            "net": 377.31,
+            "probes": 32,
+            "second": 126
+          },
+          {
+            "both": 102,
+            "expected": 331.1594509857116,
+            "fee": 3.75,
+            "first": 112,
+            "net": 325.25,
+            "probes": 43,
+            "second": 115
+          },
+          {
+            "both": 58,
+            "expected": 251.20380341478307,
+            "fee": 6.03,
+            "first": 78,
+            "net": 220.97,
+            "probes": 62,
+            "second": 91
+          },
+          {
+            "both": 74,
+            "expected": 258.4625618910224,
+            "fee": 7.27,
+            "first": 90,
+            "net": 254.73,
+            "probes": 67,
+            "second": 98
+          }
+        ],
+        "ignore": {
+          "both": 328,
+          "expected": 1111.1686154686256,
+          "fee": 19.74,
+          "first": 382,
+          "net": 1108.26,
+          "probes": 204,
+          "second": 418
+        },
+        "inside": {
+          "both": 361,
+          "expected": 1181.2925493264136,
+          "fee": 18.71,
+          "first": 409,
+          "net": 1182.29,
+          "probes": 196,
+          "second": 431
+        },
+        "mixture": {
+          "both": 362,
+          "expected": 1182.913971708177,
+          "fee": 18.76,
+          "first": 410,
+          "net": 1185.24,
+          "probes": 192,
+          "second": 432
+        },
+        "never": {
+          "both": 328,
+          "expected": 1130.9086154686254,
+          "fee": 0.0,
+          "first": 382,
+          "net": 1128.0,
+          "probes": 0,
+          "second": 418
+        },
+        "own": {
+          "both": 360,
+          "expected": 1180.8256843466593,
+          "fee": 19.74,
+          "first": 408,
+          "net": 1178.26,
+          "probes": 204,
+          "second": 430
+        },
+        "pairs_changed_by_probe": 56,
+        "vs_inside": {
+          "gain_inside": 6,
+          "loss_inside": 4,
+          "pair_changed": 13,
+          "probe_changed": 26
+        }
+      },
+      "random": {
+        "block": [
+          512,
+          256,
+          256
+        ],
+        "deep": [
+          65,
+          67,
+          61,
+          63
+        ],
+        "drop": [
+          {
+            "both": 235,
+            "expected": 841.871705312966,
+            "fee": 16.77,
+            "first": 283,
+            "net": 805.23,
+            "probes": 170,
+            "second": 304
+          },
+          {
+            "both": 258,
+            "expected": 849.8851274174692,
+            "fee": 15.49,
+            "first": 299,
+            "net": 855.51,
+            "probes": 156,
+            "second": 314
+          },
+          {
+            "both": 303,
+            "expected": 931.1008786762898,
+            "fee": 13.27,
+            "first": 331,
+            "net": 960.73,
+            "probes": 136,
+            "second": 340
+          },
+          {
+            "both": 287,
+            "expected": 923.2831005085498,
+            "fee": 11.95,
+            "first": 320,
+            "net": 927.05,
+            "probes": 129,
+            "second": 332
+          }
+        ],
+        "enumerated": 1136,
+        "fixed": {
+          "both": 363,
+          "expected": 1009.1625321723542,
+          "fee": 170.67,
+          "first": 412,
+          "net": 1041.33,
+          "probes": 512,
+          "second": 437
+        },
+        "groups": [
+          {
+            "both": 126,
+            "expected": 340.17523199212565,
+            "fee": 2.39,
+            "first": 128,
+            "net": 377.61,
+            "probes": 27,
+            "second": 126
+          },
+          {
+            "both": 103,
+            "expected": 332.1618098876223,
+            "fee": 3.67,
+            "first": 112,
+            "net": 327.33,
+            "probes": 41,
+            "second": 116
+          },
+          {
+            "both": 58,
+            "expected": 250.94605862880175,
+            "fee": 5.89,
+            "first": 80,
+            "net": 222.11,
+            "probes": 61,
+            "second": 90
+          },
+          {
+            "both": 74,
+            "expected": 258.7638367965419,
+            "fee": 7.21,
+            "first": 91,
+            "net": 255.79,
+            "probes": 68,
+            "second": 98
+          }
+        ],
+        "ignore": {
+          "both": 329,
+          "expected": 1113.5521643319798,
+          "fee": 19.16,
+          "first": 384,
+          "net": 1112.84,
+          "probes": 197,
+          "second": 419
+        },
+        "inside": {
+          "both": 362,
+          "expected": 1182.5224171720274,
+          "fee": 18.71,
+          "first": 411,
+          "net": 1186.29,
+          "probes": 196,
+          "second": 432
+        },
+        "mixture": {
+          "both": 363,
+          "expected": 1184.1631207571402,
+          "fee": 18.76,
+          "first": 411,
+          "net": 1188.24,
+          "probes": 192,
+          "second": 433
+        },
+        "never": {
+          "both": 329,
+          "expected": 1132.71216433198,
+          "fee": 0.0,
+          "first": 384,
+          "net": 1132.0,
+          "probes": 0,
+          "second": 419
+        },
+        "own": {
+          "both": 361,
+          "expected": 1182.0469373050917,
+          "fee": 19.16,
+          "first": 411,
+          "net": 1182.84,
+          "probes": 197,
+          "second": 430
+        },
+        "pairs_changed_by_probe": 55,
+        "vs_inside": {
+          "gain_inside": 4,
+          "loss_inside": 3,
+          "pair_changed": 10,
+          "probe_changed": 19
+        }
+      },
+      "reverse": {
+        "block": [
+          512,
+          256,
+          256
+        ],
+        "deep": [
+          91,
+          93,
+          43,
+          29
+        ],
+        "drop": [
+          {
+            "both": 220,
+            "expected": 827.7206898481859,
+            "fee": 14.47,
+            "first": 269,
+            "net": 770.53,
+            "probes": 153,
+            "second": 296
+          },
+          {
+            "both": 251,
+            "expected": 844.0305381245985,
+            "fee": 12.95,
+            "first": 291,
+            "net": 840.05,
+            "probes": 133,
+            "second": 311
+          },
+          {
+            "both": 289,
+            "expected": 916.1310818785196,
+            "fee": 11.46,
+            "first": 318,
+            "net": 927.54,
+            "probes": 108,
+            "second": 332
+          },
+          {
+            "both": 275,
+            "expected": 909.496595203522,
+            "fee": 9.12,
+            "first": 310,
+            "net": 902.88,
+            "probes": 104,
+            "second": 327
+          }
+        ],
+        "enumerated": 976,
+        "fixed": {
+          "both": 353,
+          "expected": 1001.017944538068,
+          "fee": 170.67,
+          "first": 401,
+          "net": 1016.33,
+          "probes": 512,
+          "second": 433
+        },
+        "groups": [
+          {
+            "both": 125,
+            "expected": 338.0722785034228,
+            "fee": 1.53,
+            "first": 127,
+            "net": 376.47,
+            "probes": 13,
+            "second": 126
+          },
+          {
+            "both": 94,
+            "expected": 321.7624302270102,
+            "fee": 3.05,
+            "first": 105,
+            "net": 306.95,
+            "probes": 33,
+            "second": 111
+          },
+          {
+            "both": 56,
+            "expected": 249.66188647308908,
+            "fee": 4.54,
+            "first": 78,
+            "net": 219.46,
+            "probes": 58,
+            "second": 90
+          },
+          {
+            "both": 70,
+            "expected": 256.2963731480867,
+            "fee": 6.88,
+            "first": 86,
+            "net": 244.12,
+            "probes": 62,
+            "second": 95
+          }
+        ],
+        "ignore": {
+          "both": 325,
+          "expected": 1109.4534405508757,
+          "fee": 16.0,
+          "first": 377,
+          "net": 1103.0,
+          "probes": 166,
+          "second": 417
+        },
+        "inside": {
+          "both": 353,
+          "expected": 1174.8022070312609,
+          "fee": 18.71,
+          "first": 403,
+          "net": 1165.29,
+          "probes": 196,
+          "second": 428
+        },
+        "mixture": {
+          "both": 357,
+          "expected": 1175.8552697708785,
+          "fee": 18.76,
+          "first": 405,
+          "net": 1174.24,
+          "probes": 192,
+          "second": 431
+        },
+        "never": {
+          "both": 325,
+          "expected": 1125.4534405508757,
+          "fee": 0.0,
+          "first": 377,
+          "net": 1119.0,
+          "probes": 0,
+          "second": 417
+        },
+        "own": {
+          "both": 345,
+          "expected": 1165.7929683516088,
+          "fee": 16.0,
+          "first": 396,
+          "net": 1147.0,
+          "probes": 166,
+          "second": 422
+        },
+        "pairs_changed_by_probe": 53,
+        "vs_inside": {
+          "gain_inside": 23,
+          "loss_inside": 6,
+          "pair_changed": 42,
+          "probe_changed": 77
+        }
+      },
+      "single": {
+        "audit": {
+          "edited": {
+            "changed_depth": 0,
+            "changed_p": 8,
+            "changed_pair": 2,
+            "changed_probe": 2,
+            "gained_retracted": 1,
+            "lost_restored": 1
+          },
+          "other": {
+            "changed_depth": 0,
+            "changed_p": 0,
+            "changed_pair": 0,
+            "changed_probe": 0,
+            "gained_retracted": 0,
+            "lost_restored": 0
+          }
+        },
+        "block": [],
+        "deep": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "drop": [
+          {
+            "both": 237,
+            "expected": 841.8980156492971,
+            "fee": 16.27,
+            "first": 282,
+            "net": 810.73,
+            "probes": 160,
+            "second": 308
+          },
+          {
+            "both": 257,
+            "expected": 847.1385115012793,
+            "fee": 16.06,
+            "first": 296,
+            "net": 853.94,
+            "probes": 152,
+            "second": 317
+          },
+          {
+            "both": 303,
+            "expected": 931.0586277713384,
+            "fee": 14.22,
+            "first": 330,
+            "net": 958.78,
+            "probes": 139,
+            "second": 340
+          },
+          {
+            "both": 292,
+            "expected": 925.2451518121484,
+            "fee": 13.72,
+            "first": 322,
+            "net": 937.28,
+            "probes": 140,
+            "second": 337
+          }
+        ],
+        "enumerated": 1177,
+        "fixed": {
+          "both": 364,
+          "expected": 1009.2821981055305,
+          "fee": 170.67,
+          "first": 412,
+          "net": 1044.33,
+          "probes": 512,
+          "second": 439
+        },
+        "groups": [
+          {
+            "both": 126,
+            "expected": 339.88208659539055,
+            "fee": 3.82,
+            "first": 128,
+            "net": 376.18,
+            "probes": 37,
+            "second": 126
+          },
+          {
+            "both": 106,
+            "expected": 334.6415907434084,
+            "fee": 4.03,
+            "first": 114,
+            "net": 332.97,
+            "probes": 45,
+            "second": 117
+          },
+          {
+            "both": 60,
+            "expected": 250.72147447334933,
+            "fee": 5.87,
+            "first": 80,
+            "net": 228.13,
+            "probes": 58,
+            "second": 94
+          },
+          {
+            "both": 71,
+            "expected": 256.53495043253935,
+            "fee": 6.37,
+            "first": 88,
+            "net": 249.63,
+            "probes": 57,
+            "second": 97
+          }
+        ],
+        "ignore": {
+          "both": 331,
+          "expected": 1112.7805284866863,
+          "fee": 20.09,
+          "first": 385,
+          "net": 1112.91,
+          "probes": 197,
+          "second": 417
+        },
+        "inside": {
+          "both": 362,
+          "expected": 1182.9183398325417,
+          "fee": 18.71,
+          "first": 411,
+          "net": 1188.29,
+          "probes": 196,
+          "second": 434
+        },
+        "mixture": {
+          "both": 366,
+          "expected": 1184.8348232202154,
+          "fee": 18.76,
+          "first": 413,
+          "net": 1197.24,
+          "probes": 192,
+          "second": 437
+        },
+        "never": {
+          "both": 331,
+          "expected": 1132.870528486686,
+          "fee": 0.0,
+          "first": 385,
+          "net": 1133.0,
+          "probes": 0,
+          "second": 417
+        },
+        "own": {
+          "both": 363,
+          "expected": 1181.7801022446877,
+          "fee": 20.09,
+          "first": 410,
+          "net": 1186.91,
+          "probes": 197,
+          "second": 434
+        },
+        "pairs_changed_by_probe": 53,
+        "vs_inside": {
+          "gain_inside": 7,
+          "loss_inside": 8,
+          "pair_changed": 24,
+          "probe_changed": 52
+        }
+      },
+      "target_prior": {
+        "block": [],
+        "deep": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "drop": [
+          {
+            "both": 245,
+            "expected": 850.0385755741195,
+            "fee": 18.05,
+            "first": 288,
+            "net": 822.95,
+            "probes": 181,
+            "second": 308
+          },
+          {
+            "both": 263,
+            "expected": 855.2074494813596,
+            "fee": 15.9,
+            "first": 301,
+            "net": 864.1,
+            "probes": 164,
+            "second": 316
+          },
+          {
+            "both": 306,
+            "expected": 937.6055401740587,
+            "fee": 14.48,
+            "first": 330,
+            "net": 964.52,
+            "probes": 137,
+            "second": 343
+          },
+          {
+            "both": 296,
+            "expected": 931.0322265369109,
+            "fee": 11.51,
+            "first": 326,
+            "net": 945.49,
+            "probes": 130,
+            "second": 335
+          }
+        ],
+        "enumerated": 1175,
+        "fixed": {
+          "both": 367,
+          "expected": 1020.7592326957251,
+          "fee": 170.67,
+          "first": 416,
+          "net": 1047.33,
+          "probes": 512,
+          "second": 435
+        },
+        "groups": [
+          {
+            "both": 125,
+            "expected": 341.25602168136345,
+            "fee": 1.93,
+            "first": 127,
+            "net": 376.07,
+            "probes": 23,
+            "second": 126
+          },
+          {
+            "both": 107,
+            "expected": 336.0871477741232,
+            "fee": 4.08,
+            "first": 114,
+            "net": 334.92,
+            "probes": 40,
+            "second": 118
+          },
+          {
+            "both": 64,
+            "expected": 253.68905708142427,
+            "fee": 5.5,
+            "first": 85,
+            "net": 234.5,
+            "probes": 67,
+            "second": 91
+          },
+          {
+            "both": 74,
+            "expected": 260.262370718572,
+            "fee": 8.47,
+            "first": 89,
+            "net": 253.53,
+            "probes": 74,
+            "second": 99
+          }
+        ],
+        "ignore": {
+          "both": 340,
+          "expected": 1124.5253373492087,
+          "fee": 19.98,
+          "first": 388,
+          "net": 1128.02,
+          "probes": 204,
+          "second": 420
+        },
+        "inside": {
+          "both": 365,
+          "expected": 1187.4683704629606,
+          "fee": 18.71,
+          "first": 411,
+          "net": 1189.29,
+          "probes": 196,
+          "second": 432
+        },
+        "mixture": {
+          "both": 366,
+          "expected": 1188.8779423060869,
+          "fee": 18.76,
+          "first": 411,
+          "net": 1192.24,
+          "probes": 192,
+          "second": 434
+        },
+        "never": {
+          "both": 340,
+          "expected": 1144.5053373492087,
+          "fee": 0.0,
+          "first": 388,
+          "net": 1148.0,
+          "probes": 0,
+          "second": 420
+        },
+        "own": {
+          "both": 370,
+          "expected": 1191.2945972554828,
+          "fee": 19.98,
+          "first": 415,
+          "net": 1199.02,
+          "probes": 204,
+          "second": 434
+        },
+        "pairs_changed_by_probe": 63,
+        "vs_inside": {
+          "gain_inside": 8,
+          "loss_inside": 16,
+          "pair_changed": 35,
+          "probe_changed": 58
+        }
+      },
+      "three": {
+        "block": [
+          512,
+          512,
+          512
+        ],
+        "deep": [
+          128,
+          128,
+          128,
+          128
+        ],
+        "drop": [
+          {
+            "both": 235,
+            "expected": 844.3020786821304,
+            "fee": 16.93,
+            "first": 284,
+            "net": 807.07,
+            "probes": 174,
+            "second": 305
+          },
+          {
+            "both": 257,
+            "expected": 850.0348062186547,
+            "fee": 15.04,
+            "first": 300,
+            "net": 855.96,
+            "probes": 155,
+            "second": 314
+          },
+          {
+            "both": 304,
+            "expected": 933.1104457527706,
+            "fee": 12.52,
+            "first": 331,
+            "net": 963.48,
+            "probes": 130,
+            "second": 341
+          },
+          {
+            "both": 287,
+            "expected": 926.019203584668,
+            "fee": 11.22,
+            "first": 321,
+            "net": 929.78,
+            "probes": 126,
+            "second": 333
+          }
+        ],
+        "enumerated": 1122,
+        "fixed": {
+          "both": 365,
+          "expected": 1011.4541098836523,
+          "fee": 170.67,
+          "first": 413,
+          "net": 1045.33,
+          "probes": 512,
+          "second": 438
+        },
+        "groups": [
+          {
+            "both": 126,
+            "expected": 340.1867660639443,
+            "fee": 1.64,
+            "first": 128,
+            "net": 378.36,
+            "probes": 21,
+            "second": 126
+          },
+          {
+            "both": 104,
+            "expected": 334.45403852741987,
+            "fee": 3.53,
+            "first": 112,
+            "net": 329.47,
+            "probes": 40,
+            "second": 117
+          },
+          {
+            "both": 57,
+            "expected": 251.37839899330393,
+            "fee": 6.05,
+            "first": 81,
+            "net": 221.95,
+            "probes": 65,
+            "second": 90
+          },
+          {
+            "both": 74,
+            "expected": 258.46964116140657,
+            "fee": 7.35,
+            "first": 91,
+            "net": 255.65,
+            "probes": 69,
+            "second": 98
+          }
+        ],
+        "ignore": {
+          "both": 330,
+          "expected": 1116.5130626735286,
+          "fee": 18.57,
+          "first": 384,
+          "net": 1113.43,
+          "probes": 195,
+          "second": 418
+        },
+        "inside": {
+          "both": 362,
+          "expected": 1184.4161448309749,
+          "fee": 18.71,
+          "first": 411,
+          "net": 1186.29,
+          "probes": 196,
+          "second": 432
+        },
+        "mixture": {
+          "both": 364,
+          "expected": 1186.026146662115,
+          "fee": 18.76,
+          "first": 412,
+          "net": 1190.24,
+          "probes": 192,
+          "second": 433
+        },
+        "never": {
+          "both": 330,
+          "expected": 1135.0830626735287,
+          "fee": 0.0,
+          "first": 384,
+          "net": 1132.0,
+          "probes": 0,
+          "second": 418
+        },
+        "own": {
+          "both": 361,
+          "expected": 1184.4888447460744,
+          "fee": 18.57,
+          "first": 412,
+          "net": 1185.43,
+          "probes": 195,
+          "second": 431
+        },
+        "pairs_changed_by_probe": 59,
+        "vs_inside": {
+          "gain_inside": 1,
+          "loss_inside": 0,
+          "pair_changed": 3,
+          "probe_changed": 5
+        }
+      },
+      "two": {
+        "audit": {
+          "edited": {
+            "changed_depth": 0,
+            "changed_p": 8,
+            "changed_pair": 2,
+            "changed_probe": 1,
+            "gained_retracted": 1,
+            "lost_restored": 1
+          },
+          "other": {
+            "changed_depth": 0,
+            "changed_p": 0,
+            "changed_pair": 0,
+            "changed_probe": 0,
+            "gained_retracted": 0,
+            "lost_restored": 0
+          }
+        },
+        "block": [
+          512,
+          512
+        ],
+        "deep": [
+          0,
+          0,
+          0,
+          0
+        ],
+        "drop": [
+          {
+            "both": 235,
+            "expected": 843.6718495313561,
+            "fee": 16.54,
+            "first": 284,
+            "net": 805.46,
+            "probes": 172,
+            "second": 303
+          },
+          {
+            "both": 257,
+            "expected": 850.1952515654706,
+            "fee": 14.37,
+            "first": 299,
+            "net": 854.63,
+            "probes": 151,
+            "second": 313
+          },
+          {
+            "both": 304,
+            "expected": 932.2102724891296,
+            "fee": 12.16,
+            "first": 332,
+            "net": 963.84,
+            "probes": 126,
+            "second": 340
+          },
+          {
+            "both": 287,
+            "expected": 925.4146285009565,
+            "fee": 10.51,
+            "first": 321,
+            "net": 928.49,
+            "probes": 121,
+            "second": 331
+          }
+        ],
+        "enumerated": 1119,
+        "fixed": {
+          "both": 364,
+          "expected": 1011.0547976242676,
+          "fee": 170.67,
+          "first": 412,
+          "net": 1043.33,
+          "probes": 512,
+          "second": 438
+        },
+        "groups": [
+          {
+            "both": 126,
+            "expected": 340.1588178309482,
+            "fee": 1.32,
+            "first": 128,
+            "net": 378.68,
+            "probes": 18,
+            "second": 126
+          },
+          {
+            "both": 104,
+            "expected": 333.6354157968337,
+            "fee": 3.49,
+            "first": 113,
+            "net": 329.51,
+            "probes": 39,
+            "second": 116
+          },
+          {
+            "both": 57,
+            "expected": 251.62039487317463,
+            "fee": 5.7,
+            "first": 80,
+            "net": 220.3,
+            "probes": 64,
+            "second": 89
+          },
+          {
+            "both": 74,
+            "expected": 258.4160388613477,
+            "fee": 7.35,
+            "first": 91,
+            "net": 255.65,
+            "probes": 69,
+            "second": 98
+          }
+        ],
+        "ignore": {
+          "both": 330,
+          "expected": 1117.2934848719174,
+          "fee": 17.86,
+          "first": 385,
+          "net": 1111.14,
+          "probes": 190,
+          "second": 414
+        },
+        "inside": {
+          "both": 361,
+          "expected": 1183.5995675207764,
+          "fee": 18.71,
+          "first": 411,
+          "net": 1183.29,
+          "probes": 196,
+          "second": 430
+        },
+        "mixture": {
+          "both": 364,
+          "expected": 1185.1865038405354,
+          "fee": 18.76,
+          "first": 412,
+          "net": 1189.24,
+          "probes": 192,
+          "second": 432
+        },
+        "never": {
+          "both": 330,
+          "expected": 1135.1534848719173,
+          "fee": 0.0,
+          "first": 385,
+          "net": 1129.0,
+          "probes": 0,
+          "second": 414
+        },
+        "own": {
+          "both": 361,
+          "expected": 1183.8306673623042,
+          "fee": 17.86,
+          "first": 412,
+          "net": 1184.14,
+          "probes": 190,
+          "second": 429
+        },
+        "pairs_changed_by_probe": 61,
+        "vs_inside": {
+          "gain_inside": 2,
+          "loss_inside": 1,
+          "pair_changed": 5,
+          "probe_changed": 13
+        }
+      }
+    },
+    "sha256": "7e2eb4c3612c81c4ee121225e8bc3e2cc89f7fb44292dbc03b83675749d12c3c",
+    "single": [
+      [
+        1.0,
+        0.15154222825723043,
+        0.38336877535676506
+      ]
+    ],
+    "upper": {
+      "both": {
+        "captured_negative": 4,
+        "captured_positive": 6,
+        "ceiling": 366.0,
+        "gain_negative": 5,
+        "gain_positive": 6
+      },
+      "expected": {
+        "captured_negative": 10,
+        "captured_positive": 24,
+        "ceiling": 1185.86820931409,
+        "gain_negative": 12,
+        "gain_positive": 29
+      },
+      "net": {
+        "captured_negative": 9,
+        "captured_positive": 23,
+        "ceiling": 1196.32,
+        "gain_negative": 10,
+        "gain_positive": 28
+      }
+    }
+  }
+}

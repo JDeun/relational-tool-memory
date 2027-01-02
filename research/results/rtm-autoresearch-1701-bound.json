@@ -1,0 +1,27 @@
+{
+  "archive": "ec178917d7f9f0d543bb8ff08bff416f88b6341dc855a1f35c28d4e83b5c7d41",
+  "fractions": "65f05146317fcef13b3042c85c863e6cfa15849d66e82eafd288809ea295fe75",
+  "newTargets": 0,
+  "panels": {
+    "shifted": {
+      "boundedOdds": 0.002597460439371177,
+      "discount": 0.0012813423475262064,
+      "freeCause": 0.005694853703551262,
+      "n": 4096,
+      "vsFixedDirect": 8.746766997090615e-05,
+      "vsOff": 0.00012174672299776647,
+      "vsSameWeight": 3.4434313897583134e-05
+    },
+    "usual": {
+      "boundedOdds": 0.0035116498168759544,
+      "discount": 0.001168735209734149,
+      "freeCause": 0.007582204221241061,
+      "n": 4096,
+      "vsFixedDirect": 0.00010795281141984023,
+      "vsOff": 0.00011021986457089493,
+      "vsSameWeight": 3.8881860905161256e-05
+    }
+  },
+  "reader": "53c7c5347310526eb641d048efc8f47081a6c2f277db044f8b1324a2e19e3f33",
+  "run": 1701
+}

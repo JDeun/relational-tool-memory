@@ -1,0 +1,769 @@
+{
+  "all": {
+    "conflicts": 2358,
+    "count": 23400,
+    "weights": {
+      "0": {
+        "atSwitch": 0,
+        "chooseHOnConflict": 2358,
+        "chooseJOnConflict": 0,
+        "meanH": "671/900",
+        "meanJ": "6917/11700",
+        "meanUtility": "671/900"
+      },
+      "1": {
+        "atSwitch": 0,
+        "chooseHOnConflict": 0,
+        "chooseJOnConflict": 2358,
+        "meanH": "34579/46800",
+        "meanJ": "9463/15600",
+        "meanUtility": "9463/15600"
+      },
+      "1/2": {
+        "atSwitch": 390,
+        "chooseHOnConflict": 802,
+        "chooseJOnConflict": 1556,
+        "meanH": "41669/56160",
+        "meanJ": "33947/56160",
+        "meanUtility": "2363/3510"
+      },
+      "1/4": {
+        "atSwitch": 226,
+        "chooseHOnConflict": 1596,
+        "chooseJOnConflict": 762,
+        "meanH": "23219/31200",
+        "meanJ": "168347/280800",
+        "meanUtility": "39763/56160"
+      },
+      "3/4": {
+        "atSwitch": 132,
+        "chooseHOnConflict": 132,
+        "chooseJOnConflict": 2226,
+        "meanH": "8653/11700",
+        "meanJ": "14189/23400",
+        "meanUtility": "59873/93600"
+      }
+    }
+  },
+  "byRelation": {
+    "OR+A": {
+      "conflicts": 321,
+      "count": 2925,
+      "weights": {
+        "0": {
+          "atSwitch": 0,
+          "chooseHOnConflict": 321,
+          "chooseJOnConflict": 0,
+          "meanH": "671/900",
+          "meanJ": "1097/1800",
+          "meanUtility": "671/900"
+        },
+        "1": {
+          "atSwitch": 0,
+          "chooseHOnConflict": 0,
+          "chooseJOnConflict": 321,
+          "meanH": "51817/70200",
+          "meanJ": "2449/3900",
+          "meanUtility": "2449/3900"
+        },
+        "1/2": {
+          "atSwitch": 44,
+          "chooseHOnConflict": 98,
+          "chooseJOnConflict": 223,
+          "meanH": "4337/5850",
+          "meanJ": "3379/5400",
+          "meanUtility": "95971/140400"
+        },
+        "1/4": {
+          "atSwitch": 29,
+          "chooseHOnConflict": 204,
+          "chooseJOnConflict": 117,
+          "meanH": "1339/1800",
+          "meanJ": "43531/70200",
+          "meanUtility": "100097/140400"
+        },
+        "3/4": {
+          "atSwitch": 18,
+          "chooseHOnConflict": 18,
+          "chooseJOnConflict": 303,
+          "meanH": "51871/70200",
+          "meanJ": "204/325",
+          "meanUtility": "184063/280800"
+        }
+      }
+    },
+    "OR+Aonly": {
+      "conflicts": 249,
+      "count": 2925,
+      "weights": {
+        "0": {
+          "atSwitch": 0,
+          "chooseHOnConflict": 249,
+          "chooseJOnConflict": 0,
+          "meanH": "71/90",
+          "meanJ": "7213/11700",
+          "meanUtility": "71/90"
+        },
+        "1": {
+          "atSwitch": 0,
+          "chooseHOnConflict": 0,
+          "chooseJOnConflict": 249,
+          "meanH": "1057/1350",
+          "meanJ": "2449/3900",
+          "meanUtility": "2449/3900"
+        },
+        "1/2": {
+          "atSwitch": 47,
+          "chooseHOnConflict": 101,
+          "chooseJOnConflict": 148,
+          "meanH": "283/360",
+          "meanJ": "43933/70200",
+          "meanUtility": "49559/70200"
+        },
+        "1/4": {
+          "atSwitch": 23,
+          "chooseHOnConflict": 186,
+          "chooseJOnConflict": 63,
+          "meanH": "18439/23400",
+          "meanJ": "8729/14040",
+          "meanUtility": "52399/70200"
+        },
+        "3/4": {
+          "atSwitch": 18,
+          "chooseHOnConflict": 18,
+          "chooseJOnConflict": 231,
+          "meanH": "27509/35100",
+          "meanJ": "204/325",
+          "meanUtility": "18721/28080"
+        }
+      }
+    },
+    "OR+B": {
+      "conflicts": 321,
+      "count": 2925,
+      "weights": {
+        "0": {
+          "atSwitch": 0,
+          "chooseHOnConflict": 321,
+          "chooseJOnConflict": 0,
+          "meanH": "671/900",
+          "meanJ": "1097/1800",
+          "meanUtility": "671/900"
+        },
+        "1": {
+          "atSwitch": 0,
+          "chooseHOnConflict": 0,
+          "chooseJOnConflict": 321,
+          "meanH": "51817/70200",
+          "meanJ": "2449/3900",
+          "meanUtility": "2449/3900"
+        },
+        "1/2": {
+          "atSwitch": 44,
+          "chooseHOnConflict": 98,
+          "chooseJOnConflict": 223,
+          "meanH": "4337/5850",
+          "meanJ": "3379/5400",
+          "meanUtility": "95971/140400"
+        },
+        "1/4": {
+          "atSwitch": 29,
+          "chooseHOnConflict": 204,
+          "chooseJOnConflict": 117,
+          "meanH": "1339/1800",
+          "meanJ": "43531/70200",
+          "meanUtility": "100097/140400"
+        },
+        "3/4": {
+          "atSwitch": 18,
+          "chooseHOnConflict": 18,
+          "chooseJOnConflict": 303,
+          "meanH": "51871/70200",
+          "meanJ": "204/325",
+          "meanUtility": "184063/280800"
+        }
+      }
+    },
+    "OR+Bonly": {
+      "conflicts": 249,
+      "count": 2925,
+      "weights": {
+        "0": {
+          "atSwitch": 0,
+          "chooseHOnConflict": 249,
+          "chooseJOnConflict": 0,
+          "meanH": "71/90",
+          "meanJ": "7213/11700",
+          "meanUtility": "71/90"
+        },
+        "1": {
+          "atSwitch": 0,
+          "chooseHOnConflict": 0,
+          "chooseJOnConflict": 249,
+          "meanH": "1057/1350",
+          "meanJ": "2449/3900",
+          "meanUtility": "2449/3900"
+        },
+        "1/2": {
+          "atSwitch": 47,
+          "chooseHOnConflict": 101,
+          "chooseJOnConflict": 148,
+          "meanH": "283/360",
+          "meanJ": "43933/70200",
+          "meanUtility": "49559/70200"
+        },
+        "1/4": {
+          "atSwitch": 23,
+          "chooseHOnConflict": 186,
+          "chooseJOnConflict": 63,
+          "meanH": "18439/23400",
+          "meanJ": "8729/14040",
+          "meanUtility": "52399/70200"
+        },
+        "3/4": {
+          "atSwitch": 18,
+          "chooseHOnConflict": 18,
+          "chooseJOnConflict": 231,
+          "meanH": "27509/35100",
+          "meanJ": "204/325",
+          "meanUtility": "18721/28080"
+        }
+      }
+    },
+    "XOR+A": {
+      "conflicts": 288,
+      "count": 2925,
+      "weights": {
+        "0": {
+          "atSwitch": 0,
+          "chooseHOnConflict": 288,
+          "chooseJOnConflict": 0,
+          "meanH": "158/225",
+          "meanJ": "3097/5850",
+          "meanUtility": "158/225"
+        },
+        "1": {
+          "atSwitch": 0,
+          "chooseHOnConflict": 0,
+          "chooseJOnConflict": 288,
+          "meanH": "4073/5850",
+          "meanJ": "529/975",
+          "meanUtility": "529/975"
+        },
+        "1/2": {
+          "atSwitch": 60,
+          "chooseHOnConflict": 104,
+          "chooseJOnConflict": 184,
+          "meanH": "6134/8775",
+          "meanJ": "9487/17550",
+          "meanUtility": "4351/7020"
+        },
+        "1/4": {
+          "atSwitch": 32,
+          "chooseHOnConflict": 204,
+          "chooseJOnConflict": 84,
+          "meanH": "1367/1950",
+          "meanJ": "941/1755",
+          "meanUtility": "3563/5400"
+        },
+        "3/4": {
+          "atSwitch": 12,
+          "chooseHOnConflict": 12,
+          "chooseJOnConflict": 276,
+          "meanH": "2038/2925",
+          "meanJ": "3173/5850",
+          "meanUtility": "2719/4680"
+        }
+      }
+    },
+    "XOR+Aonly": {
+      "conflicts": 321,
+      "count": 2925,
+      "weights": {
+        "0": {
+          "atSwitch": 0,
+          "chooseHOnConflict": 321,
+          "chooseJOnConflict": 0,
+          "meanH": "671/900",
+          "meanJ": "1097/1800",
+          "meanUtility": "671/900"
+        },
+        "1": {
+          "atSwitch": 0,
+          "chooseHOnConflict": 0,
+          "chooseJOnConflict": 321,
+          "meanH": "51817/70200",
+          "meanJ": "2449/3900",
+          "meanUtility": "2449/3900"
+        },
+        "1/2": {
+          "atSwitch": 44,
+          "chooseHOnConflict": 98,
+          "chooseJOnConflict": 223,
+          "meanH": "4337/5850",
+          "meanJ": "3379/5400",
+          "meanUtility": "95971/140400"
+        },
+        "1/4": {
+          "atSwitch": 29,
+          "chooseHOnConflict": 204,
+          "chooseJOnConflict": 117,
+          "meanH": "1339/1800",
+          "meanJ": "43531/70200",
+          "meanUtility": "100097/140400"
+        },
+        "3/4": {
+          "atSwitch": 18,
+          "chooseHOnConflict": 18,
+          "chooseJOnConflict": 303,
+          "meanH": "51871/70200",
+          "meanJ": "204/325",
+          "meanUtility": "184063/280800"
+        }
+      }
+    },
+    "XOR+B": {
+      "conflicts": 288,
+      "count": 2925,
+      "weights": {
+        "0": {
+          "atSwitch": 0,
+          "chooseHOnConflict": 288,
+          "chooseJOnConflict": 0,
+          "meanH": "158/225",
+          "meanJ": "3097/5850",
+          "meanUtility": "158/225"
+        },
+        "1": {
+          "atSwitch": 0,
+          "chooseHOnConflict": 0,
+          "chooseJOnConflict": 288,
+          "meanH": "4073/5850",
+          "meanJ": "529/975",
+          "meanUtility": "529/975"
+        },
+        "1/2": {
+          "atSwitch": 60,
+          "chooseHOnConflict": 104,
+          "chooseJOnConflict": 184,
+          "meanH": "6134/8775",
+          "meanJ": "9487/17550",
+          "meanUtility": "4351/7020"
+        },
+        "1/4": {
+          "atSwitch": 32,
+          "chooseHOnConflict": 204,
+          "chooseJOnConflict": 84,
+          "meanH": "1367/1950",
+          "meanJ": "941/1755",
+          "meanUtility": "3563/5400"
+        },
+        "3/4": {
+          "atSwitch": 12,
+          "chooseHOnConflict": 12,
+          "chooseJOnConflict": 276,
+          "meanH": "2038/2925",
+          "meanJ": "3173/5850",
+          "meanUtility": "2719/4680"
+        }
+      }
+    },
+    "XOR+Bonly": {
+      "conflicts": 321,
+      "count": 2925,
+      "weights": {
+        "0": {
+          "atSwitch": 0,
+          "chooseHOnConflict": 321,
+          "chooseJOnConflict": 0,
+          "meanH": "671/900",
+          "meanJ": "1097/1800",
+          "meanUtility": "671/900"
+        },
+        "1": {
+          "atSwitch": 0,
+          "chooseHOnConflict": 0,
+          "chooseJOnConflict": 321,
+          "meanH": "51817/70200",
+          "meanJ": "2449/3900",
+          "meanUtility": "2449/3900"
+        },
+        "1/2": {
+          "atSwitch": 44,
+          "chooseHOnConflict": 98,
+          "chooseJOnConflict": 223,
+          "meanH": "4337/5850",
+          "meanJ": "3379/5400",
+          "meanUtility": "95971/140400"
+        },
+        "1/4": {
+          "atSwitch": 29,
+          "chooseHOnConflict": 204,
+          "chooseJOnConflict": 117,
+          "meanH": "1339/1800",
+          "meanJ": "43531/70200",
+          "meanUtility": "100097/140400"
+        },
+        "3/4": {
+          "atSwitch": 18,
+          "chooseHOnConflict": 18,
+          "chooseJOnConflict": 303,
+          "meanH": "51871/70200",
+          "meanJ": "204/325",
+          "meanUtility": "184063/280800"
+        }
+      }
+    }
+  },
+  "continuousConflictBound": {
+    "maxJGainPlus3HLoss": "1/2",
+    "supHLoss": "1/6",
+    "supJGain": "1/2"
+  },
+  "denominator": 24,
+  "equalMarginals": {
+    "cases": [
+      {
+        "actions": [
+          "00",
+          "00",
+          "10",
+          "10",
+          "10"
+        ],
+        "latent": [
+          6,
+          9,
+          1,
+          8
+        ],
+        "marginalOnes": [
+          10,
+          9
+        ],
+        "outputs": [
+          6,
+          8,
+          9,
+          1
+        ],
+        "scores": {
+          "00": {
+            "H": "29/48",
+            "J": "1/4",
+            "errors": [
+              "5/12",
+              "3/8",
+              "1/24"
+            ]
+          },
+          "01": {
+            "H": "23/48",
+            "J": "1/3",
+            "errors": [
+              "5/12",
+              "5/8",
+              "3/8"
+            ]
+          },
+          "10": {
+            "H": "25/48",
+            "J": "3/8",
+            "errors": [
+              "7/12",
+              "3/8",
+              "1/3"
+            ]
+          },
+          "11": {
+            "H": "19/48",
+            "J": "1/24",
+            "errors": [
+              "7/12",
+              "5/8",
+              "1/4"
+            ]
+          }
+        },
+        "switch": "2/5"
+      },
+      {
+        "actions": [
+          "00",
+          "00",
+          "00",
+          "00",
+          "00"
+        ],
+        "latent": [
+          10,
+          5,
+          5,
+          4
+        ],
+        "marginalOnes": [
+          10,
+          9
+        ],
+        "outputs": [
+          10,
+          4,
+          5,
+          5
+        ],
+        "scores": {
+          "00": {
+            "H": "29/48",
+            "J": "5/12",
+            "errors": [
+              "5/12",
+              "3/8",
+              "5/24"
+            ]
+          },
+          "01": {
+            "H": "23/48",
+            "J": "1/6",
+            "errors": [
+              "5/12",
+              "5/8",
+              "5/24"
+            ]
+          },
+          "10": {
+            "H": "25/48",
+            "J": "5/24",
+            "errors": [
+              "7/12",
+              "3/8",
+              "1/6"
+            ]
+          },
+          "11": {
+            "H": "19/48",
+            "J": "5/24",
+            "errors": [
+              "7/12",
+              "5/8",
+              "5/12"
+            ]
+          }
+        },
+        "switch": null
+      }
+    ],
+    "relations": "XOR+A"
+  },
+  "gridExtrema": {
+    "maxCombined": {
+      "case": {
+        "actions": [
+          "11",
+          "11",
+          "11",
+          "01",
+          "01"
+        ],
+        "latent": [
+          0,
+          9,
+          6,
+          9
+        ],
+        "marginalOnes": [
+          15,
+          15
+        ],
+        "outputs": [
+          0,
+          9,
+          9,
+          6
+        ],
+        "scores": {
+          "00": {
+            "H": "3/8",
+            "J": "0",
+            "errors": [
+              "5/8",
+              "5/8",
+              "1/4"
+            ]
+          },
+          "01": {
+            "H": "1/2",
+            "J": "3/8",
+            "errors": [
+              "5/8",
+              "3/8",
+              "3/8"
+            ]
+          },
+          "10": {
+            "H": "1/2",
+            "J": "3/8",
+            "errors": [
+              "3/8",
+              "5/8",
+              "3/8"
+            ]
+          },
+          "11": {
+            "H": "5/8",
+            "J": "1/4",
+            "errors": [
+              "3/8",
+              "3/8",
+              "0"
+            ]
+          }
+        },
+        "switch": "1/2"
+      },
+      "relations": "XOR+A",
+      "value": "1/2"
+    },
+    "maxHLoss": {
+      "case": {
+        "actions": [
+          "11",
+          "11",
+          "11",
+          "11",
+          "01"
+        ],
+        "latent": [
+          0,
+          7,
+          8,
+          9
+        ],
+        "marginalOnes": [
+          15,
+          17
+        ],
+        "outputs": [
+          0,
+          9,
+          7,
+          8
+        ],
+        "scores": {
+          "00": {
+            "H": "1/3",
+            "J": "0",
+            "errors": [
+              "5/8",
+              "17/24",
+              "1/3"
+            ]
+          },
+          "01": {
+            "H": "13/24",
+            "J": "3/8",
+            "errors": [
+              "5/8",
+              "7/24",
+              "7/24"
+            ]
+          },
+          "10": {
+            "H": "11/24",
+            "J": "7/24",
+            "errors": [
+              "3/8",
+              "17/24",
+              "3/8"
+            ]
+          },
+          "11": {
+            "H": "2/3",
+            "J": "1/3",
+            "errors": [
+              "3/8",
+              "7/24",
+              "0"
+            ]
+          }
+        },
+        "switch": "3/4"
+      },
+      "relations": "XOR+A",
+      "value": "1/8"
+    },
+    "maxJGain": {
+      "case": {
+        "actions": [
+          "11",
+          "01",
+          "01",
+          "01",
+          "01"
+        ],
+        "latent": [
+          0,
+          11,
+          2,
+          11
+        ],
+        "marginalOnes": [
+          13,
+          13
+        ],
+        "outputs": [
+          0,
+          11,
+          11,
+          2
+        ],
+        "scores": {
+          "00": {
+            "H": "11/24",
+            "J": "0",
+            "errors": [
+              "13/24",
+              "13/24",
+              "1/12"
+            ]
+          },
+          "01": {
+            "H": "1/2",
+            "J": "11/24",
+            "errors": [
+              "13/24",
+              "11/24",
+              "11/24"
+            ]
+          },
+          "10": {
+            "H": "1/2",
+            "J": "11/24",
+            "errors": [
+              "11/24",
+              "13/24",
+              "11/24"
+            ]
+          },
+          "11": {
+            "H": "13/24",
+            "J": "1/12",
+            "errors": [
+              "11/24",
+              "11/24",
+              "0"
+            ]
+          }
+        },
+        "switch": "1/10"
+      },
+      "relations": "XOR+A",
+      "value": "3/8"
+    }
+  },
+  "order": [
+    "00",
+    "01",
+    "10",
+    "11"
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "alteredByRun": {
+    "741": 9,
+    "742": 5
+  },
+  "brier": {
+    "adaptive": 0.1639763695468741,
+    "clean_adaptive": 0.16329599670827352,
+    "clean_five": 0.1637796505609952,
+    "clean_gain": 0.16335830880359495,
+    "clean_hard": 0.16326542571847674,
+    "five": 0.16404776866405923,
+    "gain": 0.16410761410411723,
+    "hard": 0.16681751913123968,
+    "offMatched": 0.43661881485482973,
+    "old": 0.16593029353703692,
+    "on": 0.16456854085153597
+  },
+  "cases": 2048,
+  "confirmationsPerPath": 256,
+  "firstInspections": 1024,
+  "internal": {
+    "741": {
+      "gain": {
+        "gain": -0.00018520371830919746,
+        "interval": [
+          -0.0006261139351155223,
+          0.0002611476508178364
+        ],
+        "novel": -0.000280446768459337,
+        "pass": false
+      },
+      "offMatched": {
+        "gain": 0.26202506362312555,
+        "interval": [
+          0.24334838360765118,
+          0.2808700994938584
+        ],
+        "novel": 0.2995585501483822,
+        "pass": true
+      },
+      "old": {
+        "gain": 0.001427294735861495,
+        "interval": [
+          0.0006148239651141358,
+          0.002239765506608854
+        ],
+        "novel": 0.0013337136551192141,
+        "pass": false
+      }
+    },
+    "742": {
+      "gain": {
+        "gain": -0.0007366497765282348,
+        "interval": [
+          -0.001086191154316764,
+          -0.00038000023856649774
+        ],
+        "novel": -0.0008075784611314308,
+        "pass": false
+      },
+      "offMatched": {
+        "gain": 0.2820754843834619,
+        "interval": [
+          0.26712525686367705,
+          0.2970399693392275
+        ],
+        "novel": 0.308209707403695,
+        "pass": true
+      },
+      "old": {
+        "gain": 0.0012962106351404124,
+        "interval": [
+          0.00024477278482220254,
+          0.0023694161267107943
+        ],
+        "novel": 0.0023750749209714085,
+        "pass": false
+      }
+    }
+  },
+  "internalPass": false,
+  "ordinary": {
+    "ARC-Challenge": {
+      "afterCorrect": 41,
+      "afterLogLoss": 1.3165276646614075,
+      "beforeCorrect": 41,
+      "beforeLogLoss": 1.3165276646614075,
+      "cases": 128,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/eng_Latn": {
+      "afterCorrect": 27,
+      "afterLogLoss": 1.2534287571907043,
+      "beforeCorrect": 27,
+      "beforeLogLoss": 1.2534287571907043,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/jpn_Jpan": {
+      "afterCorrect": 17,
+      "afterLogLoss": 1.4527498483657837,
+      "beforeCorrect": 17,
+      "beforeLogLoss": 1.4527498483657837,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/kor_Hang": {
+      "afterCorrect": 20,
+      "afterLogLoss": 1.3918286263942719,
+      "beforeCorrect": 20,
+      "beforeLogLoss": 1.3918286263942719,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/spa_Latn": {
+      "afterCorrect": 19,
+      "afterLogLoss": 1.3880422413349152,
+      "beforeCorrect": 19,
+      "beforeLogLoss": 1.3880422413349152,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "MMLU": {
+      "afterCorrect": 82,
+      "afterLogLoss": 1.2896144620159216,
+      "beforeCorrect": 82,
+      "beforeLogLoss": 1.2896144620159216,
+      "cases": 228,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    }
+  },
+  "ordinaryPreserved": true,
+  "policy": {
+    "adaptive": {
+      "gain": -0.0001312445572431683,
+      "interval": [
+        -0.00030909493817345255,
+        4.064331079195904e-05
+      ],
+      "novel": -0.00015052308541028855,
+      "pass": false,
+      "perRun": [
+        -0.0003535236922136452,
+        9.10345777273086e-05
+      ]
+    },
+    "clean_adaptive": {
+      "gain": -6.231209532142778e-05,
+      "interval": [
+        -0.0001499908054181868,
+        2.6480343335888563e-05
+      ],
+      "novel": -0.00015293937954151683,
+      "pass": false,
+      "perRun": [
+        -0.0001244442431910388,
+        -1.799474518167494e-07
+      ]
+    },
+    "clean_five": {
+      "gain": 0.0004213417574002334,
+      "interval": [
+        -0.0001173327263664471,
+        0.0009465253808593235
+      ],
+      "novel": 0.0010175688111827591,
+      "pass": false,
+      "perRun": [
+        0.0008421483113010885,
+        5.352034993783226e-07
+      ]
+    },
+    "clean_hard": {
+      "gain": -9.288308511819576e-05,
+      "interval": [
+        -0.0006134164799425539,
+        0.00047890891335771233
+      ],
+      "novel": -0.00043689497585516144,
+      "pass": false,
+      "perRun": [
+        -0.00018568508946336445,
+        -8.108077302707785e-08
+      ]
+    },
+    "five": {
+      "gain": -5.984544005799126e-05,
+      "interval": [
+        -0.000717012452235709,
+        0.0005832637164233161
+      ],
+      "novel": 0.0006651062954165737,
+      "pass": false,
+      "perRun": [
+        0.0002784003637179998,
+        -0.0003980912438339823
+      ]
+    },
+    "hard": {
+      "gain": 0.0027099050271224305,
+      "interval": [
+        0.0008448980147850127,
+        0.004595825548756844
+      ],
+      "novel": 0.0037768628356953005,
+      "pass": true,
+      "perRun": [
+        0.0014053855675524164,
+        0.004014424486692445
+      ]
+    }
+  },
+  "policyPass": true,
+  "releaseEligible": false,
+  "runs": [
+    741,
+    742
+  ],
+  "seal": "31080964702b03eb1b675b102fe9a2a24989109797bdad4b02bd5e24039324e0"
+}

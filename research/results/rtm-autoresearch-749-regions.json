@@ -1,0 +1,70 @@
+{
+  "everIgnored": [
+    5,
+    29
+  ],
+  "laterTrusted": [
+    3,
+    1
+  ],
+  "order": [
+    "original",
+    "swapped"
+  ],
+  "regions": {
+    "hold": {
+      "brier": {
+        "continuous": 0.20135772414178804,
+        "given": 0.204982729302757,
+        "ignore": 0.209350549955816
+      },
+      "emptyDraws": 0,
+      "fractionOriginal": 0.69916142557652,
+      "gainOfUseExceptIgnore": 0.004367820653059328,
+      "interval": [
+        -0.0033388399083236187,
+        0.011181749136155458
+      ],
+      "paths": 954,
+      "scopes": 32,
+      "supportsDecision": false
+    },
+    "ignore": {
+      "brier": {
+        "continuous": 0.17593897674230777,
+        "given": 0.2287543181028303,
+        "ignore": 0.17633031054902823
+      },
+      "emptyDraws": 0,
+      "fractionOriginal": 0.014801657785671996,
+      "gainOfUseExceptIgnore": 0.052424007553802145,
+      "interval": [
+        0.04126857518992489,
+        0.06388537250658317
+      ],
+      "paths": 1689,
+      "scopes": 30,
+      "supportsDecision": true
+    },
+    "trust": {
+      "brier": {
+        "continuous": 0.15601947429338955,
+        "given": 0.1560339232799973,
+        "ignore": 0.15901340387332513
+      },
+      "emptyDraws": 0,
+      "fractionOriginal": 0.9332415691672402,
+      "gainOfUseExceptIgnore": 0.002979480593328291,
+      "interval": [
+        0.00015704971897847312,
+        0.005950085156553509
+      ],
+      "paths": 1453,
+      "scopes": 29,
+      "supportsDecision": true
+    }
+  },
+  "run": 749,
+  "seal": "a3d715c364ab4596394d6d5a8c578e8d5f80ac9e0fb643c6cbf606677083e45e",
+  "supported": true
+}

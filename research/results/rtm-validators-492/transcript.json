@@ -1,0 +1,2260 @@
+{
+  "jsonschema": "4.26.0",
+  "worlds": [
+    {
+      "controls": "10",
+      "dialect": "Draft4Validator",
+      "histories": [
+        {
+          "error_index": -1,
+          "report": "1111",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              }
+            ]
+          }
+        },
+        {
+          "error_index": 0,
+          "report": "0111",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              }
+            ]
+          }
+        },
+        {
+          "error_index": 1,
+          "report": "1011",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              }
+            ]
+          }
+        },
+        {
+          "error_index": 2,
+          "report": "1101",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              }
+            ]
+          }
+        },
+        {
+          "error_index": 3,
+          "report": "1110",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              }
+            ]
+          }
+        }
+      ],
+      "probes": "1111",
+      "tasks": "1110"
+    },
+    {
+      "controls": "10",
+      "dialect": "Draft6Validator",
+      "histories": [
+        {
+          "error_index": -1,
+          "report": "0111",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              }
+            ]
+          }
+        },
+        {
+          "error_index": 0,
+          "report": "1111",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              }
+            ]
+          }
+        },
+        {
+          "error_index": 1,
+          "report": "0011",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    1
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              }
+            ]
+          }
+        },
+        {
+          "error_index": 2,
+          "report": "0101",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              }
+            ]
+          }
+        },
+        {
+          "error_index": 3,
+          "report": "0110",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    1
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              }
+            ]
+          }
+        }
+      ],
+      "probes": "0111",
+      "tasks": "0110"
+    },
+    {
+      "controls": "10",
+      "dialect": "Draft7Validator",
+      "histories": [
+        {
+          "error_index": -1,
+          "report": "0011",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              }
+            ]
+          }
+        },
+        {
+          "error_index": 0,
+          "report": "1011",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              }
+            ]
+          }
+        },
+        {
+          "error_index": 1,
+          "report": "0111",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 0,
+                "prediction": "1110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              }
+            ]
+          }
+        },
+        {
+          "error_index": 2,
+          "report": "0001",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    2,
+                    1
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              }
+            ]
+          }
+        },
+        {
+          "error_index": 3,
+          "report": "0010",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    2,
+                    1
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              }
+            ]
+          }
+        }
+      ],
+      "probes": "0011",
+      "tasks": "0010"
+    },
+    {
+      "controls": "10",
+      "dialect": "Draft201909Validator",
+      "histories": [
+        {
+          "error_index": -1,
+          "report": "0001",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              }
+            ]
+          }
+        },
+        {
+          "error_index": 0,
+          "report": "1001",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [],
+                "guess": 3,
+                "prediction": "0000"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [],
+                "guess": 3,
+                "prediction": "0000"
+              }
+            ]
+          }
+        },
+        {
+          "error_index": 1,
+          "report": "0101",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              }
+            ]
+          }
+        },
+        {
+          "error_index": 2,
+          "report": "0011",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 1,
+                "prediction": "0110"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              }
+            ]
+          }
+        },
+        {
+          "error_index": 3,
+          "report": "0000",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [
+                  [
+                    3,
+                    1
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              }
+            ]
+          }
+        }
+      ],
+      "probes": "0001",
+      "tasks": "0000"
+    },
+    {
+      "controls": "10",
+      "dialect": "Draft202012Validator",
+      "histories": [
+        {
+          "error_index": -1,
+          "report": "0000",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "guess": 4,
+                "prediction": "0001"
+              },
+              {
+                "checks": [
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "guess": 4,
+                "prediction": "0001"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "guess": 4,
+                "prediction": "0001"
+              },
+              {
+                "checks": [
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "guess": 4,
+                "prediction": "0001"
+              }
+            ]
+          }
+        },
+        {
+          "error_index": 0,
+          "report": "1000",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 4,
+                "prediction": "0001"
+              },
+              {
+                "checks": [],
+                "guess": 4,
+                "prediction": "0001"
+              },
+              {
+                "checks": [],
+                "guess": 4,
+                "prediction": "0001"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 4,
+                "prediction": "0001"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 4,
+                "prediction": "0001"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "guess": 4,
+                "prediction": "0001"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 4,
+                "prediction": "0001"
+              },
+              {
+                "checks": [],
+                "guess": 4,
+                "prediction": "0001"
+              },
+              {
+                "checks": [],
+                "guess": 4,
+                "prediction": "0001"
+              }
+            ]
+          }
+        },
+        {
+          "error_index": 1,
+          "report": "0100",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 4,
+                "prediction": "0001"
+              },
+              {
+                "checks": [],
+                "guess": 4,
+                "prediction": "0001"
+              },
+              {
+                "checks": [],
+                "guess": 4,
+                "prediction": "0001"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 4,
+                "prediction": "0001"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 4,
+                "prediction": "0001"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "guess": 4,
+                "prediction": "0001"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 4,
+                "prediction": "0001"
+              },
+              {
+                "checks": [],
+                "guess": 4,
+                "prediction": "0001"
+              },
+              {
+                "checks": [],
+                "guess": 4,
+                "prediction": "0001"
+              }
+            ]
+          }
+        },
+        {
+          "error_index": 2,
+          "report": "0010",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "guess": 4,
+                "prediction": "0001"
+              },
+              {
+                "checks": [
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "guess": 4,
+                "prediction": "0001"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "guess": 4,
+                "prediction": "0001"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "guess": 4,
+                "prediction": "0001"
+              },
+              {
+                "checks": [
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "guess": 4,
+                "prediction": "0001"
+              }
+            ]
+          }
+        },
+        {
+          "error_index": 3,
+          "report": "0001",
+          "runs": {
+            "adaptive": [
+              {
+                "checks": [],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "guess": 4,
+                "prediction": "0001"
+              }
+            ],
+            "fixed": [
+              {
+                "checks": [],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    1,
+                    0
+                  ]
+                ],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    0,
+                    0
+                  ],
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              }
+            ],
+            "per_report": [
+              {
+                "checks": [],
+                "guess": 2,
+                "prediction": "0010"
+              },
+              {
+                "checks": [
+                  [
+                    2,
+                    0
+                  ]
+                ],
+                "guess": 3,
+                "prediction": "0000"
+              },
+              {
+                "checks": [
+                  [
+                    2,
+                    0
+                  ],
+                  [
+                    3,
+                    0
+                  ]
+                ],
+                "guess": 4,
+                "prediction": "0001"
+              }
+            ]
+          }
+        }
+      ],
+      "probes": "0000",
+      "tasks": "0001"
+    }
+  ]
+}

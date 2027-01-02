@@ -1,0 +1,362 @@
+{
+  "bySize": {
+    "1": {
+      "initialMasks": 4,
+      "jointMasks": 12,
+      "revisionIntervals": 8,
+      "revisionMasks": 3,
+      "sharpAndGapFree": true,
+      "skipIntervals": 3,
+      "skipWidthsByS": [
+        0,
+        0,
+        0
+      ]
+    },
+    "2": {
+      "initialMasks": 16,
+      "jointMasks": 144,
+      "revisionIntervals": 48,
+      "revisionMasks": 9,
+      "sharpAndGapFree": true,
+      "skipIntervals": 5,
+      "skipWidthsByS": [
+        0,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    "3": {
+      "initialMasks": 64,
+      "jointMasks": 1728,
+      "revisionIntervals": 256,
+      "revisionMasks": 27,
+      "sharpAndGapFree": true,
+      "skipIntervals": 7,
+      "skipWidthsByS": [
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "4": {
+      "initialMasks": 256,
+      "jointMasks": 20736,
+      "revisionIntervals": 1280,
+      "revisionMasks": 81,
+      "sharpAndGapFree": true,
+      "skipIntervals": 9,
+      "skipWidthsByS": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "5": {
+      "initialMasks": 1024,
+      "jointMasks": 248832,
+      "revisionIntervals": 6144,
+      "revisionMasks": 243,
+      "sharpAndGapFree": true,
+      "skipIntervals": 11,
+      "skipWidthsByS": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        2,
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "6": {
+      "initialMasks": 4096,
+      "jointMasks": 2985984,
+      "revisionIntervals": 28672,
+      "revisionMasks": 729,
+      "sharpAndGapFree": true,
+      "skipIntervals": 13,
+      "skipWidthsByS": [
+        0,
+        0,
+        1,
+        1,
+        2,
+        2,
+        3,
+        2,
+        2,
+        1,
+        1,
+        0,
+        0
+      ]
+    }
+  },
+  "jointMasks": 3257436,
+  "risk": {
+    "budget": 2,
+    "cost": "1/3",
+    "distinctVertices": 8,
+    "feasiblePolicies": [
+      {
+        "feasible": true,
+        "keep": [],
+        "maxRegret": "4/3",
+        "minNet": "0",
+        "worstRegretAt": [
+          "1",
+          "1/2",
+          "1/2",
+          "1"
+        ]
+      },
+      {
+        "feasible": true,
+        "keep": [
+          1
+        ],
+        "maxRegret": "7/6",
+        "minNet": "-1/12",
+        "worstRegretAt": [
+          "1/4",
+          "3/4",
+          "1/2",
+          "1"
+        ]
+      },
+      {
+        "feasible": true,
+        "keep": [
+          2
+        ],
+        "maxRegret": "7/6",
+        "minNet": "1/6",
+        "worstRegretAt": [
+          "1",
+          "1/2",
+          "1/2",
+          "1"
+        ]
+      },
+      {
+        "feasible": true,
+        "keep": [
+          3
+        ],
+        "maxRegret": "7/6",
+        "minNet": "1/6",
+        "worstRegretAt": [
+          "1",
+          "1/2",
+          "1/2",
+          "1"
+        ]
+      },
+      {
+        "feasible": true,
+        "keep": [
+          4
+        ],
+        "maxRegret": "17/12",
+        "minNet": "-1/3",
+        "worstRegretAt": [
+          "1",
+          "3/4",
+          "1/2",
+          "0"
+        ]
+      },
+      {
+        "feasible": true,
+        "keep": [
+          1,
+          2
+        ],
+        "maxRegret": "3/4",
+        "minNet": "1/12",
+        "worstRegretAt": [
+          "1/4",
+          "1/2",
+          "1/2",
+          "1"
+        ]
+      },
+      {
+        "feasible": true,
+        "keep": [
+          1,
+          3
+        ],
+        "maxRegret": "1",
+        "minNet": "1/12",
+        "worstRegretAt": [
+          "1/4",
+          "3/4",
+          "1/2",
+          "1"
+        ]
+      },
+      {
+        "feasible": true,
+        "keep": [
+          1,
+          4
+        ],
+        "maxRegret": "1",
+        "minNet": "-5/12",
+        "worstRegretAt": [
+          "1/4",
+          "3/4",
+          "1/2",
+          "0"
+        ]
+      },
+      {
+        "feasible": true,
+        "keep": [
+          2,
+          3
+        ],
+        "maxRegret": "1",
+        "minNet": "1/3",
+        "worstRegretAt": [
+          "1",
+          "1/2",
+          "1/2",
+          "1"
+        ]
+      },
+      {
+        "feasible": true,
+        "keep": [
+          2,
+          4
+        ],
+        "maxRegret": "1",
+        "minNet": "-1/6",
+        "worstRegretAt": [
+          "1",
+          "1/2",
+          "1/2",
+          "0"
+        ]
+      },
+      {
+        "feasible": true,
+        "keep": [
+          3,
+          4
+        ],
+        "maxRegret": "5/4",
+        "minNet": "-1/6",
+        "worstRegretAt": [
+          "1",
+          "3/4",
+          "1/2",
+          "0"
+        ]
+      }
+    ],
+    "intervals": [
+      [
+        "1/4",
+        "1"
+      ],
+      [
+        "1/2",
+        "3/4"
+      ],
+      [
+        "1/2",
+        "1/2"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    "maximin": {
+      "net": "1/3",
+      "policies": [
+        [
+          2,
+          3
+        ]
+      ]
+    },
+    "minimaxRegret": {
+      "policies": [
+        [
+          1,
+          2
+        ]
+      ],
+      "regret": "3/4"
+    },
+    "references": {
+      "allOutsideBudget": {
+        "feasible": false,
+        "keep": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "maxRegret": "5/12",
+        "minNet": "-1/12",
+        "worstRegretAt": [
+          "1/4",
+          "1/2",
+          "1/2",
+          "0"
+        ]
+      },
+      "firstTwo": {
+        "feasible": true,
+        "keep": [
+          1,
+          2
+        ],
+        "maxRegret": "3/4",
+        "minNet": "1/12",
+        "worstRegretAt": [
+          "1/4",
+          "1/2",
+          "1/2",
+          "1"
+        ]
+      },
+      "none": {
+        "feasible": true,
+        "keep": [],
+        "maxRegret": "4/3",
+        "minNet": "0",
+        "worstRegretAt": [
+          "1",
+          "1/2",
+          "1/2",
+          "1"
+        ]
+      }
+    },
+    "sameOptima": false,
+    "sharedOptima": []
+  }
+}

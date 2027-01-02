@@ -1,0 +1,75 @@
+{
+  "currentByDrift": {
+    "1/16": {
+      "adaptiveFixed": 0,
+      "adaptiveHits": 3840,
+      "adaptiveLost": 0,
+      "adaptiveRequests": 0,
+      "alwaysFixed": 192,
+      "alwaysHits": 3072,
+      "alwaysLost": 960,
+      "alwaysRequests": 4096,
+      "neverHits": 3840,
+      "neverRequests": 0,
+      "rows": 4096
+    },
+    "6/16": {
+      "adaptiveFixed": 1152,
+      "adaptiveHits": 3072,
+      "adaptiveLost": 640,
+      "adaptiveRequests": 4096,
+      "alwaysFixed": 1152,
+      "alwaysHits": 3072,
+      "alwaysLost": 640,
+      "alwaysRequests": 4096,
+      "neverHits": 2560,
+      "neverRequests": 0,
+      "rows": 4096
+    }
+  },
+  "currentKnownTotal": {
+    "adaptiveFixed": 1152,
+    "adaptiveHits": 6912,
+    "adaptiveLost": 640,
+    "adaptiveRequests": 4096,
+    "alwaysFixed": 1344,
+    "alwaysHits": 6144,
+    "alwaysLost": 1600,
+    "alwaysRequests": 8192,
+    "neverHits": 6400,
+    "neverRequests": 0,
+    "rows": 8192
+  },
+  "currentSettingsPerCondition": 4,
+  "history": {
+    "known": {
+      "balancedGroups": 128,
+      "cartesianPairs": 8388608,
+      "conditions": 32,
+      "finalMatched": 32,
+      "missingAbstained": 32,
+      "pairedObservations": 32768,
+      "provisionalAlias": 0,
+      "provisionalCorrect": 32,
+      "referencePairs": 512,
+      "revised": 0,
+      "tiedAbstained": 32
+    },
+    "novel": {
+      "balancedGroups": 64,
+      "cartesianPairs": 4194304,
+      "conditions": 16,
+      "eventRestorations": 8,
+      "finalMatched": 16,
+      "missingAbstained": 16,
+      "pairedObservations": 16384,
+      "provisionalAlias": 16,
+      "provisionalCorrect": 0,
+      "referencePairs": 256,
+      "relationRestorations": 8,
+      "revised": 16,
+      "tiedAbstained": 16
+    }
+  },
+  "noiseCombinationsPerSetting": 64
+}

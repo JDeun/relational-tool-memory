@@ -1,0 +1,7790 @@
+{
+  "06": [
+    {
+      "all": 31,
+      "changed_choices": {
+        "bad": {
+          "embedding": 0,
+          "erase": 0,
+          "first": 0,
+          "inside": 21,
+          "late": 5,
+          "lexical": 0,
+          "linear": 7,
+          "name": 0,
+          "prior": 31,
+          "removed": 0,
+          "reverse": 19,
+          "schema": 0
+        },
+        "hidden": {
+          "embedding": 0,
+          "erase": 1,
+          "first": 0,
+          "inside": 0,
+          "late": 0,
+          "lexical": 0,
+          "linear": 0,
+          "name": 0,
+          "prior": 4,
+          "removed": 1,
+          "reverse": 1,
+          "schema": 0
+        },
+        "masked": {
+          "embedding": 6,
+          "erase": 6,
+          "first": 0,
+          "inside": 11,
+          "late": 4,
+          "lexical": 0,
+          "linear": 7,
+          "name": 23,
+          "prior": 5,
+          "removed": 2,
+          "reverse": 6,
+          "schema": 0
+        },
+        "reordered": {
+          "embedding": 0,
+          "erase": 0,
+          "first": 32,
+          "inside": 0,
+          "late": 0,
+          "lexical": 0,
+          "linear": 0,
+          "name": 0,
+          "prior": 0,
+          "removed": 0,
+          "reverse": 0,
+          "schema": 0
+        }
+      },
+      "comparisons": {
+        "embedding": {
+          "both": {
+            "gain": 8,
+            "gap": 8,
+            "leave_min": 7,
+            "loss": 0
+          },
+          "first": {
+            "gain": 2,
+            "gap": -4,
+            "leave_min": -5,
+            "loss": 6
+          },
+          "second": {
+            "gain": 10,
+            "gap": 10,
+            "leave_min": 9,
+            "loss": 0
+          }
+        },
+        "erase": {
+          "both": {
+            "gain": 7,
+            "gap": 7,
+            "leave_min": 6,
+            "loss": 0
+          },
+          "first": {
+            "gain": 0,
+            "gap": -4,
+            "leave_min": -4,
+            "loss": 4
+          },
+          "second": {
+            "gain": 9,
+            "gap": 9,
+            "leave_min": 8,
+            "loss": 0
+          }
+        },
+        "first": {
+          "both": {
+            "gain": 6,
+            "gap": 4,
+            "leave_min": 3,
+            "loss": 2
+          },
+          "first": {
+            "gain": 6,
+            "gap": 3,
+            "leave_min": 2,
+            "loss": 3
+          },
+          "second": {
+            "gain": 4,
+            "gap": 4,
+            "leave_min": 3,
+            "loss": 0
+          }
+        },
+        "late": {
+          "both": {
+            "gain": 5,
+            "gap": 5,
+            "leave_min": 4,
+            "loss": 0
+          },
+          "first": {
+            "gain": 0,
+            "gap": -4,
+            "leave_min": -4,
+            "loss": 4
+          },
+          "second": {
+            "gain": 7,
+            "gap": 7,
+            "leave_min": 6,
+            "loss": 0
+          }
+        },
+        "lexical": {
+          "both": {
+            "gain": 8,
+            "gap": 6,
+            "leave_min": 5,
+            "loss": 2
+          },
+          "first": {
+            "gain": 2,
+            "gap": -4,
+            "leave_min": -5,
+            "loss": 6
+          },
+          "second": {
+            "gain": 10,
+            "gap": 8,
+            "leave_min": 7,
+            "loss": 2
+          }
+        },
+        "linear": {
+          "both": {
+            "gain": 5,
+            "gap": 5,
+            "leave_min": 4,
+            "loss": 0
+          },
+          "first": {
+            "gain": 0,
+            "gap": -5,
+            "leave_min": -5,
+            "loss": 5
+          },
+          "second": {
+            "gain": 7,
+            "gap": 7,
+            "leave_min": 6,
+            "loss": 0
+          }
+        },
+        "name": {
+          "both": {
+            "gain": 8,
+            "gap": 8,
+            "leave_min": 7,
+            "loss": 0
+          },
+          "first": {
+            "gain": 10,
+            "gap": 9,
+            "leave_min": 8,
+            "loss": 1
+          },
+          "second": {
+            "gain": 3,
+            "gap": -2,
+            "leave_min": -3,
+            "loss": 5
+          }
+        },
+        "prior": {
+          "both": {
+            "gain": 3,
+            "gap": 2,
+            "leave_min": 1,
+            "loss": 1
+          },
+          "first": {
+            "gain": 4,
+            "gap": 3,
+            "leave_min": 2,
+            "loss": 1
+          },
+          "second": {
+            "gain": 0,
+            "gap": -1,
+            "leave_min": -1,
+            "loss": 1
+          }
+        },
+        "removed": {
+          "both": {
+            "gain": 7,
+            "gap": 6,
+            "leave_min": 5,
+            "loss": 1
+          },
+          "first": {
+            "gain": 1,
+            "gap": -3,
+            "leave_min": -4,
+            "loss": 4
+          },
+          "second": {
+            "gain": 8,
+            "gap": 7,
+            "leave_min": 6,
+            "loss": 1
+          }
+        },
+        "reverse": {
+          "both": {
+            "gain": 8,
+            "gap": 6,
+            "leave_min": 5,
+            "loss": 2
+          },
+          "first": {
+            "gain": 5,
+            "gap": 1,
+            "leave_min": 0,
+            "loss": 4
+          },
+          "second": {
+            "gain": 11,
+            "gap": 9,
+            "leave_min": 8,
+            "loss": 2
+          }
+        },
+        "schema": {
+          "both": {
+            "gain": 8,
+            "gap": 6,
+            "leave_min": 5,
+            "loss": 2
+          },
+          "first": {
+            "gain": 2,
+            "gap": -4,
+            "leave_min": -5,
+            "loss": 6
+          },
+          "second": {
+            "gain": 10,
+            "gap": 8,
+            "leave_min": 7,
+            "loss": 2
+          }
+        }
+      },
+      "counts": {
+        "all": {
+          "bad": {
+            "embedding": {
+              "both": 4,
+              "first": 26,
+              "second": 5
+            },
+            "erase": {
+              "both": 2,
+              "first": 25,
+              "second": 6
+            },
+            "first": {
+              "both": 5,
+              "first": 10,
+              "second": 13
+            },
+            "inside": {
+              "both": 3,
+              "first": 15,
+              "second": 10
+            },
+            "late": {
+              "both": 6,
+              "first": 21,
+              "second": 11
+            },
+            "lexical": {
+              "both": 3,
+              "first": 26,
+              "second": 5
+            },
+            "linear": {
+              "both": 2,
+              "first": 24,
+              "second": 6
+            },
+            "name": {
+              "both": 1,
+              "first": 6,
+              "second": 20
+            },
+            "prior": {
+              "both": 1,
+              "first": 9,
+              "second": 8
+            },
+            "removed": {
+              "both": 7,
+              "first": 22,
+              "second": 13
+            },
+            "reverse": {
+              "both": 8,
+              "first": 26,
+              "second": 11
+            },
+            "schema": {
+              "both": 3,
+              "first": 26,
+              "second": 5
+            }
+          },
+          "hidden": {
+            "embedding": {
+              "both": 4,
+              "first": 26,
+              "second": 5
+            },
+            "erase": {
+              "both": 2,
+              "first": 24,
+              "second": 6
+            },
+            "first": {
+              "both": 5,
+              "first": 10,
+              "second": 13
+            },
+            "inside": {
+              "both": 14,
+              "first": 19,
+              "second": 22
+            },
+            "late": {
+              "both": 8,
+              "first": 22,
+              "second": 14
+            },
+            "lexical": {
+              "both": 3,
+              "first": 26,
+              "second": 5
+            },
+            "linear": {
+              "both": 8,
+              "first": 26,
+              "second": 13
+            },
+            "name": {
+              "both": 1,
+              "first": 6,
+              "second": 20
+            },
+            "prior": {
+              "both": 14,
+              "first": 17,
+              "second": 24
+            },
+            "removed": {
+              "both": 6,
+              "first": 22,
+              "second": 12
+            },
+            "reverse": {
+              "both": 3,
+              "first": 18,
+              "second": 6
+            },
+            "schema": {
+              "both": 3,
+              "first": 26,
+              "second": 5
+            }
+          },
+          "masked": {
+            "embedding": {
+              "both": 6,
+              "first": 22,
+              "second": 8
+            },
+            "erase": {
+              "both": 7,
+              "first": 21,
+              "second": 13
+            },
+            "first": {
+              "both": 5,
+              "first": 10,
+              "second": 13
+            },
+            "inside": {
+              "both": 13,
+              "first": 16,
+              "second": 23
+            },
+            "late": {
+              "both": 12,
+              "first": 26,
+              "second": 16
+            },
+            "lexical": {
+              "both": 3,
+              "first": 26,
+              "second": 5
+            },
+            "linear": {
+              "both": 17,
+              "first": 26,
+              "second": 20
+            },
+            "name": {
+              "both": 5,
+              "first": 10,
+              "second": 13
+            },
+            "prior": {
+              "both": 12,
+              "first": 17,
+              "second": 22
+            },
+            "removed": {
+              "both": 8,
+              "first": 25,
+              "second": 12
+            },
+            "reverse": {
+              "both": 4,
+              "first": 8,
+              "second": 8
+            },
+            "schema": {
+              "both": 3,
+              "first": 26,
+              "second": 5
+            }
+          },
+          "normal": {
+            "embedding": {
+              "both": 4,
+              "first": 26,
+              "second": 5
+            },
+            "erase": {
+              "both": 2,
+              "first": 25,
+              "second": 6
+            },
+            "first": {
+              "both": 5,
+              "first": 10,
+              "second": 13
+            },
+            "inside": {
+              "both": 14,
+              "first": 19,
+              "second": 22
+            },
+            "late": {
+              "both": 9,
+              "first": 22,
+              "second": 15
+            },
+            "lexical": {
+              "both": 3,
+              "first": 26,
+              "second": 5
+            },
+            "linear": {
+              "both": 9,
+              "first": 26,
+              "second": 14
+            },
+            "name": {
+              "both": 1,
+              "first": 6,
+              "second": 20
+            },
+            "prior": {
+              "both": 14,
+              "first": 16,
+              "second": 25
+            },
+            "removed": {
+              "both": 7,
+              "first": 22,
+              "second": 13
+            },
+            "reverse": {
+              "both": 3,
+              "first": 17,
+              "second": 6
+            },
+            "schema": {
+              "both": 3,
+              "first": 26,
+              "second": 5
+            }
+          },
+          "reordered": {
+            "embedding": {
+              "both": 4,
+              "first": 26,
+              "second": 5
+            },
+            "erase": {
+              "both": 2,
+              "first": 25,
+              "second": 6
+            },
+            "first": {
+              "both": 6,
+              "first": 14,
+              "second": 10
+            },
+            "inside": {
+              "both": 14,
+              "first": 19,
+              "second": 22
+            },
+            "late": {
+              "both": 9,
+              "first": 22,
+              "second": 15
+            },
+            "lexical": {
+              "both": 3,
+              "first": 26,
+              "second": 5
+            },
+            "linear": {
+              "both": 9,
+              "first": 26,
+              "second": 14
+            },
+            "name": {
+              "both": 1,
+              "first": 6,
+              "second": 20
+            },
+            "prior": {
+              "both": 14,
+              "first": 16,
+              "second": 25
+            },
+            "removed": {
+              "both": 7,
+              "first": 22,
+              "second": 13
+            },
+            "reverse": {
+              "both": 3,
+              "first": 17,
+              "second": 6
+            },
+            "schema": {
+              "both": 3,
+              "first": 26,
+              "second": 5
+            }
+          }
+        },
+        "primary": {
+          "bad": {
+            "embedding": {
+              "both": 0,
+              "first": 14,
+              "second": 1
+            },
+            "erase": {
+              "both": 1,
+              "first": 14,
+              "second": 2
+            },
+            "first": {
+              "both": 4,
+              "first": 7,
+              "second": 7
+            },
+            "inside": {
+              "both": 2,
+              "first": 9,
+              "second": 4
+            },
+            "late": {
+              "both": 3,
+              "first": 12,
+              "second": 5
+            },
+            "lexical": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            },
+            "linear": {
+              "both": 1,
+              "first": 13,
+              "second": 2
+            },
+            "name": {
+              "both": 0,
+              "first": 1,
+              "second": 13
+            },
+            "prior": {
+              "both": 1,
+              "first": 6,
+              "second": 3
+            },
+            "removed": {
+              "both": 2,
+              "first": 13,
+              "second": 4
+            },
+            "reverse": {
+              "both": 4,
+              "first": 14,
+              "second": 4
+            },
+            "schema": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            }
+          },
+          "hidden": {
+            "embedding": {
+              "both": 0,
+              "first": 14,
+              "second": 1
+            },
+            "erase": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            },
+            "first": {
+              "both": 4,
+              "first": 7,
+              "second": 7
+            },
+            "inside": {
+              "both": 8,
+              "first": 10,
+              "second": 11
+            },
+            "late": {
+              "both": 3,
+              "first": 14,
+              "second": 4
+            },
+            "lexical": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            },
+            "linear": {
+              "both": 3,
+              "first": 15,
+              "second": 4
+            },
+            "name": {
+              "both": 0,
+              "first": 1,
+              "second": 13
+            },
+            "prior": {
+              "both": 6,
+              "first": 8,
+              "second": 11
+            },
+            "removed": {
+              "both": 1,
+              "first": 13,
+              "second": 3
+            },
+            "reverse": {
+              "both": 2,
+              "first": 10,
+              "second": 2
+            },
+            "schema": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            }
+          },
+          "masked": {
+            "embedding": {
+              "both": 4,
+              "first": 13,
+              "second": 5
+            },
+            "erase": {
+              "both": 5,
+              "first": 13,
+              "second": 7
+            },
+            "first": {
+              "both": 4,
+              "first": 7,
+              "second": 7
+            },
+            "inside": {
+              "both": 4,
+              "first": 6,
+              "second": 10
+            },
+            "late": {
+              "both": 5,
+              "first": 13,
+              "second": 7
+            },
+            "lexical": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            },
+            "linear": {
+              "both": 8,
+              "first": 14,
+              "second": 8
+            },
+            "name": {
+              "both": 4,
+              "first": 7,
+              "second": 7
+            },
+            "prior": {
+              "both": 5,
+              "first": 7,
+              "second": 11
+            },
+            "removed": {
+              "both": 3,
+              "first": 12,
+              "second": 5
+            },
+            "reverse": {
+              "both": 3,
+              "first": 6,
+              "second": 4
+            },
+            "schema": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            }
+          },
+          "normal": {
+            "embedding": {
+              "both": 0,
+              "first": 14,
+              "second": 1
+            },
+            "erase": {
+              "both": 1,
+              "first": 14,
+              "second": 2
+            },
+            "first": {
+              "both": 4,
+              "first": 7,
+              "second": 7
+            },
+            "inside": {
+              "both": 8,
+              "first": 10,
+              "second": 11
+            },
+            "late": {
+              "both": 3,
+              "first": 14,
+              "second": 4
+            },
+            "lexical": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            },
+            "linear": {
+              "both": 3,
+              "first": 15,
+              "second": 4
+            },
+            "name": {
+              "both": 0,
+              "first": 1,
+              "second": 13
+            },
+            "prior": {
+              "both": 6,
+              "first": 7,
+              "second": 12
+            },
+            "removed": {
+              "both": 2,
+              "first": 13,
+              "second": 4
+            },
+            "reverse": {
+              "both": 2,
+              "first": 9,
+              "second": 2
+            },
+            "schema": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            }
+          },
+          "reordered": {
+            "embedding": {
+              "both": 0,
+              "first": 14,
+              "second": 1
+            },
+            "erase": {
+              "both": 1,
+              "first": 14,
+              "second": 2
+            },
+            "first": {
+              "both": 2,
+              "first": 5,
+              "second": 4
+            },
+            "inside": {
+              "both": 8,
+              "first": 10,
+              "second": 11
+            },
+            "late": {
+              "both": 3,
+              "first": 14,
+              "second": 4
+            },
+            "lexical": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            },
+            "linear": {
+              "both": 3,
+              "first": 15,
+              "second": 4
+            },
+            "name": {
+              "both": 0,
+              "first": 1,
+              "second": 13
+            },
+            "prior": {
+              "both": 6,
+              "first": 7,
+              "second": 12
+            },
+            "removed": {
+              "both": 2,
+              "first": 13,
+              "second": 4
+            },
+            "reverse": {
+              "both": 2,
+              "first": 9,
+              "second": 2
+            },
+            "schema": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            }
+          }
+        }
+      },
+      "external": 8.881784197001252e-16,
+      "pass_paired": false,
+      "primary": 16,
+      "repeat": 0,
+      "restoration": true,
+      "stable": {
+        "embedding": {
+          "both": 0,
+          "first": 14,
+          "second": 1
+        },
+        "erase": {
+          "both": 1,
+          "first": 14,
+          "second": 2
+        },
+        "first": {
+          "both": 0,
+          "first": 0,
+          "second": 0
+        },
+        "inside": {
+          "both": 8,
+          "first": 10,
+          "second": 11
+        },
+        "late": {
+          "both": 3,
+          "first": 14,
+          "second": 4
+        },
+        "lexical": {
+          "both": 2,
+          "first": 14,
+          "second": 3
+        },
+        "linear": {
+          "both": 3,
+          "first": 15,
+          "second": 4
+        },
+        "name": {
+          "both": 0,
+          "first": 1,
+          "second": 13
+        },
+        "prior": {
+          "both": 6,
+          "first": 7,
+          "second": 12
+        },
+        "removed": {
+          "both": 2,
+          "first": 13,
+          "second": 4
+        },
+        "reverse": {
+          "both": 2,
+          "first": 9,
+          "second": 2
+        },
+        "schema": {
+          "both": 2,
+          "first": 14,
+          "second": 3
+        }
+      },
+      "variants": {
+        "bad": {
+          "embedding": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "erase": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "first": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "inside": {
+            "both": {
+              "gain": 7,
+              "gap": 6,
+              "leave_min": 5,
+              "loss": 1
+            },
+            "first": {
+              "gain": 5,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 4
+            },
+            "second": {
+              "gain": 8,
+              "gap": 7,
+              "leave_min": 6,
+              "loss": 1
+            }
+          },
+          "late": {
+            "both": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "lexical": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "linear": {
+            "both": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "first": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "second": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            }
+          },
+          "name": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "prior": {
+            "both": {
+              "gain": 6,
+              "gap": 5,
+              "leave_min": 4,
+              "loss": 1
+            },
+            "first": {
+              "gain": 7,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 6
+            },
+            "second": {
+              "gain": 11,
+              "gap": 9,
+              "leave_min": 8,
+              "loss": 2
+            }
+          },
+          "removed": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "reverse": {
+            "both": {
+              "gain": 2,
+              "gap": -2,
+              "leave_min": -3,
+              "loss": 4
+            },
+            "first": {
+              "gain": 1,
+              "gap": -5,
+              "leave_min": -6,
+              "loss": 6
+            },
+            "second": {
+              "gain": 2,
+              "gap": -2,
+              "leave_min": -3,
+              "loss": 4
+            }
+          },
+          "schema": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "hidden": {
+          "embedding": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "erase": {
+            "both": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "first": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "inside": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "late": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "lexical": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "linear": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "name": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "prior": {
+            "both": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 1,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 2
+            },
+            "second": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "removed": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "reverse": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "schema": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "masked": {
+          "embedding": {
+            "both": {
+              "gain": 0,
+              "gap": -4,
+              "leave_min": -4,
+              "loss": 4
+            },
+            "first": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": -4,
+              "leave_min": -4,
+              "loss": 4
+            }
+          },
+          "erase": {
+            "both": {
+              "gain": 1,
+              "gap": -4,
+              "leave_min": -5,
+              "loss": 5
+            },
+            "first": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": -5,
+              "leave_min": -5,
+              "loss": 5
+            }
+          },
+          "first": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "inside": {
+            "both": {
+              "gain": 5,
+              "gap": 4,
+              "leave_min": 3,
+              "loss": 1
+            },
+            "first": {
+              "gain": 5,
+              "gap": 4,
+              "leave_min": 3,
+              "loss": 1
+            },
+            "second": {
+              "gain": 3,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 2
+            }
+          },
+          "late": {
+            "both": {
+              "gain": 1,
+              "gap": -2,
+              "leave_min": -3,
+              "loss": 3
+            },
+            "first": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": -3,
+              "leave_min": -3,
+              "loss": 3
+            }
+          },
+          "lexical": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "linear": {
+            "both": {
+              "gain": 0,
+              "gap": -5,
+              "leave_min": -5,
+              "loss": 5
+            },
+            "first": {
+              "gain": 2,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 1
+            },
+            "second": {
+              "gain": 0,
+              "gap": -4,
+              "leave_min": -4,
+              "loss": 4
+            }
+          },
+          "name": {
+            "both": {
+              "gain": 0,
+              "gap": -4,
+              "leave_min": -4,
+              "loss": 4
+            },
+            "first": {
+              "gain": 0,
+              "gap": -6,
+              "leave_min": -6,
+              "loss": 6
+            },
+            "second": {
+              "gain": 9,
+              "gap": 6,
+              "leave_min": 5,
+              "loss": 3
+            }
+          },
+          "prior": {
+            "both": {
+              "gain": 2,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 1
+            },
+            "first": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 2,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 1
+            }
+          },
+          "removed": {
+            "both": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "reverse": {
+            "both": {
+              "gain": 1,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 2
+            },
+            "first": {
+              "gain": 3,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": -2,
+              "leave_min": -2,
+              "loss": 2
+            }
+          },
+          "schema": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "reordered": {
+          "embedding": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "erase": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "first": {
+            "both": {
+              "gain": 4,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 2
+            },
+            "first": {
+              "gain": 7,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 5
+            },
+            "second": {
+              "gain": 7,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 4
+            }
+          },
+          "inside": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "late": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "lexical": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "linear": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "name": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "prior": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "removed": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "reverse": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "schema": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "all": 28,
+      "changed_choices": {
+        "bad": {
+          "embedding": 0,
+          "erase": 0,
+          "first": 0,
+          "inside": 20,
+          "late": 8,
+          "lexical": 0,
+          "linear": 23,
+          "name": 0,
+          "prior": 40,
+          "removed": 0,
+          "reverse": 20,
+          "schema": 0
+        },
+        "hidden": {
+          "embedding": 0,
+          "erase": 5,
+          "first": 0,
+          "inside": 4,
+          "late": 5,
+          "lexical": 0,
+          "linear": 7,
+          "name": 0,
+          "prior": 3,
+          "removed": 6,
+          "reverse": 2,
+          "schema": 4
+        },
+        "masked": {
+          "embedding": 11,
+          "erase": 7,
+          "first": 0,
+          "inside": 7,
+          "late": 8,
+          "lexical": 0,
+          "linear": 7,
+          "name": 25,
+          "prior": 12,
+          "removed": 11,
+          "reverse": 11,
+          "schema": 0
+        },
+        "reordered": {
+          "embedding": 0,
+          "erase": 0,
+          "first": 40,
+          "inside": 0,
+          "late": 0,
+          "lexical": 0,
+          "linear": 0,
+          "name": 0,
+          "prior": 0,
+          "removed": 0,
+          "reverse": 0,
+          "schema": 0
+        }
+      },
+      "comparisons": {
+        "embedding": {
+          "both": {
+            "gain": 4,
+            "gap": 0,
+            "leave_min": -1,
+            "loss": 4
+          },
+          "first": {
+            "gain": 4,
+            "gap": 0,
+            "leave_min": -1,
+            "loss": 4
+          },
+          "second": {
+            "gain": 6,
+            "gap": 2,
+            "leave_min": 1,
+            "loss": 4
+          }
+        },
+        "erase": {
+          "both": {
+            "gain": 3,
+            "gap": 1,
+            "leave_min": 0,
+            "loss": 2
+          },
+          "first": {
+            "gain": 0,
+            "gap": -3,
+            "leave_min": -3,
+            "loss": 3
+          },
+          "second": {
+            "gain": 3,
+            "gap": 2,
+            "leave_min": 1,
+            "loss": 1
+          }
+        },
+        "first": {
+          "both": {
+            "gain": 4,
+            "gap": 2,
+            "leave_min": 1,
+            "loss": 2
+          },
+          "first": {
+            "gain": 6,
+            "gap": 4,
+            "leave_min": 3,
+            "loss": 2
+          },
+          "second": {
+            "gain": 5,
+            "gap": 2,
+            "leave_min": 1,
+            "loss": 3
+          }
+        },
+        "late": {
+          "both": {
+            "gain": 0,
+            "gap": -1,
+            "leave_min": -1,
+            "loss": 1
+          },
+          "first": {
+            "gain": 2,
+            "gap": 0,
+            "leave_min": -1,
+            "loss": 2
+          },
+          "second": {
+            "gain": 1,
+            "gap": -1,
+            "leave_min": -2,
+            "loss": 2
+          }
+        },
+        "lexical": {
+          "both": {
+            "gain": 4,
+            "gap": 3,
+            "leave_min": 2,
+            "loss": 1
+          },
+          "first": {
+            "gain": 8,
+            "gap": 8,
+            "leave_min": 7,
+            "loss": 0
+          },
+          "second": {
+            "gain": 4,
+            "gap": -3,
+            "leave_min": -4,
+            "loss": 7
+          }
+        },
+        "linear": {
+          "both": {
+            "gain": 2,
+            "gap": 1,
+            "leave_min": 0,
+            "loss": 1
+          },
+          "first": {
+            "gain": 5,
+            "gap": 5,
+            "leave_min": 4,
+            "loss": 0
+          },
+          "second": {
+            "gain": 1,
+            "gap": -2,
+            "leave_min": -3,
+            "loss": 3
+          }
+        },
+        "name": {
+          "both": {
+            "gain": 5,
+            "gap": 5,
+            "leave_min": 4,
+            "loss": 0
+          },
+          "first": {
+            "gain": 13,
+            "gap": 12,
+            "leave_min": 11,
+            "loss": 1
+          },
+          "second": {
+            "gain": 2,
+            "gap": -1,
+            "leave_min": -2,
+            "loss": 3
+          }
+        },
+        "prior": {
+          "both": {
+            "gain": 1,
+            "gap": -1,
+            "leave_min": -2,
+            "loss": 2
+          },
+          "first": {
+            "gain": 4,
+            "gap": 4,
+            "leave_min": 3,
+            "loss": 0
+          },
+          "second": {
+            "gain": 6,
+            "gap": 2,
+            "leave_min": 1,
+            "loss": 4
+          }
+        },
+        "removed": {
+          "both": {
+            "gain": 0,
+            "gap": -2,
+            "leave_min": -2,
+            "loss": 2
+          },
+          "first": {
+            "gain": 3,
+            "gap": 0,
+            "leave_min": -1,
+            "loss": 3
+          },
+          "second": {
+            "gain": 0,
+            "gap": -2,
+            "leave_min": -2,
+            "loss": 2
+          }
+        },
+        "reverse": {
+          "both": {
+            "gain": 4,
+            "gap": -3,
+            "leave_min": -4,
+            "loss": 7
+          },
+          "first": {
+            "gain": 4,
+            "gap": -3,
+            "leave_min": -4,
+            "loss": 7
+          },
+          "second": {
+            "gain": 4,
+            "gap": 2,
+            "leave_min": 1,
+            "loss": 2
+          }
+        },
+        "schema": {
+          "both": {
+            "gain": 3,
+            "gap": 2,
+            "leave_min": 1,
+            "loss": 1
+          },
+          "first": {
+            "gain": 8,
+            "gap": 8,
+            "leave_min": 7,
+            "loss": 0
+          },
+          "second": {
+            "gain": 2,
+            "gap": -5,
+            "leave_min": -6,
+            "loss": 7
+          }
+        }
+      },
+      "counts": {
+        "all": {
+          "bad": {
+            "embedding": {
+              "both": 6,
+              "first": 16,
+              "second": 12
+            },
+            "erase": {
+              "both": 5,
+              "first": 23,
+              "second": 10
+            },
+            "first": {
+              "both": 5,
+              "first": 12,
+              "second": 12
+            },
+            "inside": {
+              "both": 12,
+              "first": 24,
+              "second": 12
+            },
+            "late": {
+              "both": 7,
+              "first": 18,
+              "second": 15
+            },
+            "lexical": {
+              "both": 3,
+              "first": 6,
+              "second": 21
+            },
+            "linear": {
+              "both": 4,
+              "first": 12,
+              "second": 15
+            },
+            "name": {
+              "both": 1,
+              "first": 2,
+              "second": 17
+            },
+            "prior": {
+              "both": 8,
+              "first": 18,
+              "second": 9
+            },
+            "removed": {
+              "both": 7,
+              "first": 16,
+              "second": 17
+            },
+            "reverse": {
+              "both": 5,
+              "first": 18,
+              "second": 11
+            },
+            "schema": {
+              "both": 4,
+              "first": 6,
+              "second": 23
+            }
+          },
+          "hidden": {
+            "embedding": {
+              "both": 6,
+              "first": 16,
+              "second": 12
+            },
+            "erase": {
+              "both": 9,
+              "first": 25,
+              "second": 10
+            },
+            "first": {
+              "both": 5,
+              "first": 12,
+              "second": 12
+            },
+            "inside": {
+              "both": 4,
+              "first": 18,
+              "second": 9
+            },
+            "late": {
+              "both": 6,
+              "first": 14,
+              "second": 16
+            },
+            "lexical": {
+              "both": 3,
+              "first": 6,
+              "second": 21
+            },
+            "linear": {
+              "both": 4,
+              "first": 10,
+              "second": 16
+            },
+            "name": {
+              "both": 1,
+              "first": 2,
+              "second": 17
+            },
+            "prior": {
+              "both": 5,
+              "first": 7,
+              "second": 10
+            },
+            "removed": {
+              "both": 7,
+              "first": 14,
+              "second": 17
+            },
+            "reverse": {
+              "both": 10,
+              "first": 24,
+              "second": 10
+            },
+            "schema": {
+              "both": 4,
+              "first": 6,
+              "second": 22
+            }
+          },
+          "masked": {
+            "embedding": {
+              "both": 2,
+              "first": 10,
+              "second": 10
+            },
+            "erase": {
+              "both": 6,
+              "first": 22,
+              "second": 10
+            },
+            "first": {
+              "both": 5,
+              "first": 12,
+              "second": 12
+            },
+            "inside": {
+              "both": 7,
+              "first": 18,
+              "second": 10
+            },
+            "late": {
+              "both": 6,
+              "first": 13,
+              "second": 17
+            },
+            "lexical": {
+              "both": 3,
+              "first": 6,
+              "second": 21
+            },
+            "linear": {
+              "both": 2,
+              "first": 8,
+              "second": 17
+            },
+            "name": {
+              "both": 5,
+              "first": 12,
+              "second": 12
+            },
+            "prior": {
+              "both": 4,
+              "first": 12,
+              "second": 8
+            },
+            "removed": {
+              "both": 7,
+              "first": 14,
+              "second": 17
+            },
+            "reverse": {
+              "both": 7,
+              "first": 19,
+              "second": 9
+            },
+            "schema": {
+              "both": 4,
+              "first": 6,
+              "second": 23
+            }
+          },
+          "normal": {
+            "embedding": {
+              "both": 6,
+              "first": 16,
+              "second": 12
+            },
+            "erase": {
+              "both": 5,
+              "first": 23,
+              "second": 10
+            },
+            "first": {
+              "both": 5,
+              "first": 12,
+              "second": 12
+            },
+            "inside": {
+              "both": 5,
+              "first": 18,
+              "second": 11
+            },
+            "late": {
+              "both": 7,
+              "first": 16,
+              "second": 16
+            },
+            "lexical": {
+              "both": 3,
+              "first": 6,
+              "second": 21
+            },
+            "linear": {
+              "both": 4,
+              "first": 10,
+              "second": 18
+            },
+            "name": {
+              "both": 1,
+              "first": 2,
+              "second": 17
+            },
+            "prior": {
+              "both": 6,
+              "first": 9,
+              "second": 10
+            },
+            "removed": {
+              "both": 7,
+              "first": 16,
+              "second": 17
+            },
+            "reverse": {
+              "both": 12,
+              "first": 24,
+              "second": 12
+            },
+            "schema": {
+              "both": 4,
+              "first": 6,
+              "second": 23
+            }
+          },
+          "reordered": {
+            "embedding": {
+              "both": 6,
+              "first": 16,
+              "second": 12
+            },
+            "erase": {
+              "both": 5,
+              "first": 23,
+              "second": 10
+            },
+            "first": {
+              "both": 4,
+              "first": 12,
+              "second": 9
+            },
+            "inside": {
+              "both": 5,
+              "first": 18,
+              "second": 11
+            },
+            "late": {
+              "both": 7,
+              "first": 16,
+              "second": 16
+            },
+            "lexical": {
+              "both": 3,
+              "first": 6,
+              "second": 21
+            },
+            "linear": {
+              "both": 4,
+              "first": 10,
+              "second": 18
+            },
+            "name": {
+              "both": 1,
+              "first": 2,
+              "second": 17
+            },
+            "prior": {
+              "both": 6,
+              "first": 9,
+              "second": 10
+            },
+            "removed": {
+              "both": 7,
+              "first": 16,
+              "second": 17
+            },
+            "reverse": {
+              "both": 12,
+              "first": 24,
+              "second": 12
+            },
+            "schema": {
+              "both": 4,
+              "first": 6,
+              "second": 23
+            }
+          }
+        },
+        "primary": {
+          "bad": {
+            "embedding": {
+              "both": 5,
+              "first": 13,
+              "second": 8
+            },
+            "erase": {
+              "both": 4,
+              "first": 16,
+              "second": 8
+            },
+            "first": {
+              "both": 3,
+              "first": 9,
+              "second": 8
+            },
+            "inside": {
+              "both": 8,
+              "first": 16,
+              "second": 8
+            },
+            "late": {
+              "both": 5,
+              "first": 14,
+              "second": 9
+            },
+            "lexical": {
+              "both": 2,
+              "first": 5,
+              "second": 13
+            },
+            "linear": {
+              "both": 3,
+              "first": 10,
+              "second": 8
+            },
+            "name": {
+              "both": 0,
+              "first": 1,
+              "second": 11
+            },
+            "prior": {
+              "both": 4,
+              "first": 11,
+              "second": 5
+            },
+            "removed": {
+              "both": 7,
+              "first": 13,
+              "second": 12
+            },
+            "reverse": {
+              "both": 5,
+              "first": 13,
+              "second": 10
+            },
+            "schema": {
+              "both": 3,
+              "first": 5,
+              "second": 15
+            }
+          },
+          "hidden": {
+            "embedding": {
+              "both": 5,
+              "first": 13,
+              "second": 8
+            },
+            "erase": {
+              "both": 7,
+              "first": 17,
+              "second": 8
+            },
+            "first": {
+              "both": 3,
+              "first": 9,
+              "second": 8
+            },
+            "inside": {
+              "both": 4,
+              "first": 13,
+              "second": 9
+            },
+            "late": {
+              "both": 5,
+              "first": 12,
+              "second": 11
+            },
+            "lexical": {
+              "both": 2,
+              "first": 5,
+              "second": 13
+            },
+            "linear": {
+              "both": 4,
+              "first": 8,
+              "second": 10
+            },
+            "name": {
+              "both": 0,
+              "first": 1,
+              "second": 11
+            },
+            "prior": {
+              "both": 5,
+              "first": 7,
+              "second": 8
+            },
+            "removed": {
+              "both": 6,
+              "first": 12,
+              "second": 10
+            },
+            "reverse": {
+              "both": 8,
+              "first": 16,
+              "second": 8
+            },
+            "schema": {
+              "both": 3,
+              "first": 5,
+              "second": 14
+            }
+          },
+          "masked": {
+            "embedding": {
+              "both": 1,
+              "first": 8,
+              "second": 6
+            },
+            "erase": {
+              "both": 5,
+              "first": 15,
+              "second": 8
+            },
+            "first": {
+              "both": 3,
+              "first": 9,
+              "second": 8
+            },
+            "inside": {
+              "both": 7,
+              "first": 14,
+              "second": 10
+            },
+            "late": {
+              "both": 5,
+              "first": 12,
+              "second": 11
+            },
+            "lexical": {
+              "both": 2,
+              "first": 5,
+              "second": 13
+            },
+            "linear": {
+              "both": 2,
+              "first": 7,
+              "second": 11
+            },
+            "name": {
+              "both": 3,
+              "first": 9,
+              "second": 8
+            },
+            "prior": {
+              "both": 4,
+              "first": 11,
+              "second": 7
+            },
+            "removed": {
+              "both": 5,
+              "first": 12,
+              "second": 10
+            },
+            "reverse": {
+              "both": 3,
+              "first": 11,
+              "second": 5
+            },
+            "schema": {
+              "both": 3,
+              "first": 5,
+              "second": 15
+            }
+          },
+          "normal": {
+            "embedding": {
+              "both": 5,
+              "first": 13,
+              "second": 8
+            },
+            "erase": {
+              "both": 4,
+              "first": 16,
+              "second": 8
+            },
+            "first": {
+              "both": 3,
+              "first": 9,
+              "second": 8
+            },
+            "inside": {
+              "both": 5,
+              "first": 13,
+              "second": 10
+            },
+            "late": {
+              "both": 6,
+              "first": 13,
+              "second": 11
+            },
+            "lexical": {
+              "both": 2,
+              "first": 5,
+              "second": 13
+            },
+            "linear": {
+              "both": 4,
+              "first": 8,
+              "second": 12
+            },
+            "name": {
+              "both": 0,
+              "first": 1,
+              "second": 11
+            },
+            "prior": {
+              "both": 6,
+              "first": 9,
+              "second": 8
+            },
+            "removed": {
+              "both": 7,
+              "first": 13,
+              "second": 12
+            },
+            "reverse": {
+              "both": 8,
+              "first": 16,
+              "second": 8
+            },
+            "schema": {
+              "both": 3,
+              "first": 5,
+              "second": 15
+            }
+          },
+          "reordered": {
+            "embedding": {
+              "both": 5,
+              "first": 13,
+              "second": 8
+            },
+            "erase": {
+              "both": 4,
+              "first": 16,
+              "second": 8
+            },
+            "first": {
+              "both": 1,
+              "first": 7,
+              "second": 5
+            },
+            "inside": {
+              "both": 5,
+              "first": 13,
+              "second": 10
+            },
+            "late": {
+              "both": 6,
+              "first": 13,
+              "second": 11
+            },
+            "lexical": {
+              "both": 2,
+              "first": 5,
+              "second": 13
+            },
+            "linear": {
+              "both": 4,
+              "first": 8,
+              "second": 12
+            },
+            "name": {
+              "both": 0,
+              "first": 1,
+              "second": 11
+            },
+            "prior": {
+              "both": 6,
+              "first": 9,
+              "second": 8
+            },
+            "removed": {
+              "both": 7,
+              "first": 13,
+              "second": 12
+            },
+            "reverse": {
+              "both": 8,
+              "first": 16,
+              "second": 8
+            },
+            "schema": {
+              "both": 3,
+              "first": 5,
+              "second": 15
+            }
+          }
+        }
+      },
+      "external": 8.881784197001252e-16,
+      "pass_paired": false,
+      "primary": 20,
+      "repeat": 1,
+      "restoration": true,
+      "stable": {
+        "embedding": {
+          "both": 5,
+          "first": 13,
+          "second": 8
+        },
+        "erase": {
+          "both": 4,
+          "first": 16,
+          "second": 8
+        },
+        "first": {
+          "both": 0,
+          "first": 0,
+          "second": 0
+        },
+        "inside": {
+          "both": 5,
+          "first": 13,
+          "second": 10
+        },
+        "late": {
+          "both": 6,
+          "first": 13,
+          "second": 11
+        },
+        "lexical": {
+          "both": 2,
+          "first": 5,
+          "second": 13
+        },
+        "linear": {
+          "both": 4,
+          "first": 8,
+          "second": 12
+        },
+        "name": {
+          "both": 0,
+          "first": 1,
+          "second": 11
+        },
+        "prior": {
+          "both": 6,
+          "first": 9,
+          "second": 8
+        },
+        "removed": {
+          "both": 7,
+          "first": 13,
+          "second": 12
+        },
+        "reverse": {
+          "both": 8,
+          "first": 16,
+          "second": 8
+        },
+        "schema": {
+          "both": 3,
+          "first": 5,
+          "second": 15
+        }
+      },
+      "variants": {
+        "bad": {
+          "embedding": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "erase": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "first": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "inside": {
+            "both": {
+              "gain": 4,
+              "gap": -3,
+              "leave_min": -4,
+              "loss": 7
+            },
+            "first": {
+              "gain": 4,
+              "gap": -3,
+              "leave_min": -4,
+              "loss": 7
+            },
+            "second": {
+              "gain": 4,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 2
+            }
+          },
+          "late": {
+            "both": {
+              "gain": 3,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 2
+            },
+            "first": {
+              "gain": 1,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 2
+            },
+            "second": {
+              "gain": 3,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 1
+            }
+          },
+          "lexical": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "linear": {
+            "both": {
+              "gain": 4,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 3
+            },
+            "first": {
+              "gain": 4,
+              "gap": -2,
+              "leave_min": -3,
+              "loss": 6
+            },
+            "second": {
+              "gain": 7,
+              "gap": 4,
+              "leave_min": 3,
+              "loss": 3
+            }
+          },
+          "name": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "prior": {
+            "both": {
+              "gain": 6,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 4
+            },
+            "first": {
+              "gain": 9,
+              "gap": -2,
+              "leave_min": -3,
+              "loss": 11
+            },
+            "second": {
+              "gain": 8,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 5
+            }
+          },
+          "removed": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "reverse": {
+            "both": {
+              "gain": 7,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 4
+            },
+            "first": {
+              "gain": 7,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 4
+            },
+            "second": {
+              "gain": 2,
+              "gap": -2,
+              "leave_min": -3,
+              "loss": 4
+            }
+          },
+          "schema": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "hidden": {
+          "embedding": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "erase": {
+            "both": {
+              "gain": 0,
+              "gap": -3,
+              "leave_min": -3,
+              "loss": 3
+            },
+            "first": {
+              "gain": 1,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 2
+            },
+            "second": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "first": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "inside": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 2,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 1
+            }
+          },
+          "late": {
+            "both": {
+              "gain": 2,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 1
+            },
+            "first": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 2,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 2
+            }
+          },
+          "lexical": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "linear": {
+            "both": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 3,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 1
+            }
+          },
+          "name": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "prior": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "removed": {
+            "both": {
+              "gain": 2,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 1
+            },
+            "first": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 3,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 1
+            }
+          },
+          "reverse": {
+            "both": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "schema": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "masked": {
+          "embedding": {
+            "both": {
+              "gain": 4,
+              "gap": 4,
+              "leave_min": 3,
+              "loss": 0
+            },
+            "first": {
+              "gain": 6,
+              "gap": 5,
+              "leave_min": 4,
+              "loss": 1
+            },
+            "second": {
+              "gain": 3,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 1
+            }
+          },
+          "erase": {
+            "both": {
+              "gain": 1,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 2
+            },
+            "first": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 3,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 3
+            }
+          },
+          "first": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "inside": {
+            "both": {
+              "gain": 0,
+              "gap": -2,
+              "leave_min": -2,
+              "loss": 2
+            },
+            "first": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 2,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 2
+            }
+          },
+          "late": {
+            "both": {
+              "gain": 2,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 1
+            },
+            "first": {
+              "gain": 2,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 1
+            },
+            "second": {
+              "gain": 2,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 2
+            }
+          },
+          "lexical": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "linear": {
+            "both": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "first": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 3,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 2
+            }
+          },
+          "name": {
+            "both": {
+              "gain": 0,
+              "gap": -3,
+              "leave_min": -3,
+              "loss": 3
+            },
+            "first": {
+              "gain": 0,
+              "gap": -8,
+              "leave_min": -8,
+              "loss": 8
+            },
+            "second": {
+              "gain": 5,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 2
+            }
+          },
+          "prior": {
+            "both": {
+              "gain": 3,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 1,
+              "gap": -2,
+              "leave_min": -3,
+              "loss": 3
+            },
+            "second": {
+              "gain": 2,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 1
+            }
+          },
+          "removed": {
+            "both": {
+              "gain": 3,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 3,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 2
+            },
+            "second": {
+              "gain": 4,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 2
+            }
+          },
+          "reverse": {
+            "both": {
+              "gain": 6,
+              "gap": 5,
+              "leave_min": 4,
+              "loss": 1
+            },
+            "first": {
+              "gain": 5,
+              "gap": 5,
+              "leave_min": 4,
+              "loss": 0
+            },
+            "second": {
+              "gain": 4,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 1
+            }
+          },
+          "schema": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "reordered": {
+          "embedding": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "erase": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "first": {
+            "both": {
+              "gain": 3,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 9,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 7
+            },
+            "second": {
+              "gain": 8,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 5
+            }
+          },
+          "inside": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "late": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "lexical": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "linear": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "name": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "prior": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "removed": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "reverse": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "schema": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          }
+        }
+      }
+    }
+  ],
+  "17": [
+    {
+      "all": 31,
+      "changed_choices": {
+        "bad": {
+          "embedding": 0,
+          "erase": 0,
+          "first": 0,
+          "inside": 23,
+          "late": 2,
+          "lexical": 0,
+          "linear": 3,
+          "name": 0,
+          "prior": 31,
+          "removed": 0,
+          "reverse": 18,
+          "schema": 0
+        },
+        "hidden": {
+          "embedding": 0,
+          "erase": 1,
+          "first": 0,
+          "inside": 0,
+          "late": 0,
+          "lexical": 0,
+          "linear": 1,
+          "name": 0,
+          "prior": 3,
+          "removed": 2,
+          "reverse": 1,
+          "schema": 0
+        },
+        "masked": {
+          "embedding": 11,
+          "erase": 2,
+          "first": 0,
+          "inside": 7,
+          "late": 2,
+          "lexical": 0,
+          "linear": 5,
+          "name": 23,
+          "prior": 8,
+          "removed": 5,
+          "reverse": 9,
+          "schema": 0
+        },
+        "reordered": {
+          "embedding": 0,
+          "erase": 0,
+          "first": 32,
+          "inside": 0,
+          "late": 0,
+          "lexical": 0,
+          "linear": 0,
+          "name": 0,
+          "prior": 0,
+          "removed": 0,
+          "reverse": 0,
+          "schema": 0
+        }
+      },
+      "comparisons": {
+        "embedding": {
+          "both": {
+            "gain": 6,
+            "gap": 5,
+            "leave_min": 4,
+            "loss": 1
+          },
+          "first": {
+            "gain": 1,
+            "gap": -7,
+            "leave_min": -8,
+            "loss": 8
+          },
+          "second": {
+            "gain": 10,
+            "gap": 9,
+            "leave_min": 8,
+            "loss": 1
+          }
+        },
+        "erase": {
+          "both": {
+            "gain": 2,
+            "gap": 2,
+            "leave_min": 1,
+            "loss": 0
+          },
+          "first": {
+            "gain": 0,
+            "gap": -6,
+            "leave_min": -6,
+            "loss": 6
+          },
+          "second": {
+            "gain": 6,
+            "gap": 6,
+            "leave_min": 5,
+            "loss": 0
+          }
+        },
+        "first": {
+          "both": {
+            "gain": 5,
+            "gap": 2,
+            "leave_min": 1,
+            "loss": 3
+          },
+          "first": {
+            "gain": 5,
+            "gap": 1,
+            "leave_min": 0,
+            "loss": 4
+          },
+          "second": {
+            "gain": 5,
+            "gap": 4,
+            "leave_min": 3,
+            "loss": 1
+          }
+        },
+        "late": {
+          "both": {
+            "gain": 2,
+            "gap": 2,
+            "leave_min": 1,
+            "loss": 0
+          },
+          "first": {
+            "gain": 0,
+            "gap": -6,
+            "leave_min": -6,
+            "loss": 6
+          },
+          "second": {
+            "gain": 6,
+            "gap": 6,
+            "leave_min": 5,
+            "loss": 0
+          }
+        },
+        "lexical": {
+          "both": {
+            "gain": 6,
+            "gap": 4,
+            "leave_min": 3,
+            "loss": 2
+          },
+          "first": {
+            "gain": 2,
+            "gap": -6,
+            "leave_min": -7,
+            "loss": 8
+          },
+          "second": {
+            "gain": 10,
+            "gap": 8,
+            "leave_min": 7,
+            "loss": 2
+          }
+        },
+        "linear": {
+          "both": {
+            "gain": 4,
+            "gap": 4,
+            "leave_min": 3,
+            "loss": 0
+          },
+          "first": {
+            "gain": 0,
+            "gap": -7,
+            "leave_min": -7,
+            "loss": 7
+          },
+          "second": {
+            "gain": 8,
+            "gap": 8,
+            "leave_min": 7,
+            "loss": 0
+          }
+        },
+        "name": {
+          "both": {
+            "gain": 6,
+            "gap": 6,
+            "leave_min": 5,
+            "loss": 0
+          },
+          "first": {
+            "gain": 8,
+            "gap": 7,
+            "leave_min": 6,
+            "loss": 1
+          },
+          "second": {
+            "gain": 2,
+            "gap": -2,
+            "leave_min": -3,
+            "loss": 4
+          }
+        },
+        "prior": {
+          "both": {
+            "gain": 1,
+            "gap": 0,
+            "leave_min": -1,
+            "loss": 1
+          },
+          "first": {
+            "gain": 2,
+            "gap": 1,
+            "leave_min": 0,
+            "loss": 1
+          },
+          "second": {
+            "gain": 0,
+            "gap": -1,
+            "leave_min": -1,
+            "loss": 1
+          }
+        },
+        "removed": {
+          "both": {
+            "gain": 3,
+            "gap": 3,
+            "leave_min": 2,
+            "loss": 0
+          },
+          "first": {
+            "gain": 0,
+            "gap": -6,
+            "leave_min": -6,
+            "loss": 6
+          },
+          "second": {
+            "gain": 7,
+            "gap": 7,
+            "leave_min": 6,
+            "loss": 0
+          }
+        },
+        "reverse": {
+          "both": {
+            "gain": 6,
+            "gap": 4,
+            "leave_min": 3,
+            "loss": 2
+          },
+          "first": {
+            "gain": 4,
+            "gap": -2,
+            "leave_min": -3,
+            "loss": 6
+          },
+          "second": {
+            "gain": 11,
+            "gap": 9,
+            "leave_min": 8,
+            "loss": 2
+          }
+        },
+        "schema": {
+          "both": {
+            "gain": 6,
+            "gap": 4,
+            "leave_min": 3,
+            "loss": 2
+          },
+          "first": {
+            "gain": 2,
+            "gap": -6,
+            "leave_min": -7,
+            "loss": 8
+          },
+          "second": {
+            "gain": 10,
+            "gap": 8,
+            "leave_min": 7,
+            "loss": 2
+          }
+        }
+      },
+      "counts": {
+        "all": {
+          "bad": {
+            "embedding": {
+              "both": 5,
+              "first": 26,
+              "second": 6
+            },
+            "erase": {
+              "both": 7,
+              "first": 24,
+              "second": 12
+            },
+            "first": {
+              "both": 5,
+              "first": 10,
+              "second": 13
+            },
+            "inside": {
+              "both": 4,
+              "first": 15,
+              "second": 11
+            },
+            "late": {
+              "both": 5,
+              "first": 24,
+              "second": 10
+            },
+            "lexical": {
+              "both": 3,
+              "first": 26,
+              "second": 5
+            },
+            "linear": {
+              "both": 2,
+              "first": 25,
+              "second": 6
+            },
+            "name": {
+              "both": 1,
+              "first": 6,
+              "second": 20
+            },
+            "prior": {
+              "both": 3,
+              "first": 11,
+              "second": 8
+            },
+            "removed": {
+              "both": 7,
+              "first": 25,
+              "second": 10
+            },
+            "reverse": {
+              "both": 9,
+              "first": 23,
+              "second": 14
+            },
+            "schema": {
+              "both": 3,
+              "first": 26,
+              "second": 5
+            }
+          },
+          "hidden": {
+            "embedding": {
+              "both": 5,
+              "first": 26,
+              "second": 6
+            },
+            "erase": {
+              "both": 7,
+              "first": 24,
+              "second": 12
+            },
+            "first": {
+              "both": 5,
+              "first": 10,
+              "second": 13
+            },
+            "inside": {
+              "both": 11,
+              "first": 17,
+              "second": 20
+            },
+            "late": {
+              "both": 12,
+              "first": 25,
+              "second": 16
+            },
+            "lexical": {
+              "both": 3,
+              "first": 26,
+              "second": 5
+            },
+            "linear": {
+              "both": 5,
+              "first": 26,
+              "second": 9
+            },
+            "name": {
+              "both": 1,
+              "first": 6,
+              "second": 20
+            },
+            "prior": {
+              "both": 14,
+              "first": 17,
+              "second": 23
+            },
+            "removed": {
+              "both": 9,
+              "first": 24,
+              "second": 14
+            },
+            "reverse": {
+              "both": 3,
+              "first": 18,
+              "second": 7
+            },
+            "schema": {
+              "both": 3,
+              "first": 26,
+              "second": 5
+            }
+          },
+          "masked": {
+            "embedding": {
+              "both": 5,
+              "first": 19,
+              "second": 9
+            },
+            "erase": {
+              "both": 8,
+              "first": 19,
+              "second": 15
+            },
+            "first": {
+              "both": 5,
+              "first": 10,
+              "second": 13
+            },
+            "inside": {
+              "both": 11,
+              "first": 15,
+              "second": 22
+            },
+            "late": {
+              "both": 8,
+              "first": 24,
+              "second": 13
+            },
+            "lexical": {
+              "both": 3,
+              "first": 26,
+              "second": 5
+            },
+            "linear": {
+              "both": 12,
+              "first": 27,
+              "second": 15
+            },
+            "name": {
+              "both": 5,
+              "first": 10,
+              "second": 13
+            },
+            "prior": {
+              "both": 12,
+              "first": 17,
+              "second": 21
+            },
+            "removed": {
+              "both": 5,
+              "first": 22,
+              "second": 12
+            },
+            "reverse": {
+              "both": 3,
+              "first": 10,
+              "second": 7
+            },
+            "schema": {
+              "both": 3,
+              "first": 26,
+              "second": 5
+            }
+          },
+          "normal": {
+            "embedding": {
+              "both": 5,
+              "first": 26,
+              "second": 6
+            },
+            "erase": {
+              "both": 7,
+              "first": 24,
+              "second": 12
+            },
+            "first": {
+              "both": 5,
+              "first": 10,
+              "second": 13
+            },
+            "inside": {
+              "both": 11,
+              "first": 16,
+              "second": 20
+            },
+            "late": {
+              "both": 10,
+              "first": 24,
+              "second": 15
+            },
+            "lexical": {
+              "both": 3,
+              "first": 26,
+              "second": 5
+            },
+            "linear": {
+              "both": 5,
+              "first": 26,
+              "second": 9
+            },
+            "name": {
+              "both": 1,
+              "first": 6,
+              "second": 20
+            },
+            "prior": {
+              "both": 12,
+              "first": 16,
+              "second": 23
+            },
+            "removed": {
+              "both": 7,
+              "first": 25,
+              "second": 10
+            },
+            "reverse": {
+              "both": 3,
+              "first": 17,
+              "second": 6
+            },
+            "schema": {
+              "both": 3,
+              "first": 26,
+              "second": 5
+            }
+          },
+          "reordered": {
+            "embedding": {
+              "both": 5,
+              "first": 26,
+              "second": 6
+            },
+            "erase": {
+              "both": 7,
+              "first": 24,
+              "second": 12
+            },
+            "first": {
+              "both": 6,
+              "first": 14,
+              "second": 10
+            },
+            "inside": {
+              "both": 11,
+              "first": 16,
+              "second": 20
+            },
+            "late": {
+              "both": 10,
+              "first": 24,
+              "second": 15
+            },
+            "lexical": {
+              "both": 3,
+              "first": 26,
+              "second": 5
+            },
+            "linear": {
+              "both": 5,
+              "first": 26,
+              "second": 9
+            },
+            "name": {
+              "both": 1,
+              "first": 6,
+              "second": 20
+            },
+            "prior": {
+              "both": 12,
+              "first": 16,
+              "second": 23
+            },
+            "removed": {
+              "both": 7,
+              "first": 25,
+              "second": 10
+            },
+            "reverse": {
+              "both": 3,
+              "first": 17,
+              "second": 6
+            },
+            "schema": {
+              "both": 3,
+              "first": 26,
+              "second": 5
+            }
+          }
+        },
+        "primary": {
+          "bad": {
+            "embedding": {
+              "both": 1,
+              "first": 15,
+              "second": 2
+            },
+            "erase": {
+              "both": 4,
+              "first": 14,
+              "second": 5
+            },
+            "first": {
+              "both": 4,
+              "first": 7,
+              "second": 7
+            },
+            "inside": {
+              "both": 3,
+              "first": 9,
+              "second": 5
+            },
+            "late": {
+              "both": 2,
+              "first": 13,
+              "second": 4
+            },
+            "lexical": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            },
+            "linear": {
+              "both": 1,
+              "first": 14,
+              "second": 2
+            },
+            "name": {
+              "both": 0,
+              "first": 1,
+              "second": 13
+            },
+            "prior": {
+              "both": 1,
+              "first": 5,
+              "second": 3
+            },
+            "removed": {
+              "both": 3,
+              "first": 14,
+              "second": 4
+            },
+            "reverse": {
+              "both": 5,
+              "first": 13,
+              "second": 5
+            },
+            "schema": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            }
+          },
+          "hidden": {
+            "embedding": {
+              "both": 1,
+              "first": 15,
+              "second": 2
+            },
+            "erase": {
+              "both": 3,
+              "first": 14,
+              "second": 4
+            },
+            "first": {
+              "both": 4,
+              "first": 7,
+              "second": 7
+            },
+            "inside": {
+              "both": 6,
+              "first": 8,
+              "second": 11
+            },
+            "late": {
+              "both": 4,
+              "first": 14,
+              "second": 5
+            },
+            "lexical": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            },
+            "linear": {
+              "both": 1,
+              "first": 15,
+              "second": 2
+            },
+            "name": {
+              "both": 0,
+              "first": 1,
+              "second": 13
+            },
+            "prior": {
+              "both": 7,
+              "first": 8,
+              "second": 12
+            },
+            "removed": {
+              "both": 3,
+              "first": 13,
+              "second": 5
+            },
+            "reverse": {
+              "both": 2,
+              "first": 11,
+              "second": 2
+            },
+            "schema": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            }
+          },
+          "masked": {
+            "embedding": {
+              "both": 3,
+              "first": 9,
+              "second": 6
+            },
+            "erase": {
+              "both": 5,
+              "first": 13,
+              "second": 6
+            },
+            "first": {
+              "both": 4,
+              "first": 7,
+              "second": 7
+            },
+            "inside": {
+              "both": 5,
+              "first": 8,
+              "second": 9
+            },
+            "late": {
+              "both": 4,
+              "first": 14,
+              "second": 5
+            },
+            "lexical": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            },
+            "linear": {
+              "both": 6,
+              "first": 15,
+              "second": 6
+            },
+            "name": {
+              "both": 4,
+              "first": 7,
+              "second": 7
+            },
+            "prior": {
+              "both": 6,
+              "first": 8,
+              "second": 10
+            },
+            "removed": {
+              "both": 2,
+              "first": 12,
+              "second": 5
+            },
+            "reverse": {
+              "both": 2,
+              "first": 6,
+              "second": 3
+            },
+            "schema": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            }
+          },
+          "normal": {
+            "embedding": {
+              "both": 1,
+              "first": 15,
+              "second": 2
+            },
+            "erase": {
+              "both": 4,
+              "first": 14,
+              "second": 5
+            },
+            "first": {
+              "both": 4,
+              "first": 7,
+              "second": 7
+            },
+            "inside": {
+              "both": 6,
+              "first": 8,
+              "second": 11
+            },
+            "late": {
+              "both": 4,
+              "first": 14,
+              "second": 5
+            },
+            "lexical": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            },
+            "linear": {
+              "both": 2,
+              "first": 15,
+              "second": 3
+            },
+            "name": {
+              "both": 0,
+              "first": 1,
+              "second": 13
+            },
+            "prior": {
+              "both": 6,
+              "first": 7,
+              "second": 12
+            },
+            "removed": {
+              "both": 3,
+              "first": 14,
+              "second": 4
+            },
+            "reverse": {
+              "both": 2,
+              "first": 10,
+              "second": 2
+            },
+            "schema": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            }
+          },
+          "reordered": {
+            "embedding": {
+              "both": 1,
+              "first": 15,
+              "second": 2
+            },
+            "erase": {
+              "both": 4,
+              "first": 14,
+              "second": 5
+            },
+            "first": {
+              "both": 2,
+              "first": 5,
+              "second": 4
+            },
+            "inside": {
+              "both": 6,
+              "first": 8,
+              "second": 11
+            },
+            "late": {
+              "both": 4,
+              "first": 14,
+              "second": 5
+            },
+            "lexical": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            },
+            "linear": {
+              "both": 2,
+              "first": 15,
+              "second": 3
+            },
+            "name": {
+              "both": 0,
+              "first": 1,
+              "second": 13
+            },
+            "prior": {
+              "both": 6,
+              "first": 7,
+              "second": 12
+            },
+            "removed": {
+              "both": 3,
+              "first": 14,
+              "second": 4
+            },
+            "reverse": {
+              "both": 2,
+              "first": 10,
+              "second": 2
+            },
+            "schema": {
+              "both": 2,
+              "first": 14,
+              "second": 3
+            }
+          }
+        }
+      },
+      "external": 8.881784197001252e-16,
+      "pass_paired": false,
+      "primary": 16,
+      "repeat": 0,
+      "restoration": true,
+      "stable": {
+        "embedding": {
+          "both": 1,
+          "first": 15,
+          "second": 2
+        },
+        "erase": {
+          "both": 4,
+          "first": 14,
+          "second": 5
+        },
+        "first": {
+          "both": 0,
+          "first": 0,
+          "second": 0
+        },
+        "inside": {
+          "both": 6,
+          "first": 8,
+          "second": 11
+        },
+        "late": {
+          "both": 4,
+          "first": 14,
+          "second": 5
+        },
+        "lexical": {
+          "both": 2,
+          "first": 14,
+          "second": 3
+        },
+        "linear": {
+          "both": 2,
+          "first": 15,
+          "second": 3
+        },
+        "name": {
+          "both": 0,
+          "first": 1,
+          "second": 13
+        },
+        "prior": {
+          "both": 6,
+          "first": 7,
+          "second": 12
+        },
+        "removed": {
+          "both": 3,
+          "first": 14,
+          "second": 4
+        },
+        "reverse": {
+          "both": 2,
+          "first": 10,
+          "second": 2
+        },
+        "schema": {
+          "both": 2,
+          "first": 14,
+          "second": 3
+        }
+      },
+      "variants": {
+        "bad": {
+          "embedding": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "erase": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "first": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "inside": {
+            "both": {
+              "gain": 5,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 2
+            },
+            "first": {
+              "gain": 5,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 6
+            },
+            "second": {
+              "gain": 8,
+              "gap": 6,
+              "leave_min": 5,
+              "loss": 2
+            }
+          },
+          "late": {
+            "both": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "first": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "lexical": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "linear": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "name": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "prior": {
+            "both": {
+              "gain": 6,
+              "gap": 5,
+              "leave_min": 4,
+              "loss": 1
+            },
+            "first": {
+              "gain": 7,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 5
+            },
+            "second": {
+              "gain": 11,
+              "gap": 9,
+              "leave_min": 8,
+              "loss": 2
+            }
+          },
+          "removed": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "reverse": {
+            "both": {
+              "gain": 2,
+              "gap": -3,
+              "leave_min": -4,
+              "loss": 5
+            },
+            "first": {
+              "gain": 2,
+              "gap": -3,
+              "leave_min": -4,
+              "loss": 5
+            },
+            "second": {
+              "gain": 2,
+              "gap": -3,
+              "leave_min": -4,
+              "loss": 5
+            }
+          },
+          "schema": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "hidden": {
+          "embedding": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "erase": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "first": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "inside": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "late": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "lexical": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "linear": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "name": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "prior": {
+            "both": {
+              "gain": 1,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 2
+            },
+            "first": {
+              "gain": 1,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 2
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "removed": {
+            "both": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "reverse": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "schema": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "masked": {
+          "embedding": {
+            "both": {
+              "gain": 0,
+              "gap": -2,
+              "leave_min": -2,
+              "loss": 2
+            },
+            "first": {
+              "gain": 6,
+              "gap": 6,
+              "leave_min": 5,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": -4,
+              "leave_min": -4,
+              "loss": 4
+            }
+          },
+          "erase": {
+            "both": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "first": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "inside": {
+            "both": {
+              "gain": 2,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 1
+            },
+            "first": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 3,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 1
+            }
+          },
+          "late": {
+            "both": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "lexical": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "linear": {
+            "both": {
+              "gain": 0,
+              "gap": -4,
+              "leave_min": -4,
+              "loss": 4
+            },
+            "first": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 0,
+              "gap": -3,
+              "leave_min": -3,
+              "loss": 3
+            }
+          },
+          "name": {
+            "both": {
+              "gain": 0,
+              "gap": -4,
+              "leave_min": -4,
+              "loss": 4
+            },
+            "first": {
+              "gain": 0,
+              "gap": -6,
+              "leave_min": -6,
+              "loss": 6
+            },
+            "second": {
+              "gain": 9,
+              "gap": 6,
+              "leave_min": 5,
+              "loss": 3
+            }
+          },
+          "prior": {
+            "both": {
+              "gain": 2,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 2
+            },
+            "first": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 4,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 2
+            }
+          },
+          "removed": {
+            "both": {
+              "gain": 3,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 2
+            },
+            "first": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 2
+            }
+          },
+          "reverse": {
+            "both": {
+              "gain": 2,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 2
+            },
+            "first": {
+              "gain": 4,
+              "gap": 4,
+              "leave_min": 3,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 2
+            }
+          },
+          "schema": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "reordered": {
+          "embedding": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "erase": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "first": {
+            "both": {
+              "gain": 4,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 2
+            },
+            "first": {
+              "gain": 7,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 5
+            },
+            "second": {
+              "gain": 7,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 4
+            }
+          },
+          "inside": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "late": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "lexical": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "linear": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "name": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "prior": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "removed": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "reverse": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "schema": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "all": 28,
+      "changed_choices": {
+        "bad": {
+          "embedding": 0,
+          "erase": 0,
+          "first": 0,
+          "inside": 19,
+          "late": 6,
+          "lexical": 0,
+          "linear": 16,
+          "name": 0,
+          "prior": 40,
+          "removed": 0,
+          "reverse": 19,
+          "schema": 0
+        },
+        "hidden": {
+          "embedding": 0,
+          "erase": 3,
+          "first": 0,
+          "inside": 3,
+          "late": 7,
+          "lexical": 0,
+          "linear": 3,
+          "name": 0,
+          "prior": 3,
+          "removed": 7,
+          "reverse": 4,
+          "schema": 4
+        },
+        "masked": {
+          "embedding": 10,
+          "erase": 4,
+          "first": 0,
+          "inside": 10,
+          "late": 6,
+          "lexical": 0,
+          "linear": 8,
+          "name": 25,
+          "prior": 9,
+          "removed": 9,
+          "reverse": 6,
+          "schema": 0
+        },
+        "reordered": {
+          "embedding": 0,
+          "erase": 0,
+          "first": 40,
+          "inside": 0,
+          "late": 0,
+          "lexical": 0,
+          "linear": 0,
+          "name": 0,
+          "prior": 0,
+          "removed": 0,
+          "reverse": 0,
+          "schema": 0
+        }
+      },
+      "comparisons": {
+        "embedding": {
+          "both": {
+            "gain": 2,
+            "gap": -1,
+            "leave_min": -2,
+            "loss": 3
+          },
+          "first": {
+            "gain": 4,
+            "gap": 2,
+            "leave_min": 1,
+            "loss": 2
+          },
+          "second": {
+            "gain": 4,
+            "gap": -1,
+            "leave_min": -2,
+            "loss": 5
+          }
+        },
+        "erase": {
+          "both": {
+            "gain": 2,
+            "gap": -2,
+            "leave_min": -3,
+            "loss": 4
+          },
+          "first": {
+            "gain": 0,
+            "gap": -5,
+            "leave_min": -5,
+            "loss": 5
+          },
+          "second": {
+            "gain": 2,
+            "gap": 1,
+            "leave_min": 0,
+            "loss": 1
+          }
+        },
+        "first": {
+          "both": {
+            "gain": 3,
+            "gap": 1,
+            "leave_min": 0,
+            "loss": 2
+          },
+          "first": {
+            "gain": 5,
+            "gap": 3,
+            "leave_min": 2,
+            "loss": 2
+          },
+          "second": {
+            "gain": 5,
+            "gap": 1,
+            "leave_min": 0,
+            "loss": 4
+          }
+        },
+        "late": {
+          "both": {
+            "gain": 2,
+            "gap": -1,
+            "leave_min": -2,
+            "loss": 3
+          },
+          "first": {
+            "gain": 3,
+            "gap": 2,
+            "leave_min": 1,
+            "loss": 1
+          },
+          "second": {
+            "gain": 2,
+            "gap": -4,
+            "leave_min": -5,
+            "loss": 6
+          }
+        },
+        "lexical": {
+          "both": {
+            "gain": 3,
+            "gap": 2,
+            "leave_min": 1,
+            "loss": 1
+          },
+          "first": {
+            "gain": 8,
+            "gap": 7,
+            "leave_min": 6,
+            "loss": 1
+          },
+          "second": {
+            "gain": 3,
+            "gap": -4,
+            "leave_min": -5,
+            "loss": 7
+          }
+        },
+        "linear": {
+          "both": {
+            "gain": 2,
+            "gap": 2,
+            "leave_min": 1,
+            "loss": 0
+          },
+          "first": {
+            "gain": 5,
+            "gap": 4,
+            "leave_min": 3,
+            "loss": 1
+          },
+          "second": {
+            "gain": 1,
+            "gap": -3,
+            "leave_min": -4,
+            "loss": 4
+          }
+        },
+        "name": {
+          "both": {
+            "gain": 4,
+            "gap": 4,
+            "leave_min": 3,
+            "loss": 0
+          },
+          "first": {
+            "gain": 12,
+            "gap": 11,
+            "leave_min": 10,
+            "loss": 1
+          },
+          "second": {
+            "gain": 2,
+            "gap": -2,
+            "leave_min": -3,
+            "loss": 4
+          }
+        },
+        "prior": {
+          "both": {
+            "gain": 1,
+            "gap": -1,
+            "leave_min": -2,
+            "loss": 2
+          },
+          "first": {
+            "gain": 5,
+            "gap": 5,
+            "leave_min": 4,
+            "loss": 0
+          },
+          "second": {
+            "gain": 6,
+            "gap": 1,
+            "leave_min": 0,
+            "loss": 5
+          }
+        },
+        "removed": {
+          "both": {
+            "gain": 1,
+            "gap": -1,
+            "leave_min": -2,
+            "loss": 2
+          },
+          "first": {
+            "gain": 2,
+            "gap": 0,
+            "leave_min": -1,
+            "loss": 2
+          },
+          "second": {
+            "gain": 2,
+            "gap": -4,
+            "leave_min": -5,
+            "loss": 6
+          }
+        },
+        "reverse": {
+          "both": {
+            "gain": 3,
+            "gap": -3,
+            "leave_min": -4,
+            "loss": 6
+          },
+          "first": {
+            "gain": 4,
+            "gap": -3,
+            "leave_min": -4,
+            "loss": 7
+          },
+          "second": {
+            "gain": 3,
+            "gap": 1,
+            "leave_min": 0,
+            "loss": 2
+          }
+        },
+        "schema": {
+          "both": {
+            "gain": 2,
+            "gap": 1,
+            "leave_min": 0,
+            "loss": 1
+          },
+          "first": {
+            "gain": 8,
+            "gap": 7,
+            "leave_min": 6,
+            "loss": 1
+          },
+          "second": {
+            "gain": 2,
+            "gap": -6,
+            "leave_min": -7,
+            "loss": 8
+          }
+        }
+      },
+      "counts": {
+        "all": {
+          "bad": {
+            "embedding": {
+              "both": 7,
+              "first": 13,
+              "second": 16
+            },
+            "erase": {
+              "both": 8,
+              "first": 23,
+              "second": 11
+            },
+            "first": {
+              "both": 5,
+              "first": 12,
+              "second": 12
+            },
+            "inside": {
+              "both": 11,
+              "first": 23,
+              "second": 12
+            },
+            "late": {
+              "both": 7,
+              "first": 16,
+              "second": 19
+            },
+            "lexical": {
+              "both": 3,
+              "first": 6,
+              "second": 21
+            },
+            "linear": {
+              "both": 5,
+              "first": 10,
+              "second": 19
+            },
+            "name": {
+              "both": 1,
+              "first": 2,
+              "second": 17
+            },
+            "prior": {
+              "both": 10,
+              "first": 20,
+              "second": 10
+            },
+            "removed": {
+              "both": 6,
+              "first": 14,
+              "second": 20
+            },
+            "reverse": {
+              "both": 4,
+              "first": 17,
+              "second": 10
+            },
+            "schema": {
+              "both": 4,
+              "first": 6,
+              "second": 23
+            }
+          },
+          "hidden": {
+            "embedding": {
+              "both": 7,
+              "first": 13,
+              "second": 16
+            },
+            "erase": {
+              "both": 8,
+              "first": 25,
+              "second": 10
+            },
+            "first": {
+              "both": 5,
+              "first": 12,
+              "second": 12
+            },
+            "inside": {
+              "both": 3,
+              "first": 17,
+              "second": 7
+            },
+            "late": {
+              "both": 4,
+              "first": 10,
+              "second": 19
+            },
+            "lexical": {
+              "both": 3,
+              "first": 6,
+              "second": 21
+            },
+            "linear": {
+              "both": 3,
+              "first": 9,
+              "second": 18
+            },
+            "name": {
+              "both": 1,
+              "first": 2,
+              "second": 17
+            },
+            "prior": {
+              "both": 5,
+              "first": 8,
+              "second": 9
+            },
+            "removed": {
+              "both": 5,
+              "first": 11,
+              "second": 19
+            },
+            "reverse": {
+              "both": 11,
+              "first": 24,
+              "second": 11
+            },
+            "schema": {
+              "both": 4,
+              "first": 6,
+              "second": 22
+            }
+          },
+          "masked": {
+            "embedding": {
+              "both": 3,
+              "first": 8,
+              "second": 13
+            },
+            "erase": {
+              "both": 7,
+              "first": 20,
+              "second": 11
+            },
+            "first": {
+              "both": 5,
+              "first": 12,
+              "second": 12
+            },
+            "inside": {
+              "both": 6,
+              "first": 16,
+              "second": 11
+            },
+            "late": {
+              "both": 5,
+              "first": 9,
+              "second": 21
+            },
+            "lexical": {
+              "both": 3,
+              "first": 6,
+              "second": 21
+            },
+            "linear": {
+              "both": 2,
+              "first": 6,
+              "second": 17
+            },
+            "name": {
+              "both": 5,
+              "first": 12,
+              "second": 12
+            },
+            "prior": {
+              "both": 5,
+              "first": 11,
+              "second": 8
+            },
+            "removed": {
+              "both": 4,
+              "first": 8,
+              "second": 21
+            },
+            "reverse": {
+              "both": 8,
+              "first": 20,
+              "second": 9
+            },
+            "schema": {
+              "both": 4,
+              "first": 6,
+              "second": 23
+            }
+          },
+          "normal": {
+            "embedding": {
+              "both": 7,
+              "first": 13,
+              "second": 16
+            },
+            "erase": {
+              "both": 8,
+              "first": 23,
+              "second": 11
+            },
+            "first": {
+              "both": 5,
+              "first": 12,
+              "second": 12
+            },
+            "inside": {
+              "both": 4,
+              "first": 17,
+              "second": 10
+            },
+            "late": {
+              "both": 6,
+              "first": 11,
+              "second": 20
+            },
+            "lexical": {
+              "both": 3,
+              "first": 6,
+              "second": 21
+            },
+            "linear": {
+              "both": 2,
+              "first": 9,
+              "second": 18
+            },
+            "name": {
+              "both": 1,
+              "first": 2,
+              "second": 17
+            },
+            "prior": {
+              "both": 5,
+              "first": 8,
+              "second": 9
+            },
+            "removed": {
+              "both": 6,
+              "first": 14,
+              "second": 20
+            },
+            "reverse": {
+              "both": 11,
+              "first": 23,
+              "second": 12
+            },
+            "schema": {
+              "both": 4,
+              "first": 6,
+              "second": 23
+            }
+          },
+          "reordered": {
+            "embedding": {
+              "both": 7,
+              "first": 13,
+              "second": 16
+            },
+            "erase": {
+              "both": 8,
+              "first": 23,
+              "second": 11
+            },
+            "first": {
+              "both": 4,
+              "first": 12,
+              "second": 9
+            },
+            "inside": {
+              "both": 4,
+              "first": 17,
+              "second": 10
+            },
+            "late": {
+              "both": 6,
+              "first": 11,
+              "second": 20
+            },
+            "lexical": {
+              "both": 3,
+              "first": 6,
+              "second": 21
+            },
+            "linear": {
+              "both": 2,
+              "first": 9,
+              "second": 18
+            },
+            "name": {
+              "both": 1,
+              "first": 2,
+              "second": 17
+            },
+            "prior": {
+              "both": 5,
+              "first": 8,
+              "second": 9
+            },
+            "removed": {
+              "both": 6,
+              "first": 14,
+              "second": 20
+            },
+            "reverse": {
+              "both": 11,
+              "first": 23,
+              "second": 12
+            },
+            "schema": {
+              "both": 4,
+              "first": 6,
+              "second": 23
+            }
+          }
+        },
+        "primary": {
+          "bad": {
+            "embedding": {
+              "both": 5,
+              "first": 10,
+              "second": 10
+            },
+            "erase": {
+              "both": 6,
+              "first": 17,
+              "second": 8
+            },
+            "first": {
+              "both": 3,
+              "first": 9,
+              "second": 8
+            },
+            "inside": {
+              "both": 7,
+              "first": 15,
+              "second": 8
+            },
+            "late": {
+              "both": 5,
+              "first": 13,
+              "second": 12
+            },
+            "lexical": {
+              "both": 2,
+              "first": 5,
+              "second": 13
+            },
+            "linear": {
+              "both": 4,
+              "first": 8,
+              "second": 12
+            },
+            "name": {
+              "both": 0,
+              "first": 1,
+              "second": 11
+            },
+            "prior": {
+              "both": 5,
+              "first": 13,
+              "second": 5
+            },
+            "removed": {
+              "both": 5,
+              "first": 12,
+              "second": 13
+            },
+            "reverse": {
+              "both": 4,
+              "first": 12,
+              "second": 9
+            },
+            "schema": {
+              "both": 3,
+              "first": 5,
+              "second": 15
+            }
+          },
+          "hidden": {
+            "embedding": {
+              "both": 5,
+              "first": 10,
+              "second": 10
+            },
+            "erase": {
+              "both": 6,
+              "first": 18,
+              "second": 8
+            },
+            "first": {
+              "both": 3,
+              "first": 9,
+              "second": 8
+            },
+            "inside": {
+              "both": 3,
+              "first": 13,
+              "second": 7
+            },
+            "late": {
+              "both": 3,
+              "first": 9,
+              "second": 12
+            },
+            "lexical": {
+              "both": 2,
+              "first": 5,
+              "second": 13
+            },
+            "linear": {
+              "both": 3,
+              "first": 8,
+              "second": 12
+            },
+            "name": {
+              "both": 0,
+              "first": 1,
+              "second": 11
+            },
+            "prior": {
+              "both": 5,
+              "first": 7,
+              "second": 8
+            },
+            "removed": {
+              "both": 4,
+              "first": 10,
+              "second": 12
+            },
+            "reverse": {
+              "both": 8,
+              "first": 16,
+              "second": 8
+            },
+            "schema": {
+              "both": 3,
+              "first": 5,
+              "second": 14
+            }
+          },
+          "masked": {
+            "embedding": {
+              "both": 1,
+              "first": 6,
+              "second": 7
+            },
+            "erase": {
+              "both": 4,
+              "first": 14,
+              "second": 7
+            },
+            "first": {
+              "both": 3,
+              "first": 9,
+              "second": 8
+            },
+            "inside": {
+              "both": 5,
+              "first": 12,
+              "second": 10
+            },
+            "late": {
+              "both": 4,
+              "first": 8,
+              "second": 14
+            },
+            "lexical": {
+              "both": 2,
+              "first": 5,
+              "second": 13
+            },
+            "linear": {
+              "both": 1,
+              "first": 5,
+              "second": 10
+            },
+            "name": {
+              "both": 3,
+              "first": 9,
+              "second": 8
+            },
+            "prior": {
+              "both": 5,
+              "first": 10,
+              "second": 8
+            },
+            "removed": {
+              "both": 3,
+              "first": 7,
+              "second": 14
+            },
+            "reverse": {
+              "both": 5,
+              "first": 12,
+              "second": 6
+            },
+            "schema": {
+              "both": 3,
+              "first": 5,
+              "second": 15
+            }
+          },
+          "normal": {
+            "embedding": {
+              "both": 5,
+              "first": 10,
+              "second": 10
+            },
+            "erase": {
+              "both": 6,
+              "first": 17,
+              "second": 8
+            },
+            "first": {
+              "both": 3,
+              "first": 9,
+              "second": 8
+            },
+            "inside": {
+              "both": 4,
+              "first": 12,
+              "second": 9
+            },
+            "late": {
+              "both": 5,
+              "first": 10,
+              "second": 13
+            },
+            "lexical": {
+              "both": 2,
+              "first": 5,
+              "second": 13
+            },
+            "linear": {
+              "both": 2,
+              "first": 8,
+              "second": 12
+            },
+            "name": {
+              "both": 0,
+              "first": 1,
+              "second": 11
+            },
+            "prior": {
+              "both": 5,
+              "first": 7,
+              "second": 8
+            },
+            "removed": {
+              "both": 5,
+              "first": 12,
+              "second": 13
+            },
+            "reverse": {
+              "both": 7,
+              "first": 15,
+              "second": 8
+            },
+            "schema": {
+              "both": 3,
+              "first": 5,
+              "second": 15
+            }
+          },
+          "reordered": {
+            "embedding": {
+              "both": 5,
+              "first": 10,
+              "second": 10
+            },
+            "erase": {
+              "both": 6,
+              "first": 17,
+              "second": 8
+            },
+            "first": {
+              "both": 1,
+              "first": 7,
+              "second": 5
+            },
+            "inside": {
+              "both": 4,
+              "first": 12,
+              "second": 9
+            },
+            "late": {
+              "both": 5,
+              "first": 10,
+              "second": 13
+            },
+            "lexical": {
+              "both": 2,
+              "first": 5,
+              "second": 13
+            },
+            "linear": {
+              "both": 2,
+              "first": 8,
+              "second": 12
+            },
+            "name": {
+              "both": 0,
+              "first": 1,
+              "second": 11
+            },
+            "prior": {
+              "both": 5,
+              "first": 7,
+              "second": 8
+            },
+            "removed": {
+              "both": 5,
+              "first": 12,
+              "second": 13
+            },
+            "reverse": {
+              "both": 7,
+              "first": 15,
+              "second": 8
+            },
+            "schema": {
+              "both": 3,
+              "first": 5,
+              "second": 15
+            }
+          }
+        }
+      },
+      "external": 8.881784197001252e-16,
+      "pass_paired": false,
+      "primary": 20,
+      "repeat": 1,
+      "restoration": true,
+      "stable": {
+        "embedding": {
+          "both": 5,
+          "first": 10,
+          "second": 10
+        },
+        "erase": {
+          "both": 6,
+          "first": 17,
+          "second": 8
+        },
+        "first": {
+          "both": 0,
+          "first": 0,
+          "second": 0
+        },
+        "inside": {
+          "both": 4,
+          "first": 12,
+          "second": 9
+        },
+        "late": {
+          "both": 5,
+          "first": 10,
+          "second": 13
+        },
+        "lexical": {
+          "both": 2,
+          "first": 5,
+          "second": 13
+        },
+        "linear": {
+          "both": 2,
+          "first": 8,
+          "second": 12
+        },
+        "name": {
+          "both": 0,
+          "first": 1,
+          "second": 11
+        },
+        "prior": {
+          "both": 5,
+          "first": 7,
+          "second": 8
+        },
+        "removed": {
+          "both": 5,
+          "first": 12,
+          "second": 13
+        },
+        "reverse": {
+          "both": 7,
+          "first": 15,
+          "second": 8
+        },
+        "schema": {
+          "both": 3,
+          "first": 5,
+          "second": 15
+        }
+      },
+      "variants": {
+        "bad": {
+          "embedding": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "erase": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "first": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "inside": {
+            "both": {
+              "gain": 3,
+              "gap": -3,
+              "leave_min": -4,
+              "loss": 6
+            },
+            "first": {
+              "gain": 4,
+              "gap": -3,
+              "leave_min": -4,
+              "loss": 7
+            },
+            "second": {
+              "gain": 3,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 2
+            }
+          },
+          "late": {
+            "both": {
+              "gain": 2,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 2
+            },
+            "first": {
+              "gain": 0,
+              "gap": -3,
+              "leave_min": -3,
+              "loss": 3
+            },
+            "second": {
+              "gain": 2,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 1
+            }
+          },
+          "lexical": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "linear": {
+            "both": {
+              "gain": 2,
+              "gap": -2,
+              "leave_min": -3,
+              "loss": 4
+            },
+            "first": {
+              "gain": 4,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 4
+            },
+            "second": {
+              "gain": 2,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 2
+            }
+          },
+          "name": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "prior": {
+            "both": {
+              "gain": 5,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 5
+            },
+            "first": {
+              "gain": 7,
+              "gap": -6,
+              "leave_min": -7,
+              "loss": 13
+            },
+            "second": {
+              "gain": 8,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 5
+            }
+          },
+          "removed": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "reverse": {
+            "both": {
+              "gain": 6,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 3
+            },
+            "first": {
+              "gain": 7,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 4
+            },
+            "second": {
+              "gain": 2,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 3
+            }
+          },
+          "schema": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "hidden": {
+          "embedding": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "erase": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "first": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "inside": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            }
+          },
+          "late": {
+            "both": {
+              "gain": 3,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 2,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 1
+            },
+            "second": {
+              "gain": 2,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 1
+            }
+          },
+          "lexical": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "linear": {
+            "both": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "name": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "prior": {
+            "both": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "removed": {
+            "both": {
+              "gain": 3,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 2
+            },
+            "first": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "second": {
+              "gain": 3,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 2
+            }
+          },
+          "reverse": {
+            "both": {
+              "gain": 1,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 2
+            },
+            "first": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "schema": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "masked": {
+          "embedding": {
+            "both": {
+              "gain": 4,
+              "gap": 4,
+              "leave_min": 3,
+              "loss": 0
+            },
+            "first": {
+              "gain": 5,
+              "gap": 4,
+              "leave_min": 3,
+              "loss": 1
+            },
+            "second": {
+              "gain": 3,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 0
+            }
+          },
+          "erase": {
+            "both": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "first": {
+              "gain": 3,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "first": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "inside": {
+            "both": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 2,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 3
+            }
+          },
+          "late": {
+            "both": {
+              "gain": 2,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 1
+            },
+            "first": {
+              "gain": 3,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 1
+            },
+            "second": {
+              "gain": 0,
+              "gap": -1,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "lexical": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "linear": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 3,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 0
+            },
+            "second": {
+              "gain": 3,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 1
+            }
+          },
+          "name": {
+            "both": {
+              "gain": 0,
+              "gap": -3,
+              "leave_min": -3,
+              "loss": 3
+            },
+            "first": {
+              "gain": 0,
+              "gap": -8,
+              "leave_min": -8,
+              "loss": 8
+            },
+            "second": {
+              "gain": 5,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 2
+            }
+          },
+          "prior": {
+            "both": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 1,
+              "gap": -3,
+              "leave_min": -4,
+              "loss": 4
+            },
+            "second": {
+              "gain": 1,
+              "gap": 0,
+              "leave_min": -1,
+              "loss": 1
+            }
+          },
+          "removed": {
+            "both": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "first": {
+              "gain": 5,
+              "gap": 5,
+              "leave_min": 4,
+              "loss": 0
+            },
+            "second": {
+              "gain": 1,
+              "gap": -1,
+              "leave_min": -2,
+              "loss": 2
+            }
+          },
+          "reverse": {
+            "both": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            },
+            "first": {
+              "gain": 3,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 0
+            },
+            "second": {
+              "gain": 2,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 0
+            }
+          },
+          "schema": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "reordered": {
+          "embedding": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "erase": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "first": {
+            "both": {
+              "gain": 3,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 1
+            },
+            "first": {
+              "gain": 9,
+              "gap": 2,
+              "leave_min": 1,
+              "loss": 7
+            },
+            "second": {
+              "gain": 8,
+              "gap": 3,
+              "leave_min": 2,
+              "loss": 5
+            }
+          },
+          "inside": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "late": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "lexical": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "linear": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "name": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "prior": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "removed": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "reverse": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          },
+          "schema": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "first": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            },
+            "second": {
+              "gain": 0,
+              "gap": 0,
+              "leave_min": 0,
+              "loss": 0
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,687 @@
+{
+  "bounds": {
+    "0.0625": {
+      "shifted": {
+        "arrival": {
+          "clean": 0.00028785349797221405,
+          "cleanNumerator": "331872487988469",
+          "excluded": true,
+          "minHistories": null,
+          "minSites": null,
+          "uniform": 0.0004744748366128899,
+          "uniformNumerator": "8752515880413135",
+          "worst": 0.0002532117752069348,
+          "worstNumerator": "291933300855750"
+        },
+        "fixed": {
+          "clean": 0.00030421559346406266,
+          "cleanNumerator": "350736699741452",
+          "excluded": true,
+          "minHistories": null,
+          "minSites": null,
+          "uniform": 0.0005998431304232332,
+          "uniformNumerator": "11065152711290162",
+          "worst": 0.00027459696424690476,
+          "worstNumerator": "316588745180014"
+        },
+        "frequent": {
+          "clean": 0.0003346599601116041,
+          "cleanNumerator": "385836664743538",
+          "excluded": true,
+          "minHistories": null,
+          "minSites": null,
+          "uniform": 0.0004475728100170413,
+          "uniformNumerator": "8256261080735388",
+          "worst": 0.0002863391181081674,
+          "worstNumerator": "330126526877066"
+        },
+        "ignoreLow": {
+          "clean": 0.0003027504870113896,
+          "cleanNumerator": "349047547005627",
+          "excluded": true,
+          "minHistories": null,
+          "minSites": null,
+          "uniform": 0.0005175173512772163,
+          "uniformNumerator": "9546510132714854",
+          "worst": 0.00025958976317574066,
+          "worstNumerator": "299286620341110"
+        },
+        "noCheck": {
+          "clean": 0.0004324543907395298,
+          "cleanNumerator": "498585966845256",
+          "excluded": true,
+          "minHistories": null,
+          "minSites": null,
+          "uniform": 0.000512950400978196,
+          "uniformNumerator": "9462264769351475",
+          "worst": 0.0002884255873957173,
+          "worstNumerator": "332532062187384"
+        },
+        "opposite": {
+          "clean": 0.00421720407759583,
+          "cleanNumerator": "4862105270375915",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.004051835485868206,
+          "uniformNumerator": "74743172236585388",
+          "worst": 0.0029987543742417758,
+          "worstNumerator": "3457328405097192"
+        },
+        "rare": {
+          "clean": 0.00028948940534575043,
+          "cleanNumerator": "333758560778964",
+          "excluded": true,
+          "minHistories": null,
+          "minSites": null,
+          "uniform": 0.0005101916826263915,
+          "uniformNumerator": "9411375397944293",
+          "worst": 0.0002496084270511654,
+          "worstNumerator": "287778923278378"
+        },
+        "received": {
+          "clean": 0.00028337044613517895,
+          "cleanNumerator": "326703881119284",
+          "excluded": true,
+          "minHistories": null,
+          "minSites": null,
+          "uniform": 0.0006097310583401359,
+          "uniformNumerator": "11247552786992554",
+          "worst": 0.00024136143786796568,
+          "worstNumerator": "278270792100807"
+        },
+        "reverseLow": {
+          "clean": 0.0003035149139040596,
+          "cleanNumerator": "349928871208886",
+          "excluded": true,
+          "minHistories": null,
+          "minSites": null,
+          "uniform": 0.0005183165099172837,
+          "uniformNumerator": "9561252007622471",
+          "worst": 0.00025958976317574066,
+          "worstNumerator": "299286620341110"
+        },
+        "revised": {
+          "clean": 0.0003076671127340254,
+          "cleanNumerator": "354716030531357",
+          "excluded": true,
+          "minHistories": null,
+          "minSites": null,
+          "uniform": 0.0004695083424092197,
+          "uniformNumerator": "8660900232894468",
+          "worst": 0.0002656804113213415,
+          "worstNumerator": "306308659565167"
+        }
+      },
+      "usual": {
+        "arrival": {
+          "clean": 0.0007826773591934942,
+          "cleanNumerator": "902365558583077",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.0009593829114847132,
+          "uniformNumerator": "17697491036848847",
+          "worst": 0.0006333867952004564,
+          "worstNumerator": "730245256920619"
+        },
+        "fixed": {
+          "clean": 0.0007818562629910734,
+          "cleanNumerator": "901418899113955",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.0011004263380536452,
+          "uniformNumerator": "20299283030044982",
+          "worst": 0.0006087488244603412,
+          "worstNumerator": "701839610624466"
+        },
+        "frequent": {
+          "clean": 0.0009007268883212171,
+          "cleanNumerator": "1038467399323141",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.001017055904230584,
+          "uniformNumerator": "18761369973996835",
+          "worst": 0.0007695506605323536,
+          "worstNumerator": "887231505412154"
+        },
+        "ignoreLow": {
+          "clean": 0.0007265137848542977,
+          "cleanNumerator": "837613365951832",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.0009023340747963934,
+          "uniformNumerator": "16645125746756562",
+          "worst": 0.0005471410642890438,
+          "worstNumerator": "630810699072316"
+        },
+        "noCheck": {
+          "clean": 0.0012268668218544032,
+          "cleanNumerator": "1414481142204599",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.001293629905828086,
+          "uniformNumerator": "23863259798907692",
+          "worst": 0.0006920973524112035,
+          "worstNumerator": "797933920876340"
+        },
+        "opposite": {
+          "clean": 0.005360312920487903,
+          "cleanNumerator": "6180020037452435",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.005139296586074284,
+          "uniformNumerator": "94803288842201542",
+          "worst": 0.003337983398179683,
+          "worstNumerator": "3848432841781996"
+        },
+        "rare": {
+          "clean": 0.0007489455020812498,
+          "cleanNumerator": "863475375128045",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.0009723372395700244,
+          "uniformNumerator": "17936456211685453",
+          "worst": 0.0005752754607569665,
+          "worstNumerator": "663247449779319"
+        },
+        "received": {
+          "clean": 0.0007558422262910871,
+          "cleanNumerator": "871426756780909",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.0011103847286520708,
+          "uniformNumerator": "20482982912800178",
+          "worst": 0.0005764695057258332,
+          "worstNumerator": "664624089901393"
+        },
+        "reverseLow": {
+          "clean": 0.0007263659620002309,
+          "cleanNumerator": "837442937804506",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.0009012421182342384,
+          "uniformNumerator": "16624982703514880",
+          "worst": 0.000546993241434977,
+          "worstNumerator": "630640270924990"
+        },
+        "revised": {
+          "clean": 0.0007668054896405492,
+          "cleanNumerator": "884066538857172",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.0009277122798061256,
+          "uniformNumerator": "17113270999621225",
+          "worst": 0.0006143983965222399,
+          "worstNumerator": "708353123746455"
+        }
+      }
+    },
+    "0.5": {
+      "shifted": {
+        "arrival": {
+          "clean": 0.00029696257666094773,
+          "cleanNumerator": "342374540695866",
+          "excluded": true,
+          "minHistories": null,
+          "minSites": null,
+          "uniform": 0.0005009351762316665,
+          "uniformNumerator": "9240622993464143",
+          "worst": 0.0002533729660485276,
+          "worstNumerator": "292119141243368"
+        },
+        "fixed": {
+          "clean": 0.00031332467215279634,
+          "cleanNumerator": "361238752448849",
+          "excluded": true,
+          "minHistories": null,
+          "minSites": null,
+          "uniform": 0.0006263034700420097,
+          "uniformNumerator": "11553259824341170",
+          "worst": 0.00027475815508849755,
+          "worstNumerator": "316774585567632"
+        },
+        "frequent": {
+          "clean": 0.0003437690388003378,
+          "cleanNumerator": "396338717450935",
+          "excluded": true,
+          "minHistories": null,
+          "minSites": null,
+          "uniform": 0.00047403314963581785,
+          "uniformNumerator": "8744368193786396",
+          "worst": 0.0002863448705326694,
+          "worstNumerator": "330133158970978"
+        },
+        "ignoreLow": {
+          "clean": 0.0003118595657001233,
+          "cleanNumerator": "359549599713024",
+          "excluded": true,
+          "minHistories": null,
+          "minSites": null,
+          "uniform": 0.0005439776908959928,
+          "uniformNumerator": "10034617245765862",
+          "worst": 0.00025975095401733345,
+          "worstNumerator": "299472460728728"
+        },
+        "noCheck": {
+          "clean": 0.0004415634694282635,
+          "cleanNumerator": "509088019552653",
+          "excluded": true,
+          "minHistories": null,
+          "minSites": null,
+          "uniform": 0.0005394107405969726,
+          "uniformNumerator": "9950371882402483",
+          "worst": 0.0003509566309382187,
+          "worstNumerator": "404625446993041"
+        },
+        "opposite": {
+          "clean": 0.004226313156284564,
+          "cleanNumerator": "4872607323083312",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.004078295825486983,
+          "uniformNumerator": "75231279349636396",
+          "worst": 0.003100684005545794,
+          "worstNumerator": "3574845268984242"
+        },
+        "rare": {
+          "clean": 0.0002985984840344841,
+          "cleanNumerator": "344260613486361",
+          "excluded": true,
+          "minHistories": null,
+          "minSites": null,
+          "uniform": 0.000536652022245168,
+          "uniformNumerator": "9899482510995301",
+          "worst": 0.00024976961789275817,
+          "worstNumerator": "287964763665996"
+        },
+        "received": {
+          "clean": 0.00029247952482391263,
+          "cleanNumerator": "337205933826681",
+          "excluded": true,
+          "minHistories": null,
+          "minSites": null,
+          "uniform": 0.0006361913979589124,
+          "uniformNumerator": "11735659900043562",
+          "worst": 0.00024152262870955846,
+          "worstNumerator": "278456632488425"
+        },
+        "reverseLow": {
+          "clean": 0.00031262399259279327,
+          "cleanNumerator": "360430923916283",
+          "excluded": true,
+          "minHistories": null,
+          "minSites": null,
+          "uniform": 0.0005447768495360603,
+          "uniformNumerator": "10049359120673479",
+          "worst": 0.00025975095401733345,
+          "worstNumerator": "299472460728728"
+        },
+        "revised": {
+          "clean": 0.0003167761914227591,
+          "cleanNumerator": "365218083238754",
+          "excluded": true,
+          "minHistories": null,
+          "minSites": null,
+          "uniform": 0.0004959686820279962,
+          "uniformNumerator": "9149007345945476",
+          "worst": 0.00026584160216293427,
+          "worstNumerator": "306494499952785"
+        }
+      },
+      "usual": {
+        "arrival": {
+          "clean": 0.0008822003694880032,
+          "cleanNumerator": "1017107777354825",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.0010712573509115107,
+          "uniformNumerator": "19761210189344706",
+          "worst": 0.0006744039166962463,
+          "worstNumerator": "777534778350187"
+        },
+        "fixed": {
+          "clean": 0.0008813792732855824,
+          "cleanNumerator": "1016161117885703",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.0012123007774804428,
+          "uniformNumerator": "22363002182540841",
+          "worst": 0.0006497659459561312,
+          "worstNumerator": "749129132054034"
+        },
+        "frequent": {
+          "clean": 0.001000249898615726,
+          "cleanNumerator": "1153209618094889",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.0011289303436573818,
+          "uniformNumerator": "20825089126492694",
+          "worst": 0.0008105677820281435,
+          "worstNumerator": "934521026841722"
+        },
+        "ignoreLow": {
+          "clean": 0.0008260367951488067,
+          "cleanNumerator": "952355584723580",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.001014208514223191,
+          "uniformNumerator": "18708844899252421",
+          "worst": 0.0005881581857848338,
+          "worstNumerator": "678100220501884"
+        },
+        "noCheck": {
+          "clean": 0.0013263898321489121,
+          "cleanNumerator": "1529223360976347",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.0014055043452548838,
+          "uniformNumerator": "25926978951403551",
+          "worst": 0.0008859581945637723,
+          "worstNumerator": "1021440254695230"
+        },
+        "opposite": {
+          "clean": 0.005459835930782412,
+          "cleanNumerator": "6294762256224183",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.005251171025501083,
+          "uniformNumerator": "96867007994697401",
+          "worst": 0.003560623541420227,
+          "worstNumerator": "4105119450712768"
+        },
+        "rare": {
+          "clean": 0.0008484685123757588,
+          "cleanNumerator": "978217593899793",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.0010842116789968222,
+          "uniformNumerator": "20000175364181312",
+          "worst": 0.0006162925822527565,
+          "worstNumerator": "710536971208887"
+        },
+        "received": {
+          "clean": 0.000855365236585596,
+          "cleanNumerator": "986168975552657",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.0012222591680788686,
+          "uniformNumerator": "22546702065296037",
+          "worst": 0.0006174866272216232,
+          "worstNumerator": "711913611330961"
+        },
+        "reverseLow": {
+          "clean": 0.0008258889722947398,
+          "cleanNumerator": "952185156576254",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.0010131165576610362,
+          "uniformNumerator": "18688701856010739",
+          "worst": 0.000588010362930767,
+          "worstNumerator": "677929792354558"
+        },
+        "revised": {
+          "clean": 0.0008663284999350582,
+          "cleanNumerator": "998808757628920",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.0010395867192329233,
+          "uniformNumerator": "19176990152117084",
+          "worst": 0.0006554155180180299,
+          "worstNumerator": "755642645176023"
+        }
+      }
+    },
+    "1": {
+      "shifted": {
+        "arrival": {
+          "clean": 0.0019897347701948436,
+          "cleanNumerator": "2294008005021598",
+          "excluded": false,
+          "minHistories": 1,
+          "minSites": 3,
+          "uniform": 0.0020958600985968535,
+          "uniformNumerator": "38661794853115820",
+          "worst": 0.0018728475930366887,
+          "worstNumerator": "2159246264863171"
+        },
+        "fixed": {
+          "clean": 0.0020060968656866922,
+          "cleanNumerator": "2312872216774581",
+          "excluded": false,
+          "minHistories": 1,
+          "minSites": 2,
+          "uniform": 0.0022212283924071966,
+          "uniformNumerator": "40974431683992847",
+          "worst": 0.0018149731955293775,
+          "worstNumerator": "2092521627410827"
+        },
+        "frequent": {
+          "clean": 0.0020365412323342337,
+          "cleanNumerator": "2347972181776667",
+          "excluded": false,
+          "minHistories": 1,
+          "minSites": 2,
+          "uniform": 0.0020689580720010046,
+          "uniformNumerator": "38165540053438073",
+          "worst": 0.0019184006422662452,
+          "worstNumerator": "2211765354920341"
+        },
+        "ignoreLow": {
+          "clean": 0.002004631759234019,
+          "cleanNumerator": "2311183064038756",
+          "excluded": false,
+          "minHistories": 1,
+          "minSites": 2,
+          "uniform": 0.0021389026132611795,
+          "uniformNumerator": "39455789105417539",
+          "worst": 0.0018830060654764858,
+          "worstNumerator": "2170958186192969"
+        },
+        "noCheck": {
+          "clean": 0.0021343356629621594,
+          "cleanNumerator": "2460721483878385",
+          "excluded": false,
+          "minHistories": 1,
+          "minSites": 1,
+          "uniform": 0.0021343356629621594,
+          "uniformNumerator": "39371543742054160",
+          "worst": 0.0021343356629621594,
+          "worstNumerator": "2460721483878385"
+        },
+        "opposite": {
+          "clean": 0.00591908534981846,
+          "cleanNumerator": "6824240787409044",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.00567322074785217,
+          "uniformNumerator": "104652451209288073",
+          "worst": 0.00469951246394738,
+          "worstNumerator": "5418168980852844"
+        },
+        "rare": {
+          "clean": 0.00199137067756838,
+          "cleanNumerator": "2295894077812093",
+          "excluded": false,
+          "minHistories": 1,
+          "minSites": 2,
+          "uniform": 0.002131576944610355,
+          "uniformNumerator": "39320654370646978",
+          "worst": 0.0018578905276301757,
+          "worstNumerator": "2142001942510191"
+        },
+        "received": {
+          "clean": 0.0019852517183578085,
+          "cleanNumerator": "2288839398152413",
+          "excluded": false,
+          "minHistories": 1,
+          "minSites": 3,
+          "uniform": 0.0022311163203240993,
+          "uniformNumerator": "41156831759695239",
+          "worst": 0.0017668246667494588,
+          "worstNumerator": "2037010153165277"
+        },
+        "reverseLow": {
+          "clean": 0.002005396186126689,
+          "cleanNumerator": "2312064388242015",
+          "excluded": false,
+          "minHistories": 1,
+          "minSites": 2,
+          "uniform": 0.002139701771901247,
+          "uniformNumerator": "39470530980325156",
+          "worst": 0.0018840613814546676,
+          "worstNumerator": "2172174882678370"
+        },
+        "revised": {
+          "clean": 0.002009548384956655,
+          "cleanNumerator": "2316851547564486",
+          "excluded": false,
+          "minHistories": 1,
+          "minSites": 2,
+          "uniform": 0.002090893604393183,
+          "uniformNumerator": "38570179205597153",
+          "worst": 0.0019034603134280362,
+          "worstNumerator": "2194540328516872"
+        }
+      },
+      "usual": {
+        "arrival": {
+          "clean": 0.003053948708283215,
+          "cleanNumerator": "3520963139746021",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.003163891176600751,
+          "uniformNumerator": "58363490811821843",
+          "worst": 0.002895872482386195,
+          "worstNumerator": "3338713659542257"
+        },
+        "fixed": {
+          "clean": 0.003053127612080794,
+          "cleanNumerator": "3520016480276899",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.003304934603169683,
+          "uniformNumerator": "60965282805017978",
+          "worst": 0.0028130356112805238,
+          "worstNumerator": "3243209249470183"
+        },
+        "frequent": {
+          "clean": 0.003171998237410938,
+          "cleanNumerator": "3657064980486085",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.003221564169346622,
+          "uniformNumerator": "59427369748969831",
+          "worst": 0.003064045619520491,
+          "worstNumerator": "3532604085841583"
+        },
+        "ignoreLow": {
+          "clean": 0.0029977851339440184,
+          "cleanNumerator": "3456210947114776",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.0031068423399124314,
+          "uniformNumerator": "57311125521729558",
+          "worst": 0.002799638483777265,
+          "worstNumerator": "3227763413071716"
+        },
+        "noCheck": {
+          "clean": 0.003498138170944124,
+          "cleanNumerator": "4033078723367543",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.003498138170944124,
+          "uniformNumerator": "64529259573880688",
+          "worst": 0.003498138170944124,
+          "worstNumerator": "4033078723367543"
+        },
+        "opposite": {
+          "clean": 0.0076315842695776235,
+          "cleanNumerator": "8798617618615379",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.007343804851190323,
+          "uniformNumerator": "135469288617174538",
+          "worst": 0.005994078272037544,
+          "worstNumerator": "6910701740128735"
+        },
+        "rare": {
+          "clean": 0.0030202168511709706,
+          "cleanNumerator": "3482072956290989",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.0031768455046860622,
+          "uniformNumerator": "58602455986658449",
+          "worst": 0.0028123528565636513,
+          "worstNumerator": "3242422086874729"
+        },
+        "received": {
+          "clean": 0.0030271135753808078,
+          "cleanNumerator": "3490024337943853",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.003314892993768109,
+          "uniformNumerator": "61148982687773174",
+          "worst": 0.002752722717323349,
+          "worstNumerator": "3173673217021884"
+        },
+        "reverseLow": {
+          "clean": 0.0029976373110899516,
+          "cleanNumerator": "3456040518967450",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.003105750383350276,
+          "uniformNumerator": "57290982478487876",
+          "worst": 0.002799886102673091,
+          "worstNumerator": "3228048898221661"
+        },
+        "revised": {
+          "clean": 0.00303807683873027,
+          "cleanNumerator": "3502664120020116",
+          "excluded": false,
+          "minHistories": 0,
+          "minSites": 0,
+          "uniform": 0.0031322205449221636,
+          "uniformNumerator": "57779270774594221",
+          "worst": 0.002880470837538766,
+          "worstNumerator": "3320956771991339"
+        }
+      }
+    }
+  },
+  "denominator": "1152921504606846976",
+  "newTargets": 0,
+  "run": 1551,
+  "source": "d2e41684b65cf004e3e91222f3eeffd65ec7f4eaf05f3dd8c2e121c8cd622c58",
+  "uniformDenominator": "18446744073709551616"
+}

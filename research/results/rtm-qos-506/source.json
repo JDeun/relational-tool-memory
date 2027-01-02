@@ -1,0 +1,25 @@
+{
+  "absent": 10609313,
+  "bases": {
+    "service": 0,
+    "time": 0,
+    "user": 0
+  },
+  "conflicts": 0,
+  "equal_duplicates": 924,
+  "member_sha256": "ba5d0095471ad895251c6e67b8fdcf6950c1fee50dff02c44ecddbfbf4c087a3",
+  "negative": 0,
+  "nonpositive": 116120,
+  "positive": 30171491,
+  "rows": 30287611,
+  "shape": [
+    142,
+    64,
+    4500
+  ],
+  "tensor_sha256": "38c0d2071628f8937847f981fca521114706bc27afddd7107da8b364cdddf741",
+  "unique": 30286687,
+  "usable": 30170567,
+  "zero": 116120,
+  "zip_sha256": "784c5710a24c8feaf058f9bba56b2703e4df80088c53a7c5121e5ba0d20d491d"
+}

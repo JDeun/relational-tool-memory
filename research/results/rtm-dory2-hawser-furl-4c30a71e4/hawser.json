@@ -1,0 +1,758 @@
+{
+  "dependent": [
+    {
+      "calibrationCost": 0.0,
+      "gain": 0.0,
+      "minFutureCases": null,
+      "n": 0,
+      "onlyA": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "optimal": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "oracle": {
+          "accuracy": 0.625,
+          "calls": 1.0,
+          "utility": 0.605
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        }
+      },
+      "paired": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "optimal": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "oracle": {
+          "accuracy": 0.625,
+          "calls": 1.0,
+          "utility": 0.605
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        }
+      }
+    },
+    {
+      "calibrationCost": 0.08,
+      "gain": 0.033874611854553226,
+      "minFutureCases": 3,
+      "n": 4,
+      "onlyA": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "optimal": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "oracle": {
+          "accuracy": 0.625,
+          "calls": 1.0,
+          "utility": 0.605
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        }
+      },
+      "paired": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "optimal": {
+          "accuracy": 0.5512270927429199,
+          "calls": 0.867624044418335,
+          "utility": 0.5338746118545532
+        },
+        "oracle": {
+          "accuracy": 0.625,
+          "calls": 1.0,
+          "utility": 0.605
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        }
+      }
+    },
+    {
+      "calibrationCost": 0.32,
+      "gain": 0.07063517140827906,
+      "minFutureCases": 5,
+      "n": 16,
+      "onlyA": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "optimal": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "oracle": {
+          "accuracy": 0.625,
+          "calls": 1.0,
+          "utility": 0.605
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        }
+      },
+      "paired": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "optimal": {
+          "accuracy": 0.5898532185138864,
+          "calls": 0.9609023552803669,
+          "utility": 0.570635171408279
+        },
+        "oracle": {
+          "accuracy": 0.625,
+          "calls": 1.0,
+          "utility": 0.605
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        }
+      }
+    },
+    {
+      "calibrationCost": 1.28,
+      "gain": 0.10115561010999638,
+      "minFutureCases": 13,
+      "n": 64,
+      "onlyA": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "optimal": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "oracle": {
+          "accuracy": 0.625,
+          "calls": 1.0,
+          "utility": 0.605
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        }
+      },
+      "paired": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "optimal": {
+          "accuracy": 0.6210841526232228,
+          "calls": 0.9964271256613223,
+          "utility": 0.6011556101099964
+        },
+        "oracle": {
+          "accuracy": 0.625,
+          "calls": 1.0,
+          "utility": 0.605
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        }
+      }
+    }
+  ],
+  "independent": [
+    {
+      "d": 0.125,
+      "n": 0,
+      "policies": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "optimal": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "oracle": {
+          "accuracy": 0.65,
+          "calls": 0.0,
+          "utility": 0.65
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        }
+      },
+      "t": 0.7
+    },
+    {
+      "d": 0.125,
+      "n": 0,
+      "policies": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "optimal": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "oracle": {
+          "accuracy": 0.5375,
+          "calls": 0.0,
+          "utility": 0.5375
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        }
+      },
+      "t": 0.55
+    },
+    {
+      "d": 0.25,
+      "n": 0,
+      "policies": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "optimal": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "oracle": {
+          "accuracy": 0.625,
+          "calls": 1.0,
+          "utility": 0.605
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        }
+      },
+      "t": 0.7
+    },
+    {
+      "d": 0.25,
+      "n": 0,
+      "policies": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "optimal": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        },
+        "oracle": {
+          "accuracy": 0.525,
+          "calls": 0.0,
+          "utility": 0.525
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        }
+      },
+      "t": 0.55
+    },
+    {
+      "d": 0.125,
+      "n": 4,
+      "policies": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.565475,
+          "calls": 0.0,
+          "utility": 0.565475
+        },
+        "optimal": {
+          "accuracy": 0.565475,
+          "calls": 0.0,
+          "utility": 0.565475
+        },
+        "oracle": {
+          "accuracy": 0.65,
+          "calls": 0.0,
+          "utility": 0.65
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        }
+      },
+      "t": 0.7
+    },
+    {
+      "d": 0.125,
+      "n": 4,
+      "policies": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.50421083984375,
+          "calls": 0.0,
+          "utility": 0.50421083984375
+        },
+        "optimal": {
+          "accuracy": 0.50421083984375,
+          "calls": 0.0,
+          "utility": 0.50421083984375
+        },
+        "oracle": {
+          "accuracy": 0.5375,
+          "calls": 0.0,
+          "utility": 0.5375
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        }
+      },
+      "t": 0.55
+    },
+    {
+      "d": 0.25,
+      "n": 4,
+      "policies": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.5296,
+          "calls": 0.0,
+          "utility": 0.5296
+        },
+        "optimal": {
+          "accuracy": 0.5296,
+          "calls": 0.0,
+          "utility": 0.5296
+        },
+        "oracle": {
+          "accuracy": 0.625,
+          "calls": 1.0,
+          "utility": 0.605
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        }
+      },
+      "t": 0.7
+    },
+    {
+      "d": 0.25,
+      "n": 4,
+      "policies": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.5018734375,
+          "calls": 0.0,
+          "utility": 0.5018734375
+        },
+        "optimal": {
+          "accuracy": 0.5018734375,
+          "calls": 0.0,
+          "utility": 0.5018734375
+        },
+        "oracle": {
+          "accuracy": 0.525,
+          "calls": 0.0,
+          "utility": 0.525
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        }
+      },
+      "t": 0.55
+    },
+    {
+      "d": 0.125,
+      "n": 16,
+      "policies": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.6160306607673307,
+          "calls": 0.0,
+          "utility": 0.6160306607673307
+        },
+        "optimal": {
+          "accuracy": 0.6160306607673307,
+          "calls": 0.0,
+          "utility": 0.6160306607673307
+        },
+        "oracle": {
+          "accuracy": 0.65,
+          "calls": 0.0,
+          "utility": 0.65
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        }
+      },
+      "t": 0.7
+    },
+    {
+      "d": 0.125,
+      "n": 16,
+      "policies": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.5087223069263116,
+          "calls": 0.0,
+          "utility": 0.5087223069263116
+        },
+        "optimal": {
+          "accuracy": 0.5087223069263116,
+          "calls": 0.0,
+          "utility": 0.5087223069263116
+        },
+        "oracle": {
+          "accuracy": 0.5375,
+          "calls": 0.0,
+          "utility": 0.5375
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        }
+      },
+      "t": 0.55
+    },
+    {
+      "d": 0.25,
+      "n": 16,
+      "policies": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.5573793634779136,
+          "calls": 0.0,
+          "utility": 0.5573793634779136
+        },
+        "optimal": {
+          "accuracy": 0.5651218258501632,
+          "calls": 0.3479823301279744,
+          "utility": 0.5581621792476037
+        },
+        "oracle": {
+          "accuracy": 0.625,
+          "calls": 1.0,
+          "utility": 0.605
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        }
+      },
+      "t": 0.7
+    },
+    {
+      "d": 0.25,
+      "n": 16,
+      "policies": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.5039048040264843,
+          "calls": 0.0,
+          "utility": 0.5039048040264843
+        },
+        "optimal": {
+          "accuracy": 0.5039048040264843,
+          "calls": 0.0,
+          "utility": 0.5039048040264843
+        },
+        "oracle": {
+          "accuracy": 0.525,
+          "calls": 0.0,
+          "utility": 0.525
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        }
+      },
+      "t": 0.55
+    },
+    {
+      "d": 0.125,
+      "n": 64,
+      "policies": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.6478410438293846,
+          "calls": 0.0,
+          "utility": 0.6478410438293846
+        },
+        "optimal": {
+          "accuracy": 0.6478410438293846,
+          "calls": 0.0,
+          "utility": 0.6478410438293846
+        },
+        "oracle": {
+          "accuracy": 0.65,
+          "calls": 0.0,
+          "utility": 0.65
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        }
+      },
+      "t": 0.7
+    },
+    {
+      "d": 0.125,
+      "n": 64,
+      "policies": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.5168936379953264,
+          "calls": 0.0,
+          "utility": 0.5168936379953264
+        },
+        "optimal": {
+          "accuracy": 0.5168936379953264,
+          "calls": 0.0,
+          "utility": 0.5168936379953264
+        },
+        "oracle": {
+          "accuracy": 0.5375,
+          "calls": 0.0,
+          "utility": 0.5375
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 0.0,
+          "utility": 0.5
+        }
+      },
+      "t": 0.55
+    },
+    {
+      "d": 0.25,
+      "n": 64,
+      "policies": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.5892618849248094,
+          "calls": 0.0,
+          "utility": 0.5892618849248094
+        },
+        "optimal": {
+          "accuracy": 0.6099600715131634,
+          "calls": 0.852472733649914,
+          "utility": 0.5929106168401652
+        },
+        "oracle": {
+          "accuracy": 0.625,
+          "calls": 1.0,
+          "utility": 0.605
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        }
+      },
+      "t": 0.7
+    },
+    {
+      "d": 0.25,
+      "n": 64,
+      "policies": {
+        "always": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        },
+        "direction": {
+          "accuracy": 0.5077469646294819,
+          "calls": 0.0,
+          "utility": 0.5077469646294819
+        },
+        "optimal": {
+          "accuracy": 0.5077469646294819,
+          "calls": 0.0,
+          "utility": 0.5077469646294819
+        },
+        "oracle": {
+          "accuracy": 0.525,
+          "calls": 0.0,
+          "utility": 0.525
+        },
+        "weak": {
+          "accuracy": 0.5,
+          "calls": 1.0,
+          "utility": 0.48
+        }
+      },
+      "t": 0.55
+    }
+  ]
+}

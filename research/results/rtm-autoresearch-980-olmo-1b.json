@@ -1,0 +1,41 @@
+{
+  "model": "olmo-1b",
+  "newTargets": 0,
+  "panels": {
+    "827": {
+      "attained": 2.11920013101774e-05,
+      "evaluated": 407,
+      "location": [
+        0.0,
+        0.21875
+      ],
+      "original": -0.0005006479144466502,
+      "result": "below",
+      "upper": 0.0004973460369103844
+    },
+    "848": {
+      "attained": 4.658342632715695e-05,
+      "evaluated": 551,
+      "location": [
+        0.0,
+        0.40625
+      ],
+      "original": -0.00020588118316461346,
+      "result": "below",
+      "upper": 0.0004963731866629907
+    },
+    "886": {
+      "attained": 0.0,
+      "evaluated": 390,
+      "location": [
+        0.0,
+        0.0
+      ],
+      "original": -0.0004533118181434259,
+      "result": "below",
+      "upper": 0.0004979711061256791
+    }
+  },
+  "proof": "c478ee1103dd6b1f2f516f43dc292a0f55be3f4040851a3d837234d928ec551f",
+  "run": 980
+}

@@ -1,0 +1,249 @@
+{
+  "held": true,
+  "numpy": "2.5.5",
+  "predictions": "37516812c0cb29a07fb54bbbf770269210c026a479e4d2a63ac9613cd0dbd861",
+  "python": "3.13.13",
+  "registration": "e363dd49640c24de06416a92016e67edfaf5f4c1",
+  "rows": [
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        0,
+        1,
+        1
+      ],
+      "input": "'beech # red birch'",
+      "option": "comments=False",
+      "output": "['beech', '#', 'red', 'birch']",
+      "tool": "shlex.split"
+    },
+    {
+      "bits": [
+        false,
+        false
+      ],
+      "id": [
+        1,
+        1,
+        0
+      ],
+      "input": "'r&#39;s &quot;t&quot;'",
+      "option": "xml.sax.saxutils.unescape",
+      "output": "'r&#39;s &quot;t&quot;'",
+      "tool": "Entity decoding"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        2,
+        1,
+        0
+      ],
+      "input": "'xy,\"uv\"w,z'",
+      "option": "strict=False",
+      "output": "['xy', 'uvw', 'z']",
+      "tool": "next(csv.reader([input], ...))"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        3,
+        1,
+        0
+      ],
+      "input": "'blueberries'",
+      "option": "width=4, break_long_words=True",
+      "output": "['blue', 'berr', 'ies']",
+      "tool": "textwrap.wrap"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        4,
+        1,
+        0
+      ],
+      "input": "ff 03 00 00 01 00",
+      "option": "dtype='<i2'",
+      "output": "[1023, 0, 1]",
+      "tool": "numpy.frombuffer(bytes.fromhex(input), dtype)"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        5,
+        1,
+        1
+      ],
+      "input": "1011",
+      "option": "base=8",
+      "output": "521",
+      "tool": "int(input, base)"
+    },
+    {
+      "bits": [
+        false,
+        false
+      ],
+      "id": [
+        6,
+        1,
+        0
+      ],
+      "input": "80 01 00 ff",
+      "option": "fmt='>h'",
+      "output": "error",
+      "tool": "struct.unpack(fmt, bytes.fromhex(input))"
+    },
+    {
+      "bits": [
+        false,
+        false
+      ],
+      "id": [
+        7,
+        1,
+        1
+      ],
+      "input": "LIB/Parser.PY",
+      "option": "path=PurePosixPath(input)",
+      "output": "False",
+      "tool": "path.match('lib/*.py')"
+    },
+    {
+      "bits": [
+        false,
+        false
+      ],
+      "id": [
+        0,
+        1,
+        0
+      ],
+      "input": "'beech # red birch'",
+      "option": "comments=True",
+      "output": "['beech']",
+      "tool": "shlex.split"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        1,
+        1,
+        1
+      ],
+      "input": "'r&#39;s &quot;t&quot;'",
+      "option": "html.unescape",
+      "output": "'r\\'s \"t\"'",
+      "tool": "Entity decoding"
+    },
+    {
+      "bits": [
+        false,
+        false
+      ],
+      "id": [
+        2,
+        1,
+        1
+      ],
+      "input": "'xy,\"uv\"w,z'",
+      "option": "strict=True",
+      "output": "Error",
+      "tool": "next(csv.reader([input], ...))"
+    },
+    {
+      "bits": [
+        false,
+        false
+      ],
+      "id": [
+        3,
+        1,
+        1
+      ],
+      "input": "'blueberries'",
+      "option": "width=4, break_long_words=False",
+      "output": "['blueberries']",
+      "tool": "textwrap.wrap"
+    },
+    {
+      "bits": [
+        false,
+        false
+      ],
+      "id": [
+        4,
+        1,
+        1
+      ],
+      "input": "ff 03 00 00 01 00",
+      "option": "dtype='<i4'",
+      "output": "ValueError",
+      "tool": "numpy.frombuffer(bytes.fromhex(input), dtype)"
+    },
+    {
+      "bits": [
+        true,
+        false
+      ],
+      "id": [
+        5,
+        1,
+        0
+      ],
+      "input": "1011",
+      "option": "base=2",
+      "output": "11",
+      "tool": "int(input, base)"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        6,
+        1,
+        1
+      ],
+      "input": "80 01 00 ff",
+      "option": "fmt='<i'",
+      "output": "(-16776832,)",
+      "tool": "struct.unpack(fmt, bytes.fromhex(input))"
+    },
+    {
+      "bits": [
+        true,
+        true
+      ],
+      "id": [
+        7,
+        1,
+        0
+      ],
+      "input": "LIB/Parser.PY",
+      "option": "path=PureWindowsPath(input)",
+      "output": "True",
+      "tool": "path.match('lib/*.py')"
+    }
+  ]
+}

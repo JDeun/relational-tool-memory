@@ -1,0 +1,148 @@
+"""Bilingual questions about a fictional postal museum and its stamp collection."""
+
+ROWS = (
+    (
+        (
+            "Is the museum post office open on Saturdays?",
+            "Does the museum post office offer a special exhibition postmark?",
+            "The museum post office opens every day. A special exhibition postmark is available.",
+            "The museum post office opens every day. Only the regular postmark is available.",
+            "The museum post office opens Monday through Friday only. A special exhibition postmark is available.",
+            "The museum post office opens Monday through Friday only. Only the regular postmark is available.",
+        ),
+        (
+            "박물관 우체국은 토요일에도 문을 여나요?",
+            "박물관 우체국에서 전시 기념 소인을 찍어 주나요?",
+            "박물관 우체국은 매일 문을 엽니다. 전시 기념 소인을 찍어 드립니다.",
+            "박물관 우체국은 매일 문을 엽니다. 일반 소인만 찍어 드립니다.",
+            "박물관 우체국은 월요일부터 금요일까지만 문을 엽니다. 전시 기념 소인을 찍어 드립니다.",
+            "박물관 우체국은 월요일부터 금요일까지만 문을 엽니다. 일반 소인만 찍어 드립니다.",
+        ),
+    ),
+    (
+        (
+            "Can I filter the stamp catalog by issuing country?",
+            "Does the catalog show the back of each stamp?",
+            "Each stamp is shown from the front and back. The catalog offers filters for issuing country and year.",
+            "Each stamp is shown from the front only. The catalog offers filters for issuing country and year.",
+            "Each stamp is shown from the front and back. The only catalog filter is the year of issue.",
+            "Each stamp is shown from the front only. The only catalog filter is the year of issue.",
+        ),
+        (
+            "우표 목록에서 발행 국가별로 검색 결과를 걸러 낼 수 있나요?",
+            "목록에서 각 우표의 뒷면도 볼 수 있나요?",
+            "각 우표의 앞면과 뒷면을 모두 보여 줍니다. 목록에는 발행 국가와 발행 연도 필터가 있습니다.",
+            "각 우표의 앞면만 보여 줍니다. 목록에는 발행 국가와 발행 연도 필터가 있습니다.",
+            "각 우표의 앞면과 뒷면을 모두 보여 줍니다. 목록에는 발행 연도 필터만 있습니다.",
+            "각 우표의 앞면만 보여 줍니다. 목록에는 발행 연도 필터만 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I request five stamp albums in one visit?",
+            "Does the reading room provide magnifiers?",
+            "Each visitor may request up to six stamp albums per visit. The reading room lends magnifiers to visitors.",
+            "Each visitor may request up to six stamp albums per visit. The reading room has no magnifiers for visitor use.",
+            "Each visitor may request up to three stamp albums per visit. The reading room lends magnifiers to visitors.",
+            "Each visitor may request up to three stamp albums per visit. The reading room has no magnifiers for visitor use.",
+        ),
+        (
+            "한 번 방문해서 우표 앨범 다섯 권을 열람 신청할 수 있나요?",
+            "열람실에서 돋보기를 빌려 주나요?",
+            "한 번 방문할 때 1인당 우표 앨범 여섯 권까지 신청할 수 있습니다. 열람실에서 관람객에게 돋보기를 빌려 드립니다.",
+            "한 번 방문할 때 1인당 우표 앨범 여섯 권까지 신청할 수 있습니다. 열람실에는 관람객용 돋보기가 없습니다.",
+            "한 번 방문할 때 1인당 우표 앨범 세 권까지 신청할 수 있습니다. 열람실에서 관람객에게 돋보기를 빌려 드립니다.",
+            "한 번 방문할 때 1인당 우표 앨범 세 권까지 신청할 수 있습니다. 열람실에는 관람객용 돋보기가 없습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the wildflower stamp set contain more than four stamps?",
+            "Does the set include a stamp depicting an iris?",
+            "One of the designs features an iris. The wildflower set contains six stamps.",
+            "None of the designs feature an iris. The wildflower set contains six stamps.",
+            "One of the designs features an iris. The wildflower set contains three stamps.",
+            "None of the designs feature an iris. The wildflower set contains three stamps.",
+        ),
+        (
+            "들꽃 우표 세트에는 우표가 네 장보다 많이 들어 있나요?",
+            "이 세트에는 붓꽃이 그려진 우표가 있나요?",
+            "도안 중 하나에 붓꽃이 그려져 있습니다. 들꽃 세트에는 우표가 여섯 장 들어 있습니다.",
+            "어느 도안에도 붓꽃이 그려져 있지 않습니다. 들꽃 세트에는 우표가 여섯 장 들어 있습니다.",
+            "도안 중 하나에 붓꽃이 그려져 있습니다. 들꽃 세트에는 우표가 세 장 들어 있습니다.",
+            "어느 도안에도 붓꽃이 그려져 있지 않습니다. 들꽃 세트에는 우표가 세 장 들어 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I find stamps from 1912 in the online archive?",
+            "Will the results tell me who drew the artwork?",
+            "The online archive includes stamps from every year since 1900. Each search result names the illustrator.",
+            "The online archive includes stamps from every year since 1900. Search results omit the illustrator's name.",
+            "The online archive covers only issues from 1920 onward. Each search result names the illustrator.",
+            "The online archive covers only issues from 1920 onward. Search results omit the illustrator's name.",
+        ),
+        (
+            "온라인 자료실에서 1912년에 나온 우표를 찾을 수 있나요?",
+            "검색 결과를 보면 그림을 누가 그렸는지 알 수 있나요?",
+            "온라인 자료실에는 1900년부터 발행한 우표가 해마다 빠짐없이 있습니다. 각 검색 결과에 삽화가의 이름이 표시됩니다.",
+            "온라인 자료실에는 1900년부터 발행한 우표가 해마다 빠짐없이 있습니다. 검색 결과에는 삽화가의 이름이 표시되지 않습니다.",
+            "온라인 자료실에는 1920년 이후에 발행한 우표만 있습니다. 각 검색 결과에 삽화가의 이름이 표시됩니다.",
+            "온라인 자료실에는 1920년 이후에 발행한 우표만 있습니다. 검색 결과에는 삽화가의 이름이 표시되지 않습니다.",
+        ),
+    ),
+    (
+        (
+            "If I type just the start of a ship's name, can I find its stamp?",
+            "Can I put the earliest releases at the top of the list?",
+            "Results can be sorted by issue date in either direction. The ship stamp search accepts a full name or its first few letters.",
+            "Results are always sorted by issue date with the newest first. The ship stamp search accepts a full name or its first few letters.",
+            "Results can be sorted by issue date in either direction. The ship stamp search requires the full name of the vessel.",
+            "Results are always sorted by issue date with the newest first. The ship stamp search requires the full name of the vessel.",
+        ),
+        (
+            "배 이름의 앞부분만 입력해도 그 배가 그려진 우표를 찾을 수 있나요?",
+            "먼저 나온 우표부터 목록에 나열할 수 있나요?",
+            "발행일을 기준으로 오름차순과 내림차순 중 하나를 고를 수 있습니다. 선박 우표 검색에서는 배 이름 전체나 첫 몇 글자를 입력하면 됩니다.",
+            "목록은 항상 발행일이 최근인 순서로만 정렬됩니다. 선박 우표 검색에서는 배 이름 전체나 첫 몇 글자를 입력하면 됩니다.",
+            "발행일을 기준으로 오름차순과 내림차순 중 하나를 고를 수 있습니다. 선박 우표를 검색하려면 배 이름을 전부 입력해야 합니다.",
+            "목록은 항상 발행일이 최근인 순서로만 정렬됩니다. 선박 우표를 검색하려면 배 이름을 전부 입력해야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I buy just one stamp from the lighthouse series?",
+            "Can I get the stamps sent to my house?",
+            "Lighthouse stamps are sold individually and in full sets. The museum shop offers home delivery.",
+            "Lighthouse stamps are sold individually and in full sets. All purchases must be collected at the museum shop.",
+            "Lighthouse stamps are sold only in full sets of eight. The museum shop offers home delivery.",
+            "Lighthouse stamps are sold only in full sets of eight. All purchases must be collected at the museum shop.",
+        ),
+        (
+            "등대 시리즈에서 마음에 드는 우표 한 장만 살 수 있나요?",
+            "구매한 우표를 집에서 받아 볼 수 있나요?",
+            "등대 우표는 낱장과 세트로 판매합니다. 박물관 매장에서는 자택 배송 서비스를 제공합니다.",
+            "등대 우표는 낱장과 세트로 판매합니다. 구매한 상품은 반드시 박물관 매장에서 직접 수령해야 합니다.",
+            "등대 우표는 여덟 장짜리 세트로만 판매합니다. 박물관 매장에서는 자택 배송 서비스를 제공합니다.",
+            "등대 우표는 여덟 장짜리 세트로만 판매합니다. 구매한 상품은 반드시 박물관 매장에서 직접 수령해야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I save fifty different stamps from my search in a single online album?",
+            "Can I save the album on my computer to read without an internet connection?",
+            "The entire album is available as a downloadable PDF for offline viewing. The online album holds up to sixty stamp records.",
+            "The album is available exclusively through the live website and cannot be downloaded. The online album holds up to sixty stamp records.",
+            "The entire album is available as a downloadable PDF for offline viewing. The online album holds up to forty stamp records.",
+            "The album is available exclusively through the live website and cannot be downloaded. The online album holds up to forty stamp records.",
+        ),
+        (
+            "온라인 우표 앨범에 검색한 우표 50종을 한꺼번에 모아 둘 수 있나요?",
+            "인터넷에 연결하지 않고도 볼 수 있게 앨범을 컴퓨터에 저장할 수 있나요?",
+            "앨범 전체를 오프라인 열람용 PDF로 내려받을 수 있습니다. 온라인 앨범에는 우표 정보가 최대 60건까지 들어갑니다.",
+            "앨범은 웹사이트에 접속해야만 볼 수 있고 내려받을 수 없습니다. 온라인 앨범에는 우표 정보가 최대 60건까지 들어갑니다.",
+            "앨범 전체를 오프라인 열람용 PDF로 내려받을 수 있습니다. 온라인 앨범에는 우표 정보가 최대 40건까지 들어갑니다.",
+            "앨범은 웹사이트에 접속해야만 볼 수 있고 내려받을 수 없습니다. 온라인 앨범에는 우표 정보가 최대 40건까지 들어갑니다.",
+        ),
+    ),
+)

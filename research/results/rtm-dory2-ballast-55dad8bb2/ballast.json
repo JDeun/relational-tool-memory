@@ -1,0 +1,2132 @@
+{
+  "ballast": {
+    "secondHalf": {
+      "boundaryReset": {
+        "always": {
+          "byEnvironment": [
+            {
+              "accuracy": 0.7284958215313964,
+              "calls": 1.0,
+              "utility": 0.7084958215313963
+            },
+            {
+              "accuracy": 0.5886930635247464,
+              "calls": 1.0,
+              "utility": 0.5686930635247464
+            }
+          ],
+          "mean": {
+            "accuracy": 0.6585944425280714,
+            "calls": 1.0,
+            "utility": 0.6385944425280714
+          },
+          "noRequests": 0.0,
+          "noRequestsByEnvironment": [
+            0.0,
+            0.0
+          ]
+        },
+        "myopic": {
+          "byEnvironment": [
+            {
+              "accuracy": 0.625,
+              "calls": 0.0,
+              "utility": 0.625
+            },
+            {
+              "accuracy": 0.625,
+              "calls": 0.0,
+              "utility": 0.625
+            }
+          ],
+          "mean": {
+            "accuracy": 0.625,
+            "calls": 0.0,
+            "utility": 0.625
+          },
+          "noRequests": 1.0,
+          "noRequestsByEnvironment": [
+            1.0,
+            1.0
+          ]
+        },
+        "optimal": {
+          "byEnvironment": [
+            {
+              "accuracy": 0.7185338739946019,
+              "calls": 0.798626366769895,
+              "utility": 0.702561346659204
+            },
+            {
+              "accuracy": 0.5939161200129398,
+              "calls": 0.4163773095558424,
+              "utility": 0.5855885738218229
+            }
+          ],
+          "mean": {
+            "accuracy": 0.6562249970037709,
+            "calls": 0.6075018381628686,
+            "utility": 0.6440749602405135
+          },
+          "noRequests": 0.0,
+          "noRequestsByEnvironment": [
+            0.0,
+            0.0
+          ]
+        },
+        "prefix": {
+          "byEnvironment": [
+            {
+              "accuracy": 0.7141776879434474,
+              "calls": 0.794872919563204,
+              "utility": 0.6982802295521833
+            },
+            {
+              "accuracy": 0.5960853758482926,
+              "calls": 0.5136606984167892,
+              "utility": 0.5858121618799568
+            }
+          ],
+          "mean": {
+            "accuracy": 0.6551315318958699,
+            "calls": 0.6542668089899967,
+            "utility": 0.64204619571607
+          },
+          "noRequests": 0.0,
+          "noRequestsByEnvironment": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "carriedBestN": 17,
+      "resetBestN": 7,
+      "unannounced": {
+        "always": {
+          "byEnvironment": [
+            {
+              "accuracy": 0.6712541517457379,
+              "calls": 1.0,
+              "utility": 0.6512541517457379
+            },
+            {
+              "accuracy": 0.5588263689353318,
+              "calls": 1.0,
+              "utility": 0.5388263689353318
+            }
+          ],
+          "mean": {
+            "accuracy": 0.6150402603405348,
+            "calls": 1.0,
+            "utility": 0.5950402603405348
+          },
+          "noRequests": 0.0,
+          "noRequestsByEnvironment": [
+            0.0,
+            0.0
+          ]
+        },
+        "myopic": {
+          "byEnvironment": [
+            {
+              "accuracy": 0.625,
+              "calls": 0.0,
+              "utility": 0.625
+            },
+            {
+              "accuracy": 0.625,
+              "calls": 0.0,
+              "utility": 0.625
+            }
+          ],
+          "mean": {
+            "accuracy": 0.625,
+            "calls": 0.0,
+            "utility": 0.625
+          },
+          "noRequests": 1.0,
+          "noRequestsByEnvironment": [
+            1.0,
+            1.0
+          ]
+        },
+        "optimal": {
+          "byEnvironment": [
+            {
+              "accuracy": 0.6498860290504477,
+              "calls": 0.21473572915418643,
+              "utility": 0.645591314467364
+            },
+            {
+              "accuracy": 0.5633586716582587,
+              "calls": 0.683827164296051,
+              "utility": 0.5496821283723377
+            }
+          ],
+          "mean": {
+            "accuracy": 0.6066223503543532,
+            "calls": 0.44928144672511866,
+            "utility": 0.5976367214198508
+          },
+          "noRequests": 0.43060760701486095,
+          "noRequestsByEnvironment": [
+            0.7383033831313476,
+            0.12291183089837432
+          ]
+        },
+        "prefix": {
+          "byEnvironment": [
+            {
+              "accuracy": 0.6433189989944902,
+              "calls": 0.1967311726179745,
+              "utility": 0.6393843755421307
+            },
+            {
+              "accuracy": 0.5696265548684701,
+              "calls": 0.5994619245624778,
+              "utility": 0.5576373163772206
+            }
+          ],
+          "mean": {
+            "accuracy": 0.6064727769314802,
+            "calls": 0.39809654859022614,
+            "utility": 0.5985108459596756
+          },
+          "noRequests": 0.0,
+          "noRequestsByEnvironment": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "stationary": [
+      {
+        "bestN": 0,
+        "canStopBeforeLastTwo": false,
+        "earlyStopProbability": 0.0,
+        "horizon": 1,
+        "policies": {
+          "always": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.75,
+                "calls": 1.0,
+                "utility": 0.73
+              },
+              {
+                "accuracy": 0.53125,
+                "calls": 1.0,
+                "utility": 0.51125
+              }
+            ],
+            "mean": {
+              "accuracy": 0.640625,
+              "calls": 1.0,
+              "utility": 0.620625
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "myopic": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              }
+            ],
+            "mean": {
+              "accuracy": 0.625,
+              "calls": 0.0,
+              "utility": 0.625
+            },
+            "noRequests": 1.0,
+            "noRequestsByEnvironment": [
+              1.0,
+              1.0
+            ]
+          },
+          "optimal": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              }
+            ],
+            "mean": {
+              "accuracy": 0.625,
+              "calls": 0.0,
+              "utility": 0.625
+            },
+            "noRequests": 1.0,
+            "noRequestsByEnvironment": [
+              1.0,
+              1.0
+            ]
+          },
+          "oracle": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.75,
+                "calls": 1.0,
+                "utility": 0.73
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6875,
+              "calls": 0.5,
+              "utility": 0.6775
+            }
+          },
+          "prefix": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              }
+            ],
+            "mean": {
+              "accuracy": 0.625,
+              "calls": 0.0,
+              "utility": 0.625
+            },
+            "noRequests": 1.0,
+            "noRequestsByEnvironment": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      {
+        "bestN": 1,
+        "canStopBeforeLastTwo": false,
+        "earlyStopProbability": 0.0,
+        "horizon": 2,
+        "policies": {
+          "always": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.734375,
+                "calls": 1.0,
+                "utility": 0.714375
+              },
+              {
+                "accuracy": 0.55322265625,
+                "calls": 1.0,
+                "utility": 0.53322265625
+              }
+            ],
+            "mean": {
+              "accuracy": 0.643798828125,
+              "calls": 1.0,
+              "utility": 0.623798828125
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "myopic": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              }
+            ],
+            "mean": {
+              "accuracy": 0.625,
+              "calls": 0.0,
+              "utility": 0.625
+            },
+            "noRequests": 1.0,
+            "noRequestsByEnvironment": [
+              1.0,
+              1.0
+            ]
+          },
+          "optimal": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.734375,
+                "calls": 0.875,
+                "utility": 0.716875
+              },
+              {
+                "accuracy": 0.55322265625,
+                "calls": 0.765625,
+                "utility": 0.53791015625
+              }
+            ],
+            "mean": {
+              "accuracy": 0.643798828125,
+              "calls": 0.8203125,
+              "utility": 0.627392578125
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "oracle": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.75,
+                "calls": 1.0,
+                "utility": 0.73
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6875,
+              "calls": 0.5,
+              "utility": 0.6775
+            }
+          },
+          "prefix": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.734375,
+                "calls": 0.875,
+                "utility": 0.716875
+              },
+              {
+                "accuracy": 0.55322265625,
+                "calls": 0.765625,
+                "utility": 0.53791015625
+              }
+            ],
+            "mean": {
+              "accuracy": 0.643798828125,
+              "calls": 0.8203125,
+              "utility": 0.627392578125
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      {
+        "bestN": 1,
+        "canStopBeforeLastTwo": false,
+        "earlyStopProbability": 0.0,
+        "horizon": 3,
+        "policies": {
+          "always": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.7265625,
+                "calls": 1.0,
+                "utility": 0.7065625
+              },
+              {
+                "accuracy": 0.564208984375,
+                "calls": 1.0,
+                "utility": 0.544208984375
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6453857421875,
+              "calls": 1.0,
+              "utility": 0.6253857421875
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "myopic": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              }
+            ],
+            "mean": {
+              "accuracy": 0.625,
+              "calls": 0.0,
+              "utility": 0.625
+            },
+            "noRequests": 1.0,
+            "noRequestsByEnvironment": [
+              1.0,
+              1.0
+            ]
+          },
+          "optimal": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.7213541666666666,
+                "calls": 0.7708333333333334,
+                "utility": 0.7059375
+              },
+              {
+                "accuracy": 0.568328857421875,
+                "calls": 0.6044921875,
+                "utility": 0.556239013671875
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6448415120442709,
+              "calls": 0.6876627604166666,
+              "utility": 0.6310882568359375
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "oracle": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.75,
+                "calls": 1.0,
+                "utility": 0.73
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6875,
+              "calls": 0.5,
+              "utility": 0.6775
+            }
+          },
+          "prefix": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.7213541666666666,
+                "calls": 0.7708333333333334,
+                "utility": 0.7059375
+              },
+              {
+                "accuracy": 0.568328857421875,
+                "calls": 0.6044921875,
+                "utility": 0.556239013671875
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6448415120442709,
+              "calls": 0.6876627604166666,
+              "utility": 0.6310882568359375
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      {
+        "bestN": 1,
+        "canStopBeforeLastTwo": true,
+        "earlyStopProbability": 0.359375,
+        "horizon": 4,
+        "policies": {
+          "always": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.7275390625,
+                "calls": 1.0,
+                "utility": 0.7075390625
+              },
+              {
+                "accuracy": 0.5665907859802246,
+                "calls": 1.0,
+                "utility": 0.5465907859802246
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6470649242401123,
+              "calls": 1.0,
+              "utility": 0.6270649242401123
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "myopic": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              }
+            ],
+            "mean": {
+              "accuracy": 0.625,
+              "calls": 0.0,
+              "utility": 0.625
+            },
+            "noRequests": 1.0,
+            "noRequestsByEnvironment": [
+              1.0,
+              1.0
+            ]
+          },
+          "optimal": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.71630859375,
+                "calls": 0.73046875,
+                "utility": 0.70169921875
+              },
+              {
+                "accuracy": 0.5751926302909851,
+                "calls": 0.5312786102294922,
+                "utility": 0.5645670580863953
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6457506120204926,
+              "calls": 0.6308736801147461,
+              "utility": 0.6331331384181976
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "oracle": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.75,
+                "calls": 1.0,
+                "utility": 0.73
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6875,
+              "calls": 0.5,
+              "utility": 0.6775
+            }
+          },
+          "prefix": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.712890625,
+                "calls": 0.703125,
+                "utility": 0.698828125
+              },
+              {
+                "accuracy": 0.5775583386421204,
+                "calls": 0.5060443878173828,
+                "utility": 0.5674374508857727
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6452244818210602,
+              "calls": 0.6045846939086914,
+              "utility": 0.6331327879428863
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      {
+        "bestN": 1,
+        "canStopBeforeLastTwo": true,
+        "earlyStopProbability": 0.6032668799161911,
+        "horizon": 8,
+        "policies": {
+          "always": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.7269325256347656,
+                "calls": 1.0,
+                "utility": 0.7069325256347656
+              },
+              {
+                "accuracy": 0.5771934983750029,
+                "calls": 1.0,
+                "utility": 0.5571934983750029
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6520630120048843,
+              "calls": 1.0,
+              "utility": 0.6320630120048842
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "myopic": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              }
+            ],
+            "mean": {
+              "accuracy": 0.625,
+              "calls": 0.0,
+              "utility": 0.625
+            },
+            "noRequests": 1.0,
+            "noRequestsByEnvironment": [
+              1.0,
+              1.0
+            ]
+          },
+          "optimal": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.7091941833496094,
+                "calls": 0.689178466796875,
+                "utility": 0.6954106140136719
+              },
+              {
+                "accuracy": 0.5882349241395737,
+                "calls": 0.41504899277163076,
+                "utility": 0.579933944284141
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6487145537445915,
+              "calls": 0.5521137297842529,
+              "utility": 0.6376722791489065
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "oracle": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.75,
+                "calls": 1.0,
+                "utility": 0.73
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6875,
+              "calls": 0.5,
+              "utility": 0.6775
+            }
+          },
+          "prefix": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.6965522766113281,
+                "calls": 0.572418212890625,
+                "utility": 0.6851039123535156
+              },
+              {
+                "accuracy": 0.5949778046555956,
+                "calls": 0.32023675034031385,
+                "utility": 0.5885730696487893
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6457650406334619,
+              "calls": 0.4463274816154694,
+              "utility": 0.6368384910011524
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      {
+        "bestN": 7,
+        "canStopBeforeLastTwo": true,
+        "earlyStopProbability": 0.5903883669613179,
+        "horizon": 16,
+        "policies": {
+          "always": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.7284958215313964,
+                "calls": 1.0,
+                "utility": 0.7084958215313963
+              },
+              {
+                "accuracy": 0.5886930635247464,
+                "calls": 1.0,
+                "utility": 0.5686930635247464
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6585944425280714,
+              "calls": 1.0,
+              "utility": 0.6385944425280714
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "myopic": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              }
+            ],
+            "mean": {
+              "accuracy": 0.625,
+              "calls": 0.0,
+              "utility": 0.625
+            },
+            "noRequests": 1.0,
+            "noRequestsByEnvironment": [
+              1.0,
+              1.0
+            ]
+          },
+          "optimal": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.7185338739946019,
+                "calls": 0.798626366769895,
+                "utility": 0.702561346659204
+              },
+              {
+                "accuracy": 0.5939161200129398,
+                "calls": 0.4163773095558424,
+                "utility": 0.5855885738218229
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6562249970037709,
+              "calls": 0.6075018381628686,
+              "utility": 0.6440749602405135
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "oracle": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.75,
+                "calls": 1.0,
+                "utility": 0.73
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6875,
+              "calls": 0.5,
+              "utility": 0.6775
+            }
+          },
+          "prefix": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.7141776879434474,
+                "calls": 0.794872919563204,
+                "utility": 0.6982802295521833
+              },
+              {
+                "accuracy": 0.5960853758482926,
+                "calls": 0.5136606984167892,
+                "utility": 0.5858121618799568
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6551315318958699,
+              "calls": 0.6542668089899967,
+              "utility": 0.64204619571607
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      {
+        "bestN": 17,
+        "canStopBeforeLastTwo": true,
+        "earlyStopProbability": 0.5639687024689305,
+        "horizon": 32,
+        "policies": {
+          "always": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.7330933681107032,
+                "calls": 1.0,
+                "utility": 0.7130933681107032
+              },
+              {
+                "accuracy": 0.5995810033289801,
+                "calls": 1.0,
+                "utility": 0.5795810033289801
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6663371857198417,
+              "calls": 1.0,
+              "utility": 0.6463371857198417
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "myopic": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              }
+            ],
+            "mean": {
+              "accuracy": 0.625,
+              "calls": 0.0,
+              "utility": 0.625
+            },
+            "noRequests": 1.0,
+            "noRequestsByEnvironment": [
+              1.0,
+              1.0
+            ]
+          },
+          "optimal": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.7277935611285372,
+                "calls": 0.8911722038871231,
+                "utility": 0.7099701170507948
+              },
+              {
+                "accuracy": 0.6017631488267277,
+                "calls": 0.3935726149702982,
+                "utility": 0.5938916965273217
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6647783549776325,
+              "calls": 0.6423724094287107,
+              "utility": 0.6519309067890583
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "oracle": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.75,
+                "calls": 1.0,
+                "utility": 0.73
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 0.0,
+                "utility": 0.625
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6875,
+              "calls": 0.5,
+              "utility": 0.6775
+            }
+          },
+          "prefix": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.7251119425133705,
+                "calls": 0.8913181755611249,
+                "utility": 0.7072855790021481
+              },
+              {
+                "accuracy": 0.6029808139442282,
+                "calls": 0.566323913724573,
+                "utility": 0.5916543356697368
+              }
+            ],
+            "mean": {
+              "accuracy": 0.6640463782287994,
+              "calls": 0.7288210446428489,
+              "utility": 0.6494699573359424
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "hawser": {
+    "secondHalf": {
+      "boundaryReset": {
+        "always": {
+          "byEnvironment": [
+            {
+              "accuracy": 0.5614859927528393,
+              "calls": 1.0,
+              "utility": 0.5414859927528393
+            },
+            {
+              "accuracy": 0.5614859927528393,
+              "calls": 1.0,
+              "utility": 0.5414859927528393
+            }
+          ],
+          "mean": {
+            "accuracy": 0.5614859927528393,
+            "calls": 1.0,
+            "utility": 0.5414859927528393
+          },
+          "noRequests": 0.0,
+          "noRequestsByEnvironment": [
+            0.0,
+            0.0
+          ]
+        },
+        "myopic": {
+          "byEnvironment": [
+            {
+              "accuracy": 0.5,
+              "calls": 0.0,
+              "utility": 0.5
+            },
+            {
+              "accuracy": 0.5,
+              "calls": 0.0,
+              "utility": 0.5
+            }
+          ],
+          "mean": {
+            "accuracy": 0.5,
+            "calls": 0.0,
+            "utility": 0.5
+          },
+          "noRequests": 1.0,
+          "noRequestsByEnvironment": [
+            1.0,
+            1.0
+          ]
+        },
+        "optimal": {
+          "byEnvironment": [
+            {
+              "accuracy": 0.5613954072965349,
+              "calls": 0.9917777157096751,
+              "utility": 0.5415598529823414
+            },
+            {
+              "accuracy": 0.5613954072965349,
+              "calls": 0.9917777157096751,
+              "utility": 0.5415598529823414
+            }
+          ],
+          "mean": {
+            "accuracy": 0.5613954072965349,
+            "calls": 0.9917777157096751,
+            "utility": 0.5415598529823414
+          },
+          "noRequests": 0.0,
+          "noRequestsByEnvironment": [
+            0.0,
+            0.0
+          ]
+        },
+        "prefix": {
+          "byEnvironment": [
+            {
+              "accuracy": 0.5613954072965349,
+              "calls": 0.9917777157096751,
+              "utility": 0.5415598529823414
+            },
+            {
+              "accuracy": 0.5613954072965349,
+              "calls": 0.9917777157096751,
+              "utility": 0.5415598529823414
+            }
+          ],
+          "mean": {
+            "accuracy": 0.5613954072965349,
+            "calls": 0.9917777157096751,
+            "utility": 0.5415598529823414
+          },
+          "noRequests": 0.0,
+          "noRequestsByEnvironment": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "carriedBestN": 30,
+      "resetBestN": 14,
+      "unannounced": {
+        "always": {
+          "byEnvironment": [
+            {
+              "accuracy": 0.45341355166503927,
+              "calls": 1.0,
+              "utility": 0.43341355166503925
+            },
+            {
+              "accuracy": 0.45341355166503927,
+              "calls": 1.0,
+              "utility": 0.43341355166503925
+            }
+          ],
+          "mean": {
+            "accuracy": 0.45341355166503927,
+            "calls": 1.0,
+            "utility": 0.43341355166503925
+          },
+          "noRequests": 0.0,
+          "noRequestsByEnvironment": [
+            0.0,
+            0.0
+          ]
+        },
+        "myopic": {
+          "byEnvironment": [
+            {
+              "accuracy": 0.5,
+              "calls": 0.0,
+              "utility": 0.5
+            },
+            {
+              "accuracy": 0.5,
+              "calls": 0.0,
+              "utility": 0.5
+            }
+          ],
+          "mean": {
+            "accuracy": 0.5,
+            "calls": 0.0,
+            "utility": 0.5
+          },
+          "noRequests": 1.0,
+          "noRequestsByEnvironment": [
+            1.0,
+            1.0
+          ]
+        },
+        "optimal": {
+          "byEnvironment": [
+            {
+              "accuracy": 0.4533122951335081,
+              "calls": 0.9902110552004867,
+              "utility": 0.4335080740294984
+            },
+            {
+              "accuracy": 0.4533122951335081,
+              "calls": 0.9902110552004867,
+              "utility": 0.4335080740294984
+            }
+          ],
+          "mean": {
+            "accuracy": 0.4533122951335081,
+            "calls": 0.9902110552004867,
+            "utility": 0.4335080740294984
+          },
+          "noRequests": 0.0,
+          "noRequestsByEnvironment": [
+            0.0,
+            0.0
+          ]
+        },
+        "prefix": {
+          "byEnvironment": [
+            {
+              "accuracy": 0.45331223592538067,
+              "calls": 0.9902066986563594,
+              "utility": 0.4335081019522535
+            },
+            {
+              "accuracy": 0.45331223592538067,
+              "calls": 0.9902066986563594,
+              "utility": 0.4335081019522535
+            }
+          ],
+          "mean": {
+            "accuracy": 0.45331223592538067,
+            "calls": 0.9902066986563594,
+            "utility": 0.4335081019522535
+          },
+          "noRequests": 0.0,
+          "noRequestsByEnvironment": [
+            0.0,
+            0.0
+          ]
+        }
+      }
+    },
+    "stationary": [
+      {
+        "bestN": 0,
+        "canStopBeforeLastTwo": false,
+        "earlyStopProbability": 0.0,
+        "horizon": 1,
+        "policies": {
+          "always": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5,
+                "calls": 1.0,
+                "utility": 0.48
+              },
+              {
+                "accuracy": 0.5,
+                "calls": 1.0,
+                "utility": 0.48
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5,
+              "calls": 1.0,
+              "utility": 0.48
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "myopic": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              },
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5,
+              "calls": 0.0,
+              "utility": 0.5
+            },
+            "noRequests": 1.0,
+            "noRequestsByEnvironment": [
+              1.0,
+              1.0
+            ]
+          },
+          "optimal": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              },
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5,
+              "calls": 0.0,
+              "utility": 0.5
+            },
+            "noRequests": 1.0,
+            "noRequestsByEnvironment": [
+              1.0,
+              1.0
+            ]
+          },
+          "oracle": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.625,
+                "calls": 1.0,
+                "utility": 0.605
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 1.0,
+                "utility": 0.605
+              }
+            ],
+            "mean": {
+              "accuracy": 0.625,
+              "calls": 1.0,
+              "utility": 0.605
+            }
+          },
+          "prefix": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              },
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5,
+              "calls": 0.0,
+              "utility": 0.5
+            },
+            "noRequests": 1.0,
+            "noRequestsByEnvironment": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      {
+        "bestN": 0,
+        "canStopBeforeLastTwo": false,
+        "earlyStopProbability": 0.0,
+        "horizon": 2,
+        "policies": {
+          "always": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.515625,
+                "calls": 1.0,
+                "utility": 0.495625
+              },
+              {
+                "accuracy": 0.515625,
+                "calls": 1.0,
+                "utility": 0.495625
+              }
+            ],
+            "mean": {
+              "accuracy": 0.515625,
+              "calls": 1.0,
+              "utility": 0.495625
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "myopic": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              },
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5,
+              "calls": 0.0,
+              "utility": 0.5
+            },
+            "noRequests": 1.0,
+            "noRequestsByEnvironment": [
+              1.0,
+              1.0
+            ]
+          },
+          "optimal": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              },
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5,
+              "calls": 0.0,
+              "utility": 0.5
+            },
+            "noRequests": 1.0,
+            "noRequestsByEnvironment": [
+              1.0,
+              1.0
+            ]
+          },
+          "oracle": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.625,
+                "calls": 1.0,
+                "utility": 0.605
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 1.0,
+                "utility": 0.605
+              }
+            ],
+            "mean": {
+              "accuracy": 0.625,
+              "calls": 1.0,
+              "utility": 0.605
+            }
+          },
+          "prefix": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              },
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5,
+              "calls": 0.0,
+              "utility": 0.5
+            },
+            "noRequests": 1.0,
+            "noRequestsByEnvironment": [
+              1.0,
+              1.0
+            ]
+          }
+        }
+      },
+      {
+        "bestN": 1,
+        "canStopBeforeLastTwo": false,
+        "earlyStopProbability": 0.0,
+        "horizon": 3,
+        "policies": {
+          "always": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5224609375,
+                "calls": 1.0,
+                "utility": 0.5024609375
+              },
+              {
+                "accuracy": 0.5224609375,
+                "calls": 1.0,
+                "utility": 0.5024609375
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5224609375,
+              "calls": 1.0,
+              "utility": 0.5024609375
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "myopic": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              },
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5,
+              "calls": 0.0,
+              "utility": 0.5
+            },
+            "noRequests": 1.0,
+            "noRequestsByEnvironment": [
+              1.0,
+              1.0
+            ]
+          },
+          "optimal": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5224609375,
+                "calls": 0.9137369791666666,
+                "utility": 0.5041861979166666
+              },
+              {
+                "accuracy": 0.5224609375,
+                "calls": 0.9137369791666666,
+                "utility": 0.5041861979166666
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5224609375,
+              "calls": 0.9137369791666666,
+              "utility": 0.5041861979166666
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "oracle": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.625,
+                "calls": 1.0,
+                "utility": 0.605
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 1.0,
+                "utility": 0.605
+              }
+            ],
+            "mean": {
+              "accuracy": 0.625,
+              "calls": 1.0,
+              "utility": 0.605
+            }
+          },
+          "prefix": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5224609375,
+                "calls": 0.9137369791666666,
+                "utility": 0.5041861979166666
+              },
+              {
+                "accuracy": 0.5224609375,
+                "calls": 0.9137369791666666,
+                "utility": 0.5041861979166666
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5224609375,
+              "calls": 0.9137369791666666,
+              "utility": 0.5041861979166666
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      {
+        "bestN": 1,
+        "canStopBeforeLastTwo": false,
+        "earlyStopProbability": 0.0,
+        "horizon": 4,
+        "policies": {
+          "always": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5283203125,
+                "calls": 1.0,
+                "utility": 0.5083203125
+              },
+              {
+                "accuracy": 0.5283203125,
+                "calls": 1.0,
+                "utility": 0.5083203125
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5283203125,
+              "calls": 1.0,
+              "utility": 0.5083203125
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "myopic": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              },
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5,
+              "calls": 0.0,
+              "utility": 0.5
+            },
+            "noRequests": 1.0,
+            "noRequestsByEnvironment": [
+              1.0,
+              1.0
+            ]
+          },
+          "optimal": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5262842178344727,
+                "calls": 0.8456859588623047,
+                "utility": 0.5093704986572266
+              },
+              {
+                "accuracy": 0.5262842178344727,
+                "calls": 0.8456859588623047,
+                "utility": 0.5093704986572266
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5262842178344727,
+              "calls": 0.8456859588623047,
+              "utility": 0.5093704986572266
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "oracle": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.625,
+                "calls": 1.0,
+                "utility": 0.605
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 1.0,
+                "utility": 0.605
+              }
+            ],
+            "mean": {
+              "accuracy": 0.625,
+              "calls": 1.0,
+              "utility": 0.605
+            }
+          },
+          "prefix": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5262842178344727,
+                "calls": 0.8456859588623047,
+                "utility": 0.5093704986572266
+              },
+              {
+                "accuracy": 0.5262842178344727,
+                "calls": 0.8456859588623047,
+                "utility": 0.5093704986572266
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5262842178344727,
+              "calls": 0.8456859588623047,
+              "utility": 0.5093704986572266
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      {
+        "bestN": 6,
+        "canStopBeforeLastTwo": false,
+        "earlyStopProbability": 0.0,
+        "horizon": 8,
+        "policies": {
+          "always": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5435776140700455,
+                "calls": 1.0,
+                "utility": 0.5235776140700454
+              },
+              {
+                "accuracy": 0.5435776140700455,
+                "calls": 1.0,
+                "utility": 0.5235776140700454
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5435776140700455,
+              "calls": 1.0,
+              "utility": 0.5235776140700454
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "myopic": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              },
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5,
+              "calls": 0.0,
+              "utility": 0.5
+            },
+            "noRequests": 1.0,
+            "noRequestsByEnvironment": [
+              1.0,
+              1.0
+            ]
+          },
+          "optimal": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5432078109556926,
+                "calls": 0.9668647493464846,
+                "utility": 0.5238705159687629
+              },
+              {
+                "accuracy": 0.5432078109556926,
+                "calls": 0.9668647493464846,
+                "utility": 0.5238705159687629
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5432078109556926,
+              "calls": 0.9668647493464846,
+              "utility": 0.5238705159687629
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "oracle": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.625,
+                "calls": 1.0,
+                "utility": 0.605
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 1.0,
+                "utility": 0.605
+              }
+            ],
+            "mean": {
+              "accuracy": 0.625,
+              "calls": 1.0,
+              "utility": 0.605
+            }
+          },
+          "prefix": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5432078109556926,
+                "calls": 0.9668647493464846,
+                "utility": 0.5238705159687629
+              },
+              {
+                "accuracy": 0.5432078109556926,
+                "calls": 0.9668647493464846,
+                "utility": 0.5238705159687629
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5432078109556926,
+              "calls": 0.9668647493464846,
+              "utility": 0.5238705159687629
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      {
+        "bestN": 14,
+        "canStopBeforeLastTwo": false,
+        "earlyStopProbability": 0.0,
+        "horizon": 16,
+        "policies": {
+          "always": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5614859927528393,
+                "calls": 1.0,
+                "utility": 0.5414859927528393
+              },
+              {
+                "accuracy": 0.5614859927528393,
+                "calls": 1.0,
+                "utility": 0.5414859927528393
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5614859927528393,
+              "calls": 1.0,
+              "utility": 0.5414859927528393
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "myopic": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              },
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5,
+              "calls": 0.0,
+              "utility": 0.5
+            },
+            "noRequests": 1.0,
+            "noRequestsByEnvironment": [
+              1.0,
+              1.0
+            ]
+          },
+          "optimal": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5613954072965349,
+                "calls": 0.9917777157096751,
+                "utility": 0.5415598529823414
+              },
+              {
+                "accuracy": 0.5613954072965349,
+                "calls": 0.9917777157096751,
+                "utility": 0.5415598529823414
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5613954072965349,
+              "calls": 0.9917777157096751,
+              "utility": 0.5415598529823414
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "oracle": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.625,
+                "calls": 1.0,
+                "utility": 0.605
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 1.0,
+                "utility": 0.605
+              }
+            ],
+            "mean": {
+              "accuracy": 0.625,
+              "calls": 1.0,
+              "utility": 0.605
+            }
+          },
+          "prefix": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5613954072965349,
+                "calls": 0.9917777157096751,
+                "utility": 0.5415598529823414
+              },
+              {
+                "accuracy": 0.5613954072965349,
+                "calls": 0.9917777157096751,
+                "utility": 0.5415598529823414
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5613954072965349,
+              "calls": 0.9917777157096751,
+              "utility": 0.5415598529823414
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      },
+      {
+        "bestN": 30,
+        "canStopBeforeLastTwo": false,
+        "earlyStopProbability": 0.0,
+        "horizon": 32,
+        "policies": {
+          "always": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5809001738012386,
+                "calls": 1.0,
+                "utility": 0.5609001738012386
+              },
+              {
+                "accuracy": 0.5809001738012386,
+                "calls": 1.0,
+                "utility": 0.5609001738012386
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5809001738012386,
+              "calls": 1.0,
+              "utility": 0.5609001738012386
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "myopic": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              },
+              {
+                "accuracy": 0.5,
+                "calls": 0.0,
+                "utility": 0.5
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5,
+              "calls": 0.0,
+              "utility": 0.5
+            },
+            "noRequests": 1.0,
+            "noRequestsByEnvironment": [
+              1.0,
+              1.0
+            ]
+          },
+          "optimal": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5808824152722836,
+                "calls": 0.9984059256509625,
+                "utility": 0.5609142967592643
+              },
+              {
+                "accuracy": 0.5808824152722836,
+                "calls": 0.9984059256509625,
+                "utility": 0.5609142967592643
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5808824152722836,
+              "calls": 0.9984059256509625,
+              "utility": 0.5609142967592643
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          },
+          "oracle": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.625,
+                "calls": 1.0,
+                "utility": 0.605
+              },
+              {
+                "accuracy": 0.625,
+                "calls": 1.0,
+                "utility": 0.605
+              }
+            ],
+            "mean": {
+              "accuracy": 0.625,
+              "calls": 1.0,
+              "utility": 0.605
+            }
+          },
+          "prefix": {
+            "byEnvironment": [
+              {
+                "accuracy": 0.5808823938221535,
+                "calls": 0.9984052024318529,
+                "utility": 0.5609142897735164
+              },
+              {
+                "accuracy": 0.5808823938221535,
+                "calls": 0.9984052024318529,
+                "utility": 0.5609142897735164
+              }
+            ],
+            "mean": {
+              "accuracy": 0.5808823938221535,
+              "calls": 0.9984052024318529,
+              "utility": 0.5609142897735164
+            },
+            "noRequests": 0.0,
+            "noRequestsByEnvironment": [
+              0.0,
+              0.0
+            ]
+          }
+        }
+      }
+    ]
+  }
+}

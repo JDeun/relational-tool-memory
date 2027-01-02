@@ -1,0 +1,90 @@
+{
+  "brier": {
+    "current": 0.1866587908044354,
+    "initial": 0.18793348965177706,
+    "previous": 0.187695756066049,
+    "verified": 0.18293617499732415
+  },
+  "groups": {
+    "once": {
+      "brier": {
+        "current": 0.21505390742432878,
+        "initial": 0.21485307935709605,
+        "previous": 0.21873319374906428,
+        "verified": 0.2088550689849302
+      },
+      "environments": 16,
+      "verificationContribution": 0.0007748548049248256
+    },
+    "returned": {
+      "brier": {
+        "current": 0.2128533666846959,
+        "initial": 0.21355991966335372,
+        "previous": 0.21456054580720962,
+        "verified": 0.201879245090389
+      },
+      "environments": 14,
+      "verificationContribution": 0.0012002945493773194
+    },
+    "stable": {
+      "brier": {
+        "current": 0.17828077112849722,
+        "initial": 0.17987753602476506,
+        "previous": 0.17879059219559498,
+        "verified": 0.17599836596564453
+      },
+      "environments": 98,
+      "verificationContribution": 0.001747466452809092
+    }
+  },
+  "heldTargets": 896,
+  "newTargets": 0,
+  "recoveryPriority": true,
+  "run": 857,
+  "transitions": {
+    "activate": {
+      "all": {
+        "gainVsPrevious": 0.005797674746419525,
+        "n": 21,
+        "toward": 16
+      },
+      "correct": {
+        "gainVsPrevious": 0.007610869096839982,
+        "n": 16,
+        "toward": 16
+      },
+      "incorrect": {
+        "gainVsPrevious": -4.54717492593959e-06,
+        "n": 5,
+        "toward": 0
+      },
+      "repeat": {
+        "gainVsPrevious": 0.007286886765323635,
+        "n": 10,
+        "toward": 8
+      }
+    },
+    "withdraw": {
+      "all": {
+        "gainVsPrevious": 0.027302675533388804,
+        "n": 25,
+        "toward": 12
+      },
+      "correct": {
+        "gainVsPrevious": 0.04673273101269837,
+        "n": 12,
+        "toward": 12
+      },
+      "incorrect": {
+        "gainVsPrevious": 0.009367239706333826,
+        "n": 13,
+        "toward": 0
+      },
+      "repeat": {
+        "gainVsPrevious": 0.022371835157969894,
+        "n": 6,
+        "toward": 3
+      }
+    }
+  }
+}

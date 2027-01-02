@@ -1,0 +1,5526 @@
+[
+  {
+    "bounds": {
+      "after": 185.86159220747655,
+      "median_consistent": 2.0,
+      "median_universe": 1119.0,
+      "pairs": 1.0,
+      "prior": 131.89210131470838
+    },
+    "decision": {
+      "fixed": false,
+      "forecast": false,
+      "pass": false,
+      "restored": true,
+      "strict": false
+    },
+    "groups": {
+      "prior": {
+        "by": {
+          "direct": {
+            "after_growth": {
+              "gain": 16,
+              "loss": 0,
+              "net": 16,
+              "worst": 15
+            },
+            "at_probe": 14,
+            "calls": {
+              "84": 99
+            },
+            "covered": 30,
+            "full": 26,
+            "hit": [
+              35,
+              34,
+              29
+            ],
+            "identifies": 99,
+            "median_first": 47.0,
+            "median_retained": 71,
+            "prior": [
+              21,
+              21,
+              13
+            ],
+            "residual_one": 99
+          },
+          "external": {
+            "after_growth": {
+              "gain": 34,
+              "loss": 0,
+              "net": 34,
+              "worst": 33
+            },
+            "at_probe": 40,
+            "calls": {
+              "84": 99
+            },
+            "covered": 72,
+            "full": 65,
+            "hit": [
+              73,
+              75,
+              70
+            ],
+            "identifies": 99,
+            "median_first": 34.0,
+            "median_retained": 75,
+            "prior": [
+              43,
+              45,
+              36
+            ],
+            "residual_one": 99
+          },
+          "fixed": {
+            "after_growth": {
+              "gain": 34,
+              "loss": 0,
+              "net": 34,
+              "worst": 33
+            },
+            "at_probe": 40,
+            "calls": {
+              "84": 99
+            },
+            "covered": 72,
+            "full": 65,
+            "hit": [
+              73,
+              75,
+              70
+            ],
+            "identifies": 99,
+            "median_first": 34.0,
+            "median_retained": 75,
+            "prior": [
+              43,
+              45,
+              36
+            ],
+            "residual_one": 99
+          },
+          "late": {
+            "after_growth": {
+              "gain": 16,
+              "loss": 0,
+              "net": 16,
+              "worst": 15
+            },
+            "at_probe": 14,
+            "calls": {
+              "84": 99
+            },
+            "covered": 30,
+            "full": 26,
+            "hit": [
+              36,
+              33,
+              29
+            ],
+            "identifies": 99,
+            "median_first": 47.0,
+            "median_retained": 71,
+            "prior": [
+              21,
+              21,
+              13
+            ],
+            "residual_one": 99
+          },
+          "matched": {
+            "after_growth": {
+              "gain": 26,
+              "loss": 1,
+              "net": 25,
+              "worst": 24
+            },
+            "at_probe": 49,
+            "calls": {
+              "84": 99
+            },
+            "covered": 74,
+            "full": 67,
+            "hit": [
+              74,
+              78,
+              71
+            ],
+            "identifies": 99,
+            "median_first": 30.0,
+            "median_retained": 76,
+            "prior": [
+              51,
+              51,
+              46
+            ],
+            "residual_one": 99
+          },
+          "memory": {
+            "after_growth": {
+              "gain": 34,
+              "loss": 0,
+              "net": 34,
+              "worst": 33
+            },
+            "at_probe": 40,
+            "calls": {
+              "84": 99
+            },
+            "covered": 72,
+            "full": 65,
+            "hit": [
+              73,
+              75,
+              70
+            ],
+            "identifies": 99,
+            "median_first": 34.0,
+            "median_retained": 75,
+            "prior": [
+              43,
+              45,
+              36
+            ],
+            "residual_one": 99
+          },
+          "no_check": {
+            "after_growth": {
+              "gain": 29,
+              "loss": 0,
+              "net": 29,
+              "worst": 28
+            },
+            "at_probe": 40,
+            "calls": {
+              "84": 99
+            },
+            "covered": 71,
+            "full": 61,
+            "hit": [
+              70,
+              68,
+              65
+            ],
+            "identifies": 0,
+            "median_first": 34,
+            "median_retained": 75,
+            "prior": [
+              43,
+              45,
+              36
+            ],
+            "residual_one": 0
+          },
+          "reset": {
+            "after_growth": {
+              "gain": 34,
+              "loss": 0,
+              "net": 34,
+              "worst": 33
+            },
+            "at_probe": 41,
+            "calls": {
+              "84": 99
+            },
+            "covered": 71,
+            "full": 64,
+            "hit": [
+              71,
+              71,
+              68
+            ],
+            "identifies": 99,
+            "median_first": 33,
+            "median_retained": 76,
+            "prior": [
+              42,
+              44,
+              34
+            ],
+            "residual_one": 99
+          },
+          "shuffle": {
+            "after_growth": {
+              "gain": 37,
+              "loss": 0,
+              "net": 37,
+              "worst": 36
+            },
+            "at_probe": 36,
+            "calls": {
+              "84": 99
+            },
+            "covered": 71,
+            "full": 64,
+            "hit": [
+              72,
+              73,
+              69
+            ],
+            "identifies": 99,
+            "median_first": 36,
+            "median_retained": 76,
+            "prior": [
+              39,
+              42,
+              32
+            ],
+            "residual_one": 99
+          },
+          "solo": {
+            "after_growth": {
+              "gain": 27,
+              "loss": 1,
+              "net": 26,
+              "worst": 25
+            },
+            "at_probe": 49,
+            "calls": {
+              "84": 99
+            },
+            "covered": 75,
+            "full": 68,
+            "hit": [
+              75,
+              79,
+              72
+            ],
+            "identifies": 99,
+            "median_first": 30,
+            "median_retained": 76,
+            "prior": [
+              51,
+              51,
+              46
+            ],
+            "residual_one": 99
+          },
+          "static": {
+            "after_growth": {
+              "gain": 19,
+              "loss": 0,
+              "net": 19,
+              "worst": 18
+            },
+            "at_probe": 11,
+            "calls": {
+              "84": 99
+            },
+            "covered": 32,
+            "full": 18,
+            "hit": [
+              36,
+              42,
+              26
+            ],
+            "identifies": 99,
+            "median_first": 57.0,
+            "median_retained": 74,
+            "prior": [
+              17,
+              18,
+              7
+            ],
+            "residual_one": 99
+          }
+        },
+        "count": 99
+      },
+      "separable": {
+        "by": {
+          "direct": {
+            "after_growth": {
+              "gain": 16,
+              "loss": 1,
+              "net": 15,
+              "worst": 14
+            },
+            "at_probe": 9,
+            "calls": {
+              "84": 60
+            },
+            "covered": 30,
+            "full": 21,
+            "hit": [
+              29,
+              28,
+              22
+            ],
+            "identifies": 47,
+            "median_first": 50.5,
+            "median_retained": 73.5,
+            "prior": [
+              15,
+              12,
+              7
+            ],
+            "residual_one": 52
+          },
+          "external": {
+            "after_growth": {
+              "gain": 32,
+              "loss": 0,
+              "net": 32,
+              "worst": 31
+            },
+            "at_probe": 21,
+            "calls": {
+              "84": 60
+            },
+            "covered": 44,
+            "full": 37,
+            "hit": [
+              46,
+              47,
+              43
+            ],
+            "identifies": 53,
+            "median_first": 39.5,
+            "median_retained": 78.0,
+            "prior": [
+              20,
+              21,
+              11
+            ],
+            "residual_one": 59
+          },
+          "fixed": {
+            "after_growth": {
+              "gain": 32,
+              "loss": 0,
+              "net": 32,
+              "worst": 31
+            },
+            "at_probe": 21,
+            "calls": {
+              "84": 60
+            },
+            "covered": 44,
+            "full": 37,
+            "hit": [
+              46,
+              47,
+              43
+            ],
+            "identifies": 54,
+            "median_first": 39.5,
+            "median_retained": 78.0,
+            "prior": [
+              20,
+              21,
+              11
+            ],
+            "residual_one": 59
+          },
+          "late": {
+            "after_growth": {
+              "gain": 16,
+              "loss": 1,
+              "net": 15,
+              "worst": 14
+            },
+            "at_probe": 9,
+            "calls": {
+              "84": 60
+            },
+            "covered": 30,
+            "full": 21,
+            "hit": [
+              29,
+              28,
+              22
+            ],
+            "identifies": 47,
+            "median_first": 50.5,
+            "median_retained": 73.5,
+            "prior": [
+              15,
+              12,
+              7
+            ],
+            "residual_one": 52
+          },
+          "matched": {
+            "after_growth": {
+              "gain": 33,
+              "loss": 1,
+              "net": 32,
+              "worst": 31
+            },
+            "at_probe": 22,
+            "calls": {
+              "84": 60
+            },
+            "covered": 44,
+            "full": 39,
+            "hit": [
+              46,
+              46,
+              43
+            ],
+            "identifies": 53,
+            "median_first": 35.0,
+            "median_retained": 78.0,
+            "prior": [
+              20,
+              22,
+              11
+            ],
+            "residual_one": 59
+          },
+          "memory": {
+            "after_growth": {
+              "gain": 32,
+              "loss": 0,
+              "net": 32,
+              "worst": 31
+            },
+            "at_probe": 21,
+            "calls": {
+              "84": 60
+            },
+            "covered": 44,
+            "full": 37,
+            "hit": [
+              46,
+              47,
+              43
+            ],
+            "identifies": 53,
+            "median_first": 39.5,
+            "median_retained": 78.0,
+            "prior": [
+              20,
+              21,
+              11
+            ],
+            "residual_one": 59
+          },
+          "no_check": {
+            "after_growth": {
+              "gain": 9,
+              "loss": 0,
+              "net": 9,
+              "worst": 8
+            },
+            "at_probe": 21,
+            "calls": {
+              "84": 60
+            },
+            "covered": 38,
+            "full": 30,
+            "hit": [
+              26,
+              27,
+              20
+            ],
+            "identifies": 0,
+            "median_first": 33.0,
+            "median_retained": 79.0,
+            "prior": [
+              20,
+              21,
+              11
+            ],
+            "residual_one": 0
+          },
+          "reset": {
+            "after_growth": {
+              "gain": 31,
+              "loss": 0,
+              "net": 31,
+              "worst": 30
+            },
+            "at_probe": 20,
+            "calls": {
+              "84": 60
+            },
+            "covered": 41,
+            "full": 35,
+            "hit": [
+              44,
+              45,
+              41
+            ],
+            "identifies": 50,
+            "median_first": 43,
+            "median_retained": 78.0,
+            "prior": [
+              19,
+              20,
+              10
+            ],
+            "residual_one": 56
+          },
+          "shuffle": {
+            "after_growth": {
+              "gain": 29,
+              "loss": 0,
+              "net": 29,
+              "worst": 28
+            },
+            "at_probe": 23,
+            "calls": {
+              "84": 60
+            },
+            "covered": 42,
+            "full": 36,
+            "hit": [
+              44,
+              46,
+              41
+            ],
+            "identifies": 50,
+            "median_first": 33.5,
+            "median_retained": 78.0,
+            "prior": [
+              22,
+              19,
+              12
+            ],
+            "residual_one": 57
+          },
+          "solo": {
+            "after_growth": {
+              "gain": 35,
+              "loss": 1,
+              "net": 34,
+              "worst": 33
+            },
+            "at_probe": 22,
+            "calls": {
+              "84": 60
+            },
+            "covered": 46,
+            "full": 42,
+            "hit": [
+              48,
+              48,
+              45
+            ],
+            "identifies": 54,
+            "median_first": 38.5,
+            "median_retained": 78.0,
+            "prior": [
+              20,
+              22,
+              11
+            ],
+            "residual_one": 59
+          },
+          "static": {
+            "after_growth": {
+              "gain": 10,
+              "loss": 1,
+              "net": 9,
+              "worst": 8
+            },
+            "at_probe": 7,
+            "calls": {
+              "84": 60
+            },
+            "covered": 20,
+            "full": 7,
+            "hit": [
+              21,
+              23,
+              13
+            ],
+            "identifies": 47,
+            "median_first": 49.5,
+            "median_retained": 75.0,
+            "prior": [
+              14,
+              10,
+              4
+            ],
+            "residual_one": 53
+          }
+        },
+        "count": 60
+      },
+      "unresolved": {
+        "by": {
+          "direct": {
+            "after_growth": {
+              "gain": 9,
+              "loss": 0,
+              "net": 9,
+              "worst": 8
+            },
+            "at_probe": 10,
+            "calls": {
+              "84": 33
+            },
+            "covered": 21,
+            "full": 14,
+            "hit": [
+              17,
+              18,
+              14
+            ],
+            "identifies": 0,
+            "median_first": 39,
+            "median_retained": 74,
+            "prior": [
+              8,
+              11,
+              5
+            ],
+            "residual_one": 13
+          },
+          "external": {
+            "after_growth": {
+              "gain": 7,
+              "loss": 2,
+              "net": 5,
+              "worst": 4
+            },
+            "at_probe": 13,
+            "calls": {
+              "84": 33
+            },
+            "covered": 23,
+            "full": 15,
+            "hit": [
+              18,
+              19,
+              14
+            ],
+            "identifies": 0,
+            "median_first": 27,
+            "median_retained": 77,
+            "prior": [
+              13,
+              15,
+              9
+            ],
+            "residual_one": 15
+          },
+          "fixed": {
+            "after_growth": {
+              "gain": 7,
+              "loss": 2,
+              "net": 5,
+              "worst": 4
+            },
+            "at_probe": 13,
+            "calls": {
+              "84": 33
+            },
+            "covered": 22,
+            "full": 14,
+            "hit": [
+              18,
+              20,
+              14
+            ],
+            "identifies": 0,
+            "median_first": 25.0,
+            "median_retained": 77,
+            "prior": [
+              13,
+              15,
+              9
+            ],
+            "residual_one": 15
+          },
+          "late": {
+            "after_growth": {
+              "gain": 11,
+              "loss": 2,
+              "net": 9,
+              "worst": 8
+            },
+            "at_probe": 10,
+            "calls": {
+              "84": 33
+            },
+            "covered": 21,
+            "full": 14,
+            "hit": [
+              18,
+              18,
+              14
+            ],
+            "identifies": 0,
+            "median_first": 39,
+            "median_retained": 74,
+            "prior": [
+              8,
+              11,
+              5
+            ],
+            "residual_one": 13
+          },
+          "matched": {
+            "after_growth": {
+              "gain": 9,
+              "loss": 2,
+              "net": 7,
+              "worst": 6
+            },
+            "at_probe": 14,
+            "calls": {
+              "84": 33
+            },
+            "covered": 24,
+            "full": 17,
+            "hit": [
+              20,
+              21,
+              17
+            ],
+            "identifies": 0,
+            "median_first": 28.5,
+            "median_retained": 78,
+            "prior": [
+              13,
+              14,
+              10
+            ],
+            "residual_one": 15
+          },
+          "memory": {
+            "after_growth": {
+              "gain": 7,
+              "loss": 2,
+              "net": 5,
+              "worst": 4
+            },
+            "at_probe": 13,
+            "calls": {
+              "84": 33
+            },
+            "covered": 23,
+            "full": 15,
+            "hit": [
+              18,
+              19,
+              14
+            ],
+            "identifies": 0,
+            "median_first": 27,
+            "median_retained": 77,
+            "prior": [
+              13,
+              15,
+              9
+            ],
+            "residual_one": 15
+          },
+          "no_check": {
+            "after_growth": {
+              "gain": 1,
+              "loss": 1,
+              "net": 0,
+              "worst": -1
+            },
+            "at_probe": 13,
+            "calls": {
+              "84": 33
+            },
+            "covered": 19,
+            "full": 11,
+            "hit": [
+              12,
+              15,
+              9
+            ],
+            "identifies": 0,
+            "median_first": 16,
+            "median_retained": 78,
+            "prior": [
+              13,
+              15,
+              9
+            ],
+            "residual_one": 0
+          },
+          "reset": {
+            "after_growth": {
+              "gain": 7,
+              "loss": 2,
+              "net": 5,
+              "worst": 4
+            },
+            "at_probe": 13,
+            "calls": {
+              "84": 33
+            },
+            "covered": 20,
+            "full": 15,
+            "hit": [
+              19,
+              20,
+              15
+            ],
+            "identifies": 0,
+            "median_first": 19.5,
+            "median_retained": 78,
+            "prior": [
+              14,
+              15,
+              10
+            ],
+            "residual_one": 14
+          },
+          "shuffle": {
+            "after_growth": {
+              "gain": 11,
+              "loss": 2,
+              "net": 9,
+              "worst": 8
+            },
+            "at_probe": 15,
+            "calls": {
+              "84": 33
+            },
+            "covered": 23,
+            "full": 16,
+            "hit": [
+              19,
+              21,
+              16
+            ],
+            "identifies": 0,
+            "median_first": 26,
+            "median_retained": 78,
+            "prior": [
+              10,
+              15,
+              7
+            ],
+            "residual_one": 15
+          },
+          "solo": {
+            "after_growth": {
+              "gain": 7,
+              "loss": 2,
+              "net": 5,
+              "worst": 4
+            },
+            "at_probe": 14,
+            "calls": {
+              "84": 33
+            },
+            "covered": 22,
+            "full": 14,
+            "hit": [
+              18,
+              20,
+              15
+            ],
+            "identifies": 0,
+            "median_first": 26.0,
+            "median_retained": 78,
+            "prior": [
+              13,
+              14,
+              10
+            ],
+            "residual_one": 15
+          },
+          "static": {
+            "after_growth": {
+              "gain": 5,
+              "loss": 2,
+              "net": 3,
+              "worst": 2
+            },
+            "at_probe": 12,
+            "calls": {
+              "84": 33
+            },
+            "covered": 16,
+            "full": 7,
+            "hit": [
+              17,
+              17,
+              11
+            ],
+            "identifies": 0,
+            "median_first": 16.5,
+            "median_retained": 75,
+            "prior": [
+              11,
+              13,
+              8
+            ],
+            "residual_one": 12
+          }
+        },
+        "count": 33
+      }
+    },
+    "match": {
+      "clean": {
+        "fixed-solo": {
+          "actions": 0,
+          "answers": 32,
+          "covered": {
+            "gain": 7,
+            "loss": 12,
+            "net": -5,
+            "worst": -6
+          },
+          "full": {
+            "gain": 9,
+            "loss": 17,
+            "net": -8,
+            "worst": -9
+          },
+          "hit": [
+            {
+              "gain": 8,
+              "loss": 12,
+              "net": -4,
+              "worst": -5
+            },
+            {
+              "gain": 7,
+              "loss": 12,
+              "net": -5,
+              "worst": -6
+            },
+            {
+              "gain": 8,
+              "loss": 13,
+              "net": -5,
+              "worst": -6
+            }
+          ]
+        },
+        "matched-solo": {
+          "actions": 23,
+          "answers": 8,
+          "covered": {
+            "gain": 2,
+            "loss": 3,
+            "net": -1,
+            "worst": -2
+          },
+          "full": {
+            "gain": 3,
+            "loss": 4,
+            "net": -1,
+            "worst": -2
+          },
+          "hit": [
+            {
+              "gain": 2,
+              "loss": 3,
+              "net": -1,
+              "worst": -2
+            },
+            {
+              "gain": 1,
+              "loss": 3,
+              "net": -2,
+              "worst": -3
+            },
+            {
+              "gain": 2,
+              "loss": 3,
+              "net": -1,
+              "worst": -2
+            }
+          ]
+        },
+        "memory-fixed": {
+          "actions": 23,
+          "answers": 8,
+          "covered": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1,
+            "worst": 0
+          },
+          "full": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1,
+            "worst": 0
+          },
+          "hit": [
+            {
+              "gain": 1,
+              "loss": 1,
+              "net": 0,
+              "worst": -1
+            },
+            {
+              "gain": 0,
+              "loss": 1,
+              "net": -1,
+              "worst": -1
+            },
+            {
+              "gain": 1,
+              "loss": 1,
+              "net": 0,
+              "worst": -1
+            }
+          ]
+        },
+        "memory-matched": {
+          "actions": 0,
+          "answers": 32,
+          "covered": {
+            "gain": 8,
+            "loss": 11,
+            "net": -3,
+            "worst": -4
+          },
+          "full": {
+            "gain": 10,
+            "loss": 16,
+            "net": -6,
+            "worst": -7
+          },
+          "hit": [
+            {
+              "gain": 9,
+              "loss": 12,
+              "net": -3,
+              "worst": -4
+            },
+            {
+              "gain": 8,
+              "loss": 12,
+              "net": -4,
+              "worst": -5
+            },
+            {
+              "gain": 9,
+              "loss": 13,
+              "net": -4,
+              "worst": -5
+            }
+          ]
+        },
+        "memory-no_check": {
+          "actions": 192,
+          "answers": 73,
+          "covered": {
+            "gain": 19,
+            "loss": 8,
+            "net": 11,
+            "worst": 10
+          },
+          "full": {
+            "gain": 23,
+            "loss": 8,
+            "net": 15,
+            "worst": 14
+          },
+          "hit": [
+            {
+              "gain": 34,
+              "loss": 5,
+              "net": 29,
+              "worst": 28
+            },
+            {
+              "gain": 35,
+              "loss": 4,
+              "net": 31,
+              "worst": 30
+            },
+            {
+              "gain": 39,
+              "loss": 6,
+              "net": 33,
+              "worst": 32
+            }
+          ]
+        }
+      },
+      "dirty": {
+        "fixed-solo": {
+          "actions": 0,
+          "answers": 45,
+          "covered": {
+            "gain": 8,
+            "loss": 17,
+            "net": -9,
+            "worst": -10
+          },
+          "full": {
+            "gain": 11,
+            "loss": 22,
+            "net": -11,
+            "worst": -12
+          },
+          "hit": [
+            {
+              "gain": 11,
+              "loss": 17,
+              "net": -6,
+              "worst": -7
+            },
+            {
+              "gain": 11,
+              "loss": 14,
+              "net": -3,
+              "worst": -4
+            },
+            {
+              "gain": 12,
+              "loss": 17,
+              "net": -5,
+              "worst": -6
+            }
+          ]
+        },
+        "matched-solo": {
+          "actions": 43,
+          "answers": 14,
+          "covered": {
+            "gain": 3,
+            "loss": 5,
+            "net": -2,
+            "worst": -3
+          },
+          "full": {
+            "gain": 5,
+            "loss": 7,
+            "net": -2,
+            "worst": -3
+          },
+          "hit": [
+            {
+              "gain": 5,
+              "loss": 4,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 4,
+              "loss": 5,
+              "net": -1,
+              "worst": -2
+            },
+            {
+              "gain": 5,
+              "loss": 5,
+              "net": 0,
+              "worst": -1
+            }
+          ]
+        },
+        "memory-fixed": {
+          "actions": 43,
+          "answers": 15,
+          "covered": {
+            "gain": 3,
+            "loss": 1,
+            "net": 2,
+            "worst": 1
+          },
+          "full": {
+            "gain": 4,
+            "loss": 0,
+            "net": 4,
+            "worst": 3
+          },
+          "hit": [
+            {
+              "gain": 7,
+              "loss": 2,
+              "net": 5,
+              "worst": 4
+            },
+            {
+              "gain": 5,
+              "loss": 2,
+              "net": 3,
+              "worst": 2
+            },
+            {
+              "gain": 6,
+              "loss": 2,
+              "net": 4,
+              "worst": 3
+            }
+          ]
+        },
+        "memory-matched": {
+          "actions": 0,
+          "answers": 38,
+          "covered": {
+            "gain": 8,
+            "loss": 13,
+            "net": -5,
+            "worst": -6
+          },
+          "full": {
+            "gain": 11,
+            "loss": 16,
+            "net": -5,
+            "worst": -6
+          },
+          "hit": [
+            {
+              "gain": 9,
+              "loss": 11,
+              "net": -2,
+              "worst": -3
+            },
+            {
+              "gain": 10,
+              "loss": 9,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 10,
+              "loss": 11,
+              "net": -1,
+              "worst": -2
+            }
+          ]
+        },
+        "memory-no_check": {
+          "actions": 192,
+          "answers": 109,
+          "covered": {
+            "gain": 24,
+            "loss": 5,
+            "net": 19,
+            "worst": 18
+          },
+          "full": {
+            "gain": 33,
+            "loss": 6,
+            "net": 27,
+            "worst": 26
+          },
+          "hit": [
+            {
+              "gain": 49,
+              "loss": 5,
+              "net": 44,
+              "worst": 43
+            },
+            {
+              "gain": 52,
+              "loss": 3,
+              "net": 49,
+              "worst": 48
+            },
+            {
+              "gain": 59,
+              "loss": 5,
+              "net": 54,
+              "worst": 53
+            }
+          ]
+        }
+      }
+    },
+    "metrics": {
+      "direct": {
+        "clean": {
+          "after_growth": {
+            "gain": 41,
+            "loss": 1,
+            "net": 40,
+            "worst": 39
+          },
+          "at_probe": 33,
+          "calls": {
+            "84": 192
+          },
+          "covered": 81,
+          "full": 61,
+          "hit": [
+            81,
+            80,
+            65
+          ],
+          "identifies": 146,
+          "median_first": 43,
+          "median_retained": 72.0,
+          "prior": [
+            44,
+            44,
+            25
+          ],
+          "residual_one": 164
+        },
+        "comparison": {
+          "actions": 95,
+          "answers": 122,
+          "covered": {
+            "gain": 67,
+            "loss": 9,
+            "net": 58,
+            "worst": 57
+          },
+          "full": {
+            "gain": 70,
+            "loss": 14,
+            "net": 56,
+            "worst": 55
+          },
+          "hit": [
+            {
+              "gain": 67,
+              "loss": 11,
+              "net": 56,
+              "worst": 55
+            },
+            {
+              "gain": 69,
+              "loss": 8,
+              "net": 61,
+              "worst": 60
+            },
+            {
+              "gain": 73,
+              "loss": 11,
+              "net": 62,
+              "worst": 61
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 40,
+            "loss": 0,
+            "net": 40,
+            "worst": 39
+          },
+          "at_probe": 30,
+          "calls": {
+            "84": 192
+          },
+          "covered": 77,
+          "full": 57,
+          "hit": [
+            70,
+            71,
+            54
+          ],
+          "identifies": 148,
+          "median_first": 53,
+          "median_retained": 71.0,
+          "prior": [
+            34,
+            32,
+            14
+          ],
+          "residual_one": 167
+        },
+        "repair": {
+          "actions": 45,
+          "answers": 86,
+          "covered": {
+            "gain": 12,
+            "loss": 8,
+            "net": 4,
+            "worst": 3
+          },
+          "full": {
+            "gain": 14,
+            "loss": 10,
+            "net": 4,
+            "worst": 3
+          },
+          "hit": [
+            {
+              "gain": 19,
+              "loss": 8,
+              "net": 11,
+              "worst": 10
+            },
+            {
+              "gain": 20,
+              "loss": 11,
+              "net": 9,
+              "worst": 8
+            },
+            {
+              "gain": 20,
+              "loss": 9,
+              "net": 11,
+              "worst": 10
+            }
+          ]
+        }
+      },
+      "external": {
+        "clean": {
+          "after_growth": {
+            "gain": 73,
+            "loss": 2,
+            "net": 71,
+            "worst": 70
+          },
+          "at_probe": 74,
+          "calls": {
+            "84": 192
+          },
+          "covered": 139,
+          "full": 117,
+          "hit": [
+            137,
+            141,
+            127
+          ],
+          "identifies": 152,
+          "median_first": 34,
+          "median_retained": 77.0,
+          "prior": [
+            76,
+            81,
+            56
+          ],
+          "residual_one": 173
+        },
+        "comparison": {
+          "actions": 0,
+          "answers": 0,
+          "covered": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0,
+            "worst": 0
+          },
+          "full": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0,
+            "worst": 0
+          },
+          "hit": [
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 72,
+            "loss": 3,
+            "net": 69,
+            "worst": 68
+          },
+          "at_probe": 64,
+          "calls": {
+            "84": 192
+          },
+          "covered": 131,
+          "full": 107,
+          "hit": [
+            121,
+            131,
+            112
+          ],
+          "identifies": 146,
+          "median_first": 39,
+          "median_retained": 77.0,
+          "prior": [
+            63,
+            67,
+            43
+          ],
+          "residual_one": 169
+        },
+        "repair": {
+          "actions": 52,
+          "answers": 67,
+          "covered": {
+            "gain": 17,
+            "loss": 9,
+            "net": 8,
+            "worst": 7
+          },
+          "full": {
+            "gain": 23,
+            "loss": 13,
+            "net": 10,
+            "worst": 9
+          },
+          "hit": [
+            {
+              "gain": 24,
+              "loss": 8,
+              "net": 16,
+              "worst": 15
+            },
+            {
+              "gain": 20,
+              "loss": 10,
+              "net": 10,
+              "worst": 9
+            },
+            {
+              "gain": 25,
+              "loss": 10,
+              "net": 15,
+              "worst": 14
+            }
+          ]
+        }
+      },
+      "fixed": {
+        "clean": {
+          "after_growth": {
+            "gain": 73,
+            "loss": 2,
+            "net": 71,
+            "worst": 70
+          },
+          "at_probe": 74,
+          "calls": {
+            "84": 192
+          },
+          "covered": 138,
+          "full": 116,
+          "hit": [
+            137,
+            142,
+            127
+          ],
+          "identifies": 153,
+          "median_first": 34.0,
+          "median_retained": 77.0,
+          "prior": [
+            76,
+            81,
+            56
+          ],
+          "residual_one": 173
+        },
+        "comparison": {
+          "actions": 23,
+          "answers": 8,
+          "covered": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1,
+            "worst": 0
+          },
+          "full": {
+            "gain": 1,
+            "loss": 0,
+            "net": 1,
+            "worst": 0
+          },
+          "hit": [
+            {
+              "gain": 1,
+              "loss": 1,
+              "net": 0,
+              "worst": -1
+            },
+            {
+              "gain": 0,
+              "loss": 1,
+              "net": -1,
+              "worst": -1
+            },
+            {
+              "gain": 1,
+              "loss": 1,
+              "net": 0,
+              "worst": -1
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 69,
+            "loss": 4,
+            "net": 65,
+            "worst": 64
+          },
+          "at_probe": 64,
+          "calls": {
+            "84": 192
+          },
+          "covered": 129,
+          "full": 103,
+          "hit": [
+            116,
+            128,
+            108
+          ],
+          "identifies": 148,
+          "median_first": 39,
+          "median_retained": 77.0,
+          "prior": [
+            63,
+            67,
+            43
+          ],
+          "residual_one": 172
+        },
+        "repair": {
+          "actions": 50,
+          "answers": 70,
+          "covered": {
+            "gain": 19,
+            "loss": 10,
+            "net": 9,
+            "worst": 8
+          },
+          "full": {
+            "gain": 25,
+            "loss": 12,
+            "net": 13,
+            "worst": 12
+          },
+          "hit": [
+            {
+              "gain": 29,
+              "loss": 8,
+              "net": 21,
+              "worst": 20
+            },
+            {
+              "gain": 23,
+              "loss": 9,
+              "net": 14,
+              "worst": 13
+            },
+            {
+              "gain": 29,
+              "loss": 10,
+              "net": 19,
+              "worst": 18
+            }
+          ]
+        }
+      },
+      "late": {
+        "clean": {
+          "after_growth": {
+            "gain": 43,
+            "loss": 3,
+            "net": 40,
+            "worst": 39
+          },
+          "at_probe": 33,
+          "calls": {
+            "84": 192
+          },
+          "covered": 81,
+          "full": 61,
+          "hit": [
+            83,
+            79,
+            65
+          ],
+          "identifies": 146,
+          "median_first": 43,
+          "median_retained": 72.0,
+          "prior": [
+            44,
+            44,
+            25
+          ],
+          "residual_one": 164
+        },
+        "comparison": {
+          "actions": 95,
+          "answers": 125,
+          "covered": {
+            "gain": 67,
+            "loss": 9,
+            "net": 58,
+            "worst": 57
+          },
+          "full": {
+            "gain": 70,
+            "loss": 14,
+            "net": 56,
+            "worst": 55
+          },
+          "hit": [
+            {
+              "gain": 67,
+              "loss": 13,
+              "net": 54,
+              "worst": 53
+            },
+            {
+              "gain": 70,
+              "loss": 8,
+              "net": 62,
+              "worst": 61
+            },
+            {
+              "gain": 74,
+              "loss": 12,
+              "net": 62,
+              "worst": 61
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 45,
+            "loss": 0,
+            "net": 45,
+            "worst": 44
+          },
+          "at_probe": 30,
+          "calls": {
+            "84": 192
+          },
+          "covered": 77,
+          "full": 57,
+          "hit": [
+            76,
+            77,
+            59
+          ],
+          "identifies": 148,
+          "median_first": 53,
+          "median_retained": 71.0,
+          "prior": [
+            34,
+            32,
+            14
+          ],
+          "residual_one": 167
+        },
+        "repair": {
+          "actions": 45,
+          "answers": 90,
+          "covered": {
+            "gain": 12,
+            "loss": 8,
+            "net": 4,
+            "worst": 3
+          },
+          "full": {
+            "gain": 14,
+            "loss": 10,
+            "net": 4,
+            "worst": 3
+          },
+          "hit": [
+            {
+              "gain": 16,
+              "loss": 9,
+              "net": 7,
+              "worst": 6
+            },
+            {
+              "gain": 18,
+              "loss": 16,
+              "net": 2,
+              "worst": 1
+            },
+            {
+              "gain": 17,
+              "loss": 11,
+              "net": 6,
+              "worst": 5
+            }
+          ]
+        }
+      },
+      "matched": {
+        "clean": {
+          "after_growth": {
+            "gain": 68,
+            "loss": 4,
+            "net": 64,
+            "worst": 63
+          },
+          "at_probe": 85,
+          "calls": {
+            "84": 192
+          },
+          "covered": 142,
+          "full": 123,
+          "hit": [
+            140,
+            145,
+            131
+          ],
+          "identifies": 152,
+          "median_first": 31.5,
+          "median_retained": 77.0,
+          "prior": [
+            84,
+            87,
+            67
+          ],
+          "residual_one": 173
+        },
+        "comparison": {
+          "actions": 0,
+          "answers": 32,
+          "covered": {
+            "gain": 8,
+            "loss": 11,
+            "net": -3,
+            "worst": -4
+          },
+          "full": {
+            "gain": 10,
+            "loss": 16,
+            "net": -6,
+            "worst": -7
+          },
+          "hit": [
+            {
+              "gain": 9,
+              "loss": 12,
+              "net": -3,
+              "worst": -4
+            },
+            {
+              "gain": 8,
+              "loss": 12,
+              "net": -4,
+              "worst": -5
+            },
+            {
+              "gain": 9,
+              "loss": 13,
+              "net": -4,
+              "worst": -5
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 73,
+            "loss": 2,
+            "net": 71,
+            "worst": 70
+          },
+          "at_probe": 69,
+          "calls": {
+            "84": 192
+          },
+          "covered": 136,
+          "full": 112,
+          "hit": [
+            123,
+            130,
+            113
+          ],
+          "identifies": 146,
+          "median_first": 35.5,
+          "median_retained": 77.0,
+          "prior": [
+            64,
+            63,
+            42
+          ],
+          "residual_one": 169
+        },
+        "repair": {
+          "actions": 52,
+          "answers": 62,
+          "covered": {
+            "gain": 10,
+            "loss": 4,
+            "net": 6,
+            "worst": 5
+          },
+          "full": {
+            "gain": 18,
+            "loss": 7,
+            "net": 11,
+            "worst": 10
+          },
+          "hit": [
+            {
+              "gain": 22,
+              "loss": 5,
+              "net": 17,
+              "worst": 16
+            },
+            {
+              "gain": 19,
+              "loss": 4,
+              "net": 15,
+              "worst": 14
+            },
+            {
+              "gain": 23,
+              "loss": 5,
+              "net": 18,
+              "worst": 17
+            }
+          ]
+        }
+      },
+      "memory": {
+        "clean": {
+          "after_growth": {
+            "gain": 73,
+            "loss": 2,
+            "net": 71,
+            "worst": 70
+          },
+          "at_probe": 74,
+          "calls": {
+            "84": 192
+          },
+          "covered": 139,
+          "full": 117,
+          "hit": [
+            137,
+            141,
+            127
+          ],
+          "identifies": 152,
+          "median_first": 34,
+          "median_retained": 77.0,
+          "prior": [
+            76,
+            81,
+            56
+          ],
+          "residual_one": 173
+        },
+        "comparison": {
+          "actions": 0,
+          "answers": 0,
+          "covered": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0,
+            "worst": 0
+          },
+          "full": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0,
+            "worst": 0
+          },
+          "hit": [
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 72,
+            "loss": 3,
+            "net": 69,
+            "worst": 68
+          },
+          "at_probe": 64,
+          "calls": {
+            "84": 192
+          },
+          "covered": 131,
+          "full": 107,
+          "hit": [
+            121,
+            131,
+            112
+          ],
+          "identifies": 146,
+          "median_first": 39,
+          "median_retained": 77.0,
+          "prior": [
+            63,
+            67,
+            43
+          ],
+          "residual_one": 169
+        },
+        "repair": {
+          "actions": 52,
+          "answers": 67,
+          "covered": {
+            "gain": 17,
+            "loss": 9,
+            "net": 8,
+            "worst": 7
+          },
+          "full": {
+            "gain": 23,
+            "loss": 13,
+            "net": 10,
+            "worst": 9
+          },
+          "hit": [
+            {
+              "gain": 24,
+              "loss": 8,
+              "net": 16,
+              "worst": 15
+            },
+            {
+              "gain": 20,
+              "loss": 10,
+              "net": 10,
+              "worst": 9
+            },
+            {
+              "gain": 25,
+              "loss": 10,
+              "net": 15,
+              "worst": 14
+            }
+          ]
+        }
+      },
+      "no_check": {
+        "clean": {
+          "after_growth": {
+            "gain": 39,
+            "loss": 1,
+            "net": 38,
+            "worst": 37
+          },
+          "at_probe": 74,
+          "calls": {
+            "84": 192
+          },
+          "covered": 128,
+          "full": 102,
+          "hit": [
+            108,
+            110,
+            94
+          ],
+          "identifies": 0,
+          "median_first": 33.0,
+          "median_retained": 77.0,
+          "prior": [
+            76,
+            81,
+            56
+          ],
+          "residual_one": 0
+        },
+        "comparison": {
+          "actions": 192,
+          "answers": 73,
+          "covered": {
+            "gain": 19,
+            "loss": 8,
+            "net": 11,
+            "worst": 10
+          },
+          "full": {
+            "gain": 23,
+            "loss": 8,
+            "net": 15,
+            "worst": 14
+          },
+          "hit": [
+            {
+              "gain": 34,
+              "loss": 5,
+              "net": 29,
+              "worst": 28
+            },
+            {
+              "gain": 35,
+              "loss": 4,
+              "net": 31,
+              "worst": 30
+            },
+            {
+              "gain": 39,
+              "loss": 6,
+              "net": 33,
+              "worst": 32
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 21,
+            "loss": 6,
+            "net": 15,
+            "worst": 14
+          },
+          "at_probe": 64,
+          "calls": {
+            "84": 192
+          },
+          "covered": 112,
+          "full": 80,
+          "hit": [
+            77,
+            82,
+            58
+          ],
+          "identifies": 0,
+          "median_first": 34.0,
+          "median_retained": 77.0,
+          "prior": [
+            63,
+            67,
+            43
+          ],
+          "residual_one": 0
+        },
+        "repair": {
+          "actions": 0,
+          "answers": 92,
+          "covered": {
+            "gain": 27,
+            "loss": 11,
+            "net": 16,
+            "worst": 15
+          },
+          "full": {
+            "gain": 35,
+            "loss": 13,
+            "net": 22,
+            "worst": 21
+          },
+          "hit": [
+            {
+              "gain": 35,
+              "loss": 4,
+              "net": 31,
+              "worst": 30
+            },
+            {
+              "gain": 34,
+              "loss": 6,
+              "net": 28,
+              "worst": 27
+            },
+            {
+              "gain": 39,
+              "loss": 3,
+              "net": 36,
+              "worst": 35
+            }
+          ]
+        }
+      },
+      "reset": {
+        "clean": {
+          "after_growth": {
+            "gain": 72,
+            "loss": 2,
+            "net": 70,
+            "worst": 69
+          },
+          "at_probe": 74,
+          "calls": {
+            "84": 192
+          },
+          "covered": 132,
+          "full": 114,
+          "hit": [
+            134,
+            136,
+            124
+          ],
+          "identifies": 149,
+          "median_first": 32.5,
+          "median_retained": 77.0,
+          "prior": [
+            75,
+            79,
+            54
+          ],
+          "residual_one": 169
+        },
+        "comparison": {
+          "actions": 34,
+          "answers": 36,
+          "covered": {
+            "gain": 17,
+            "loss": 10,
+            "net": 7,
+            "worst": 6
+          },
+          "full": {
+            "gain": 16,
+            "loss": 13,
+            "net": 3,
+            "worst": 2
+          },
+          "hit": [
+            {
+              "gain": 11,
+              "loss": 8,
+              "net": 3,
+              "worst": 2
+            },
+            {
+              "gain": 15,
+              "loss": 10,
+              "net": 5,
+              "worst": 4
+            },
+            {
+              "gain": 14,
+              "loss": 11,
+              "net": 3,
+              "worst": 2
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 71,
+            "loss": 3,
+            "net": 68,
+            "worst": 67
+          },
+          "at_probe": 62,
+          "calls": {
+            "84": 192
+          },
+          "covered": 123,
+          "full": 105,
+          "hit": [
+            116,
+            117,
+            105
+          ],
+          "identifies": 147,
+          "median_first": 36,
+          "median_retained": 77.0,
+          "prior": [
+            56,
+            58,
+            37
+          ],
+          "residual_one": 172
+        },
+        "repair": {
+          "actions": 50,
+          "answers": 76,
+          "covered": {
+            "gain": 18,
+            "loss": 9,
+            "net": 9,
+            "worst": 8
+          },
+          "full": {
+            "gain": 20,
+            "loss": 11,
+            "net": 9,
+            "worst": 8
+          },
+          "hit": [
+            {
+              "gain": 26,
+              "loss": 8,
+              "net": 18,
+              "worst": 17
+            },
+            {
+              "gain": 28,
+              "loss": 9,
+              "net": 19,
+              "worst": 18
+            },
+            {
+              "gain": 27,
+              "loss": 8,
+              "net": 19,
+              "worst": 18
+            }
+          ]
+        }
+      },
+      "shuffle": {
+        "clean": {
+          "after_growth": {
+            "gain": 77,
+            "loss": 2,
+            "net": 75,
+            "worst": 74
+          },
+          "at_probe": 74,
+          "calls": {
+            "84": 192
+          },
+          "covered": 136,
+          "full": 116,
+          "hit": [
+            135,
+            140,
+            126
+          ],
+          "identifies": 149,
+          "median_first": 34.0,
+          "median_retained": 77.0,
+          "prior": [
+            71,
+            76,
+            51
+          ],
+          "residual_one": 171
+        },
+        "comparison": {
+          "actions": 24,
+          "answers": 19,
+          "covered": {
+            "gain": 8,
+            "loss": 5,
+            "net": 3,
+            "worst": 2
+          },
+          "full": {
+            "gain": 7,
+            "loss": 6,
+            "net": 1,
+            "worst": 0
+          },
+          "hit": [
+            {
+              "gain": 8,
+              "loss": 6,
+              "net": 2,
+              "worst": 1
+            },
+            {
+              "gain": 7,
+              "loss": 6,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 7,
+              "loss": 6,
+              "net": 1,
+              "worst": 0
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 71,
+            "loss": 2,
+            "net": 69,
+            "worst": 68
+          },
+          "at_probe": 60,
+          "calls": {
+            "84": 192
+          },
+          "covered": 125,
+          "full": 100,
+          "hit": [
+            115,
+            122,
+            105
+          ],
+          "identifies": 149,
+          "median_first": 40,
+          "median_retained": 77.0,
+          "prior": [
+            59,
+            58,
+            36
+          ],
+          "residual_one": 172
+        },
+        "repair": {
+          "actions": 49,
+          "answers": 70,
+          "covered": {
+            "gain": 19,
+            "loss": 8,
+            "net": 11,
+            "worst": 10
+          },
+          "full": {
+            "gain": 27,
+            "loss": 11,
+            "net": 16,
+            "worst": 15
+          },
+          "hit": [
+            {
+              "gain": 26,
+              "loss": 6,
+              "net": 20,
+              "worst": 19
+            },
+            {
+              "gain": 26,
+              "loss": 8,
+              "net": 18,
+              "worst": 17
+            },
+            {
+              "gain": 29,
+              "loss": 8,
+              "net": 21,
+              "worst": 20
+            }
+          ]
+        }
+      },
+      "solo": {
+        "clean": {
+          "after_growth": {
+            "gain": 69,
+            "loss": 4,
+            "net": 65,
+            "worst": 64
+          },
+          "at_probe": 85,
+          "calls": {
+            "84": 192
+          },
+          "covered": 143,
+          "full": 124,
+          "hit": [
+            141,
+            147,
+            132
+          ],
+          "identifies": 153,
+          "median_first": 32,
+          "median_retained": 77.0,
+          "prior": [
+            84,
+            87,
+            67
+          ],
+          "residual_one": 173
+        },
+        "comparison": {
+          "actions": 23,
+          "answers": 35,
+          "covered": {
+            "gain": 8,
+            "loss": 12,
+            "net": -4,
+            "worst": -5
+          },
+          "full": {
+            "gain": 10,
+            "loss": 17,
+            "net": -7,
+            "worst": -8
+          },
+          "hit": [
+            {
+              "gain": 9,
+              "loss": 13,
+              "net": -4,
+              "worst": -5
+            },
+            {
+              "gain": 7,
+              "loss": 13,
+              "net": -6,
+              "worst": -7
+            },
+            {
+              "gain": 9,
+              "loss": 14,
+              "net": -5,
+              "worst": -6
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 73,
+            "loss": 2,
+            "net": 71,
+            "worst": 70
+          },
+          "at_probe": 69,
+          "calls": {
+            "84": 192
+          },
+          "covered": 138,
+          "full": 114,
+          "hit": [
+            122,
+            131,
+            113
+          ],
+          "identifies": 148,
+          "median_first": 36.5,
+          "median_retained": 77.0,
+          "prior": [
+            64,
+            63,
+            42
+          ],
+          "residual_one": 172
+        },
+        "repair": {
+          "actions": 50,
+          "answers": 65,
+          "covered": {
+            "gain": 13,
+            "loss": 8,
+            "net": 5,
+            "worst": 4
+          },
+          "full": {
+            "gain": 20,
+            "loss": 10,
+            "net": 10,
+            "worst": 9
+          },
+          "hit": [
+            {
+              "gain": 26,
+              "loss": 7,
+              "net": 19,
+              "worst": 18
+            },
+            {
+              "gain": 22,
+              "loss": 6,
+              "net": 16,
+              "worst": 15
+            },
+            {
+              "gain": 26,
+              "loss": 7,
+              "net": 19,
+              "worst": 18
+            }
+          ]
+        }
+      },
+      "static": {
+        "clean": {
+          "after_growth": {
+            "gain": 34,
+            "loss": 3,
+            "net": 31,
+            "worst": 30
+          },
+          "at_probe": 30,
+          "calls": {
+            "84": 192
+          },
+          "covered": 68,
+          "full": 32,
+          "hit": [
+            74,
+            82,
+            50
+          ],
+          "identifies": 146,
+          "median_first": 40.5,
+          "median_retained": 74.0,
+          "prior": [
+            42,
+            41,
+            19
+          ],
+          "residual_one": 164
+        },
+        "comparison": {
+          "actions": 60,
+          "answers": 114,
+          "covered": {
+            "gain": 76,
+            "loss": 5,
+            "net": 71,
+            "worst": 70
+          },
+          "full": {
+            "gain": 92,
+            "loss": 7,
+            "net": 85,
+            "worst": 84
+          },
+          "hit": [
+            {
+              "gain": 69,
+              "loss": 6,
+              "net": 63,
+              "worst": 62
+            },
+            {
+              "gain": 65,
+              "loss": 6,
+              "net": 59,
+              "worst": 58
+            },
+            {
+              "gain": 83,
+              "loss": 6,
+              "net": 77,
+              "worst": 76
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 28,
+            "loss": 2,
+            "net": 26,
+            "worst": 25
+          },
+          "at_probe": 26,
+          "calls": {
+            "84": 192
+          },
+          "covered": 62,
+          "full": 27,
+          "hit": [
+            67,
+            69,
+            43
+          ],
+          "identifies": 147,
+          "median_first": 47.5,
+          "median_retained": 75.0,
+          "prior": [
+            35,
+            33,
+            17
+          ],
+          "residual_one": 168
+        },
+        "repair": {
+          "actions": 54,
+          "answers": 94,
+          "covered": {
+            "gain": 12,
+            "loss": 6,
+            "net": 6,
+            "worst": 5
+          },
+          "full": {
+            "gain": 11,
+            "loss": 6,
+            "net": 5,
+            "worst": 4
+          },
+          "hit": [
+            {
+              "gain": 16,
+              "loss": 9,
+              "net": 7,
+              "worst": 6
+            },
+            {
+              "gain": 20,
+              "loss": 7,
+              "net": 13,
+              "worst": 12
+            },
+            {
+              "gain": 16,
+              "loss": 9,
+              "net": 7,
+              "worst": 6
+            }
+          ]
+        }
+      }
+    },
+    "seed": 503101001,
+    "sha256": "755abb30d5daff0857d51d8df0d5dc332e071aa617ec50405edd3445480bc052",
+    "training": "0f08b8b7cc1b1cca66ab03b7b5d6c8c7c18317350cc8ee9b9d28f965ca083a3d",
+    "versions": [
+      "2.15.0",
+      "2.5.5"
+    ]
+  },
+  {
+    "bounds": {
+      "after": 185.5789397487674,
+      "median_consistent": 2.0,
+      "median_universe": 1118.0,
+      "pairs": 2.0,
+      "prior": 125.80530924474294
+    },
+    "decision": {
+      "fixed": false,
+      "forecast": false,
+      "pass": false,
+      "restored": true,
+      "strict": false
+    },
+    "groups": {
+      "prior": {
+        "by": {
+          "direct": {
+            "after_growth": {
+              "gain": 8,
+              "loss": 1,
+              "net": 7,
+              "worst": 6
+            },
+            "at_probe": 17,
+            "calls": {
+              "84": 93
+            },
+            "covered": 23,
+            "full": 16,
+            "hit": [
+              26,
+              27,
+              21
+            ],
+            "identifies": 93,
+            "median_first": 28,
+            "median_retained": 71,
+            "prior": [
+              18,
+              19,
+              14
+            ],
+            "residual_one": 93
+          },
+          "external": {
+            "after_growth": {
+              "gain": 30,
+              "loss": 1,
+              "net": 29,
+              "worst": 28
+            },
+            "at_probe": 39,
+            "calls": {
+              "84": 93
+            },
+            "covered": 69,
+            "full": 63,
+            "hit": [
+              71,
+              69,
+              67
+            ],
+            "identifies": 93,
+            "median_first": 34,
+            "median_retained": 77,
+            "prior": [
+              46,
+              42,
+              38
+            ],
+            "residual_one": 93
+          },
+          "fixed": {
+            "after_growth": {
+              "gain": 29,
+              "loss": 2,
+              "net": 27,
+              "worst": 26
+            },
+            "at_probe": 39,
+            "calls": {
+              "84": 93
+            },
+            "covered": 69,
+            "full": 60,
+            "hit": [
+              70,
+              67,
+              65
+            ],
+            "identifies": 93,
+            "median_first": 34,
+            "median_retained": 77,
+            "prior": [
+              46,
+              42,
+              38
+            ],
+            "residual_one": 93
+          },
+          "late": {
+            "after_growth": {
+              "gain": 9,
+              "loss": 2,
+              "net": 7,
+              "worst": 6
+            },
+            "at_probe": 17,
+            "calls": {
+              "84": 93
+            },
+            "covered": 23,
+            "full": 16,
+            "hit": [
+              28,
+              27,
+              21
+            ],
+            "identifies": 93,
+            "median_first": 28,
+            "median_retained": 71,
+            "prior": [
+              18,
+              19,
+              14
+            ],
+            "residual_one": 93
+          },
+          "matched": {
+            "after_growth": {
+              "gain": 25,
+              "loss": 1,
+              "net": 24,
+              "worst": 23
+            },
+            "at_probe": 49,
+            "calls": {
+              "84": 93
+            },
+            "covered": 72,
+            "full": 67,
+            "hit": [
+              74,
+              72,
+              70
+            ],
+            "identifies": 93,
+            "median_first": 31.5,
+            "median_retained": 77,
+            "prior": [
+              53,
+              49,
+              46
+            ],
+            "residual_one": 93
+          },
+          "memory": {
+            "after_growth": {
+              "gain": 30,
+              "loss": 1,
+              "net": 29,
+              "worst": 28
+            },
+            "at_probe": 39,
+            "calls": {
+              "84": 93
+            },
+            "covered": 69,
+            "full": 63,
+            "hit": [
+              71,
+              69,
+              67
+            ],
+            "identifies": 93,
+            "median_first": 34,
+            "median_retained": 77,
+            "prior": [
+              46,
+              42,
+              38
+            ],
+            "residual_one": 93
+          },
+          "no_check": {
+            "after_growth": {
+              "gain": 23,
+              "loss": 1,
+              "net": 22,
+              "worst": 21
+            },
+            "at_probe": 39,
+            "calls": {
+              "84": 93
+            },
+            "covered": 62,
+            "full": 56,
+            "hit": [
+              65,
+              62,
+              60
+            ],
+            "identifies": 0,
+            "median_first": 32.0,
+            "median_retained": 78,
+            "prior": [
+              46,
+              42,
+              38
+            ],
+            "residual_one": 0
+          },
+          "reset": {
+            "after_growth": {
+              "gain": 31,
+              "loss": 0,
+              "net": 31,
+              "worst": 30
+            },
+            "at_probe": 39,
+            "calls": {
+              "84": 93
+            },
+            "covered": 69,
+            "full": 65,
+            "hit": [
+              71,
+              69,
+              67
+            ],
+            "identifies": 93,
+            "median_first": 35,
+            "median_retained": 78,
+            "prior": [
+              46,
+              42,
+              36
+            ],
+            "residual_one": 93
+          },
+          "shuffle": {
+            "after_growth": {
+              "gain": 30,
+              "loss": 0,
+              "net": 30,
+              "worst": 29
+            },
+            "at_probe": 37,
+            "calls": {
+              "84": 93
+            },
+            "covered": 66,
+            "full": 60,
+            "hit": [
+              69,
+              66,
+              64
+            ],
+            "identifies": 93,
+            "median_first": 34.5,
+            "median_retained": 77,
+            "prior": [
+              44,
+              39,
+              34
+            ],
+            "residual_one": 93
+          },
+          "solo": {
+            "after_growth": {
+              "gain": 25,
+              "loss": 1,
+              "net": 24,
+              "worst": 23
+            },
+            "at_probe": 49,
+            "calls": {
+              "84": 93
+            },
+            "covered": 72,
+            "full": 66,
+            "hit": [
+              74,
+              71,
+              70
+            ],
+            "identifies": 93,
+            "median_first": 31.5,
+            "median_retained": 77,
+            "prior": [
+              53,
+              49,
+              46
+            ],
+            "residual_one": 93
+          },
+          "static": {
+            "after_growth": {
+              "gain": 22,
+              "loss": 1,
+              "net": 21,
+              "worst": 20
+            },
+            "at_probe": 15,
+            "calls": {
+              "84": 93
+            },
+            "covered": 35,
+            "full": 27,
+            "hit": [
+              41,
+              37,
+              31
+            ],
+            "identifies": 93,
+            "median_first": 58,
+            "median_retained": 73,
+            "prior": [
+              18,
+              22,
+              10
+            ],
+            "residual_one": 93
+          }
+        },
+        "count": 93
+      },
+      "separable": {
+        "by": {
+          "direct": {
+            "after_growth": {
+              "gain": 24,
+              "loss": 0,
+              "net": 24,
+              "worst": 23
+            },
+            "at_probe": 21,
+            "calls": {
+              "84": 69
+            },
+            "covered": 35,
+            "full": 31,
+            "hit": [
+              39,
+              34,
+              31
+            ],
+            "identifies": 63,
+            "median_first": 32,
+            "median_retained": 74,
+            "prior": [
+              19,
+              11,
+              7
+            ],
+            "residual_one": 65
+          },
+          "external": {
+            "after_growth": {
+              "gain": 28,
+              "loss": 0,
+              "net": 28,
+              "worst": 27
+            },
+            "at_probe": 21,
+            "calls": {
+              "84": 69
+            },
+            "covered": 44,
+            "full": 37,
+            "hit": [
+              47,
+              44,
+              39
+            ],
+            "identifies": 61,
+            "median_first": 38.0,
+            "median_retained": 78,
+            "prior": [
+              25,
+              18,
+              11
+            ],
+            "residual_one": 63
+          },
+          "fixed": {
+            "after_growth": {
+              "gain": 28,
+              "loss": 0,
+              "net": 28,
+              "worst": 27
+            },
+            "at_probe": 21,
+            "calls": {
+              "84": 69
+            },
+            "covered": 45,
+            "full": 39,
+            "hit": [
+              47,
+              44,
+              39
+            ],
+            "identifies": 64,
+            "median_first": 39,
+            "median_retained": 78,
+            "prior": [
+              25,
+              18,
+              11
+            ],
+            "residual_one": 65
+          },
+          "late": {
+            "after_growth": {
+              "gain": 24,
+              "loss": 1,
+              "net": 23,
+              "worst": 22
+            },
+            "at_probe": 21,
+            "calls": {
+              "84": 69
+            },
+            "covered": 35,
+            "full": 31,
+            "hit": [
+              41,
+              33,
+              30
+            ],
+            "identifies": 63,
+            "median_first": 32,
+            "median_retained": 74,
+            "prior": [
+              19,
+              11,
+              7
+            ],
+            "residual_one": 65
+          },
+          "matched": {
+            "after_growth": {
+              "gain": 32,
+              "loss": 0,
+              "net": 32,
+              "worst": 31
+            },
+            "at_probe": 29,
+            "calls": {
+              "84": 69
+            },
+            "covered": 49,
+            "full": 45,
+            "hit": [
+              48,
+              48,
+              45
+            ],
+            "identifies": 61,
+            "median_first": 33,
+            "median_retained": 77,
+            "prior": [
+              28,
+              18,
+              13
+            ],
+            "residual_one": 63
+          },
+          "memory": {
+            "after_growth": {
+              "gain": 28,
+              "loss": 0,
+              "net": 28,
+              "worst": 27
+            },
+            "at_probe": 21,
+            "calls": {
+              "84": 69
+            },
+            "covered": 44,
+            "full": 37,
+            "hit": [
+              47,
+              44,
+              39
+            ],
+            "identifies": 61,
+            "median_first": 38.0,
+            "median_retained": 78,
+            "prior": [
+              25,
+              18,
+              11
+            ],
+            "residual_one": 63
+          },
+          "no_check": {
+            "after_growth": {
+              "gain": 7,
+              "loss": 2,
+              "net": 5,
+              "worst": 4
+            },
+            "at_probe": 21,
+            "calls": {
+              "84": 69
+            },
+            "covered": 42,
+            "full": 37,
+            "hit": [
+              30,
+              23,
+              16
+            ],
+            "identifies": 0,
+            "median_first": 37.5,
+            "median_retained": 77,
+            "prior": [
+              25,
+              18,
+              11
+            ],
+            "residual_one": 0
+          },
+          "reset": {
+            "after_growth": {
+              "gain": 32,
+              "loss": 0,
+              "net": 32,
+              "worst": 31
+            },
+            "at_probe": 20,
+            "calls": {
+              "84": 69
+            },
+            "covered": 48,
+            "full": 43,
+            "hit": [
+              47,
+              46,
+              42
+            ],
+            "identifies": 60,
+            "median_first": 55.0,
+            "median_retained": 77,
+            "prior": [
+              25,
+              17,
+              10
+            ],
+            "residual_one": 62
+          },
+          "shuffle": {
+            "after_growth": {
+              "gain": 34,
+              "loss": 0,
+              "net": 34,
+              "worst": 33
+            },
+            "at_probe": 21,
+            "calls": {
+              "84": 69
+            },
+            "covered": 46,
+            "full": 38,
+            "hit": [
+              48,
+              45,
+              40
+            ],
+            "identifies": 59,
+            "median_first": 48.5,
+            "median_retained": 78,
+            "prior": [
+              23,
+              13,
+              6
+            ],
+            "residual_one": 61
+          },
+          "solo": {
+            "after_growth": {
+              "gain": 34,
+              "loss": 0,
+              "net": 34,
+              "worst": 33
+            },
+            "at_probe": 29,
+            "calls": {
+              "84": 69
+            },
+            "covered": 51,
+            "full": 46,
+            "hit": [
+              48,
+              50,
+              47
+            ],
+            "identifies": 64,
+            "median_first": 35,
+            "median_retained": 76,
+            "prior": [
+              28,
+              18,
+              13
+            ],
+            "residual_one": 65
+          },
+          "static": {
+            "after_growth": {
+              "gain": 9,
+              "loss": 1,
+              "net": 8,
+              "worst": 7
+            },
+            "at_probe": 11,
+            "calls": {
+              "84": 69
+            },
+            "covered": 22,
+            "full": 11,
+            "hit": [
+              29,
+              20,
+              14
+            ],
+            "identifies": 61,
+            "median_first": 36.0,
+            "median_retained": 75,
+            "prior": [
+              20,
+              12,
+              6
+            ],
+            "residual_one": 63
+          }
+        },
+        "count": 69
+      },
+      "unresolved": {
+        "by": {
+          "direct": {
+            "after_growth": {
+              "gain": 6,
+              "loss": 0,
+              "net": 6,
+              "worst": 5
+            },
+            "at_probe": 5,
+            "calls": {
+              "84": 30
+            },
+            "covered": 14,
+            "full": 7,
+            "hit": [
+              13,
+              13,
+              9
+            ],
+            "identifies": 0,
+            "median_first": 57.0,
+            "median_retained": 74.0,
+            "prior": [
+              6,
+              8,
+              3
+            ],
+            "residual_one": 14
+          },
+          "external": {
+            "after_growth": {
+              "gain": 9,
+              "loss": 1,
+              "net": 8,
+              "worst": 7
+            },
+            "at_probe": 8,
+            "calls": {
+              "84": 30
+            },
+            "covered": 19,
+            "full": 13,
+            "hit": [
+              17,
+              16,
+              12
+            ],
+            "identifies": 0,
+            "median_first": 56,
+            "median_retained": 79.0,
+            "prior": [
+              9,
+              7,
+              4
+            ],
+            "residual_one": 17
+          },
+          "fixed": {
+            "after_growth": {
+              "gain": 10,
+              "loss": 1,
+              "net": 9,
+              "worst": 8
+            },
+            "at_probe": 8,
+            "calls": {
+              "84": 30
+            },
+            "covered": 20,
+            "full": 13,
+            "hit": [
+              18,
+              17,
+              13
+            ],
+            "identifies": 0,
+            "median_first": 57.0,
+            "median_retained": 80.0,
+            "prior": [
+              9,
+              7,
+              4
+            ],
+            "residual_one": 18
+          },
+          "late": {
+            "after_growth": {
+              "gain": 4,
+              "loss": 1,
+              "net": 3,
+              "worst": 2
+            },
+            "at_probe": 5,
+            "calls": {
+              "84": 30
+            },
+            "covered": 14,
+            "full": 7,
+            "hit": [
+              10,
+              10,
+              6
+            ],
+            "identifies": 0,
+            "median_first": 57.0,
+            "median_retained": 74.0,
+            "prior": [
+              6,
+              8,
+              3
+            ],
+            "residual_one": 14
+          },
+          "matched": {
+            "after_growth": {
+              "gain": 8,
+              "loss": 1,
+              "net": 7,
+              "worst": 6
+            },
+            "at_probe": 10,
+            "calls": {
+              "84": 30
+            },
+            "covered": 19,
+            "full": 11,
+            "hit": [
+              17,
+              15,
+              11
+            ],
+            "identifies": 0,
+            "median_first": 33,
+            "median_retained": 79.0,
+            "prior": [
+              9,
+              8,
+              4
+            ],
+            "residual_one": 17
+          },
+          "memory": {
+            "after_growth": {
+              "gain": 9,
+              "loss": 1,
+              "net": 8,
+              "worst": 7
+            },
+            "at_probe": 8,
+            "calls": {
+              "84": 30
+            },
+            "covered": 19,
+            "full": 13,
+            "hit": [
+              17,
+              16,
+              12
+            ],
+            "identifies": 0,
+            "median_first": 56,
+            "median_retained": 79.0,
+            "prior": [
+              9,
+              7,
+              4
+            ],
+            "residual_one": 17
+          },
+          "no_check": {
+            "after_growth": {
+              "gain": 2,
+              "loss": 0,
+              "net": 2,
+              "worst": 1
+            },
+            "at_probe": 8,
+            "calls": {
+              "84": 30
+            },
+            "covered": 15,
+            "full": 7,
+            "hit": [
+              10,
+              10,
+              6
+            ],
+            "identifies": 0,
+            "median_first": 36,
+            "median_retained": 79.5,
+            "prior": [
+              9,
+              7,
+              4
+            ],
+            "residual_one": 0
+          },
+          "reset": {
+            "after_growth": {
+              "gain": 11,
+              "loss": 0,
+              "net": 11,
+              "worst": 10
+            },
+            "at_probe": 7,
+            "calls": {
+              "84": 30
+            },
+            "covered": 21,
+            "full": 15,
+            "hit": [
+              20,
+              17,
+              14
+            ],
+            "identifies": 0,
+            "median_first": 55,
+            "median_retained": 79.0,
+            "prior": [
+              8,
+              6,
+              3
+            ],
+            "residual_one": 16
+          },
+          "shuffle": {
+            "after_growth": {
+              "gain": 9,
+              "loss": 2,
+              "net": 7,
+              "worst": 6
+            },
+            "at_probe": 8,
+            "calls": {
+              "84": 30
+            },
+            "covered": 20,
+            "full": 13,
+            "hit": [
+              18,
+              16,
+              12
+            ],
+            "identifies": 0,
+            "median_first": 57.0,
+            "median_retained": 80.0,
+            "prior": [
+              9,
+              7,
+              5
+            ],
+            "residual_one": 17
+          },
+          "solo": {
+            "after_growth": {
+              "gain": 8,
+              "loss": 1,
+              "net": 7,
+              "worst": 6
+            },
+            "at_probe": 10,
+            "calls": {
+              "84": 30
+            },
+            "covered": 19,
+            "full": 10,
+            "hit": [
+              17,
+              15,
+              11
+            ],
+            "identifies": 0,
+            "median_first": 33,
+            "median_retained": 79.0,
+            "prior": [
+              9,
+              8,
+              4
+            ],
+            "residual_one": 18
+          },
+          "static": {
+            "after_growth": {
+              "gain": 3,
+              "loss": 0,
+              "net": 3,
+              "worst": 2
+            },
+            "at_probe": 7,
+            "calls": {
+              "84": 30
+            },
+            "covered": 12,
+            "full": 3,
+            "hit": [
+              13,
+              12,
+              7
+            ],
+            "identifies": 0,
+            "median_first": 26.5,
+            "median_retained": 75.5,
+            "prior": [
+              9,
+              8,
+              4
+            ],
+            "residual_one": 15
+          }
+        },
+        "count": 30
+      }
+    },
+    "match": {
+      "clean": {
+        "fixed-solo": {
+          "actions": 0,
+          "answers": 40,
+          "covered": {
+            "gain": 7,
+            "loss": 15,
+            "net": -8,
+            "worst": -9
+          },
+          "full": {
+            "gain": 10,
+            "loss": 20,
+            "net": -10,
+            "worst": -11
+          },
+          "hit": [
+            {
+              "gain": 8,
+              "loss": 12,
+              "net": -4,
+              "worst": -5
+            },
+            {
+              "gain": 11,
+              "loss": 19,
+              "net": -8,
+              "worst": -9
+            },
+            {
+              "gain": 8,
+              "loss": 19,
+              "net": -11,
+              "worst": -12
+            }
+          ]
+        },
+        "matched-solo": {
+          "actions": 38,
+          "answers": 13,
+          "covered": {
+            "gain": 1,
+            "loss": 3,
+            "net": -2,
+            "worst": -3
+          },
+          "full": {
+            "gain": 4,
+            "loss": 3,
+            "net": 1,
+            "worst": 0
+          },
+          "hit": [
+            {
+              "gain": 2,
+              "loss": 2,
+              "net": 0,
+              "worst": -1
+            },
+            {
+              "gain": 2,
+              "loss": 3,
+              "net": -1,
+              "worst": -2
+            },
+            {
+              "gain": 2,
+              "loss": 4,
+              "net": -2,
+              "worst": -3
+            }
+          ]
+        },
+        "memory-fixed": {
+          "actions": 38,
+          "answers": 15,
+          "covered": {
+            "gain": 1,
+            "loss": 3,
+            "net": -2,
+            "worst": -3
+          },
+          "full": {
+            "gain": 4,
+            "loss": 3,
+            "net": 1,
+            "worst": 0
+          },
+          "hit": [
+            {
+              "gain": 4,
+              "loss": 4,
+              "net": 0,
+              "worst": -1
+            },
+            {
+              "gain": 4,
+              "loss": 3,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 4,
+              "loss": 3,
+              "net": 1,
+              "worst": 0
+            }
+          ]
+        },
+        "memory-matched": {
+          "actions": 0,
+          "answers": 41,
+          "covered": {
+            "gain": 6,
+            "loss": 14,
+            "net": -8,
+            "worst": -9
+          },
+          "full": {
+            "gain": 9,
+            "loss": 19,
+            "net": -10,
+            "worst": -11
+          },
+          "hit": [
+            {
+              "gain": 9,
+              "loss": 13,
+              "net": -4,
+              "worst": -5
+            },
+            {
+              "gain": 12,
+              "loss": 18,
+              "net": -6,
+              "worst": -7
+            },
+            {
+              "gain": 9,
+              "loss": 17,
+              "net": -8,
+              "worst": -9
+            }
+          ]
+        },
+        "memory-no_check": {
+          "actions": 192,
+          "answers": 91,
+          "covered": {
+            "gain": 23,
+            "loss": 10,
+            "net": 13,
+            "worst": 12
+          },
+          "full": {
+            "gain": 25,
+            "loss": 12,
+            "net": 13,
+            "worst": 12
+          },
+          "hit": [
+            {
+              "gain": 39,
+              "loss": 9,
+              "net": 30,
+              "worst": 29
+            },
+            {
+              "gain": 45,
+              "loss": 11,
+              "net": 34,
+              "worst": 33
+            },
+            {
+              "gain": 46,
+              "loss": 10,
+              "net": 36,
+              "worst": 35
+            }
+          ]
+        }
+      },
+      "dirty": {
+        "fixed-solo": {
+          "actions": 0,
+          "answers": 45,
+          "covered": {
+            "gain": 5,
+            "loss": 19,
+            "net": -14,
+            "worst": -15
+          },
+          "full": {
+            "gain": 6,
+            "loss": 23,
+            "net": -17,
+            "worst": -18
+          },
+          "hit": [
+            {
+              "gain": 7,
+              "loss": 18,
+              "net": -11,
+              "worst": -12
+            },
+            {
+              "gain": 9,
+              "loss": 20,
+              "net": -11,
+              "worst": -12
+            },
+            {
+              "gain": 5,
+              "loss": 21,
+              "net": -16,
+              "worst": -17
+            }
+          ]
+        },
+        "matched-solo": {
+          "actions": 32,
+          "answers": 17,
+          "covered": {
+            "gain": 1,
+            "loss": 2,
+            "net": -1,
+            "worst": -2
+          },
+          "full": {
+            "gain": 3,
+            "loss": 3,
+            "net": 0,
+            "worst": -1
+          },
+          "hit": [
+            {
+              "gain": 3,
+              "loss": 4,
+              "net": -1,
+              "worst": -2
+            },
+            {
+              "gain": 3,
+              "loss": 4,
+              "net": -1,
+              "worst": -2
+            },
+            {
+              "gain": 3,
+              "loss": 5,
+              "net": -2,
+              "worst": -3
+            }
+          ]
+        },
+        "memory-fixed": {
+          "actions": 32,
+          "answers": 20,
+          "covered": {
+            "gain": 5,
+            "loss": 0,
+            "net": 5,
+            "worst": 4
+          },
+          "full": {
+            "gain": 6,
+            "loss": 0,
+            "net": 6,
+            "worst": 5
+          },
+          "hit": [
+            {
+              "gain": 4,
+              "loss": 3,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 7,
+              "loss": 4,
+              "net": 3,
+              "worst": 2
+            },
+            {
+              "gain": 6,
+              "loss": 2,
+              "net": 4,
+              "worst": 3
+            }
+          ]
+        },
+        "memory-matched": {
+          "actions": 0,
+          "answers": 40,
+          "covered": {
+            "gain": 6,
+            "loss": 14,
+            "net": -8,
+            "worst": -9
+          },
+          "full": {
+            "gain": 8,
+            "loss": 19,
+            "net": -11,
+            "worst": -12
+          },
+          "hit": [
+            {
+              "gain": 7,
+              "loss": 16,
+              "net": -9,
+              "worst": -10
+            },
+            {
+              "gain": 9,
+              "loss": 16,
+              "net": -7,
+              "worst": -8
+            },
+            {
+              "gain": 7,
+              "loss": 17,
+              "net": -10,
+              "worst": -11
+            }
+          ]
+        },
+        "memory-no_check": {
+          "actions": 192,
+          "answers": 116,
+          "covered": {
+            "gain": 33,
+            "loss": 5,
+            "net": 28,
+            "worst": 27
+          },
+          "full": {
+            "gain": 36,
+            "loss": 10,
+            "net": 26,
+            "worst": 25
+          },
+          "hit": [
+            {
+              "gain": 55,
+              "loss": 6,
+              "net": 49,
+              "worst": 48
+            },
+            {
+              "gain": 55,
+              "loss": 5,
+              "net": 50,
+              "worst": 49
+            },
+            {
+              "gain": 55,
+              "loss": 5,
+              "net": 50,
+              "worst": 49
+            }
+          ]
+        }
+      }
+    },
+    "metrics": {
+      "direct": {
+        "clean": {
+          "after_growth": {
+            "gain": 38,
+            "loss": 1,
+            "net": 37,
+            "worst": 36
+          },
+          "at_probe": 43,
+          "calls": {
+            "84": 192
+          },
+          "covered": 72,
+          "full": 54,
+          "hit": [
+            78,
+            74,
+            61
+          ],
+          "identifies": 156,
+          "median_first": 32.0,
+          "median_retained": 73.0,
+          "prior": [
+            43,
+            38,
+            24
+          ],
+          "residual_one": 172
+        },
+        "comparison": {
+          "actions": 83,
+          "answers": 134,
+          "covered": {
+            "gain": 72,
+            "loss": 12,
+            "net": 60,
+            "worst": 59
+          },
+          "full": {
+            "gain": 75,
+            "loss": 16,
+            "net": 59,
+            "worst": 58
+          },
+          "hit": [
+            {
+              "gain": 70,
+              "loss": 13,
+              "net": 57,
+              "worst": 56
+            },
+            {
+              "gain": 68,
+              "loss": 13,
+              "net": 55,
+              "worst": 54
+            },
+            {
+              "gain": 71,
+              "loss": 14,
+              "net": 57,
+              "worst": 56
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 39,
+            "loss": 2,
+            "net": 37,
+            "worst": 36
+          },
+          "at_probe": 30,
+          "calls": {
+            "84": 192
+          },
+          "covered": 62,
+          "full": 45,
+          "hit": [
+            66,
+            60,
+            48
+          ],
+          "identifies": 153,
+          "median_first": 45.0,
+          "median_retained": 71.0,
+          "prior": [
+            30,
+            24,
+            11
+          ],
+          "residual_one": 171
+        },
+        "repair": {
+          "actions": 51,
+          "answers": 104,
+          "covered": {
+            "gain": 19,
+            "loss": 9,
+            "net": 10,
+            "worst": 9
+          },
+          "full": {
+            "gain": 19,
+            "loss": 10,
+            "net": 9,
+            "worst": 8
+          },
+          "hit": [
+            {
+              "gain": 25,
+              "loss": 13,
+              "net": 12,
+              "worst": 11
+            },
+            {
+              "gain": 23,
+              "loss": 9,
+              "net": 14,
+              "worst": 13
+            },
+            {
+              "gain": 22,
+              "loss": 9,
+              "net": 13,
+              "worst": 12
+            }
+          ]
+        }
+      },
+      "external": {
+        "clean": {
+          "after_growth": {
+            "gain": 67,
+            "loss": 2,
+            "net": 65,
+            "worst": 64
+          },
+          "at_probe": 68,
+          "calls": {
+            "84": 192
+          },
+          "covered": 132,
+          "full": 113,
+          "hit": [
+            135,
+            129,
+            118
+          ],
+          "identifies": 154,
+          "median_first": 36.0,
+          "median_retained": 78.0,
+          "prior": [
+            80,
+            67,
+            53
+          ],
+          "residual_one": 173
+        },
+        "comparison": {
+          "actions": 0,
+          "answers": 0,
+          "covered": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0,
+            "worst": 0
+          },
+          "full": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0,
+            "worst": 0
+          },
+          "hit": [
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 73,
+            "loss": 1,
+            "net": 72,
+            "worst": 71
+          },
+          "at_probe": 52,
+          "calls": {
+            "84": 192
+          },
+          "covered": 126,
+          "full": 104,
+          "hit": [
+            119,
+            116,
+            103
+          ],
+          "identifies": 153,
+          "median_first": 55.0,
+          "median_retained": 78.0,
+          "prior": [
+            54,
+            47,
+            31
+          ],
+          "residual_one": 170
+        },
+        "repair": {
+          "actions": 42,
+          "answers": 73,
+          "covered": {
+            "gain": 14,
+            "loss": 8,
+            "net": 6,
+            "worst": 5
+          },
+          "full": {
+            "gain": 19,
+            "loss": 10,
+            "net": 9,
+            "worst": 8
+          },
+          "hit": [
+            {
+              "gain": 23,
+              "loss": 7,
+              "net": 16,
+              "worst": 15
+            },
+            {
+              "gain": 24,
+              "loss": 11,
+              "net": 13,
+              "worst": 12
+            },
+            {
+              "gain": 23,
+              "loss": 8,
+              "net": 15,
+              "worst": 14
+            }
+          ]
+        }
+      },
+      "fixed": {
+        "clean": {
+          "after_growth": {
+            "gain": 67,
+            "loss": 3,
+            "net": 64,
+            "worst": 63
+          },
+          "at_probe": 68,
+          "calls": {
+            "84": 192
+          },
+          "covered": 134,
+          "full": 112,
+          "hit": [
+            135,
+            128,
+            117
+          ],
+          "identifies": 157,
+          "median_first": 36.0,
+          "median_retained": 78.0,
+          "prior": [
+            80,
+            67,
+            53
+          ],
+          "residual_one": 176
+        },
+        "comparison": {
+          "actions": 38,
+          "answers": 15,
+          "covered": {
+            "gain": 1,
+            "loss": 3,
+            "net": -2,
+            "worst": -3
+          },
+          "full": {
+            "gain": 4,
+            "loss": 3,
+            "net": 1,
+            "worst": 0
+          },
+          "hit": [
+            {
+              "gain": 4,
+              "loss": 4,
+              "net": 0,
+              "worst": -1
+            },
+            {
+              "gain": 4,
+              "loss": 3,
+              "net": 1,
+              "worst": 0
+            },
+            {
+              "gain": 4,
+              "loss": 3,
+              "net": 1,
+              "worst": 0
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 69,
+            "loss": 1,
+            "net": 68,
+            "worst": 67
+          },
+          "at_probe": 52,
+          "calls": {
+            "84": 192
+          },
+          "covered": 121,
+          "full": 98,
+          "hit": [
+            118,
+            113,
+            99
+          ],
+          "identifies": 154,
+          "median_first": 55,
+          "median_retained": 78.0,
+          "prior": [
+            54,
+            47,
+            31
+          ],
+          "residual_one": 172
+        },
+        "repair": {
+          "actions": 49,
+          "answers": 79,
+          "covered": {
+            "gain": 17,
+            "loss": 4,
+            "net": 13,
+            "worst": 12
+          },
+          "full": {
+            "gain": 21,
+            "loss": 7,
+            "net": 14,
+            "worst": 13
+          },
+          "hit": [
+            {
+              "gain": 25,
+              "loss": 8,
+              "net": 17,
+              "worst": 16
+            },
+            {
+              "gain": 26,
+              "loss": 11,
+              "net": 15,
+              "worst": 14
+            },
+            {
+              "gain": 26,
+              "loss": 8,
+              "net": 18,
+              "worst": 17
+            }
+          ]
+        }
+      },
+      "late": {
+        "clean": {
+          "after_growth": {
+            "gain": 37,
+            "loss": 4,
+            "net": 33,
+            "worst": 32
+          },
+          "at_probe": 43,
+          "calls": {
+            "84": 192
+          },
+          "covered": 72,
+          "full": 54,
+          "hit": [
+            79,
+            70,
+            57
+          ],
+          "identifies": 156,
+          "median_first": 32.0,
+          "median_retained": 73.0,
+          "prior": [
+            43,
+            38,
+            24
+          ],
+          "residual_one": 172
+        },
+        "comparison": {
+          "actions": 83,
+          "answers": 138,
+          "covered": {
+            "gain": 72,
+            "loss": 12,
+            "net": 60,
+            "worst": 59
+          },
+          "full": {
+            "gain": 75,
+            "loss": 16,
+            "net": 59,
+            "worst": 58
+          },
+          "hit": [
+            {
+              "gain": 69,
+              "loss": 13,
+              "net": 56,
+              "worst": 55
+            },
+            {
+              "gain": 73,
+              "loss": 14,
+              "net": 59,
+              "worst": 58
+            },
+            {
+              "gain": 75,
+              "loss": 14,
+              "net": 61,
+              "worst": 60
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 39,
+            "loss": 3,
+            "net": 36,
+            "worst": 35
+          },
+          "at_probe": 30,
+          "calls": {
+            "84": 192
+          },
+          "covered": 62,
+          "full": 45,
+          "hit": [
+            65,
+            60,
+            47
+          ],
+          "identifies": 153,
+          "median_first": 45.0,
+          "median_retained": 71.0,
+          "prior": [
+            30,
+            24,
+            11
+          ],
+          "residual_one": 171
+        },
+        "repair": {
+          "actions": 51,
+          "answers": 113,
+          "covered": {
+            "gain": 19,
+            "loss": 9,
+            "net": 10,
+            "worst": 9
+          },
+          "full": {
+            "gain": 19,
+            "loss": 10,
+            "net": 9,
+            "worst": 8
+          },
+          "hit": [
+            {
+              "gain": 23,
+              "loss": 9,
+              "net": 14,
+              "worst": 13
+            },
+            {
+              "gain": 22,
+              "loss": 12,
+              "net": 10,
+              "worst": 9
+            },
+            {
+              "gain": 21,
+              "loss": 11,
+              "net": 10,
+              "worst": 9
+            }
+          ]
+        }
+      },
+      "matched": {
+        "clean": {
+          "after_growth": {
+            "gain": 65,
+            "loss": 2,
+            "net": 63,
+            "worst": 62
+          },
+          "at_probe": 88,
+          "calls": {
+            "84": 192
+          },
+          "covered": 140,
+          "full": 123,
+          "hit": [
+            139,
+            135,
+            126
+          ],
+          "identifies": 154,
+          "median_first": 32.0,
+          "median_retained": 77.0,
+          "prior": [
+            90,
+            75,
+            63
+          ],
+          "residual_one": 173
+        },
+        "comparison": {
+          "actions": 0,
+          "answers": 41,
+          "covered": {
+            "gain": 6,
+            "loss": 14,
+            "net": -8,
+            "worst": -9
+          },
+          "full": {
+            "gain": 9,
+            "loss": 19,
+            "net": -10,
+            "worst": -11
+          },
+          "hit": [
+            {
+              "gain": 9,
+              "loss": 13,
+              "net": -4,
+              "worst": -5
+            },
+            {
+              "gain": 12,
+              "loss": 18,
+              "net": -6,
+              "worst": -7
+            },
+            {
+              "gain": 9,
+              "loss": 17,
+              "net": -8,
+              "worst": -9
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 75,
+            "loss": 1,
+            "net": 74,
+            "worst": 73
+          },
+          "at_probe": 63,
+          "calls": {
+            "84": 192
+          },
+          "covered": 134,
+          "full": 115,
+          "hit": [
+            128,
+            123,
+            113
+          ],
+          "identifies": 153,
+          "median_first": 51.0,
+          "median_retained": 77.0,
+          "prior": [
+            63,
+            56,
+            39
+          ],
+          "residual_one": 170
+        },
+        "repair": {
+          "actions": 42,
+          "answers": 63,
+          "covered": {
+            "gain": 14,
+            "loss": 8,
+            "net": 6,
+            "worst": 5
+          },
+          "full": {
+            "gain": 18,
+            "loss": 10,
+            "net": 8,
+            "worst": 7
+          },
+          "hit": [
+            {
+              "gain": 18,
+              "loss": 7,
+              "net": 11,
+              "worst": 10
+            },
+            {
+              "gain": 19,
+              "loss": 7,
+              "net": 12,
+              "worst": 11
+            },
+            {
+              "gain": 21,
+              "loss": 8,
+              "net": 13,
+              "worst": 12
+            }
+          ]
+        }
+      },
+      "memory": {
+        "clean": {
+          "after_growth": {
+            "gain": 67,
+            "loss": 2,
+            "net": 65,
+            "worst": 64
+          },
+          "at_probe": 68,
+          "calls": {
+            "84": 192
+          },
+          "covered": 132,
+          "full": 113,
+          "hit": [
+            135,
+            129,
+            118
+          ],
+          "identifies": 154,
+          "median_first": 36.0,
+          "median_retained": 78.0,
+          "prior": [
+            80,
+            67,
+            53
+          ],
+          "residual_one": 173
+        },
+        "comparison": {
+          "actions": 0,
+          "answers": 0,
+          "covered": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0,
+            "worst": 0
+          },
+          "full": {
+            "gain": 0,
+            "loss": 0,
+            "net": 0,
+            "worst": 0
+          },
+          "hit": [
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            },
+            {
+              "gain": 0,
+              "loss": 0,
+              "net": 0,
+              "worst": 0
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 73,
+            "loss": 1,
+            "net": 72,
+            "worst": 71
+          },
+          "at_probe": 52,
+          "calls": {
+            "84": 192
+          },
+          "covered": 126,
+          "full": 104,
+          "hit": [
+            119,
+            116,
+            103
+          ],
+          "identifies": 153,
+          "median_first": 55.0,
+          "median_retained": 78.0,
+          "prior": [
+            54,
+            47,
+            31
+          ],
+          "residual_one": 170
+        },
+        "repair": {
+          "actions": 42,
+          "answers": 73,
+          "covered": {
+            "gain": 14,
+            "loss": 8,
+            "net": 6,
+            "worst": 5
+          },
+          "full": {
+            "gain": 19,
+            "loss": 10,
+            "net": 9,
+            "worst": 8
+          },
+          "hit": [
+            {
+              "gain": 23,
+              "loss": 7,
+              "net": 16,
+              "worst": 15
+            },
+            {
+              "gain": 24,
+              "loss": 11,
+              "net": 13,
+              "worst": 12
+            },
+            {
+              "gain": 23,
+              "loss": 8,
+              "net": 15,
+              "worst": 14
+            }
+          ]
+        }
+      },
+      "no_check": {
+        "clean": {
+          "after_growth": {
+            "gain": 32,
+            "loss": 3,
+            "net": 29,
+            "worst": 28
+          },
+          "at_probe": 68,
+          "calls": {
+            "84": 192
+          },
+          "covered": 119,
+          "full": 100,
+          "hit": [
+            105,
+            95,
+            82
+          ],
+          "identifies": 0,
+          "median_first": 34,
+          "median_retained": 78.0,
+          "prior": [
+            80,
+            67,
+            53
+          ],
+          "residual_one": 0
+        },
+        "comparison": {
+          "actions": 192,
+          "answers": 91,
+          "covered": {
+            "gain": 23,
+            "loss": 10,
+            "net": 13,
+            "worst": 12
+          },
+          "full": {
+            "gain": 25,
+            "loss": 12,
+            "net": 13,
+            "worst": 12
+          },
+          "hit": [
+            {
+              "gain": 39,
+              "loss": 9,
+              "net": 30,
+              "worst": 29
+            },
+            {
+              "gain": 45,
+              "loss": 11,
+              "net": 34,
+              "worst": 33
+            },
+            {
+              "gain": 46,
+              "loss": 10,
+              "net": 36,
+              "worst": 35
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 24,
+            "loss": 2,
+            "net": 22,
+            "worst": 21
+          },
+          "at_probe": 52,
+          "calls": {
+            "84": 192
+          },
+          "covered": 98,
+          "full": 78,
+          "hit": [
+            70,
+            66,
+            53
+          ],
+          "identifies": 0,
+          "median_first": 36.0,
+          "median_retained": 77.0,
+          "prior": [
+            54,
+            47,
+            31
+          ],
+          "residual_one": 0
+        },
+        "repair": {
+          "actions": 0,
+          "answers": 111,
+          "covered": {
+            "gain": 30,
+            "loss": 9,
+            "net": 21,
+            "worst": 20
+          },
+          "full": {
+            "gain": 33,
+            "loss": 11,
+            "net": 22,
+            "worst": 21
+          },
+          "hit": [
+            {
+              "gain": 39,
+              "loss": 4,
+              "net": 35,
+              "worst": 34
+            },
+            {
+              "gain": 38,
+              "loss": 9,
+              "net": 29,
+              "worst": 28
+            },
+            {
+              "gain": 34,
+              "loss": 5,
+              "net": 29,
+              "worst": 28
+            }
+          ]
+        }
+      },
+      "reset": {
+        "clean": {
+          "after_growth": {
+            "gain": 74,
+            "loss": 0,
+            "net": 74,
+            "worst": 73
+          },
+          "at_probe": 66,
+          "calls": {
+            "84": 192
+          },
+          "covered": 138,
+          "full": 123,
+          "hit": [
+            138,
+            132,
+            123
+          ],
+          "identifies": 153,
+          "median_first": 47.5,
+          "median_retained": 78.0,
+          "prior": [
+            79,
+            65,
+            49
+          ],
+          "residual_one": 171
+        },
+        "comparison": {
+          "actions": 36,
+          "answers": 45,
+          "covered": {
+            "gain": 9,
+            "loss": 15,
+            "net": -6,
+            "worst": -7
+          },
+          "full": {
+            "gain": 9,
+            "loss": 19,
+            "net": -10,
+            "worst": -11
+          },
+          "hit": [
+            {
+              "gain": 9,
+              "loss": 12,
+              "net": -3,
+              "worst": -4
+            },
+            {
+              "gain": 13,
+              "loss": 16,
+              "net": -3,
+              "worst": -4
+            },
+            {
+              "gain": 10,
+              "loss": 15,
+              "net": -5,
+              "worst": -6
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 75,
+            "loss": 1,
+            "net": 74,
+            "worst": 73
+          },
+          "at_probe": 55,
+          "calls": {
+            "84": 192
+          },
+          "covered": 127,
+          "full": 113,
+          "hit": [
+            123,
+            117,
+            108
+          ],
+          "identifies": 154,
+          "median_first": 55,
+          "median_retained": 78.0,
+          "prior": [
+            57,
+            46,
+            34
+          ],
+          "residual_one": 171
+        },
+        "repair": {
+          "actions": 39,
+          "answers": 60,
+          "covered": {
+            "gain": 16,
+            "loss": 5,
+            "net": 11,
+            "worst": 10
+          },
+          "full": {
+            "gain": 16,
+            "loss": 6,
+            "net": 10,
+            "worst": 9
+          },
+          "hit": [
+            {
+              "gain": 21,
+              "loss": 6,
+              "net": 15,
+              "worst": 14
+            },
+            {
+              "gain": 20,
+              "loss": 5,
+              "net": 15,
+              "worst": 14
+            },
+            {
+              "gain": 20,
+              "loss": 5,
+              "net": 15,
+              "worst": 14
+            }
+          ]
+        }
+      },
+      "shuffle": {
+        "clean": {
+          "after_growth": {
+            "gain": 73,
+            "loss": 2,
+            "net": 71,
+            "worst": 70
+          },
+          "at_probe": 66,
+          "calls": {
+            "84": 192
+          },
+          "covered": 132,
+          "full": 111,
+          "hit": [
+            135,
+            127,
+            116
+          ],
+          "identifies": 152,
+          "median_first": 37.0,
+          "median_retained": 78.0,
+          "prior": [
+            76,
+            59,
+            45
+          ],
+          "residual_one": 171
+        },
+        "comparison": {
+          "actions": 31,
+          "answers": 33,
+          "covered": {
+            "gain": 7,
+            "loss": 7,
+            "net": 0,
+            "worst": -1
+          },
+          "full": {
+            "gain": 10,
+            "loss": 8,
+            "net": 2,
+            "worst": 1
+          },
+          "hit": [
+            {
+              "gain": 7,
+              "loss": 7,
+              "net": 0,
+              "worst": -1
+            },
+            {
+              "gain": 11,
+              "loss": 9,
+              "net": 2,
+              "worst": 1
+            },
+            {
+              "gain": 11,
+              "loss": 9,
+              "net": 2,
+              "worst": 1
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 77,
+            "loss": 2,
+            "net": 75,
+            "worst": 74
+          },
+          "at_probe": 43,
+          "calls": {
+            "84": 192
+          },
+          "covered": 121,
+          "full": 103,
+          "hit": [
+            118,
+            114,
+            104
+          ],
+          "identifies": 152,
+          "median_first": 56,
+          "median_retained": 78.0,
+          "prior": [
+            52,
+            41,
+            29
+          ],
+          "residual_one": 170
+        },
+        "repair": {
+          "actions": 45,
+          "answers": 74,
+          "covered": {
+            "gain": 16,
+            "loss": 5,
+            "net": 11,
+            "worst": 10
+          },
+          "full": {
+            "gain": 16,
+            "loss": 8,
+            "net": 8,
+            "worst": 7
+          },
+          "hit": [
+            {
+              "gain": 22,
+              "loss": 5,
+              "net": 17,
+              "worst": 16
+            },
+            {
+              "gain": 24,
+              "loss": 11,
+              "net": 13,
+              "worst": 12
+            },
+            {
+              "gain": 21,
+              "loss": 9,
+              "net": 12,
+              "worst": 11
+            }
+          ]
+        }
+      },
+      "solo": {
+        "clean": {
+          "after_growth": {
+            "gain": 67,
+            "loss": 2,
+            "net": 65,
+            "worst": 64
+          },
+          "at_probe": 88,
+          "calls": {
+            "84": 192
+          },
+          "covered": 142,
+          "full": 122,
+          "hit": [
+            139,
+            136,
+            128
+          ],
+          "identifies": 157,
+          "median_first": 32.0,
+          "median_retained": 77.0,
+          "prior": [
+            90,
+            75,
+            63
+          ],
+          "residual_one": 176
+        },
+        "comparison": {
+          "actions": 38,
+          "answers": 48,
+          "covered": {
+            "gain": 7,
+            "loss": 17,
+            "net": -10,
+            "worst": -11
+          },
+          "full": {
+            "gain": 13,
+            "loss": 22,
+            "net": -9,
+            "worst": -10
+          },
+          "hit": [
+            {
+              "gain": 11,
+              "loss": 15,
+              "net": -4,
+              "worst": -5
+            },
+            {
+              "gain": 14,
+              "loss": 21,
+              "net": -7,
+              "worst": -8
+            },
+            {
+              "gain": 11,
+              "loss": 21,
+              "net": -10,
+              "worst": -11
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 77,
+            "loss": 1,
+            "net": 76,
+            "worst": 75
+          },
+          "at_probe": 63,
+          "calls": {
+            "84": 192
+          },
+          "covered": 135,
+          "full": 115,
+          "hit": [
+            129,
+            124,
+            115
+          ],
+          "identifies": 154,
+          "median_first": 51,
+          "median_retained": 77.0,
+          "prior": [
+            63,
+            56,
+            39
+          ],
+          "residual_one": 172
+        },
+        "repair": {
+          "actions": 49,
+          "answers": 65,
+          "covered": {
+            "gain": 15,
+            "loss": 8,
+            "net": 7,
+            "worst": 6
+          },
+          "full": {
+            "gain": 19,
+            "loss": 12,
+            "net": 7,
+            "worst": 6
+          },
+          "hit": [
+            {
+              "gain": 20,
+              "loss": 10,
+              "net": 10,
+              "worst": 9
+            },
+            {
+              "gain": 21,
+              "loss": 9,
+              "net": 12,
+              "worst": 11
+            },
+            {
+              "gain": 22,
+              "loss": 9,
+              "net": 13,
+              "worst": 12
+            }
+          ]
+        }
+      },
+      "static": {
+        "clean": {
+          "after_growth": {
+            "gain": 34,
+            "loss": 2,
+            "net": 32,
+            "worst": 31
+          },
+          "at_probe": 33,
+          "calls": {
+            "84": 192
+          },
+          "covered": 69,
+          "full": 41,
+          "hit": [
+            83,
+            69,
+            52
+          ],
+          "identifies": 154,
+          "median_first": 38,
+          "median_retained": 74.0,
+          "prior": [
+            47,
+            42,
+            20
+          ],
+          "residual_one": 171
+        },
+        "comparison": {
+          "actions": 52,
+          "answers": 116,
+          "covered": {
+            "gain": 63,
+            "loss": 0,
+            "net": 63,
+            "worst": 62
+          },
+          "full": {
+            "gain": 74,
+            "loss": 2,
+            "net": 72,
+            "worst": 71
+          },
+          "hit": [
+            {
+              "gain": 56,
+              "loss": 4,
+              "net": 52,
+              "worst": 51
+            },
+            {
+              "gain": 67,
+              "loss": 7,
+              "net": 60,
+              "worst": 59
+            },
+            {
+              "gain": 71,
+              "loss": 5,
+              "net": 66,
+              "worst": 65
+            }
+          ]
+        },
+        "dirty": {
+          "after_growth": {
+            "gain": 31,
+            "loss": 0,
+            "net": 31,
+            "worst": 30
+          },
+          "at_probe": 37,
+          "calls": {
+            "84": 192
+          },
+          "covered": 68,
+          "full": 38,
+          "hit": [
+            76,
+            65,
+            49
+          ],
+          "identifies": 148,
+          "median_first": 36.0,
+          "median_retained": 74.0,
+          "prior": [
+            43,
+            35,
+            18
+          ],
+          "residual_one": 165
+        },
+        "repair": {
+          "actions": 36,
+          "answers": 84,
+          "covered": {
+            "gain": 6,
+            "loss": 5,
+            "net": 1,
+            "worst": 0
+          },
+          "full": {
+            "gain": 8,
+            "loss": 5,
+            "net": 3,
+            "worst": 2
+          },
+          "hit": [
+            {
+              "gain": 12,
+              "loss": 5,
+              "net": 7,
+              "worst": 6
+            },
+            {
+              "gain": 11,
+              "loss": 7,
+              "net": 4,
+              "worst": 3
+            },
+            {
+              "gain": 9,
+              "loss": 6,
+              "net": 3,
+              "worst": 2
+            }
+          ]
+        }
+      }
+    },
+    "seed": 503102001,
+    "sha256": "195614c77bcc526fb847907e78e7254764ad79b3f9478fddbf91a2a6f5f5f520",
+    "training": "ada8b6a3f9fe82c11e1486e2f78d9130987ad29eb6630ea0263d57311ac6925e",
+    "versions": [
+      "2.15.0",
+      "2.5.5"
+    ]
+  }
+]

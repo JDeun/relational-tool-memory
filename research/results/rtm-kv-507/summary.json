@@ -1,0 +1,3970 @@
+{
+  "06": [
+    {
+      "budget": {
+        "calibration_per_backbone": 27328,
+        "calls": {
+          "check": 16,
+          "observed": 48,
+          "target": 32
+        },
+        "full": 13776,
+        "initial_all": 27496,
+        "old_cache_kv_bytes": 112852992,
+        "prefix": 5180,
+        "prefix_patch_bytes": 42532864,
+        "slot": 8192,
+        "sparse": 2177,
+        "sparse_patch_bytes": 17932288
+      },
+      "changes": {
+        "delta": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "direct": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": -12,
+              "leave_one_min": -12,
+              "loss": 12
+            },
+            "match": {
+              "gain": 12,
+              "gap": 12,
+              "leave_one_min": 11,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": -7,
+              "leave_one_min": -7,
+              "loss": 7
+            },
+            "related": {
+              "gain": 0,
+              "gap": -8,
+              "leave_one_min": -8,
+              "loss": 8
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": -5,
+              "leave_one_min": -5,
+              "loss": 5
+            },
+            "match": {
+              "gain": 5,
+              "gap": 5,
+              "leave_one_min": 4,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": -3,
+              "leave_one_min": -3,
+              "loss": 3
+            },
+            "related": {
+              "gain": 0,
+              "gap": -3,
+              "leave_one_min": -3,
+              "loss": 3
+            }
+          }
+        },
+        "full": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "nearest": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "old": {
+          "all": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 2,
+              "gap": 2,
+              "leave_one_min": 1,
+              "loss": 0
+            },
+            "other": {
+              "gain": 1,
+              "gap": 0,
+              "leave_one_min": -1,
+              "loss": 1
+            },
+            "related": {
+              "gain": 1,
+              "gap": 1,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 2,
+              "gap": 2,
+              "leave_one_min": 1,
+              "loss": 0
+            },
+            "other": {
+              "gain": 1,
+              "gap": 0,
+              "leave_one_min": -1,
+              "loss": 1
+            },
+            "related": {
+              "gain": 1,
+              "gap": 1,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "prefix": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "random": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "removed": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "reverse": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        }
+      },
+      "checks": {
+        "first_attention_min": 0.07257278263568878,
+        "first_kv_max": 0.0,
+        "global_layers_max": [
+          1.6140995338997058e-07,
+          2.485549903635374e-06,
+          3.824322082062924e-06
+        ],
+        "hf_max": 0.0,
+        "logit_max": 0.0,
+        "outside_max": 0.0,
+        "vocab_argmax_differences": 0
+      },
+      "gates": {
+        "actual": false,
+        "exact": true,
+        "recovery": false
+      },
+      "length": {
+        "extra": 3,
+        "full": 1792,
+        "match": true,
+        "prefix": 728
+      },
+      "repeat": 0,
+      "route_difference": {
+        "delta": {
+          "different": 8,
+          "switched": 147
+        },
+        "nearest": {
+          "different": 8,
+          "switched": 150
+        },
+        "random": {
+          "different": 8,
+          "switched": 696
+        },
+        "removed": {
+          "different": 1,
+          "switched": 12
+        },
+        "reverse": {
+          "different": 1,
+          "switched": 12
+        }
+      },
+      "scores": {
+        "delta": {
+          "all": {
+            "both": 4,
+            "match": 16,
+            "other": 9,
+            "related": 8
+          },
+          "edits": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 1,
+            "match": 8,
+            "other": 4,
+            "related": 3
+          }
+        },
+        "direct": {
+          "all": {
+            "both": 16,
+            "match": 4,
+            "other": 16,
+            "related": 16
+          },
+          "edits": {
+            "both": 8,
+            "match": 3,
+            "other": 8,
+            "related": 8
+          },
+          "unchanged": {
+            "both": 8,
+            "match": 1,
+            "other": 8,
+            "related": 8
+          }
+        },
+        "full": {
+          "all": {
+            "both": 4,
+            "match": 16,
+            "other": 9,
+            "related": 8
+          },
+          "edits": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 1,
+            "match": 8,
+            "other": 4,
+            "related": 3
+          }
+        },
+        "linked": {
+          "all": {
+            "both": 4,
+            "match": 16,
+            "other": 9,
+            "related": 8
+          },
+          "edits": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 1,
+            "match": 8,
+            "other": 4,
+            "related": 3
+          }
+        },
+        "nearest": {
+          "all": {
+            "both": 4,
+            "match": 16,
+            "other": 9,
+            "related": 8
+          },
+          "edits": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 1,
+            "match": 8,
+            "other": 4,
+            "related": 3
+          }
+        },
+        "old": {
+          "all": {
+            "both": 3,
+            "match": 14,
+            "other": 9,
+            "related": 7
+          },
+          "edits": {
+            "both": 2,
+            "match": 6,
+            "other": 5,
+            "related": 4
+          },
+          "unchanged": {
+            "both": 1,
+            "match": 8,
+            "other": 4,
+            "related": 3
+          }
+        },
+        "prefix": {
+          "all": {
+            "both": 4,
+            "match": 16,
+            "other": 9,
+            "related": 8
+          },
+          "edits": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 1,
+            "match": 8,
+            "other": 4,
+            "related": 3
+          }
+        },
+        "random": {
+          "all": {
+            "both": 4,
+            "match": 16,
+            "other": 9,
+            "related": 8
+          },
+          "edits": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 1,
+            "match": 8,
+            "other": 4,
+            "related": 3
+          }
+        },
+        "removed": {
+          "all": {
+            "both": 4,
+            "match": 16,
+            "other": 9,
+            "related": 8
+          },
+          "edits": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 1,
+            "match": 8,
+            "other": 4,
+            "related": 3
+          }
+        },
+        "reverse": {
+          "all": {
+            "both": 4,
+            "match": 16,
+            "other": 9,
+            "related": 8
+          },
+          "edits": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 1,
+            "match": 8,
+            "other": 4,
+            "related": 3
+          }
+        }
+      },
+      "versus_old": {
+        "delta": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 2,
+            "gap": 2,
+            "leave_one_min": 1,
+            "loss": 0
+          },
+          "other": {
+            "gain": 1,
+            "gap": 0,
+            "leave_one_min": -1,
+            "loss": 1
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "direct": {
+          "both": {
+            "gain": 6,
+            "gap": 6,
+            "leave_one_min": 5,
+            "loss": 0
+          },
+          "match": {
+            "gain": 1,
+            "gap": -3,
+            "leave_one_min": -4,
+            "loss": 4
+          },
+          "other": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          },
+          "related": {
+            "gain": 4,
+            "gap": 4,
+            "leave_one_min": 3,
+            "loss": 0
+          }
+        },
+        "full": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 2,
+            "gap": 2,
+            "leave_one_min": 1,
+            "loss": 0
+          },
+          "other": {
+            "gain": 1,
+            "gap": 0,
+            "leave_one_min": -1,
+            "loss": 1
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "linked": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 2,
+            "gap": 2,
+            "leave_one_min": 1,
+            "loss": 0
+          },
+          "other": {
+            "gain": 1,
+            "gap": 0,
+            "leave_one_min": -1,
+            "loss": 1
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "nearest": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 2,
+            "gap": 2,
+            "leave_one_min": 1,
+            "loss": 0
+          },
+          "other": {
+            "gain": 1,
+            "gap": 0,
+            "leave_one_min": -1,
+            "loss": 1
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "prefix": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 2,
+            "gap": 2,
+            "leave_one_min": 1,
+            "loss": 0
+          },
+          "other": {
+            "gain": 1,
+            "gap": 0,
+            "leave_one_min": -1,
+            "loss": 1
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "random": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 2,
+            "gap": 2,
+            "leave_one_min": 1,
+            "loss": 0
+          },
+          "other": {
+            "gain": 1,
+            "gap": 0,
+            "leave_one_min": -1,
+            "loss": 1
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "removed": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 2,
+            "gap": 2,
+            "leave_one_min": 1,
+            "loss": 0
+          },
+          "other": {
+            "gain": 1,
+            "gap": 0,
+            "leave_one_min": -1,
+            "loss": 1
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "reverse": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 2,
+            "gap": 2,
+            "leave_one_min": 1,
+            "loss": 0
+          },
+          "other": {
+            "gain": 1,
+            "gap": 0,
+            "leave_one_min": -1,
+            "loss": 1
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        }
+      }
+    },
+    {
+      "budget": {
+        "calibration_per_backbone": 27328,
+        "calls": {
+          "check": 16,
+          "observed": 48,
+          "target": 32
+        },
+        "full": 13748,
+        "initial_all": 27580,
+        "old_cache_kv_bytes": 112623616,
+        "prefix": 5152,
+        "prefix_patch_bytes": 42303488,
+        "slot": 8192,
+        "sparse": 2176,
+        "sparse_patch_bytes": 17924096
+      },
+      "changes": {
+        "delta": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "direct": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": -9,
+              "leave_one_min": -9,
+              "loss": 9
+            },
+            "match": {
+              "gain": 9,
+              "gap": 9,
+              "leave_one_min": 8,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": -6,
+              "leave_one_min": -6,
+              "loss": 6
+            },
+            "related": {
+              "gain": 0,
+              "gap": -6,
+              "leave_one_min": -6,
+              "loss": 6
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": -4,
+              "leave_one_min": -4,
+              "loss": 4
+            },
+            "match": {
+              "gain": 4,
+              "gap": 4,
+              "leave_one_min": 3,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": -3,
+              "leave_one_min": -3,
+              "loss": 3
+            },
+            "related": {
+              "gain": 0,
+              "gap": -3,
+              "leave_one_min": -3,
+              "loss": 3
+            }
+          }
+        },
+        "full": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "nearest": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "old": {
+          "all": {
+            "both": {
+              "gain": 3,
+              "gap": 3,
+              "leave_one_min": 2,
+              "loss": 0
+            },
+            "match": {
+              "gain": 3,
+              "gap": 3,
+              "leave_one_min": 2,
+              "loss": 0
+            },
+            "other": {
+              "gain": 1,
+              "gap": 1,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 3,
+              "gap": 3,
+              "leave_one_min": 2,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 3,
+              "gap": 3,
+              "leave_one_min": 2,
+              "loss": 0
+            },
+            "match": {
+              "gain": 3,
+              "gap": 3,
+              "leave_one_min": 2,
+              "loss": 0
+            },
+            "other": {
+              "gain": 1,
+              "gap": 1,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 3,
+              "gap": 3,
+              "leave_one_min": 2,
+              "loss": 0
+            }
+          }
+        },
+        "prefix": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "random": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "removed": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "reverse": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        }
+      },
+      "checks": {
+        "first_attention_min": 0.07259812206029892,
+        "first_kv_max": 0.0,
+        "global_layers_max": [
+          1.6140995338997058e-07,
+          2.485549903635374e-06,
+          3.824322082062924e-06
+        ],
+        "hf_max": 0.0,
+        "logit_max": 3.4695956401264993e-06,
+        "outside_max": 0.0,
+        "vocab_argmax_differences": 0
+      },
+      "gates": {
+        "actual": false,
+        "exact": true,
+        "recovery": false
+      },
+      "length": {
+        "extra": 3,
+        "full": 1820,
+        "match": true,
+        "prefix": 728
+      },
+      "repeat": 1,
+      "route_difference": {
+        "delta": {
+          "different": 8,
+          "switched": 159
+        },
+        "nearest": {
+          "different": 8,
+          "switched": 171
+        },
+        "random": {
+          "different": 8,
+          "switched": 777
+        },
+        "removed": {
+          "different": 0,
+          "switched": 0
+        },
+        "reverse": {
+          "different": 1,
+          "switched": 6
+        }
+      },
+      "scores": {
+        "delta": {
+          "all": {
+            "both": 7,
+            "match": 16,
+            "other": 10,
+            "related": 10
+          },
+          "edits": {
+            "both": 4,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          }
+        },
+        "direct": {
+          "all": {
+            "both": 16,
+            "match": 7,
+            "other": 16,
+            "related": 16
+          },
+          "edits": {
+            "both": 8,
+            "match": 4,
+            "other": 8,
+            "related": 8
+          },
+          "unchanged": {
+            "both": 8,
+            "match": 3,
+            "other": 8,
+            "related": 8
+          }
+        },
+        "full": {
+          "all": {
+            "both": 7,
+            "match": 16,
+            "other": 10,
+            "related": 10
+          },
+          "edits": {
+            "both": 4,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          }
+        },
+        "linked": {
+          "all": {
+            "both": 7,
+            "match": 16,
+            "other": 10,
+            "related": 10
+          },
+          "edits": {
+            "both": 4,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          }
+        },
+        "nearest": {
+          "all": {
+            "both": 7,
+            "match": 16,
+            "other": 10,
+            "related": 10
+          },
+          "edits": {
+            "both": 4,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          }
+        },
+        "old": {
+          "all": {
+            "both": 4,
+            "match": 13,
+            "other": 9,
+            "related": 7
+          },
+          "edits": {
+            "both": 1,
+            "match": 5,
+            "other": 4,
+            "related": 2
+          },
+          "unchanged": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          }
+        },
+        "prefix": {
+          "all": {
+            "both": 7,
+            "match": 16,
+            "other": 10,
+            "related": 10
+          },
+          "edits": {
+            "both": 4,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          }
+        },
+        "random": {
+          "all": {
+            "both": 7,
+            "match": 16,
+            "other": 10,
+            "related": 10
+          },
+          "edits": {
+            "both": 4,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          }
+        },
+        "removed": {
+          "all": {
+            "both": 7,
+            "match": 16,
+            "other": 10,
+            "related": 10
+          },
+          "edits": {
+            "both": 4,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          }
+        },
+        "reverse": {
+          "all": {
+            "both": 7,
+            "match": 16,
+            "other": 10,
+            "related": 10
+          },
+          "edits": {
+            "both": 4,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          }
+        }
+      },
+      "versus_old": {
+        "delta": {
+          "both": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          },
+          "match": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          },
+          "other": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "related": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          }
+        },
+        "direct": {
+          "both": {
+            "gain": 7,
+            "gap": 7,
+            "leave_one_min": 6,
+            "loss": 0
+          },
+          "match": {
+            "gain": 3,
+            "gap": -1,
+            "leave_one_min": -2,
+            "loss": 4
+          },
+          "other": {
+            "gain": 4,
+            "gap": 4,
+            "leave_one_min": 3,
+            "loss": 0
+          },
+          "related": {
+            "gain": 6,
+            "gap": 6,
+            "leave_one_min": 5,
+            "loss": 0
+          }
+        },
+        "full": {
+          "both": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          },
+          "match": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          },
+          "other": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "related": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          }
+        },
+        "linked": {
+          "both": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          },
+          "match": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          },
+          "other": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "related": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          }
+        },
+        "nearest": {
+          "both": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          },
+          "match": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          },
+          "other": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "related": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          }
+        },
+        "prefix": {
+          "both": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          },
+          "match": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          },
+          "other": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "related": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          }
+        },
+        "random": {
+          "both": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          },
+          "match": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          },
+          "other": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "related": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          }
+        },
+        "removed": {
+          "both": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          },
+          "match": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          },
+          "other": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "related": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          }
+        },
+        "reverse": {
+          "both": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          },
+          "match": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          },
+          "other": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "related": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          }
+        }
+      }
+    }
+  ],
+  "17": [
+    {
+      "budget": {
+        "calibration_per_backbone": 27328,
+        "calls": {
+          "check": 16,
+          "observed": 48,
+          "target": 32
+        },
+        "full": 13776,
+        "initial_all": 27496,
+        "old_cache_kv_bytes": 112852992,
+        "prefix": 5180,
+        "prefix_patch_bytes": 42631168,
+        "slot": 8192,
+        "sparse": 2177,
+        "sparse_patch_bytes": 18030592
+      },
+      "changes": {
+        "delta": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "direct": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": -12,
+              "leave_one_min": -12,
+              "loss": 12
+            },
+            "match": {
+              "gain": 12,
+              "gap": 12,
+              "leave_one_min": 11,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": -8,
+              "leave_one_min": -8,
+              "loss": 8
+            },
+            "related": {
+              "gain": 0,
+              "gap": -8,
+              "leave_one_min": -8,
+              "loss": 8
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": -6,
+              "leave_one_min": -6,
+              "loss": 6
+            },
+            "match": {
+              "gain": 6,
+              "gap": 6,
+              "leave_one_min": 5,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": -4,
+              "leave_one_min": -4,
+              "loss": 4
+            },
+            "related": {
+              "gain": 0,
+              "gap": -4,
+              "leave_one_min": -4,
+              "loss": 4
+            }
+          }
+        },
+        "full": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "nearest": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "old": {
+          "all": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 2,
+              "gap": 2,
+              "leave_one_min": 1,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": -1,
+              "leave_one_min": -1,
+              "loss": 1
+            },
+            "related": {
+              "gain": 1,
+              "gap": 1,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 2,
+              "gap": 2,
+              "leave_one_min": 1,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": -1,
+              "leave_one_min": -1,
+              "loss": 1
+            },
+            "related": {
+              "gain": 1,
+              "gap": 1,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "prefix": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "random": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": -1,
+              "leave_one_min": -1,
+              "loss": 1
+            },
+            "match": {
+              "gain": 1,
+              "gap": 1,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": -1,
+              "leave_one_min": -1,
+              "loss": 1
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": -1,
+              "leave_one_min": -1,
+              "loss": 1
+            },
+            "match": {
+              "gain": 1,
+              "gap": 1,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": -1,
+              "leave_one_min": -1,
+              "loss": 1
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "removed": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "reverse": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        }
+      },
+      "checks": {
+        "first_attention_min": 0.14587461948394775,
+        "first_kv_max": 0.0,
+        "global_layers_max": [
+          5.379736377546825e-07,
+          1.8773322616571329e-06,
+          2.505717346461496e-06
+        ],
+        "hf_max": 0.0,
+        "logit_max": 0.0,
+        "outside_max": 0.0,
+        "vocab_argmax_differences": 0
+      },
+      "gates": {
+        "actual": false,
+        "exact": true,
+        "recovery": false
+      },
+      "length": {
+        "extra": 3,
+        "full": 1792,
+        "match": true,
+        "prefix": 728
+      },
+      "repeat": 0,
+      "route_difference": {
+        "delta": {
+          "different": 8,
+          "switched": 96
+        },
+        "nearest": {
+          "different": 8,
+          "switched": 228
+        },
+        "random": {
+          "different": 8,
+          "switched": 672
+        },
+        "removed": {
+          "different": 0,
+          "switched": 0
+        },
+        "reverse": {
+          "different": 1,
+          "switched": 12
+        }
+      },
+      "scores": {
+        "delta": {
+          "all": {
+            "both": 4,
+            "match": 16,
+            "other": 8,
+            "related": 8
+          },
+          "edits": {
+            "both": 2,
+            "match": 8,
+            "other": 4,
+            "related": 4
+          },
+          "unchanged": {
+            "both": 2,
+            "match": 8,
+            "other": 4,
+            "related": 4
+          }
+        },
+        "direct": {
+          "all": {
+            "both": 16,
+            "match": 4,
+            "other": 16,
+            "related": 16
+          },
+          "edits": {
+            "both": 8,
+            "match": 2,
+            "other": 8,
+            "related": 8
+          },
+          "unchanged": {
+            "both": 8,
+            "match": 2,
+            "other": 8,
+            "related": 8
+          }
+        },
+        "full": {
+          "all": {
+            "both": 4,
+            "match": 16,
+            "other": 8,
+            "related": 8
+          },
+          "edits": {
+            "both": 2,
+            "match": 8,
+            "other": 4,
+            "related": 4
+          },
+          "unchanged": {
+            "both": 2,
+            "match": 8,
+            "other": 4,
+            "related": 4
+          }
+        },
+        "linked": {
+          "all": {
+            "both": 4,
+            "match": 16,
+            "other": 8,
+            "related": 8
+          },
+          "edits": {
+            "both": 2,
+            "match": 8,
+            "other": 4,
+            "related": 4
+          },
+          "unchanged": {
+            "both": 2,
+            "match": 8,
+            "other": 4,
+            "related": 4
+          }
+        },
+        "nearest": {
+          "all": {
+            "both": 4,
+            "match": 16,
+            "other": 8,
+            "related": 8
+          },
+          "edits": {
+            "both": 2,
+            "match": 8,
+            "other": 4,
+            "related": 4
+          },
+          "unchanged": {
+            "both": 2,
+            "match": 8,
+            "other": 4,
+            "related": 4
+          }
+        },
+        "old": {
+          "all": {
+            "both": 3,
+            "match": 14,
+            "other": 9,
+            "related": 7
+          },
+          "edits": {
+            "both": 1,
+            "match": 6,
+            "other": 5,
+            "related": 3
+          },
+          "unchanged": {
+            "both": 2,
+            "match": 8,
+            "other": 4,
+            "related": 4
+          }
+        },
+        "prefix": {
+          "all": {
+            "both": 4,
+            "match": 16,
+            "other": 8,
+            "related": 8
+          },
+          "edits": {
+            "both": 2,
+            "match": 8,
+            "other": 4,
+            "related": 4
+          },
+          "unchanged": {
+            "both": 2,
+            "match": 8,
+            "other": 4,
+            "related": 4
+          }
+        },
+        "random": {
+          "all": {
+            "both": 5,
+            "match": 15,
+            "other": 9,
+            "related": 8
+          },
+          "edits": {
+            "both": 3,
+            "match": 7,
+            "other": 5,
+            "related": 4
+          },
+          "unchanged": {
+            "both": 2,
+            "match": 8,
+            "other": 4,
+            "related": 4
+          }
+        },
+        "removed": {
+          "all": {
+            "both": 4,
+            "match": 16,
+            "other": 8,
+            "related": 8
+          },
+          "edits": {
+            "both": 2,
+            "match": 8,
+            "other": 4,
+            "related": 4
+          },
+          "unchanged": {
+            "both": 2,
+            "match": 8,
+            "other": 4,
+            "related": 4
+          }
+        },
+        "reverse": {
+          "all": {
+            "both": 4,
+            "match": 16,
+            "other": 8,
+            "related": 8
+          },
+          "edits": {
+            "both": 2,
+            "match": 8,
+            "other": 4,
+            "related": 4
+          },
+          "unchanged": {
+            "both": 2,
+            "match": 8,
+            "other": 4,
+            "related": 4
+          }
+        }
+      },
+      "versus_old": {
+        "delta": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 2,
+            "gap": 2,
+            "leave_one_min": 1,
+            "loss": 0
+          },
+          "other": {
+            "gain": 0,
+            "gap": -1,
+            "leave_one_min": -1,
+            "loss": 1
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "direct": {
+          "both": {
+            "gain": 7,
+            "gap": 7,
+            "leave_one_min": 6,
+            "loss": 0
+          },
+          "match": {
+            "gain": 1,
+            "gap": -4,
+            "leave_one_min": -5,
+            "loss": 5
+          },
+          "other": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          },
+          "related": {
+            "gain": 5,
+            "gap": 5,
+            "leave_one_min": 4,
+            "loss": 0
+          }
+        },
+        "full": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 2,
+            "gap": 2,
+            "leave_one_min": 1,
+            "loss": 0
+          },
+          "other": {
+            "gain": 0,
+            "gap": -1,
+            "leave_one_min": -1,
+            "loss": 1
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "linked": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 2,
+            "gap": 2,
+            "leave_one_min": 1,
+            "loss": 0
+          },
+          "other": {
+            "gain": 0,
+            "gap": -1,
+            "leave_one_min": -1,
+            "loss": 1
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "nearest": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 2,
+            "gap": 2,
+            "leave_one_min": 1,
+            "loss": 0
+          },
+          "other": {
+            "gain": 0,
+            "gap": -1,
+            "leave_one_min": -1,
+            "loss": 1
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "prefix": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 2,
+            "gap": 2,
+            "leave_one_min": 1,
+            "loss": 0
+          },
+          "other": {
+            "gain": 0,
+            "gap": -1,
+            "leave_one_min": -1,
+            "loss": 1
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "random": {
+          "both": {
+            "gain": 2,
+            "gap": 2,
+            "leave_one_min": 1,
+            "loss": 0
+          },
+          "match": {
+            "gain": 2,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 1
+          },
+          "other": {
+            "gain": 1,
+            "gap": 0,
+            "leave_one_min": -1,
+            "loss": 1
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "removed": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 2,
+            "gap": 2,
+            "leave_one_min": 1,
+            "loss": 0
+          },
+          "other": {
+            "gain": 0,
+            "gap": -1,
+            "leave_one_min": -1,
+            "loss": 1
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "reverse": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 2,
+            "gap": 2,
+            "leave_one_min": 1,
+            "loss": 0
+          },
+          "other": {
+            "gain": 0,
+            "gap": -1,
+            "leave_one_min": -1,
+            "loss": 1
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        }
+      }
+    },
+    {
+      "budget": {
+        "calibration_per_backbone": 27328,
+        "calls": {
+          "check": 16,
+          "observed": 48,
+          "target": 32
+        },
+        "full": 13748,
+        "initial_all": 27580,
+        "old_cache_kv_bytes": 112623616,
+        "prefix": 5152,
+        "prefix_patch_bytes": 42401792,
+        "slot": 8192,
+        "sparse": 2176,
+        "sparse_patch_bytes": 18022400
+      },
+      "changes": {
+        "delta": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "direct": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": -9,
+              "leave_one_min": -9,
+              "loss": 9
+            },
+            "match": {
+              "gain": 9,
+              "gap": 9,
+              "leave_one_min": 8,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": -6,
+              "leave_one_min": -6,
+              "loss": 6
+            },
+            "related": {
+              "gain": 0,
+              "gap": -5,
+              "leave_one_min": -5,
+              "loss": 5
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": -4,
+              "leave_one_min": -4,
+              "loss": 4
+            },
+            "match": {
+              "gain": 4,
+              "gap": 4,
+              "leave_one_min": 3,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": -3,
+              "leave_one_min": -3,
+              "loss": 3
+            },
+            "related": {
+              "gain": 0,
+              "gap": -3,
+              "leave_one_min": -3,
+              "loss": 3
+            }
+          }
+        },
+        "full": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "nearest": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "old": {
+          "all": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 1,
+              "gap": 1,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 1,
+              "gap": 1,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 1,
+              "gap": 1,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 1,
+              "gap": 1,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 1,
+              "gap": 1,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "prefix": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "random": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "removed": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        },
+        "reverse": {
+          "all": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          },
+          "edits": {
+            "both": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "match": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "other": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            },
+            "related": {
+              "gain": 0,
+              "gap": 0,
+              "leave_one_min": 0,
+              "loss": 0
+            }
+          }
+        }
+      },
+      "checks": {
+        "first_attention_min": 0.14603187143802643,
+        "first_kv_max": 0.0,
+        "global_layers_max": [
+          5.379736377546825e-07,
+          1.8773322616571329e-06,
+          2.505717346461496e-06
+        ],
+        "hf_max": 0.0,
+        "logit_max": 1.8486393855710048e-06,
+        "outside_max": 0.0,
+        "vocab_argmax_differences": 0
+      },
+      "gates": {
+        "actual": false,
+        "exact": true,
+        "recovery": false
+      },
+      "length": {
+        "extra": 3,
+        "full": 1820,
+        "match": true,
+        "prefix": 728
+      },
+      "repeat": 1,
+      "route_difference": {
+        "delta": {
+          "different": 8,
+          "switched": 93
+        },
+        "nearest": {
+          "different": 8,
+          "switched": 261
+        },
+        "random": {
+          "different": 8,
+          "switched": 783
+        },
+        "removed": {
+          "different": 1,
+          "switched": 9
+        },
+        "reverse": {
+          "different": 1,
+          "switched": 9
+        }
+      },
+      "scores": {
+        "delta": {
+          "all": {
+            "both": 7,
+            "match": 16,
+            "other": 10,
+            "related": 11
+          },
+          "edits": {
+            "both": 4,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 6
+          }
+        },
+        "direct": {
+          "all": {
+            "both": 16,
+            "match": 7,
+            "other": 16,
+            "related": 16
+          },
+          "edits": {
+            "both": 8,
+            "match": 4,
+            "other": 8,
+            "related": 8
+          },
+          "unchanged": {
+            "both": 8,
+            "match": 3,
+            "other": 8,
+            "related": 8
+          }
+        },
+        "full": {
+          "all": {
+            "both": 7,
+            "match": 16,
+            "other": 10,
+            "related": 11
+          },
+          "edits": {
+            "both": 4,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 6
+          }
+        },
+        "linked": {
+          "all": {
+            "both": 7,
+            "match": 16,
+            "other": 10,
+            "related": 11
+          },
+          "edits": {
+            "both": 4,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 6
+          }
+        },
+        "nearest": {
+          "all": {
+            "both": 7,
+            "match": 16,
+            "other": 10,
+            "related": 11
+          },
+          "edits": {
+            "both": 4,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 6
+          }
+        },
+        "old": {
+          "all": {
+            "both": 6,
+            "match": 15,
+            "other": 10,
+            "related": 10
+          },
+          "edits": {
+            "both": 3,
+            "match": 7,
+            "other": 5,
+            "related": 4
+          },
+          "unchanged": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 6
+          }
+        },
+        "prefix": {
+          "all": {
+            "both": 7,
+            "match": 16,
+            "other": 10,
+            "related": 11
+          },
+          "edits": {
+            "both": 4,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 6
+          }
+        },
+        "random": {
+          "all": {
+            "both": 7,
+            "match": 16,
+            "other": 10,
+            "related": 11
+          },
+          "edits": {
+            "both": 4,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 6
+          }
+        },
+        "removed": {
+          "all": {
+            "both": 7,
+            "match": 16,
+            "other": 10,
+            "related": 11
+          },
+          "edits": {
+            "both": 4,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 6
+          }
+        },
+        "reverse": {
+          "all": {
+            "both": 7,
+            "match": 16,
+            "other": 10,
+            "related": 11
+          },
+          "edits": {
+            "both": 4,
+            "match": 8,
+            "other": 5,
+            "related": 5
+          },
+          "unchanged": {
+            "both": 3,
+            "match": 8,
+            "other": 5,
+            "related": 6
+          }
+        }
+      },
+      "versus_old": {
+        "delta": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "other": {
+            "gain": 0,
+            "gap": 0,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "direct": {
+          "both": {
+            "gain": 5,
+            "gap": 5,
+            "leave_one_min": 4,
+            "loss": 0
+          },
+          "match": {
+            "gain": 1,
+            "gap": -3,
+            "leave_one_min": -4,
+            "loss": 4
+          },
+          "other": {
+            "gain": 3,
+            "gap": 3,
+            "leave_one_min": 2,
+            "loss": 0
+          },
+          "related": {
+            "gain": 4,
+            "gap": 4,
+            "leave_one_min": 3,
+            "loss": 0
+          }
+        },
+        "full": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "other": {
+            "gain": 0,
+            "gap": 0,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "linked": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "other": {
+            "gain": 0,
+            "gap": 0,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "nearest": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "other": {
+            "gain": 0,
+            "gap": 0,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "prefix": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "other": {
+            "gain": 0,
+            "gap": 0,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "random": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "other": {
+            "gain": 0,
+            "gap": 0,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "removed": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "other": {
+            "gain": 0,
+            "gap": 0,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        },
+        "reverse": {
+          "both": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "match": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "other": {
+            "gain": 0,
+            "gap": 0,
+            "leave_one_min": 0,
+            "loss": 0
+          },
+          "related": {
+            "gain": 1,
+            "gap": 1,
+            "leave_one_min": 0,
+            "loss": 0
+          }
+        }
+      }
+    }
+  ]
+}

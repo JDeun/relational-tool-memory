@@ -1,0 +1,10 @@
+{
+  "archive": "8911a063de780298cc063a56ba4e25e0df55dcd796b6cf5c9c4f7913463f5233",
+  "cases": 2048,
+  "commitment": "7ad91f6add2ccda159025f356947f5645ec841e0f12f1898c5d7a97065f4eeb2",
+  "forecasts": "bbdce1822b8043abdf43e278a21ea653472cae6a9b1837894fdca8afe5e28741",
+  "runs": [
+    705,
+    706
+  ]
+}

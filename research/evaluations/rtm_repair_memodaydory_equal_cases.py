@@ -1,0 +1,148 @@
+"""Fictional bilingual tool reports varying a measurement and one category."""
+
+ROWS = (
+    (
+        (
+            "Does the weather API predict less than 2 h of sunshine?",
+            "Is the wind expected to come from the east?",
+            "The forecast gives 95 min of sunshine and wind from the east.",
+            "The forecast gives 95 min of sunshine and wind from the west.",
+            "The forecast gives 145 min of sunshine and wind from the east.",
+            "The forecast gives 145 min of sunshine and wind from the west.",
+        ),
+        (
+            "날씨 API가 예측한 일조 시간이 2 h보다 짧나요?",
+            "동쪽에서 바람이 불 것으로 예상되나요?",
+            "예상 일조 시간은 95 min이고 바람은 동쪽에서 불겠습니다.",
+            "예상 일조 시간은 95 min이고 바람은 서쪽에서 불겠습니다.",
+            "예상 일조 시간은 145 min이고 바람은 동쪽에서 불겠습니다.",
+            "예상 일조 시간은 145 min이고 바람은 서쪽에서 불겠습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the thumbnail API produce PNG files?",
+            "Does generating a thumbnail take more than 0.8 s?",
+            "The API generates a PNG thumbnail in 950 ms.",
+            "The API generates a PNG thumbnail in 650 ms.",
+            "The API generates a JPEG thumbnail in 950 ms.",
+            "The API generates a JPEG thumbnail in 650 ms.",
+        ),
+        (
+            "썸네일 API의 출력 파일이 PNG 형식인가요?",
+            "썸네일 생성에 0.8 s가 넘게 걸리나요?",
+            "PNG 형식의 썸네일을 만드는 데 950 ms가 걸립니다.",
+            "PNG 형식의 썸네일을 만드는 데 650 ms가 걸립니다.",
+            "JPEG 형식의 썸네일을 만드는 데 950 ms가 걸립니다.",
+            "JPEG 형식의 썸네일을 만드는 데 650 ms가 걸립니다.",
+        ),
+    ),
+    (
+        (
+            "Is the sculpture in the MCP museum tool taller than 1.6 m?",
+            "Is the sculpture made of bronze?",
+            "The bronze sculpture stands 185 cm tall.",
+            "The marble sculpture stands 185 cm tall.",
+            "The bronze sculpture stands 130 cm tall.",
+            "The marble sculpture stands 130 cm tall.",
+        ),
+        (
+            "MCP 박물관 도구에 등록된 조각상의 높이가 1.6 m를 초과하나요?",
+            "조각상의 재료가 청동인가요?",
+            "청동으로 만든 조각상의 높이는 185 cm입니다.",
+            "대리석으로 만든 조각상의 높이는 185 cm입니다.",
+            "청동으로 만든 조각상의 높이는 130 cm입니다.",
+            "대리석으로 만든 조각상의 높이는 130 cm입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP telescope tool select the red filter?",
+            "Is the exposure time below 4 min?",
+            "The telescope uses the red filter for an exposure of 195 s.",
+            "The telescope uses the red filter for an exposure of 275 s.",
+            "The telescope uses the blue filter for an exposure of 195 s.",
+            "The telescope uses the blue filter for an exposure of 275 s.",
+        ),
+        (
+            "MCP 망원경 도구가 빨간색 필터를 선택하나요?",
+            "노출 시간이 4 min 미만인가요?",
+            "망원경은 빨간색 필터를 사용하고 노출 시간은 195 s입니다.",
+            "망원경은 빨간색 필터를 사용하고 노출 시간은 275 s입니다.",
+            "망원경은 파란색 필터를 사용하고 노출 시간은 195 s입니다.",
+            "망원경은 파란색 필터를 사용하고 노출 시간은 275 s입니다.",
+        ),
+    ),
+    (
+        (
+            "Is the log rotation interval in the logging library longer than 1.25 h?",
+            "Does the library compress archived logs with gzip?",
+            "Logs rotate every 90 min and archives use gzip compression.",
+            "Logs rotate every 90 min and archives use zstd compression.",
+            "Logs rotate every 55 min and archives use gzip compression.",
+            "Logs rotate every 55 min and archives use zstd compression.",
+        ),
+        (
+            "로깅 라이브러리의 로그 교체 주기가 1.25 h보다 긴가요?",
+            "라이브러리가 보관용 로그를 gzip으로 압축하나요?",
+            "로그를 90 min마다 교체하고 보관용 로그는 gzip 방식으로 압축합니다.",
+            "로그를 90 min마다 교체하고 보관용 로그는 zstd 방식으로 압축합니다.",
+            "로그를 55 min마다 교체하고 보관용 로그는 gzip 방식으로 압축합니다.",
+            "로그를 55 min마다 교체하고 보관용 로그는 zstd 방식으로 압축합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the haptics library trigger a vibration on a tap?",
+            "Does the vibration last less than 0.75 s?",
+            "Only a tap triggers a vibration lasting 680 ms.",
+            "Only a tap triggers a vibration lasting 810 ms.",
+            "Only a swipe triggers a vibration lasting 680 ms.",
+            "Only a swipe triggers a vibration lasting 810 ms.",
+        ),
+        (
+            "햅틱 라이브러리는 화면을 탭하면 진동을 울리나요?",
+            "진동 지속 시간이 0.75 s보다 짧은가요?",
+            "화면을 탭할 때만 680 ms 동안 진동합니다.",
+            "화면을 탭할 때만 810 ms 동안 진동합니다.",
+            "화면을 스와이프할 때만 680 ms 동안 진동합니다.",
+            "화면을 스와이프할 때만 810 ms 동안 진동합니다.",
+        ),
+    ),
+    (
+        (
+            "Is the jump height in the game framework under 3 m?",
+            "Does the avatar land on sand?",
+            "The jump reaches a height of 255 cm and the avatar lands on sand.",
+            "The jump reaches a height of 255 cm and the avatar lands on grass.",
+            "The jump reaches a height of 340 cm and the avatar lands on sand.",
+            "The jump reaches a height of 340 cm and the avatar lands on grass.",
+        ),
+        (
+            "게임 프레임워크의 점프 높이가 3 m 미만인가요?",
+            "아바타가 모래 위에 착지하나요?",
+            "점프 높이는 255 cm이고 아바타는 모래 위에 착지합니다.",
+            "점프 높이는 255 cm이고 아바타는 잔디 위에 착지합니다.",
+            "점프 높이는 340 cm이고 아바타는 모래 위에 착지합니다.",
+            "점프 높이는 340 cm이고 아바타는 잔디 위에 착지합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the testing framework run checks in parallel?",
+            "Is the interval between runs greater than 12 min?",
+            "Checks run in parallel at intervals of 810 s.",
+            "Checks run in parallel at intervals of 665 s.",
+            "Checks run in series at intervals of 810 s.",
+            "Checks run in series at intervals of 665 s.",
+        ),
+        (
+            "테스트 프레임워크가 검사를 병렬로 실행하나요?",
+            "실행 간격이 12 min을 초과하나요?",
+            "검사를 병렬 방식으로 실행하며 실행 간격은 810 s입니다.",
+            "검사를 병렬 방식으로 실행하며 실행 간격은 665 s입니다.",
+            "검사를 순차 방식으로 실행하며 실행 간격은 810 s입니다.",
+            "검사를 순차 방식으로 실행하며 실행 간격은 665 s입니다.",
+        ),
+    ),
+)

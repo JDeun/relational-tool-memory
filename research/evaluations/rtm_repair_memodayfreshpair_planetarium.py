@@ -1,0 +1,148 @@
+"""Paired visitor permissions at a fictional planetarium."""
+
+ROWS = (
+    (
+        (
+            "Can I choose the city on the sky simulator?",
+            "May I hide the constellation lines?",
+            "Visitors can set the simulator to a city of their choice. Visitors can switch off the constellation lines.",
+            "Visitors can set the simulator to a city of their choice. The constellation lines stay on at all times.",
+            "The simulator shows only the sky above the planetarium. Visitors can switch off the constellation lines.",
+            "The simulator shows only the sky above the planetarium. The constellation lines stay on at all times.",
+        ),
+        (
+            "하늘 시뮬레이터에서 원하는 도시를 고를 수 있나요?",
+            "별자리 연결선을 숨겨도 되나요?",
+            "관람객이 시뮬레이터에서 원하는 도시를 선택할 수 있습니다. 별자리 연결선을 끌 수 있습니다.",
+            "관람객이 시뮬레이터에서 원하는 도시를 선택할 수 있습니다. 별자리 연결선은 항상 표시됩니다.",
+            "시뮬레이터는 천체투영관이 있는 곳의 하늘만 보여 줍니다. 별자리 연결선을 끌 수 있습니다.",
+            "시뮬레이터는 천체투영관이 있는 곳의 하늘만 보여 줍니다. 별자리 연결선은 항상 표시됩니다.",
+        ),
+    ),
+    (
+        (
+            "Can I submit questions by text during the live show?",
+            "May I request a planet for the closing sequence?",
+            "The presenter takes planet requests for the finale. Viewers may text questions during the show.",
+            "The presenter declines all planet requests for the finale. Viewers may text questions during the show.",
+            "The presenter takes planet requests for the finale. Questions during the show must be asked aloud.",
+            "The presenter declines all planet requests for the finale. Questions during the show must be asked aloud.",
+        ),
+        (
+            "실시간 해설 중에 문자로 질문을 보내도 되나요?",
+            "마지막에 보여 줄 행성을 신청할 수 있나요?",
+            "해설사가 마지막에 보여 줄 행성을 신청받습니다. 해설 중에는 문자로 질문을 보낼 수 있습니다.",
+            "마지막에 보여 줄 행성은 따로 신청받지 않습니다. 해설 중에는 문자로 질문을 보낼 수 있습니다.",
+            "해설사가 마지막에 보여 줄 행성을 신청받습니다. 해설 중에는 말로만 질문할 수 있습니다.",
+            "마지막에 보여 줄 행성은 따로 신청받지 않습니다. 해설 중에는 말로만 질문할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "May I pick up the meteorite replica?",
+            "Can I photograph the real meteorites?",
+            "Visitors may hold the replica. Photography of the original meteorites is permitted.",
+            "Visitors may hold the replica. Photography of the original meteorites is prohibited.",
+            "The replica must stay on its stand. Photography of the original meteorites is permitted.",
+            "The replica must stay on its stand. Photography of the original meteorites is prohibited.",
+        ),
+        (
+            "운석 모형을 손으로 들어 봐도 되나요?",
+            "실제 운석을 사진으로 찍어도 되나요?",
+            "관람객이 운석 모형을 손에 들어 볼 수 있습니다. 실제 운석은 사진 촬영이 가능합니다.",
+            "관람객이 운석 모형을 손에 들어 볼 수 있습니다. 실제 운석은 사진 촬영이 금지됩니다.",
+            "운석 모형은 받침대 위에 그대로 두어야 합니다. 실제 운석은 사진 촬영이 가능합니다.",
+            "운석 모형은 받침대 위에 그대로 두어야 합니다. 실제 운석은 사진 촬영이 금지됩니다.",
+        ),
+    ),
+    (
+        (
+            "May I bring my own binoculars onto the observation terrace?",
+            "Can I aim the mounted telescope myself?",
+            "Visitors may point the mounted telescope themselves. Personal binoculars are welcome on the terrace.",
+            "Only staff may aim the mounted telescope. Personal binoculars are welcome on the terrace.",
+            "Visitors may point the mounted telescope themselves. Personal binoculars must stay off the terrace.",
+            "Only staff may aim the mounted telescope. Personal binoculars must stay off the terrace.",
+        ),
+        (
+            "관측 테라스에 개인 쌍안경을 가져가도 되나요?",
+            "거치대에 설치된 망원경의 방향을 직접 조절해도 되나요?",
+            "관람객이 거치된 망원경의 방향을 직접 바꿀 수 있습니다. 테라스에 개인 쌍안경을 가져가도 됩니다.",
+            "거치된 망원경의 방향은 직원만 바꿀 수 있습니다. 테라스에 개인 쌍안경을 가져가도 됩니다.",
+            "관람객이 거치된 망원경의 방향을 직접 바꿀 수 있습니다. 개인 쌍안경은 테라스 밖에 두어야 합니다.",
+            "거치된 망원경의 방향은 직원만 바꿀 수 있습니다. 개인 쌍안경은 테라스 밖에 두어야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I choose which moon phase to paint in class?",
+            "May I sign the front of my lunar painting?",
+            "Students choose a lunar phase to paint. Signatures may go on the front of the painting.",
+            "Students choose a lunar phase to paint. Signatures belong on the back of the painting only.",
+            "The instructor assigns each student a lunar phase. Signatures may go on the front of the painting.",
+            "The instructor assigns each student a lunar phase. Signatures belong on the back of the painting only.",
+        ),
+        (
+            "수업에서 어떤 모양의 달을 그릴지 직접 골라도 되나요?",
+            "제가 그린 달 그림 앞면에 서명해도 되나요?",
+            "그릴 달의 모양은 수강생이 고릅니다. 그림 앞면에 서명할 수 있습니다.",
+            "그릴 달의 모양은 수강생이 고릅니다. 서명은 그림 뒷면에만 할 수 있습니다.",
+            "강사가 수강생마다 그릴 달의 모양을 정해 줍니다. 그림 앞면에 서명할 수 있습니다.",
+            "강사가 수강생마다 그릴 달의 모양을 정해 줍니다. 서명은 그림 뒷면에만 할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I replay the comet narration at the listening station?",
+            "May I use personal headphones at the listening station?",
+            "The station accepts personal headphones. Visitors can replay the comet narration.",
+            "The station works only with the supplied headphones. Visitors can replay the comet narration.",
+            "The station accepts personal headphones. Each visitor gets a single play of the comet narration.",
+            "The station works only with the supplied headphones. Each visitor gets a single play of the comet narration.",
+        ),
+        (
+            "청취 부스에서 혜성 해설을 다시 들어도 되나요?",
+            "청취 부스에 개인 헤드폰을 연결해도 되나요?",
+            "청취 부스에 개인 헤드폰을 연결할 수 있습니다. 혜성 해설을 다시 재생할 수 있습니다.",
+            "청취 부스에서는 비치된 헤드폰만 쓸 수 있습니다. 혜성 해설을 다시 재생할 수 있습니다.",
+            "청취 부스에 개인 헤드폰을 연결할 수 있습니다. 혜성 해설은 한 사람당 한 번만 들을 수 있습니다.",
+            "청취 부스에서는 비치된 헤드폰만 쓸 수 있습니다. 혜성 해설은 한 사람당 한 번만 들을 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I set the star chart to a past date?",
+            "May I download the star chart as a PDF?",
+            "The chart maker lets visitors select past dates. A PDF download is available for each chart.",
+            "The chart maker lets visitors select past dates. Charts are available in paper form only.",
+            "The chart maker is locked to today's date. A PDF download is available for each chart.",
+            "The chart maker is locked to today's date. Charts are available in paper form only.",
+        ),
+        (
+            "별자리 지도에 과거 날짜를 지정해도 되나요?",
+            "별자리 지도를 PDF로 내려받을 수 있나요?",
+            "별자리 지도 제작기에서 지난 날짜를 고를 수 있습니다. 완성한 지도를 PDF로 내려받을 수 있습니다.",
+            "별자리 지도 제작기에서 지난 날짜를 고를 수 있습니다. 완성한 지도는 종이로만 제공됩니다.",
+            "별자리 지도 제작기의 날짜는 오늘로 고정됩니다. 완성한 지도를 PDF로 내려받을 수 있습니다.",
+            "별자리 지도 제작기의 날짜는 오늘로 고정됩니다. 완성한 지도는 종이로만 제공됩니다.",
+        ),
+    ),
+    (
+        (
+            "Can we enter the astronomy quiz as a team?",
+            "May I change my quiz answer before the bell?",
+            "Answers can be revised until the bell rings. The astronomy quiz accepts team entries.",
+            "The first answer submitted is final. The astronomy quiz accepts team entries.",
+            "Answers can be revised until the bell rings. Everyone must enter the astronomy quiz individually.",
+            "The first answer submitted is final. Everyone must enter the astronomy quiz individually.",
+        ),
+        (
+            "천문 퀴즈에 팀으로 참가할 수 있나요?",
+            "종이 울리기 전에 퀴즈 답을 바꿔도 되나요?",
+            "종이 울릴 때까지 답을 수정할 수 있습니다. 천문 퀴즈는 팀으로도 참가할 수 있습니다.",
+            "처음 제출한 답이 최종 답으로 확정됩니다. 천문 퀴즈는 팀으로도 참가할 수 있습니다.",
+            "종이 울릴 때까지 답을 수정할 수 있습니다. 천문 퀴즈는 개인으로만 참가해야 합니다.",
+            "처음 제출한 답이 최종 답으로 확정됩니다. 천문 퀴즈는 개인으로만 참가해야 합니다.",
+        ),
+    ),
+)

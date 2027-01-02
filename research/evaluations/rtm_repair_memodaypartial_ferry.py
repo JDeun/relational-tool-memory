@@ -1,0 +1,148 @@
+"""Bilingual questions about a fictional river ferry service."""
+
+ROWS = (
+    (
+        (
+            "Does the river ferry stop at Reed Island?",
+            "Does the ferry run on Sundays?",
+            "The river ferry stops at Reed Island. The ferry runs every day.",
+            "The river ferry stops at Reed Island. The ferry runs Monday through Saturday only.",
+            "The river ferry passes Reed Island without stopping. The ferry runs every day.",
+            "The river ferry passes Reed Island without stopping. The ferry runs Monday through Saturday only.",
+        ),
+        (
+            "강을 건너는 나룻배가 갈대섬에 들르나요?",
+            "나룻배는 일요일에도 운항하나요?",
+            "나룻배는 갈대섬에 들릅니다. 나룻배는 매일 운항합니다.",
+            "나룻배는 갈대섬에 들릅니다. 나룻배는 월요일부터 토요일까지만 운항합니다.",
+            "나룻배는 갈대섬에 들르지 않고 지나갑니다. 나룻배는 매일 운항합니다.",
+            "나룻배는 갈대섬에 들르지 않고 지나갑니다. 나룻배는 월요일부터 토요일까지만 운항합니다.",
+        ),
+    ),
+    (
+        (
+            "Can six passengers travel on one group ticket?",
+            "Does the group ticket cover the return crossing?",
+            "The group ticket includes the return crossing. A group ticket covers up to eight passengers.",
+            "The group ticket is valid for a one-way crossing only. A group ticket covers up to eight passengers.",
+            "The group ticket includes the return crossing. A group ticket covers up to four passengers.",
+            "The group ticket is valid for a one-way crossing only. A group ticket covers up to four passengers.",
+        ),
+        (
+            "단체 승선권 한 장으로 여섯 명이 탈 수 있나요?",
+            "단체 승선권에 돌아오는 배편도 포함되나요?",
+            "단체 승선권에는 돌아오는 배편도 포함됩니다. 단체 승선권 한 장으로 최대 여덟 명까지 탈 수 있습니다.",
+            "단체 승선권은 편도로만 쓸 수 있습니다. 단체 승선권 한 장으로 최대 여덟 명까지 탈 수 있습니다.",
+            "단체 승선권에는 돌아오는 배편도 포함됩니다. 단체 승선권 한 장으로 최대 네 명까지 탈 수 있습니다.",
+            "단체 승선권은 편도로만 쓸 수 있습니다. 단체 승선권 한 장으로 최대 네 명까지 탈 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the west pier have a heated waiting room?",
+            "Is there a ramp from the street to the west pier?",
+            "The waiting room at the west pier is heated. A ramp leads from the street to the pier.",
+            "The waiting room at the west pier is heated. Stairs are the only way from the street to the pier.",
+            "The waiting room at the west pier is unheated. A ramp leads from the street to the pier.",
+            "The waiting room at the west pier is unheated. Stairs are the only way from the street to the pier.",
+        ),
+        (
+            "서쪽 선착장 대합실에 난방이 되나요?",
+            "도로에서 서쪽 선착장으로 이어지는 경사로가 있나요?",
+            "서쪽 선착장 대합실에는 난방이 됩니다. 도로에서 선착장까지 경사로가 이어집니다.",
+            "서쪽 선착장 대합실에는 난방이 됩니다. 도로에서 선착장까지는 계단으로만 갈 수 있습니다.",
+            "서쪽 선착장 대합실에는 난방이 되지 않습니다. 도로에서 선착장까지 경사로가 이어집니다.",
+            "서쪽 선착장 대합실에는 난방이 되지 않습니다. 도로에서 선착장까지는 계단으로만 갈 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I buy a ferry pass at the dock kiosk?",
+            "Can I pay cash at the dock kiosk?",
+            "The kiosk accepts cash and cards. The dock kiosk sells passes and single tickets.",
+            "The kiosk accepts cards only. The dock kiosk sells passes and single tickets.",
+            "The kiosk accepts cash and cards. The dock kiosk sells single tickets only.",
+            "The kiosk accepts cards only. The dock kiosk sells single tickets only.",
+        ),
+        (
+            "선착장 발권기에서 정기권을 살 수 있나요?",
+            "선착장 발권기에서 현금으로 결제할 수 있나요?",
+            "발권기에서는 현금과 카드로 결제할 수 있습니다. 선착장 발권기에서는 정기권과 1회권을 판매합니다.",
+            "발권기에서는 카드로만 결제할 수 있습니다. 선착장 발권기에서는 정기권과 1회권을 판매합니다.",
+            "발권기에서는 현금과 카드로 결제할 수 있습니다. 선착장 발권기에서는 1회권만 판매합니다.",
+            "발권기에서는 카드로만 결제할 수 있습니다. 선착장 발권기에서는 1회권만 판매합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I get across the river in under a quarter of an hour on the express boat?",
+            "Can I listen to a guide describe the sights in English on that boat?",
+            "The express crossing takes ten minutes. Onboard audio tours are available in Korean and English.",
+            "The express crossing takes ten minutes. Onboard audio tours are available in Korean only.",
+            "The express crossing takes twenty minutes. Onboard audio tours are available in Korean and English.",
+            "The express crossing takes twenty minutes. Onboard audio tours are available in Korean only.",
+        ),
+        (
+            "급행 배를 타면 15분이 채 안 돼서 강을 건널 수 있나요?",
+            "그 배에서 주변 명소에 대한 설명을 영어로 들을 수 있나요?",
+            "급행선의 강 횡단 소요 시간은 10분입니다. 선내 관광 음성 안내는 한국어와 영어로 제공됩니다.",
+            "급행선의 강 횡단 소요 시간은 10분입니다. 선내 관광 음성 안내는 한국어로만 제공됩니다.",
+            "급행선의 강 횡단 소요 시간은 20분입니다. 선내 관광 음성 안내는 한국어와 영어로 제공됩니다.",
+            "급행선의 강 횡단 소요 시간은 20분입니다. 선내 관광 음성 안내는 한국어로만 제공됩니다.",
+        ),
+    ),
+    (
+        (
+            "Can passengers ride upstairs in the open air?",
+            "Can I cross with my baby still sitting in the stroller?",
+            "Strollers may remain in use throughout the crossing. The open upper deck is accessible to passengers.",
+            "Strollers must be folded throughout the crossing. The open upper deck is accessible to passengers.",
+            "Strollers may remain in use throughout the crossing. The open upper deck is reserved for crew.",
+            "Strollers must be folded throughout the crossing. The open upper deck is reserved for crew.",
+        ),
+        (
+            "승객이 위층에서 바깥바람을 쐬며 갈 수 있나요?",
+            "강을 건너는 동안 아기를 유모차에 계속 태워 둬도 되나요?",
+            "운항 중에도 유모차를 계속 사용할 수 있습니다. 승객도 위층 야외 갑판을 이용할 수 있습니다.",
+            "운항 중에는 유모차를 접어 둬야 합니다. 승객도 위층 야외 갑판을 이용할 수 있습니다.",
+            "운항 중에도 유모차를 계속 사용할 수 있습니다. 위층 야외 갑판은 승무원 전용입니다.",
+            "운항 중에는 유모차를 접어 둬야 합니다. 위층 야외 갑판은 승무원 전용입니다.",
+        ),
+    ),
+    (
+        (
+            "Can a five-year-old cross the river for free?",
+            "Can I show the ticket on my phone instead of carrying a printout?",
+            "Only children under seven are exempt from the fare. Digital tickets on mobile devices are accepted at boarding.",
+            "Only children under seven are exempt from the fare. Only paper tickets are accepted at boarding.",
+            "Only children under four are exempt from the fare. Digital tickets on mobile devices are accepted at boarding.",
+            "Only children under four are exempt from the fare. Only paper tickets are accepted at boarding.",
+        ),
+        (
+            "만 다섯 살 아이는 뱃삯을 내지 않아도 되나요?",
+            "표를 출력하지 않고 휴대폰 화면으로 보여 줘도 되나요?",
+            "만 7세 미만은 무료이며 그 외에는 요금을 받습니다. 승선 시 모바일 승선권을 사용할 수 있습니다.",
+            "만 7세 미만은 무료이며 그 외에는 요금을 받습니다. 승선 시 종이 승선권만 사용할 수 있습니다.",
+            "만 4세 미만은 무료이며 그 외에는 요금을 받습니다. 승선 시 모바일 승선권을 사용할 수 있습니다.",
+            "만 4세 미만은 무료이며 그 외에는 요금을 받습니다. 승선 시 종이 승선권만 사용할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I catch a boat from Pine Landing after eight in the evening?",
+            "Can I get all the way to the market pier without changing boats?",
+            "There is a direct service from Pine Landing to Market Pier. The final departure from Pine Landing is at 21:00.",
+            "All trips from Pine Landing to Market Pier require a transfer. The final departure from Pine Landing is at 21:00.",
+            "There is a direct service from Pine Landing to Market Pier. The final departure from Pine Landing is at 19:00.",
+            "All trips from Pine Landing to Market Pier require a transfer. The final departure from Pine Landing is at 19:00.",
+        ),
+        (
+            "저녁 여덟 시가 지나서도 솔나루에서 출발하는 배가 있나요?",
+            "배를 갈아타지 않고 시장 선착장까지 갈 수 있나요?",
+            "솔나루에서 시장 선착장까지 직항편이 있습니다. 솔나루의 마지막 출항 시각은 21시입니다.",
+            "솔나루에서 시장 선착장까지 가려면 반드시 환승해야 합니다. 솔나루의 마지막 출항 시각은 21시입니다.",
+            "솔나루에서 시장 선착장까지 직항편이 있습니다. 솔나루의 마지막 출항 시각은 19시입니다.",
+            "솔나루에서 시장 선착장까지 가려면 반드시 환승해야 합니다. 솔나루의 마지막 출항 시각은 19시입니다.",
+        ),
+    ),
+)

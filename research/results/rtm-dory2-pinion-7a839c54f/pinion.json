@@ -1,0 +1,667 @@
+{
+  "bySeed": {
+    "994501": {
+      "banks": [
+        [
+          10,
+          9,
+          4,
+          1
+        ],
+        [
+          12,
+          7,
+          6,
+          2
+        ]
+      ],
+      "changes": {
+        "last3": 0,
+        "last4": 32,
+        "roleComparisons": 32,
+        "roleDecision": 15,
+        "roleRead": 32,
+        "roleScore": 32,
+        "roleSlot": 32
+      },
+      "checks": {
+        "othersPreserved": true,
+        "reapplied": true,
+        "selectedMatches": true,
+        "withdrawn": true
+      },
+      "maxError": {
+        "layer3": 4.440892098500626e-16,
+        "layer4": 1.1102230246251565e-15,
+        "score": 3.8163916471489756e-17
+      },
+      "oneSided": 0,
+      "test": {
+        "bothHits": 1,
+        "flippedDecisions": 1,
+        "minusHits": 20,
+        "plusHits": 13,
+        "positiveTargets": 22,
+        "rows": 32,
+        "zeroScores": 0
+      },
+      "testA": {
+        "bothHits": 1,
+        "flippedDecisions": 1,
+        "minusHits": 11,
+        "plusHits": 6,
+        "positiveTargets": 13,
+        "rows": 16,
+        "zeroScores": 0
+      },
+      "testB": {
+        "bothHits": 0,
+        "flippedDecisions": 0,
+        "minusHits": 9,
+        "plusHits": 7,
+        "positiveTargets": 9,
+        "rows": 16,
+        "zeroScores": 0
+      },
+      "train": {
+        "bothHits": 3,
+        "flippedDecisions": 3,
+        "minusHits": 17,
+        "plusHits": 18,
+        "positiveTargets": 16,
+        "rows": 32,
+        "zeroScores": 0
+      },
+      "trainRank": 8
+    },
+    "994502": {
+      "banks": [
+        [
+          10,
+          6,
+          0,
+          1
+        ],
+        [
+          8,
+          5,
+          2,
+          4
+        ]
+      ],
+      "changes": {
+        "last3": 0,
+        "last4": 32,
+        "roleComparisons": 32,
+        "roleDecision": 19,
+        "roleRead": 32,
+        "roleScore": 32,
+        "roleSlot": 32
+      },
+      "checks": {
+        "othersPreserved": true,
+        "reapplied": true,
+        "selectedMatches": true,
+        "withdrawn": true
+      },
+      "maxError": {
+        "layer3": 2.7755575615628914e-16,
+        "layer4": 1.1102230246251565e-15,
+        "score": 1.6653345369377348e-16
+      },
+      "oneSided": 0,
+      "test": {
+        "bothHits": 1,
+        "flippedDecisions": 1,
+        "minusHits": 18,
+        "plusHits": 15,
+        "positiveTargets": 7,
+        "rows": 32,
+        "zeroScores": 0
+      },
+      "testA": {
+        "bothHits": 1,
+        "flippedDecisions": 1,
+        "minusHits": 9,
+        "plusHits": 8,
+        "positiveTargets": 5,
+        "rows": 16,
+        "zeroScores": 0
+      },
+      "testB": {
+        "bothHits": 0,
+        "flippedDecisions": 0,
+        "minusHits": 9,
+        "plusHits": 7,
+        "positiveTargets": 2,
+        "rows": 16,
+        "zeroScores": 0
+      },
+      "train": {
+        "bothHits": 3,
+        "flippedDecisions": 3,
+        "minusHits": 16,
+        "plusHits": 19,
+        "positiveTargets": 4,
+        "rows": 32,
+        "zeroScores": 0
+      },
+      "trainRank": 8
+    },
+    "994503": {
+      "banks": [
+        [
+          8,
+          9,
+          5,
+          0
+        ],
+        [
+          11,
+          10,
+          1,
+          4
+        ]
+      ],
+      "changes": {
+        "last3": 0,
+        "last4": 32,
+        "roleComparisons": 32,
+        "roleDecision": 12,
+        "roleRead": 32,
+        "roleScore": 32,
+        "roleSlot": 32
+      },
+      "checks": {
+        "othersPreserved": true,
+        "reapplied": true,
+        "selectedMatches": true,
+        "withdrawn": true
+      },
+      "maxError": {
+        "layer3": 2.220446049250313e-16,
+        "layer4": 2.0122792321330962e-15,
+        "score": 5.551115123125783e-17
+      },
+      "oneSided": 0,
+      "test": {
+        "bothHits": 0,
+        "flippedDecisions": 2,
+        "minusHits": 15,
+        "plusHits": 15,
+        "positiveTargets": 16,
+        "rows": 32,
+        "zeroScores": 0
+      },
+      "testA": {
+        "bothHits": 0,
+        "flippedDecisions": 2,
+        "minusHits": 7,
+        "plusHits": 7,
+        "positiveTargets": 7,
+        "rows": 16,
+        "zeroScores": 0
+      },
+      "testB": {
+        "bothHits": 0,
+        "flippedDecisions": 0,
+        "minusHits": 8,
+        "plusHits": 8,
+        "positiveTargets": 9,
+        "rows": 16,
+        "zeroScores": 0
+      },
+      "train": {
+        "bothHits": 0,
+        "flippedDecisions": 0,
+        "minusHits": 14,
+        "plusHits": 18,
+        "positiveTargets": 17,
+        "rows": 32,
+        "zeroScores": 0
+      },
+      "trainRank": 8
+    },
+    "994504": {
+      "banks": [
+        [
+          4,
+          6,
+          7,
+          8
+        ],
+        [
+          10,
+          2,
+          5,
+          12
+        ]
+      ],
+      "changes": {
+        "last3": 0,
+        "last4": 32,
+        "roleComparisons": 32,
+        "roleDecision": 17,
+        "roleRead": 32,
+        "roleScore": 32,
+        "roleSlot": 32
+      },
+      "checks": {
+        "othersPreserved": true,
+        "reapplied": true,
+        "selectedMatches": true,
+        "withdrawn": true
+      },
+      "maxError": {
+        "layer3": 2.220446049250313e-16,
+        "layer4": 8.881784197001252e-16,
+        "score": 2.7755575615628914e-16
+      },
+      "oneSided": 0,
+      "test": {
+        "bothHits": 2,
+        "flippedDecisions": 3,
+        "minusHits": 19,
+        "plusHits": 14,
+        "positiveTargets": 21,
+        "rows": 32,
+        "zeroScores": 0
+      },
+      "testA": {
+        "bothHits": 1,
+        "flippedDecisions": 2,
+        "minusHits": 10,
+        "plusHits": 6,
+        "positiveTargets": 10,
+        "rows": 16,
+        "zeroScores": 0
+      },
+      "testB": {
+        "bothHits": 1,
+        "flippedDecisions": 1,
+        "minusHits": 9,
+        "plusHits": 8,
+        "positiveTargets": 11,
+        "rows": 16,
+        "zeroScores": 0
+      },
+      "train": {
+        "bothHits": 6,
+        "flippedDecisions": 7,
+        "minusHits": 19,
+        "plusHits": 18,
+        "positiveTargets": 20,
+        "rows": 32,
+        "zeroScores": 0
+      },
+      "trainRank": 8
+    },
+    "994505": {
+      "banks": [
+        [
+          9,
+          3,
+          2,
+          7
+        ],
+        [
+          4,
+          12,
+          0,
+          6
+        ]
+      ],
+      "changes": {
+        "last3": 0,
+        "last4": 32,
+        "roleComparisons": 32,
+        "roleDecision": 18,
+        "roleRead": 32,
+        "roleScore": 32,
+        "roleSlot": 32
+      },
+      "checks": {
+        "othersPreserved": true,
+        "reapplied": true,
+        "selectedMatches": true,
+        "withdrawn": true
+      },
+      "maxError": {
+        "layer3": 2.220446049250313e-16,
+        "layer4": 8.881784197001252e-16,
+        "score": 3.8163916471489756e-17
+      },
+      "oneSided": 0,
+      "test": {
+        "bothHits": 2,
+        "flippedDecisions": 2,
+        "minusHits": 20,
+        "plusHits": 14,
+        "positiveTargets": 25,
+        "rows": 32,
+        "zeroScores": 0
+      },
+      "testA": {
+        "bothHits": 0,
+        "flippedDecisions": 0,
+        "minusHits": 10,
+        "plusHits": 6,
+        "positiveTargets": 13,
+        "rows": 16,
+        "zeroScores": 0
+      },
+      "testB": {
+        "bothHits": 2,
+        "flippedDecisions": 2,
+        "minusHits": 10,
+        "plusHits": 8,
+        "positiveTargets": 12,
+        "rows": 16,
+        "zeroScores": 0
+      },
+      "train": {
+        "bothHits": 1,
+        "flippedDecisions": 1,
+        "minusHits": 17,
+        "plusHits": 16,
+        "positiveTargets": 28,
+        "rows": 32,
+        "zeroScores": 0
+      },
+      "trainRank": 8
+    },
+    "994506": {
+      "banks": [
+        [
+          9,
+          8,
+          12,
+          1
+        ],
+        [
+          2,
+          10,
+          6,
+          0
+        ]
+      ],
+      "changes": {
+        "last3": 0,
+        "last4": 32,
+        "roleComparisons": 32,
+        "roleDecision": 19,
+        "roleRead": 32,
+        "roleScore": 32,
+        "roleSlot": 32
+      },
+      "checks": {
+        "othersPreserved": true,
+        "reapplied": true,
+        "selectedMatches": true,
+        "withdrawn": true
+      },
+      "maxError": {
+        "layer3": 2.220446049250313e-16,
+        "layer4": 1.5543122344752192e-15,
+        "score": 1.1102230246251565e-16
+      },
+      "oneSided": 0,
+      "test": {
+        "bothHits": 3,
+        "flippedDecisions": 3,
+        "minusHits": 18,
+        "plusHits": 17,
+        "positiveTargets": 17,
+        "rows": 32,
+        "zeroScores": 0
+      },
+      "testA": {
+        "bothHits": 2,
+        "flippedDecisions": 2,
+        "minusHits": 9,
+        "plusHits": 9,
+        "positiveTargets": 8,
+        "rows": 16,
+        "zeroScores": 0
+      },
+      "testB": {
+        "bothHits": 1,
+        "flippedDecisions": 1,
+        "minusHits": 9,
+        "plusHits": 8,
+        "positiveTargets": 9,
+        "rows": 16,
+        "zeroScores": 0
+      },
+      "train": {
+        "bothHits": 3,
+        "flippedDecisions": 3,
+        "minusHits": 16,
+        "plusHits": 19,
+        "positiveTargets": 27,
+        "rows": 32,
+        "zeroScores": 0
+      },
+      "trainRank": 8
+    },
+    "994507": {
+      "banks": [
+        [
+          9,
+          10,
+          1,
+          7
+        ],
+        [
+          6,
+          4,
+          11,
+          3
+        ]
+      ],
+      "changes": {
+        "last3": 0,
+        "last4": 32,
+        "roleComparisons": 32,
+        "roleDecision": 14,
+        "roleRead": 32,
+        "roleScore": 32,
+        "roleSlot": 32
+      },
+      "checks": {
+        "othersPreserved": true,
+        "reapplied": true,
+        "selectedMatches": true,
+        "withdrawn": true
+      },
+      "maxError": {
+        "layer3": 2.7755575615628914e-16,
+        "layer4": 3.6637359812630166e-15,
+        "score": 2.0816681711721685e-16
+      },
+      "oneSided": 0,
+      "test": {
+        "bothHits": 2,
+        "flippedDecisions": 6,
+        "minusHits": 13,
+        "plusHits": 17,
+        "positiveTargets": 5,
+        "rows": 32,
+        "zeroScores": 0
+      },
+      "testA": {
+        "bothHits": 1,
+        "flippedDecisions": 1,
+        "minusHits": 10,
+        "plusHits": 7,
+        "positiveTargets": 3,
+        "rows": 16,
+        "zeroScores": 0
+      },
+      "testB": {
+        "bothHits": 1,
+        "flippedDecisions": 5,
+        "minusHits": 3,
+        "plusHits": 10,
+        "positiveTargets": 2,
+        "rows": 16,
+        "zeroScores": 0
+      },
+      "train": {
+        "bothHits": 5,
+        "flippedDecisions": 5,
+        "minusHits": 21,
+        "plusHits": 16,
+        "positiveTargets": 4,
+        "rows": 32,
+        "zeroScores": 0
+      },
+      "trainRank": 8
+    },
+    "994508": {
+      "banks": [
+        [
+          3,
+          4,
+          6,
+          5
+        ],
+        [
+          1,
+          7,
+          2,
+          10
+        ]
+      ],
+      "changes": {
+        "last3": 0,
+        "last4": 32,
+        "roleComparisons": 32,
+        "roleDecision": 11,
+        "roleRead": 32,
+        "roleScore": 32,
+        "roleSlot": 32
+      },
+      "checks": {
+        "othersPreserved": true,
+        "reapplied": true,
+        "selectedMatches": true,
+        "withdrawn": true
+      },
+      "maxError": {
+        "layer3": 2.220446049250313e-16,
+        "layer4": 1.5543122344752192e-15,
+        "score": 3.2959746043559335e-17
+      },
+      "oneSided": 0,
+      "test": {
+        "bothHits": 1,
+        "flippedDecisions": 3,
+        "minusHits": 18,
+        "plusHits": 13,
+        "positiveTargets": 19,
+        "rows": 32,
+        "zeroScores": 0
+      },
+      "testA": {
+        "bothHits": 0,
+        "flippedDecisions": 1,
+        "minusHits": 9,
+        "plusHits": 6,
+        "positiveTargets": 9,
+        "rows": 16,
+        "zeroScores": 0
+      },
+      "testB": {
+        "bothHits": 1,
+        "flippedDecisions": 2,
+        "minusHits": 9,
+        "plusHits": 7,
+        "positiveTargets": 10,
+        "rows": 16,
+        "zeroScores": 0
+      },
+      "train": {
+        "bothHits": 2,
+        "flippedDecisions": 2,
+        "minusHits": 11,
+        "plusHits": 23,
+        "positiveTargets": 20,
+        "rows": 32,
+        "zeroScores": 0
+      },
+      "trainRank": 8
+    }
+  },
+  "settings": {
+    "changeAbove": 1e-09,
+    "channelsPerBank": 4,
+    "decisionPositiveAbove": 0,
+    "denseTolerance": 1e-09,
+    "rankOrder": "signed mean descending, ties by ascending index; first four positive, last four negative",
+    "ridge": 0.1,
+    "trainRankSingularAbove": 1e-10
+  },
+  "total": {
+    "changes": {
+      "last3": 0,
+      "last4": 256,
+      "roleComparisons": 256,
+      "roleDecision": 125,
+      "roleRead": 256,
+      "roleScore": 256,
+      "roleSlot": 256
+    },
+    "checks": {
+      "othersPreserved": true,
+      "reapplied": true,
+      "selectedMatches": true,
+      "withdrawn": true
+    },
+    "maxError": {
+      "layer3": 4.440892098500626e-16,
+      "layer4": 3.6637359812630166e-15,
+      "score": 2.7755575615628914e-16
+    },
+    "maxTrainRank": 8,
+    "minTrainRank": 8,
+    "oneSidedSeeds": 0,
+    "seeds": 8,
+    "test": {
+      "bothHits": 12,
+      "flippedDecisions": 21,
+      "minusHits": 141,
+      "plusHits": 118,
+      "positiveTargets": 132,
+      "rows": 256,
+      "zeroScores": 0
+    },
+    "testA": {
+      "bothHits": 6,
+      "flippedDecisions": 10,
+      "minusHits": 75,
+      "plusHits": 55,
+      "positiveTargets": 68,
+      "rows": 128,
+      "zeroScores": 0
+    },
+    "testB": {
+      "bothHits": 6,
+      "flippedDecisions": 11,
+      "minusHits": 66,
+      "plusHits": 63,
+      "positiveTargets": 64,
+      "rows": 128,
+      "zeroScores": 0
+    },
+    "train": {
+      "bothHits": 23,
+      "flippedDecisions": 24,
+      "minusHits": 131,
+      "plusHits": 147,
+      "positiveTargets": 136,
+      "rows": 256,
+      "zeroScores": 0
+    }
+  }
+}

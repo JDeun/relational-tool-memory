@@ -1,0 +1,148 @@
+"""Fresh bilingual measurements and attributes with two strict boundaries."""
+
+ROWS = (
+    (
+        (
+            "Does the dyeing API list a soaking time of less than 4 h?",
+            "Is the fabric silk?",
+            "The silk fabric soaks for 216 min.",
+            "The cotton fabric soaks for 216 min.",
+            "The silk fabric soaks for 264 min.",
+            "The cotton fabric soaks for 264 min.",
+        ),
+        (
+            "염색 API에 설정된 원단 침지 시간이 4 h 미만인가요?",
+            "원단의 종류가 비단인가요?",
+            "비단 원단의 침지 시간은 216 min입니다.",
+            "면 원단의 침지 시간은 216 min입니다.",
+            "비단 원단의 침지 시간은 264 min입니다.",
+            "면 원단의 침지 시간은 264 min입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the circus API list a trapeze height of more than 7 m?",
+            "Is the trapeze bar made of wood?",
+            "The trapeze bar is made of wood and hangs 732 cm above the floor.",
+            "The trapeze bar is made of steel and hangs 732 cm above the floor.",
+            "The trapeze bar is made of wood and hangs 668 cm above the floor.",
+            "The trapeze bar is made of steel and hangs 668 cm above the floor.",
+        ),
+        (
+            "서커스 API에 표시된 공중그네의 높이가 7 m를 초과하나요?",
+            "공중그네의 가로대가 나무로 만들어졌나요?",
+            "나무로 만든 공중그네 가로대의 높이는 732 cm입니다.",
+            "강철로 만든 공중그네 가로대의 높이는 732 cm입니다.",
+            "나무로 만든 공중그네 가로대의 높이는 668 cm입니다.",
+            "강철로 만든 공중그네 가로대의 높이는 668 cm입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP recycling tool keep the bin lid open for more than 6 s?",
+            "Is the bin for paper?",
+            "The lid of the paper bin stays open for 6330 ms.",
+            "The lid of the glass bin stays open for 6330 ms.",
+            "The lid of the paper bin stays open for 5670 ms.",
+            "The lid of the glass bin stays open for 5670 ms.",
+        ),
+        (
+            "MCP 분리수거 도구에서 수거함 뚜껑이 열려 있는 시간이 6 s를 초과하나요?",
+            "수거함은 종이 전용인가요?",
+            "종이 전용 수거함의 뚜껑은 6330 ms 동안 열려 있습니다.",
+            "유리 전용 수거함의 뚜껑은 6330 ms 동안 열려 있습니다.",
+            "종이 전용 수거함의 뚜껑은 5670 ms 동안 열려 있습니다.",
+            "유리 전용 수거함의 뚜껑은 5670 ms 동안 열려 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP auction tool allow less than 5 min for bidding?",
+            "Is the auction item a vase?",
+            "Bidding on the vase lasts 274 s.",
+            "Bidding on the bowl lasts 274 s.",
+            "Bidding on the vase lasts 326 s.",
+            "Bidding on the bowl lasts 326 s.",
+        ),
+        (
+            "MCP 경매 도구에 설정된 입찰 시간이 5 min 미만인가요?",
+            "경매에 나온 물건은 꽃병인가요?",
+            "꽃병의 입찰 시간은 274 s입니다.",
+            "그릇의 입찰 시간은 274 s입니다.",
+            "꽃병의 입찰 시간은 326 s입니다.",
+            "그릇의 입찰 시간은 326 s입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the furniture library specify a cabinet width of less than 3 m?",
+            "Do the cabinet doors have a matte finish?",
+            "The cabinet is 272 cm wide and its doors have a matte finish.",
+            "The cabinet is 272 cm wide and its doors have a glossy finish.",
+            "The cabinet is 328 cm wide and its doors have a matte finish.",
+            "The cabinet is 328 cm wide and its doors have a glossy finish.",
+        ),
+        (
+            "가구 라이브러리가 지정한 수납장 너비가 3 m 미만인가요?",
+            "수납장 문은 무광 마감인가요?",
+            "수납장 너비는 272 cm이고 문은 무광 마감입니다.",
+            "수납장 너비는 272 cm이고 문은 유광 마감입니다.",
+            "수납장 너비는 328 cm이고 문은 무광 마감입니다.",
+            "수납장 너비는 328 cm이고 문은 유광 마감입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the theater library list a rehearsal time of more than 3 h?",
+            "Is the rehearsal for a comedy?",
+            "The rehearsal for the comedy lasts 181 min.",
+            "The rehearsal for the tragedy lasts 181 min.",
+            "The rehearsal for the comedy lasts 180 min.",
+            "The rehearsal for the tragedy lasts 180 min.",
+        ),
+        (
+            "연극 라이브러리에 기록된 연습 시간이 3 h를 초과하나요?",
+            "연습하는 작품의 장르가 희극인가요?",
+            "희극의 연습 시간은 181 min입니다.",
+            "비극의 연습 시간은 181 min입니다.",
+            "희극의 연습 시간은 180 min입니다.",
+            "비극의 연습 시간은 180 min입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the fencing framework allow more than 8 min per bout?",
+            "Is the fencing weapon a foil?",
+            "The foil bout has a time limit of 481 s.",
+            "The sabre bout has a time limit of 481 s.",
+            "The foil bout has a time limit of 480 s.",
+            "The sabre bout has a time limit of 480 s.",
+        ),
+        (
+            "펜싱 프레임워크에서 경기당 제한 시간이 8 min을 초과하나요?",
+            "펜싱 종목이 플뢰레인가요?",
+            "플뢰레 경기의 제한 시간은 481 s입니다.",
+            "사브르 경기의 제한 시간은 481 s입니다.",
+            "플뢰레 경기의 제한 시간은 480 s입니다.",
+            "사브르 경기의 제한 시간은 480 s입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the pinball framework keep the bonus light on for less than 4 s?",
+            "Is the bonus light purple?",
+            "The purple bonus light stays on for 3740 ms.",
+            "The orange bonus light stays on for 3740 ms.",
+            "The purple bonus light stays on for 4260 ms.",
+            "The orange bonus light stays on for 4260 ms.",
+        ),
+        (
+            "핀볼 프레임워크에서 보너스 표시등이 켜져 있는 시간이 4 s 미만인가요?",
+            "보너스 표시등은 보라색인가요?",
+            "보라색 보너스 표시등은 3740 ms 동안 켜져 있습니다.",
+            "주황색 보너스 표시등은 3740 ms 동안 켜져 있습니다.",
+            "보라색 보너스 표시등은 4260 ms 동안 켜져 있습니다.",
+            "주황색 보너스 표시등은 4260 ms 동안 켜져 있습니다.",
+        ),
+    ),
+)

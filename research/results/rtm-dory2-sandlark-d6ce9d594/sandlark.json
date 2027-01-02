@@ -1,0 +1,1 @@
+{"changes": 52, "edit": [{"fixed": "121/128", "flips": false, "full": "121/128", "loss": "0", "posterior": "15/22"}, {"fixed": "25/32", "flips": true, "full": "29/32", "loss": "1/8", "posterior": "3/10"}], "losses": 48, "maximum": "5/16", "skip": 343, "total": 735}

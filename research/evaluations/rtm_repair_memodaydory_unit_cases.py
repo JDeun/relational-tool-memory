@@ -1,0 +1,148 @@
+"""Fictional bilingual tool settings with a measurement and a separate attribute."""
+
+ROWS = (
+    (
+        (
+            "Does the ferry API give a crossing time of more than 1.5 h?",
+            "Does the ferry depart from the north pier?",
+            "The ferry leaves the north pier and the crossing takes 105 min.",
+            "The ferry leaves the south pier and the crossing takes 105 min.",
+            "The ferry leaves the north pier and the crossing takes 75 min.",
+            "The ferry leaves the south pier and the crossing takes 75 min.",
+        ),
+        (
+            "여객선 API에 따르면 운항 시간이 1.5 h보다 긴가요?",
+            "여객선이 북쪽 부두에서 출발하나요?",
+            "북쪽 부두에서 출발하며 운항 시간은 105 min입니다.",
+            "남쪽 부두에서 출발하며 운항 시간은 105 min입니다.",
+            "북쪽 부두에서 출발하며 운항 시간은 75 min입니다.",
+            "남쪽 부두에서 출발하며 운항 시간은 75 min입니다.",
+        ),
+    ),
+    (
+        (
+            "Is the map API response in JSON format?",
+            "Does the response take less than 0.5 s?",
+            "The API returns JSON in 360 ms.",
+            "The API returns JSON in 720 ms.",
+            "The API returns XML in 360 ms.",
+            "The API returns XML in 720 ms.",
+        ),
+        (
+            "지도 API의 응답 형식이 JSON인가요?",
+            "응답 시간이 0.5 s보다 짧나요?",
+            "응답 형식은 JSON이고 응답 시간은 360 ms입니다.",
+            "응답 형식은 JSON이고 응답 시간은 720 ms입니다.",
+            "응답 형식은 XML이고 응답 시간은 360 ms입니다.",
+            "응답 형식은 XML이고 응답 시간은 720 ms입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the trailer in the MCP podcast tool last less than 2.5 min?",
+            "Is the trailer narrated in Italian?",
+            "The trailer lasts 120 s and is narrated in Italian.",
+            "The trailer lasts 120 s and is narrated in Swedish.",
+            "The trailer lasts 180 s and is narrated in Italian.",
+            "The trailer lasts 180 s and is narrated in Swedish.",
+        ),
+        (
+            "MCP 팟캐스트 도구에 표시된 예고편 길이가 2.5 min보다 짧나요?",
+            "예고편의 내레이션이 이탈리아어인가요?",
+            "예고편 길이는 120 s이고 내레이션은 이탈리아어입니다.",
+            "예고편 길이는 120 s이고 내레이션은 스웨덴어입니다.",
+            "예고편 길이는 180 s이고 내레이션은 이탈리아어입니다.",
+            "예고편 길이는 180 s이고 내레이션은 스웨덴어입니다.",
+        ),
+    ),
+    (
+        (
+            "Is the desk in the MCP catalog tool made of oak?",
+            "Is the desk more than 1.25 m wide?",
+            "The desk is 145 cm wide and made of oak.",
+            "The desk is 110 cm wide and made of oak.",
+            "The desk is 145 cm wide and made of pine.",
+            "The desk is 110 cm wide and made of pine.",
+        ),
+        (
+            "MCP 카탈로그 도구에 등록된 책상은 참나무로 만들었나요?",
+            "책상의 가로 길이가 1.25 m보다 긴가요?",
+            "책상의 가로 길이는 145 cm이고 재질은 참나무입니다.",
+            "책상의 가로 길이는 110 cm이고 재질은 참나무입니다.",
+            "책상의 가로 길이는 145 cm이고 재질은 소나무입니다.",
+            "책상의 가로 길이는 110 cm이고 재질은 소나무입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the audio library use an echo delay of more than 1 s?",
+            "Is the echo on the left channel only?",
+            "Only the left channel has an echo, delayed by 1200 ms.",
+            "Only the right channel has an echo, delayed by 1200 ms.",
+            "Only the left channel has an echo, delayed by 850 ms.",
+            "Only the right channel has an echo, delayed by 850 ms.",
+        ),
+        (
+            "오디오 라이브러리의 에코 지연 시간이 1 s보다 긴가요?",
+            "왼쪽 채널에만 에코가 적용되나요?",
+            "왼쪽 채널에만 에코가 적용되며 지연 시간은 1200 ms입니다.",
+            "오른쪽 채널에만 에코가 적용되며 지연 시간은 1200 ms입니다.",
+            "왼쪽 채널에만 에코가 적용되며 지연 시간은 850 ms입니다.",
+            "오른쪽 채널에만 에코가 적용되며 지연 시간은 850 ms입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the database library reuse connections?",
+            "Is the maximum connection lifetime less than 2 h?",
+            "Connection reuse is enabled and the lifetime limit is 95 min.",
+            "Connection reuse is enabled and the lifetime limit is 140 min.",
+            "Connection reuse is disabled and the lifetime limit is 95 min.",
+            "Connection reuse is disabled and the lifetime limit is 140 min.",
+        ),
+        (
+            "데이터베이스 라이브러리가 연결을 재사용하나요?",
+            "최대 연결 유지 시간이 2 h보다 짧나요?",
+            "연결 재사용이 켜져 있고 최대 연결 유지 시간은 95 min입니다.",
+            "연결 재사용이 켜져 있고 최대 연결 유지 시간은 140 min입니다.",
+            "연결 재사용이 꺼져 있고 최대 연결 유지 시간은 95 min입니다.",
+            "연결 재사용이 꺼져 있고 최대 연결 유지 시간은 140 min입니다.",
+        ),
+    ),
+    (
+        (
+            "Is the ramp in the simulation framework less than 2 m long?",
+            "Does the ramp rise toward the east?",
+            "The ramp is 165 cm long and rises toward the east.",
+            "The ramp is 165 cm long and rises toward the west.",
+            "The ramp is 225 cm long and rises toward the east.",
+            "The ramp is 225 cm long and rises toward the west.",
+        ),
+        (
+            "시뮬레이션 프레임워크의 경사로 길이가 2 m보다 짧나요?",
+            "경사로가 동쪽으로 갈수록 높아지나요?",
+            "경사로 길이는 165 cm이며 동쪽으로 갈수록 높아집니다.",
+            "경사로 길이는 165 cm이며 서쪽으로 갈수록 높아집니다.",
+            "경사로 길이는 225 cm이며 동쪽으로 갈수록 높아집니다.",
+            "경사로 길이는 225 cm이며 서쪽으로 갈수록 높아집니다.",
+        ),
+    ),
+    (
+        (
+            "Does the scheduling framework run the job on Sundays?",
+            "Is the time limit for each run more than 3 min?",
+            "The job runs only on Sundays with a time limit of 210 s.",
+            "The job runs only on Sundays with a time limit of 150 s.",
+            "The job runs only on Tuesdays with a time limit of 210 s.",
+            "The job runs only on Tuesdays with a time limit of 150 s.",
+        ),
+        (
+            "작업 스케줄링 프레임워크가 일요일에 이 작업을 실행하나요?",
+            "한 번에 허용되는 실행 시간이 3 min보다 긴가요?",
+            "작업은 일요일에만 실행되며 제한 시간은 210 s입니다.",
+            "작업은 일요일에만 실행되며 제한 시간은 150 s입니다.",
+            "작업은 화요일에만 실행되며 제한 시간은 210 s입니다.",
+            "작업은 화요일에만 실행되며 제한 시간은 150 s입니다.",
+        ),
+    ),
+)

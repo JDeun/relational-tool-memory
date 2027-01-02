@@ -1,0 +1,54 @@
+{
+  "cohorts": {
+    "747": {
+      "below0005": true,
+      "below002": true,
+      "certificateGap": 2.1412992906588713e-18,
+      "direct": 0.17479309001399385,
+      "gainUpper": 0.0004442317638391779,
+      "hindsightBrier": 0.17434885825015467,
+      "levels": 14,
+      "paths": 4096,
+      "source": "a3d715c364ab4596394d6d5a8c578e8d5f80ac9e0fb643c6cbf606677083e45e",
+      "uniqueTrust": 4015
+    },
+    "756": {
+      "below0005": true,
+      "below002": true,
+      "certificateGap": 2.981555974335137e-19,
+      "direct": 0.16971471235188257,
+      "gainUpper": 0.00037378872595667,
+      "hindsightBrier": 0.1693409236259259,
+      "levels": 9,
+      "paths": 4096,
+      "source": "cf2b19cad81d10b99423631961d0b48319ce2e77077b3ef2af7d56c5b0e5f63c",
+      "uniqueTrust": 4023
+    },
+    "786": {
+      "below0005": false,
+      "below002": true,
+      "certificateGap": 5.740765800016021e-19,
+      "direct": 0.171108981061574,
+      "gainUpper": 0.0006131536182286962,
+      "hindsightBrier": 0.1704958274433453,
+      "levels": 8,
+      "paths": 4096,
+      "source": "8b742d303daac5569846928a8fee70e6712c404162d6ae8b9ff4591b32716e60",
+      "uniqueTrust": 3999
+    }
+  },
+  "exhaustiveChecks": 128,
+  "newTargets": 0,
+  "pooled": {
+    "below0005": true,
+    "below002": true,
+    "certificateGap": 9.48394556609065e-19,
+    "direct": 0.17187226114248344,
+    "gainUpper": 0.00017181641067587445,
+    "hindsightBrier": 0.17170044473180757,
+    "levels": 14,
+    "paths": 12288,
+    "uniqueTrust": 12032
+  },
+  "run": 788
+}

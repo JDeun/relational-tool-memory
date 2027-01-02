@@ -1,0 +1,68 @@
+{
+  "id": 514,
+  "question": "When is verification worth its future uses? Does the internal controller beat direct planning?",
+  "references": [
+    "https://arxiv.org/abs/2312.04927",
+    "https://github.com/HazyResearch/zoology",
+    "https://arxiv.org/abs/2404.06654",
+    "https://github.com/NVIDIA/RULER/blob/main/scripts/data/synthetic/variable_tracking.py"
+  ],
+  "scope": "New local task inspired by multi-query recall and variable tracking. SQLite recursive queries. Synthetic demand and events. No official benchmark, no model or timing claim.",
+  "episodes_per_split": 240,
+  "split": {
+    "train": [
+      514101001,
+      2,
+      3,
+      4
+    ],
+    "A": [
+      514101002,
+      4,
+      5,
+      4
+    ],
+    "B": [
+      514101003,
+      6,
+      7,
+      1
+    ]
+  },
+  "split_fields": [
+    "seed",
+    "min_depth",
+    "max_depth",
+    "repeat_mass_eighths"
+  ],
+  "risk_sixteenths": [
+    1,
+    3,
+    7,
+    11
+  ],
+  "design": "Four independent fair v1 bits, four observed status classes, independent persistent flips to v2. Hidden v2 never affects next requests. Four leaves per root sharing a chain. No shared identifiers across episodes. Public paths, v1 and status. Public weight ranks 1..4 permuted across roots, ten independent episodes per permutation. 12 ordered requests of two distinct roots. First unordered pair weighted by product, then repeat with rho else redraw by product. Random order and leaf. Replay old records before requests 4 and 9. At most two inspections, at most one on current pair before answer. No feedback until sealed. True rates and transition law reserved for simulator, ideal reference and scoring. Train histories fully labelled including roots never queried. Estimate status flip with add-one smoothing and transitions with add-one in rank coordinates. Memorizing structural possibilities is allowed. No learner sees future queries.",
+  "primary": "Both raw slot counts and joint count strictly better on A and B overall and leaving any one episode out, than every feasible direct implementation including external computation. A tie fails. Report but exclude ideal full access and known-law oracle as controls. Keep existing 4B conditions. No resource promotion on failure.",
+  "predictions": [
+    "Verified root reuse beats discarding checks and leaf-only reuse on joint accuracy in A and B. Gains for new aliases persist even under changed demand.",
+    "A learned permutation-equivariant recurrent controller trained to approximate fitted planning beats immediate greedy on expected joint reward in A. It will not beat the exact same policy outside the model.",
+    "Longer horizons justify higher fees for one check in expectation. More rapid demand changes may reduce the value of persistence. No empirical expectation bound is a pathwise guarantee."
+  ],
+  "policies": {
+    "old": "v1",
+    "prior": "train status posterior, no check",
+    "greedy": "immediate fitted joint gain",
+    "direct": "fitted finite horizon dynamic program",
+    "learned": "internal per-key versioned state, pooled shared neural action values trained only on train-fitted Q advantage, exact observation writes. 32 hidden width, 1600 Adam steps, batch 256, seed 514109001. Same trained posterior as direct.",
+    "erased": "same actions, no value persistence",
+    "alias": "same actions, persist only at inspected leaf",
+    "stale": "same actions, late v1 overwrites",
+    "inverted": "same actions, invert v2",
+    "blind": "remove verified indicators from neural scorer, preserve legality and budget",
+    "external": "independent external reproduction of learned policy and writes",
+    "output": "patch only final read with external records under matched actions",
+    "oracle": "known law expected optimum with same observations",
+    "full": "all four labels outside budget, diagnostic ceiling"
+  },
+  "analysis": "Compare greedy, fitted, learned, oracle by finite-state expectations under true law and realized counts separately. Inspect fees in joint hits 0, 0.25, 0.5, 1, 2. Evaluate one-check and two-check value across horizons. Counts paired by episode, paired percentile bootstrap 2000 draws seed 514109901 descriptive, no selection. Histogram of later uses, other-alias gains, correction withdrawal and reapply, unrelated key isolation, status and inspection selection. Track logical state, accesses and writes separately from elapsed/RSS. No prior data or test reuse. Freeze design then code before measurement. Preserve negative results."
+}

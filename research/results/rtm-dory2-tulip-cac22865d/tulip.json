@@ -1,0 +1,1 @@
+{"conditional_on_edit":{"axis_order":["role","wire"],"extra":["0","0"],"resume":["0","0"]},"decision_mismatches":0,"free":{"after":"0","before":"1705829259/134217728","cost":"1705829259/134217728","resume":"0"},"policy":{"call":"145736955/536870912","hit":"4174349521/4294967296","net":"8202962087/8589934592"},"tape_edit_cases":196608,"tapes":65536}

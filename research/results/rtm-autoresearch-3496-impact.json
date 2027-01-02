@@ -1,0 +1,397 @@
+{
+  "average": {
+    "denominator": 8.611409523597157e-08,
+    "difference": 1.852970436907616e-05,
+    "own": 1.841801511065769e-05,
+    "reassigned": 2.5575163182499414e-08
+  },
+  "cohort": 3439,
+  "fault": 1.9672012537780998e-05,
+  "forecast": [
+    true,
+    true
+  ],
+  "history": 77,
+  "margin": 1.4890633168628467e-05,
+  "maxError": 1.6940658945086007e-19,
+  "methods": [
+    "twentyMinusFull",
+    "internalMinusDirect",
+    "internalRefresh",
+    "directRefresh"
+  ],
+  "phaseCounts": {
+    "afterChange": 0,
+    "afterFault": 19,
+    "change": 0,
+    "fault": 20,
+    "ordinary": 25
+  },
+  "phases": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4,
+    4
+  ],
+  "rows": {
+    "alarm": {
+      "assignment": 0.8346774193548387,
+      "cells": {
+        "afterChange/confirmed/after": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "afterChange/confirmed/before": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "afterChange/corrected/after": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "afterChange/corrected/before": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "afterFault/confirmed/after": [
+          -5.265041928623445e-07,
+          -4.184344051471952e-08,
+          1.0182567155650052e-08,
+          9.188733660041518e-09
+        ],
+        "afterFault/confirmed/before": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "afterFault/corrected/after": [
+          -9.497548610695538e-07,
+          -6.565699746285628e-08,
+          2.679554285960279e-09,
+          2.780966605994935e-09
+        ],
+        "afterFault/corrected/before": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "change/confirmed/after": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "change/confirmed/before": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "change/corrected/after": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "change/corrected/before": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fault/confirmed/after": [
+          5.182130455024528e-06,
+          4.3719994838990255e-07,
+          -1.2051707802404873e-07,
+          -1.0818852496459146e-07
+        ],
+        "fault/confirmed/before": [
+          7.433416303613931e-06,
+          6.382687694591088e-07,
+          0.0,
+          0.0
+        ],
+        "fault/corrected/after": [
+          7.279286790128221e-06,
+          8.082292779517109e-07,
+          -3.215772166844438e-08,
+          -3.611905262078958e-08
+        ],
+        "fault/corrected/before": [
+          6.19684694129e-06,
+          5.858800850276062e-07,
+          0.0,
+          0.0
+        ],
+        "ordinary/confirmed/after": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ordinary/confirmed/before": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ordinary/corrected/after": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ordinary/corrected/before": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "denominator": 8.555262449467053e-08,
+      "difference": 2.4714236160027742e-05,
+      "impact": [
+        2.4615421436124778e-05,
+        2.3620776428507525e-06,
+        -1.3981267825088285e-07,
+        -1.323378773193446e-07
+      ],
+      "own": 2.4615421436124778e-05,
+      "reassigned": 1.3262099408296342e-08,
+      "reduced": [
+        2.4892952340243024e-05,
+        3.481717737195771e-05
+      ],
+      "total": [
+        3.288624167085227e-05,
+        1.3516329368654135e-05
+      ]
+    },
+    "fourth": {
+      "assignment": 0.7918346774193549,
+      "cells": {
+        "afterChange/confirmed/after": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "afterChange/confirmed/before": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "afterChange/corrected/after": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "afterChange/corrected/before": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "afterFault/confirmed/after": [
+          -2.628524015247409e-07,
+          -2.1160342425837912e-08,
+          3.058249173433871e-09,
+          3.0510568870596455e-09
+        ],
+        "afterFault/confirmed/before": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "afterFault/corrected/after": [
+          -7.688833987899801e-07,
+          -5.419059065131303e-08,
+          9.243107363456479e-10,
+          8.837715861893112e-10
+        ],
+        "afterFault/corrected/before": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "change/confirmed/after": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "change/confirmed/before": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "change/corrected/after": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "change/corrected/before": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "fault/confirmed/after": [
+          2.94443692183181e-06,
+          2.463259167127745e-07,
+          -4.8788783945044593e-08,
+          -4.799877828878817e-08
+        ],
+        "fault/confirmed/before": [
+          4.37694418293858e-06,
+          3.672252436009887e-07,
+          0.0,
+          0.0
+        ],
+        "fault/corrected/after": [
+          3.271487935715848e-06,
+          3.791909288275559e-07,
+          -6.536009925317478e-09,
+          -6.993101603439172e-09
+        ],
+        "fault/corrected/before": [
+          2.6594755450190784e-06,
+          2.5119547937998066e-07,
+          0.0,
+          0.0
+        ],
+        "ordinary/confirmed/after": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ordinary/confirmed/before": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ordinary/corrected/after": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "ordinary/corrected/before": [
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "denominator": 8.667556597727263e-08,
+      "difference": 1.2345172578124573e-05,
+      "impact": [
+        1.2220608785190595e-05,
+        1.168586635444149e-06,
+        -5.134223396058257e-08,
+        -5.1057051418978394e-08
+      ],
+      "own": 1.2220608785190597e-05,
+      "reassigned": 3.7888226956702486e-08,
+      "reduced": [
+        2.4779494802679506e-05,
+        3.388743720066855e-05
+      ],
+      "total": [
+        2.847719333866989e-05,
+        2.2893209721201294e-05
+      ]
+    }
+  },
+  "run": 3496,
+  "source": "7dd797735f80df06db60135d808cfb9e4d7beda56390d7eaced450944c59dc4e",
+  "steps": [
+    11,
+    13,
+    22,
+    23,
+    28,
+    30,
+    35,
+    44
+  ],
+  "without": -3.639071200447695e-06
+}

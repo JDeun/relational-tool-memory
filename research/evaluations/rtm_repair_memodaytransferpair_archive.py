@@ -1,0 +1,148 @@
+"""Visitor policies at a fictional municipal film and sound archive."""
+
+ROWS = (
+    (
+        (
+            "Can I pause a newsreel at the viewing station?",
+            "May I turn off the newsreel captions?",
+            "Viewers may pause the newsreel at any point. The captions can be switched off.",
+            "Viewers may pause the newsreel at any point. The captions are permanently visible.",
+            "Newsreels run without a pause option. The captions can be switched off.",
+            "Newsreels run without a pause option. The captions are permanently visible.",
+        ),
+        (
+            "열람 단말기에서 뉴스 영화를 잠시 멈춰도 되나요?",
+            "뉴스 영화의 자막을 꺼도 되나요?",
+            "뉴스 영화는 원하는 지점에서 일시 정지할 수 있습니다. 자막은 끌 수 있습니다.",
+            "뉴스 영화는 원하는 지점에서 일시 정지할 수 있습니다. 자막은 항상 표시됩니다.",
+            "뉴스 영화에는 일시 정지 기능이 없습니다. 자막은 끌 수 있습니다.",
+            "뉴스 영화에는 일시 정지 기능이 없습니다. 자막은 항상 표시됩니다.",
+        ),
+    ),
+    (
+        (
+            "May I open a catalog drawer myself?",
+            "Can I use a pen for notes in the catalog room?",
+            "Pens are welcome for taking notes in the catalog room. Readers may open the catalog drawers themselves.",
+            "Notes in the catalog room must be in pencil. Readers may open the catalog drawers themselves.",
+            "Pens are welcome for taking notes in the catalog room. Only the archivist may open the catalog drawers.",
+            "Notes in the catalog room must be in pencil. Only the archivist may open the catalog drawers.",
+        ),
+        (
+            "목록 카드 서랍을 직접 열어 봐도 되나요?",
+            "목록실에서 펜으로 메모해도 되나요?",
+            "목록실에서 펜으로 필기해도 됩니다. 이용자가 직접 목록 카드 서랍을 열 수 있습니다.",
+            "목록실에서는 연필로만 메모해야 합니다. 이용자가 직접 목록 카드 서랍을 열 수 있습니다.",
+            "목록실에서 펜으로 필기해도 됩니다. 목록 카드 서랍은 기록관 담당자만 열 수 있습니다.",
+            "목록실에서는 연필로만 메모해야 합니다. 목록 카드 서랍은 기록관 담당자만 열 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I slow down a recorded interview?",
+            "May I borrow a printed interview transcript overnight?",
+            "The interview player offers slower speeds. Printed transcripts can be borrowed overnight.",
+            "The interview player offers slower speeds. Printed transcripts must be returned before closing each day.",
+            "Recorded interviews play exclusively at their original speed. Printed transcripts can be borrowed overnight.",
+            "Recorded interviews play exclusively at their original speed. Printed transcripts must be returned before closing each day.",
+        ),
+        (
+            "인터뷰 녹음을 느리게 재생할 수 있나요?",
+            "인쇄된 인터뷰 녹취록을 하룻밤 빌려도 되나요?",
+            "인터뷰 재생기에서 속도를 낮출 수 있습니다. 인쇄된 녹취록은 하룻밤 대여가 가능합니다.",
+            "인터뷰 재생기에서 속도를 낮출 수 있습니다. 인쇄된 녹취록은 매일 폐관 전에 반납해야 합니다.",
+            "녹음된 인터뷰는 원래 속도로만 재생됩니다. 인쇄된 녹취록은 하룻밤 대여가 가능합니다.",
+            "녹음된 인터뷰는 원래 속도로만 재생됩니다. 인쇄된 녹취록은 매일 폐관 전에 반납해야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I read my own script in the dubbing booth?",
+            "May I choose the music for my dubbing session?",
+            "Participants pick their own backing music. The dubbing booth accepts scripts written by visitors.",
+            "The instructor assigns the backing music. The dubbing booth accepts scripts written by visitors.",
+            "Participants pick their own backing music. Dubbing is limited to scripts supplied by the archive.",
+            "The instructor assigns the backing music. Dubbing is limited to scripts supplied by the archive.",
+        ),
+        (
+            "더빙 부스에서 제가 쓴 대본을 읽어도 되나요?",
+            "더빙할 때 쓸 배경 음악을 제가 골라도 되나요?",
+            "참가자가 배경 음악을 직접 고릅니다. 더빙 부스에서 관람객이 직접 쓴 대본을 사용할 수 있습니다.",
+            "배경 음악은 강사가 지정합니다. 더빙 부스에서 관람객이 직접 쓴 대본을 사용할 수 있습니다.",
+            "참가자가 배경 음악을 직접 고릅니다. 더빙에는 기록관에서 제공한 대본만 사용할 수 있습니다.",
+            "배경 음악은 강사가 지정합니다. 더빙에는 기록관에서 제공한 대본만 사용할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "May I spread out two film posters side by side?",
+            "Can I use my own magnifier to examine posters?",
+            "Two posters may be laid out together on the study table. Personal magnifiers are allowed for poster inspection.",
+            "Two posters may be laid out together on the study table. Magnifiers for poster inspection must come from the desk.",
+            "The study table is limited to one poster at a time. Personal magnifiers are allowed for poster inspection.",
+            "The study table is limited to one poster at a time. Magnifiers for poster inspection must come from the desk.",
+        ),
+        (
+            "영화 포스터 두 장을 나란히 펼쳐 봐도 되나요?",
+            "포스터를 살펴볼 때 개인 확대경을 써도 되나요?",
+            "열람대에 포스터 두 장을 함께 펼쳐도 됩니다. 포스터를 볼 때 개인 확대경을 사용할 수 있습니다.",
+            "열람대에 포스터 두 장을 함께 펼쳐도 됩니다. 포스터 열람에는 안내 데스크에서 빌린 확대경만 쓸 수 있습니다.",
+            "열람대에는 한 번에 포스터 한 장만 펼쳐야 합니다. 포스터를 볼 때 개인 확대경을 사용할 수 있습니다.",
+            "열람대에는 한 번에 포스터 한 장만 펼쳐야 합니다. 포스터 열람에는 안내 데스크에서 빌린 확대경만 쓸 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I nominate a radio drama for the monthly listening club?",
+            "May I join the listening club discussion by video?",
+            "The club welcomes discussion participants by video. Listeners may nominate radio dramas for the monthly program.",
+            "The club discussion takes place in person only. Listeners may nominate radio dramas for the monthly program.",
+            "The club welcomes discussion participants by video. Radio drama nominations are reserved for the program committee.",
+            "The club discussion takes place in person only. Radio drama nominations are reserved for the program committee.",
+        ),
+        (
+            "매달 열리는 감상 모임에서 들을 라디오 드라마를 추천해도 되나요?",
+            "감상 모임의 토론에 화상으로 참여해도 되나요?",
+            "모임의 토론에 화상으로 참여할 수 있습니다. 청취자가 이달의 감상작으로 라디오 드라마를 추천할 수 있습니다.",
+            "모임의 토론에는 현장에서만 참여할 수 있습니다. 청취자가 이달의 감상작으로 라디오 드라마를 추천할 수 있습니다.",
+            "모임의 토론에 화상으로 참여할 수 있습니다. 라디오 드라마 추천은 프로그램 위원회만 할 수 있습니다.",
+            "모임의 토론에는 현장에서만 참여할 수 있습니다. 라디오 드라마 추천은 프로그램 위원회만 할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I pin a filming location on the public map?",
+            "May I add a nickname to a street recording?",
+            "Visitors can mark filming locations on the public map. Listeners may give street recordings nicknames.",
+            "Visitors can mark filming locations on the public map. Street recordings carry official titles only.",
+            "Map pins for filming locations are restricted to staff. Listeners may give street recordings nicknames.",
+            "Map pins for filming locations are restricted to staff. Street recordings carry official titles only.",
+        ),
+        (
+            "공개 지도에 촬영 장소를 표시해도 되나요?",
+            "거리 소리 녹음에 별명을 붙여도 되나요?",
+            "관람객이 공개 지도에 촬영지를 표시할 수 있습니다. 거리 소리 녹음에 관람객이 별명을 붙일 수 있습니다.",
+            "관람객이 공개 지도에 촬영지를 표시할 수 있습니다. 거리 소리 녹음에는 공식 제목만 붙일 수 있습니다.",
+            "지도에 촬영지를 표시하는 일은 직원만 할 수 있습니다. 거리 소리 녹음에 관람객이 별명을 붙일 수 있습니다.",
+            "지도에 촬영지를 표시하는 일은 직원만 할 수 있습니다. 거리 소리 녹음에는 공식 제목만 붙일 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "May I share a research booth with another visitor?",
+            "Can I book two consecutive sessions in a research booth?",
+            "Back-to-back research sessions are available. Two visitors can share a research booth.",
+            "At least one slot must separate research bookings. Two visitors can share a research booth.",
+            "Back-to-back research sessions are available. Each research booth is for one person only.",
+            "At least one slot must separate research bookings. Each research booth is for one person only.",
+        ),
+        (
+            "다른 이용자와 연구 부스를 함께 써도 되나요?",
+            "연구 부스를 두 타임 연속으로 예약할 수 있나요?",
+            "연구 부스는 연속 예약이 가능합니다. 연구 부스 하나를 두 사람이 함께 쓸 수 있습니다.",
+            "연구 부스를 예약할 때는 중간에 한 타임 이상 비워야 합니다. 연구 부스 하나를 두 사람이 함께 쓸 수 있습니다.",
+            "연구 부스는 연속 예약이 가능합니다. 연구 부스는 1인 전용입니다.",
+            "연구 부스를 예약할 때는 중간에 한 타임 이상 비워야 합니다. 연구 부스는 1인 전용입니다.",
+        ),
+    ),
+)

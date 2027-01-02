@@ -1,0 +1,940 @@
+{
+  "c": {
+    "budget": true,
+    "cutoff": 0.01390751333915112,
+    "dominates": false,
+    "edits": {
+      "edited": {
+        "depth": 1,
+        "pair": 2,
+        "prob": 8,
+        "probe": 0
+      },
+      "other": {
+        "depth": 0,
+        "pair": 0,
+        "prob": 0,
+        "probe": 0
+      }
+    },
+    "invariance": true,
+    "reorder": [
+      {
+        "depth": 0,
+        "p_max": 0.0,
+        "pair": 0,
+        "probe": 0
+      },
+      {
+        "depth": 0,
+        "p_max": 0.0,
+        "pair": 0,
+        "probe": 0
+      }
+    ],
+    "scores": {
+      "fixed_cutoff": {
+        "block": 890,
+        "deep": 189,
+        "drop": [
+          {
+            "both": 235,
+            "expected": 848.5280379183378,
+            "fee": 17.3,
+            "first": 287,
+            "net": 805.7,
+            "probes": 155,
+            "second": 301
+          },
+          {
+            "both": 262,
+            "expected": 855.3983294280872,
+            "fee": 16.99,
+            "first": 302,
+            "net": 862.01,
+            "probes": 155,
+            "second": 315
+          },
+          {
+            "both": 280,
+            "expected": 929.8360840751589,
+            "fee": 13.4,
+            "first": 320,
+            "net": 912.6,
+            "probes": 134,
+            "second": 326
+          },
+          {
+            "both": 294,
+            "expected": 927.9928117476727,
+            "fee": 12.46,
+            "first": 324,
+            "net": 941.54,
+            "probes": 129,
+            "second": 336
+          }
+        ],
+        "loss_cutoff": 0,
+        "own": {
+          "both": 357,
+          "expected": 1187.251754389752,
+          "fee": 20.05,
+          "first": 411,
+          "net": 1173.95,
+          "probes": 191,
+          "second": 426
+        },
+        "probe_diff": 0,
+        "win_cutoff": 0
+      },
+      "inside": {
+        "block": 1024,
+        "deep": 256,
+        "drop": [
+          {
+            "both": 236,
+            "expected": 848.5460493246014,
+            "fee": 17.38,
+            "first": 288,
+            "net": 808.62,
+            "probes": 157,
+            "second": 302
+          },
+          {
+            "both": 263,
+            "expected": 855.4563974873497,
+            "fee": 17.11,
+            "first": 303,
+            "net": 864.89,
+            "probes": 158,
+            "second": 316
+          },
+          {
+            "both": 281,
+            "expected": 929.8371458033876,
+            "fee": 13.48,
+            "first": 321,
+            "net": 915.52,
+            "probes": 136,
+            "second": 327
+          },
+          {
+            "both": 294,
+            "expected": 927.9241227606715,
+            "fee": 12.54,
+            "first": 324,
+            "net": 941.46,
+            "probes": 131,
+            "second": 336
+          }
+        ],
+        "loss_cutoff": 1,
+        "own": {
+          "both": 358,
+          "expected": 1187.2545717920034,
+          "fee": 20.17,
+          "first": 412,
+          "net": 1176.83,
+          "probes": 194,
+          "second": 427
+        },
+        "probe_diff": 5,
+        "win_cutoff": 0
+      },
+      "matched_random": {
+        "block": 890,
+        "deep": 189,
+        "drop": [
+          {
+            "both": 239,
+            "expected": 850.6226550820381,
+            "fee": 18.78,
+            "first": 290,
+            "net": 813.22,
+            "probes": 160,
+            "second": 303
+          },
+          {
+            "both": 264,
+            "expected": 857.1330869603237,
+            "fee": 17.94,
+            "first": 303,
+            "net": 866.06,
+            "probes": 158,
+            "second": 317
+          },
+          {
+            "both": 285,
+            "expected": 932.4298218387783,
+            "fee": 15.09,
+            "first": 324,
+            "net": 921.91,
+            "probes": 139,
+            "second": 328
+          },
+          {
+            "both": 298,
+            "expected": 930.7269763409217,
+            "fee": 13.83,
+            "first": 325,
+            "net": 948.17,
+            "probes": 134,
+            "second": 339
+          }
+        ],
+        "loss_cutoff": 6,
+        "own": {
+          "both": 362,
+          "expected": 1190.3041800740207,
+          "fee": 21.88,
+          "first": 414,
+          "net": 1183.12,
+          "probes": 197,
+          "second": 429
+        },
+        "probe_diff": 17,
+        "win_cutoff": 1
+      },
+      "mixture": {
+        "block": 0,
+        "deep": 0,
+        "drop": [
+          {
+            "both": 239,
+            "expected": 852.6926496734325,
+            "fee": 16.8,
+            "first": 292,
+            "net": 818.2,
+            "probes": 150,
+            "second": 304
+          },
+          {
+            "both": 264,
+            "expected": 858.5933063626698,
+            "fee": 16.39,
+            "first": 306,
+            "net": 870.61,
+            "probes": 150,
+            "second": 317
+          },
+          {
+            "both": 286,
+            "expected": 934.6008700636962,
+            "fee": 12.86,
+            "first": 325,
+            "net": 928.14,
+            "probes": 128,
+            "second": 330
+          },
+          {
+            "both": 297,
+            "expected": 932.0779025092654,
+            "fee": 11.94,
+            "first": 325,
+            "net": 949.06,
+            "probes": 121,
+            "second": 339
+          }
+        ],
+        "loss_cutoff": 8,
+        "own": {
+          "both": 362,
+          "expected": 1192.6549095363546,
+          "fee": 19.33,
+          "first": 416,
+          "net": 1188.67,
+          "probes": 183,
+          "second": 430
+        },
+        "probe_diff": 27,
+        "win_cutoff": 3
+      },
+      "one": {
+        "block": 512,
+        "deep": 0,
+        "drop": [
+          {
+            "both": 236,
+            "expected": 849.3490102714637,
+            "fee": 17.81,
+            "first": 288,
+            "net": 807.19,
+            "probes": 160,
+            "second": 301
+          },
+          {
+            "both": 264,
+            "expected": 857.1546836989148,
+            "fee": 17.77,
+            "first": 303,
+            "net": 865.23,
+            "probes": 159,
+            "second": 316
+          },
+          {
+            "both": 283,
+            "expected": 931.200940585158,
+            "fee": 14.08,
+            "first": 322,
+            "net": 918.92,
+            "probes": 138,
+            "second": 328
+          },
+          {
+            "both": 294,
+            "expected": 929.3869712348018,
+            "fee": 13.07,
+            "first": 323,
+            "net": 939.93,
+            "probes": 134,
+            "second": 336
+          }
+        ],
+        "loss_cutoff": 4,
+        "own": {
+          "both": 359,
+          "expected": 1189.030535263446,
+          "fee": 20.91,
+          "first": 412,
+          "net": 1177.09,
+          "probes": 197,
+          "second": 427
+        },
+        "probe_diff": 10,
+        "win_cutoff": 2
+      },
+      "single": {
+        "block": 0,
+        "deep": 0,
+        "drop": [
+          {
+            "both": 234,
+            "expected": 848.7427794430854,
+            "fee": 14.95,
+            "first": 290,
+            "net": 808.05,
+            "probes": 140,
+            "second": 299
+          },
+          {
+            "both": 258,
+            "expected": 854.090912899479,
+            "fee": 14.63,
+            "first": 303,
+            "net": 858.37,
+            "probes": 137,
+            "second": 312
+          },
+          {
+            "both": 281,
+            "expected": 930.485451072271,
+            "fee": 13.84,
+            "first": 324,
+            "net": 917.16,
+            "probes": 135,
+            "second": 326
+          },
+          {
+            "both": 295,
+            "expected": 928.8553402805685,
+            "fee": 14.12,
+            "first": 325,
+            "net": 940.88,
+            "probes": 134,
+            "second": 335
+          }
+        ],
+        "loss_cutoff": 4,
+        "own": {
+          "both": 356,
+          "expected": 1187.3914945651345,
+          "fee": 19.18,
+          "first": 414,
+          "net": 1174.82,
+          "probes": 182,
+          "second": 424
+        },
+        "probe_diff": 52,
+        "win_cutoff": 5
+      },
+      "three": {
+        "block": 1536,
+        "deep": 512,
+        "drop": [
+          {
+            "both": 238,
+            "expected": 851.6015356888324,
+            "fee": 18.09,
+            "first": 291,
+            "net": 813.91,
+            "probes": 158,
+            "second": 303
+          },
+          {
+            "both": 263,
+            "expected": 856.4014953708768,
+            "fee": 17.08,
+            "first": 305,
+            "net": 866.92,
+            "probes": 157,
+            "second": 316
+          },
+          {
+            "both": 283,
+            "expected": 932.7397866211595,
+            "fee": 14.19,
+            "first": 324,
+            "net": 919.81,
+            "probes": 137,
+            "second": 327
+          },
+          {
+            "both": 296,
+            "expected": 930.9595771447568,
+            "fee": 13.28,
+            "first": 325,
+            "net": 945.72,
+            "probes": 133,
+            "second": 338
+          }
+        ],
+        "loss_cutoff": 5,
+        "own": {
+          "both": 360,
+          "expected": 1190.5674649418752,
+          "fee": 20.88,
+          "first": 415,
+          "net": 1182.12,
+          "probes": 195,
+          "second": 428
+        },
+        "probe_diff": 22,
+        "win_cutoff": 2
+      },
+      "two": {
+        "block": 1024,
+        "deep": 0,
+        "drop": [
+          {
+            "both": 239,
+            "expected": 852.5980483514852,
+            "fee": 18.17,
+            "first": 292,
+            "net": 815.83,
+            "probes": 155,
+            "second": 303
+          },
+          {
+            "both": 264,
+            "expected": 857.8013916565556,
+            "fee": 17.06,
+            "first": 305,
+            "net": 868.94,
+            "probes": 154,
+            "second": 317
+          },
+          {
+            "both": 285,
+            "expected": 934.7226282328927,
+            "fee": 14.19,
+            "first": 325,
+            "net": 923.81,
+            "probes": 132,
+            "second": 328
+          },
+          {
+            "both": 298,
+            "expected": 932.5235843978244,
+            "fee": 13.1,
+            "first": 326,
+            "net": 949.9,
+            "probes": 126,
+            "second": 339
+          }
+        ],
+        "loss_cutoff": 7,
+        "own": {
+          "both": 362,
+          "expected": 1192.548550879586,
+          "fee": 20.84,
+          "first": 416,
+          "net": 1186.16,
+          "probes": 189,
+          "second": 429
+        },
+        "probe_diff": 21,
+        "win_cutoff": 2
+      }
+    },
+    "sha256": "3e0dcfc55eccac3017ecee0781365154f1d9f23a2fca0d8602e85f47eed3c90e"
+  },
+  "d": {
+    "budget": false,
+    "cutoff": -0.008665397602160566,
+    "dominates": false,
+    "edits": {
+      "edited": {
+        "depth": 0,
+        "pair": 4,
+        "prob": 8,
+        "probe": 0
+      },
+      "other": {
+        "depth": 0,
+        "pair": 0,
+        "prob": 0,
+        "probe": 0
+      }
+    },
+    "invariance": true,
+    "reorder": [
+      {
+        "depth": 0,
+        "p_max": 0.0,
+        "pair": 0,
+        "probe": 0
+      },
+      {
+        "depth": 0,
+        "p_max": 0.0,
+        "pair": 0,
+        "probe": 0
+      }
+    ],
+    "scores": {
+      "fixed_cutoff": {
+        "block": 1090,
+        "deep": 289,
+        "drop": [
+          {
+            "both": 253,
+            "expected": 839.247606478315,
+            "fee": 19.33,
+            "first": 293,
+            "net": 834.67,
+            "probes": 166,
+            "second": 308
+          },
+          {
+            "both": 279,
+            "expected": 852.5189211508141,
+            "fee": 17.5,
+            "first": 312,
+            "net": 891.5,
+            "probes": 157,
+            "second": 318
+          },
+          {
+            "both": 300,
+            "expected": 920.7416923999465,
+            "fee": 14.34,
+            "first": 325,
+            "net": 945.66,
+            "probes": 128,
+            "second": 335
+          },
+          {
+            "both": 302,
+            "expected": 915.0901860872185,
+            "fee": 14.11,
+            "first": 333,
+            "net": 958.89,
+            "probes": 131,
+            "second": 338
+          }
+        ],
+        "loss_cutoff": 0,
+        "own": {
+          "both": 378,
+          "expected": 1175.8661353720981,
+          "fee": 21.76,
+          "first": 421,
+          "net": 1210.24,
+          "probes": 194,
+          "second": 433
+        },
+        "probe_diff": 0,
+        "win_cutoff": 0
+      },
+      "inside": {
+        "block": 1024,
+        "deep": 256,
+        "drop": [
+          {
+            "both": 253,
+            "expected": 839.4348035797991,
+            "fee": 18.84,
+            "first": 293,
+            "net": 836.16,
+            "probes": 164,
+            "second": 309
+          },
+          {
+            "both": 279,
+            "expected": 852.6401026887174,
+            "fee": 17.15,
+            "first": 312,
+            "net": 892.85,
+            "probes": 156,
+            "second": 319
+          },
+          {
+            "both": 300,
+            "expected": 920.7752034348757,
+            "fee": 13.85,
+            "first": 325,
+            "net": 946.15,
+            "probes": 126,
+            "second": 335
+          },
+          {
+            "both": 302,
+            "expected": 915.3098877173542,
+            "fee": 13.97,
+            "first": 333,
+            "net": 960.03,
+            "probes": 130,
+            "second": 339
+          }
+        ],
+        "loss_cutoff": 0,
+        "own": {
+          "both": 378,
+          "expected": 1176.053332473582,
+          "fee": 21.27,
+          "first": 421,
+          "net": 1211.73,
+          "probes": 192,
+          "second": 434
+        },
+        "probe_diff": 3,
+        "win_cutoff": 0
+      },
+      "matched_random": {
+        "block": 1090,
+        "deep": 289,
+        "drop": [
+          {
+            "both": 252,
+            "expected": 839.803549798753,
+            "fee": 20.26,
+            "first": 292,
+            "net": 834.74,
+            "probes": 171,
+            "second": 311
+          },
+          {
+            "both": 279,
+            "expected": 853.6844965907928,
+            "fee": 17.91,
+            "first": 311,
+            "net": 894.09,
+            "probes": 162,
+            "second": 322
+          },
+          {
+            "both": 299,
+            "expected": 920.8443865482618,
+            "fee": 15.88,
+            "first": 325,
+            "net": 944.12,
+            "probes": 138,
+            "second": 336
+          },
+          {
+            "both": 301,
+            "expected": 914.9407902160717,
+            "fee": 15.43,
+            "first": 332,
+            "net": 956.57,
+            "probes": 138,
+            "second": 339
+          }
+        ],
+        "loss_cutoff": 0,
+        "own": {
+          "both": 377,
+          "expected": 1176.4244077179596,
+          "fee": 23.16,
+          "first": 420,
+          "net": 1209.84,
+          "probes": 203,
+          "second": 436
+        },
+        "probe_diff": 23,
+        "win_cutoff": 1
+      },
+      "mixture": {
+        "block": 0,
+        "deep": 0,
+        "drop": [
+          {
+            "both": 249,
+            "expected": 841.380552463977,
+            "fee": 17.82,
+            "first": 292,
+            "net": 830.18,
+            "probes": 166,
+            "second": 307
+          },
+          {
+            "both": 275,
+            "expected": 853.9797635640768,
+            "fee": 17.79,
+            "first": 312,
+            "net": 885.21,
+            "probes": 159,
+            "second": 316
+          },
+          {
+            "both": 301,
+            "expected": 922.9484038938594,
+            "fee": 13.38,
+            "first": 325,
+            "net": 949.62,
+            "probes": 128,
+            "second": 337
+          },
+          {
+            "both": 297,
+            "expected": 917.4900555382208,
+            "fee": 13.92,
+            "first": 331,
+            "net": 950.08,
+            "probes": 126,
+            "second": 336
+          }
+        ],
+        "loss_cutoff": 3,
+        "own": {
+          "both": 374,
+          "expected": 1178.5995918200447,
+          "fee": 20.97,
+          "first": 420,
+          "net": 1205.03,
+          "probes": 193,
+          "second": 432
+        },
+        "probe_diff": 28,
+        "win_cutoff": 7
+      },
+      "one": {
+        "block": 512,
+        "deep": 0,
+        "drop": [
+          {
+            "both": 251,
+            "expected": 838.52699864996,
+            "fee": 20.95,
+            "first": 292,
+            "net": 829.05,
+            "probes": 173,
+            "second": 307
+          },
+          {
+            "both": 277,
+            "expected": 852.2076894162673,
+            "fee": 18.64,
+            "first": 311,
+            "net": 886.36,
+            "probes": 165,
+            "second": 317
+          },
+          {
+            "both": 299,
+            "expected": 919.7414687128362,
+            "fee": 17.1,
+            "first": 325,
+            "net": 940.9,
+            "probes": 143,
+            "second": 334
+          },
+          {
+            "both": 301,
+            "expected": 914.2282682517769,
+            "fee": 16.87,
+            "first": 332,
+            "net": 954.13,
+            "probes": 146,
+            "second": 338
+          }
+        ],
+        "loss_cutoff": 0,
+        "own": {
+          "both": 376,
+          "expected": 1174.9014750102801,
+          "fee": 24.52,
+          "first": 420,
+          "net": 1203.48,
+          "probes": 209,
+          "second": 432
+        },
+        "probe_diff": 18,
+        "win_cutoff": 2
+      },
+      "single": {
+        "block": 0,
+        "deep": 0,
+        "drop": [
+          {
+            "both": 250,
+            "expected": 835.9208166076421,
+            "fee": 19.5,
+            "first": 292,
+            "net": 828.5,
+            "probes": 157,
+            "second": 306
+          },
+          {
+            "both": 276,
+            "expected": 849.123291360739,
+            "fee": 20.89,
+            "first": 311,
+            "net": 882.11,
+            "probes": 158,
+            "second": 316
+          },
+          {
+            "both": 298,
+            "expected": 919.1250098609529,
+            "fee": 18.53,
+            "first": 325,
+            "net": 937.47,
+            "probes": 139,
+            "second": 333
+          },
+          {
+            "both": 301,
+            "expected": 912.8605376671045,
+            "fee": 19.17,
+            "first": 332,
+            "net": 951.83,
+            "probes": 143,
+            "second": 338
+          }
+        ],
+        "loss_cutoff": 1,
+        "own": {
+          "both": 375,
+          "expected": 1172.3432184988128,
+          "fee": 26.03,
+          "first": 420,
+          "net": 1199.97,
+          "probes": 199,
+          "second": 431
+        },
+        "probe_diff": 43,
+        "win_cutoff": 4
+      },
+      "three": {
+        "block": 1536,
+        "deep": 512,
+        "drop": [
+          {
+            "both": 251,
+            "expected": 840.9891666881207,
+            "fee": 19.12,
+            "first": 293,
+            "net": 834.88,
+            "probes": 163,
+            "second": 310
+          },
+          {
+            "both": 278,
+            "expected": 854.3736535453133,
+            "fee": 17.43,
+            "first": 312,
+            "net": 893.57,
+            "probes": 155,
+            "second": 321
+          },
+          {
+            "both": 301,
+            "expected": 921.7986171570901,
+            "fee": 14.31,
+            "first": 326,
+            "net": 950.69,
+            "probes": 127,
+            "second": 338
+          },
+          {
+            "both": 298,
+            "expected": 915.8290474917299,
+            "fee": 13.37,
+            "first": 332,
+            "net": 952.63,
+            "probes": 125,
+            "second": 336
+          }
+        ],
+        "loss_cutoff": 2,
+        "own": {
+          "both": 376,
+          "expected": 1177.6634949607514,
+          "fee": 21.41,
+          "first": 421,
+          "net": 1210.59,
+          "probes": 190,
+          "second": 435
+        },
+        "probe_diff": 19,
+        "win_cutoff": 4
+      },
+      "two": {
+        "block": 1024,
+        "deep": 0,
+        "drop": [
+          {
+            "both": 247,
+            "expected": 840.8509047123007,
+            "fee": 18.77,
+            "first": 292,
+            "net": 825.23,
+            "probes": 163,
+            "second": 305
+          },
+          {
+            "both": 276,
+            "expected": 854.1730495204943,
+            "fee": 16.9,
+            "first": 311,
+            "net": 888.1,
+            "probes": 153,
+            "second": 318
+          },
+          {
+            "both": 299,
+            "expected": 921.5230044651679,
+            "fee": 13.29,
+            "first": 325,
+            "net": 945.71,
+            "probes": 123,
+            "second": 335
+          },
+          {
+            "both": 297,
+            "expected": 915.4458373400691,
+            "fee": 13.56,
+            "first": 332,
+            "net": 950.44,
+            "probes": 122,
+            "second": 335
+          }
+        ],
+        "loss_cutoff": 2,
+        "own": {
+          "both": 373,
+          "expected": 1177.3309320126773,
+          "fee": 20.84,
+          "first": 420,
+          "net": 1203.16,
+          "probes": 187,
+          "second": 431
+        },
+        "probe_diff": 24,
+        "win_cutoff": 7
+      }
+    },
+    "sha256": "ac2d48deeb2c11c46b9e5d0f420876bbd2f724fb859d439de2768c7dfd9ee3ac"
+  }
+}

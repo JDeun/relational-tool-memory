@@ -1,0 +1,125 @@
+{
+  "checksDuringChange": 93,
+  "copiedRouteGain": 0.0,
+  "counterfactual": true,
+  "expectedDisagreements": 24.052288960429447,
+  "meanAcrossStream": 0.0032193432645816066,
+  "meanGainPerCheck": 0.03544739250464048,
+  "meetsValueThreshold": true,
+  "run": 734,
+  "scopes": [
+    {
+      "active": 14,
+      "checks": 6,
+      "expectedDisagreements": 1.8874722838137472,
+      "gainSum": 0.06888136275700499,
+      "scope": "r729-a-openapi-0"
+    },
+    {
+      "active": 10,
+      "checks": 3,
+      "expectedDisagreements": 0.8793103448275862,
+      "gainSum": 0.2285109758813953,
+      "scope": "r729-a-mcp-1"
+    },
+    {
+      "active": 14,
+      "checks": 5,
+      "expectedDisagreements": 1.3185215946843853,
+      "gainSum": 0.1345278057733281,
+      "scope": "r729-a-openapi-2"
+    },
+    {
+      "active": 20,
+      "checks": 7,
+      "expectedDisagreements": 1.75,
+      "gainSum": 0.21777587521334335,
+      "scope": "r729-a-mcp-3"
+    },
+    {
+      "active": 16,
+      "checks": 1,
+      "expectedDisagreements": 0.1,
+      "gainSum": 0.04192743764172336,
+      "scope": "r729-a-openapi-4"
+    },
+    {
+      "active": 8,
+      "checks": 4,
+      "expectedDisagreements": 1.0842105263157895,
+      "gainSum": 0.06407007116717987,
+      "scope": "r729-a-mcp-5"
+    },
+    {
+      "active": 10,
+      "checks": 4,
+      "expectedDisagreements": 0.9486486486486486,
+      "gainSum": 0.16000266697901833,
+      "scope": "r729-a-openapi-6"
+    },
+    {
+      "active": 17,
+      "checks": 5,
+      "expectedDisagreements": 1.25,
+      "gainSum": 0.17879629629629631,
+      "scope": "r729-a-mcp-7"
+    },
+    {
+      "active": 20,
+      "checks": 13,
+      "expectedDisagreements": 3.182580314294739,
+      "gainSum": 0.11866149652586197,
+      "scope": "r729-b-mcp-0"
+    },
+    {
+      "active": 19,
+      "checks": 9,
+      "expectedDisagreements": 2.4059931690456215,
+      "gainSum": 0.29286781887017227,
+      "scope": "r729-b-openapi-1"
+    },
+    {
+      "active": 11,
+      "checks": 6,
+      "expectedDisagreements": 1.2311139564660691,
+      "gainSum": 0.07948097287524052,
+      "scope": "r729-b-mcp-2"
+    },
+    {
+      "active": 19,
+      "checks": 9,
+      "expectedDisagreements": 2.25,
+      "gainSum": 0.10650720164609054,
+      "scope": "r729-b-openapi-3"
+    },
+    {
+      "active": 13,
+      "checks": 7,
+      "expectedDisagreements": 2.5236486486486487,
+      "gainSum": 1.0449566919161515,
+      "scope": "r729-b-mcp-4"
+    },
+    {
+      "active": 8,
+      "checks": 6,
+      "expectedDisagreements": 1.1880867709815077,
+      "gainSum": 0.27203715079941027,
+      "scope": "r729-b-openapi-5"
+    },
+    {
+      "active": 16,
+      "checks": 5,
+      "expectedDisagreements": 1.3027027027027027,
+      "gainSum": 0.1923591988119015,
+      "scope": "r729-b-mcp-6"
+    },
+    {
+      "active": 14,
+      "checks": 3,
+      "expectedDisagreements": 0.75,
+      "gainSum": 0.09524447977744681,
+      "scope": "r729-b-openapi-7"
+    }
+  ],
+  "seal": "5978d7ecb2227e15e4fe7c6aaf98a2274db973c6444a172cc8cfb7d2a530491c"
+}

@@ -1,0 +1,307 @@
+{
+  "R1044": {
+    "negative": {
+      "direct": {
+        "agreement": 0.2406005859375,
+        "directionDifferences": 16117,
+        "maskDifferences": 12442,
+        "nonzero": 16117,
+        "onlyReader": 3803,
+        "onlyScalar": 8639,
+        "scalar": 8639,
+        "selected": 3803
+      },
+      "internal": {
+        "agreement": 0.2406005859375,
+        "directionDifferences": 16117,
+        "maskDifferences": 12442,
+        "nonzero": 16117,
+        "onlyReader": 3803,
+        "onlyScalar": 8639,
+        "scalar": 8639,
+        "selected": 3803
+      },
+      "mixed": {
+        "agreement": 0.2406005859375,
+        "directionDifferences": 16117,
+        "maskDifferences": 12442,
+        "nonzero": 16117,
+        "onlyReader": 3803,
+        "onlyScalar": 8639,
+        "scalar": 8639,
+        "selected": 3803
+      },
+      "permuted": {
+        "agreement": 0.2406005859375,
+        "directionDifferences": 16117,
+        "maskDifferences": 12442,
+        "nonzero": 16117,
+        "onlyReader": 3803,
+        "onlyScalar": 8639,
+        "scalar": 8639,
+        "selected": 3803
+      },
+      "post_direct": {
+        "agreement": 0.24066162109375,
+        "directionDifferences": 16116,
+        "maskDifferences": 12441,
+        "nonzero": 16117,
+        "onlyReader": 3802,
+        "onlyScalar": 8639,
+        "scalar": 8639,
+        "selected": 3802
+      },
+      "post_internal": {
+        "agreement": 0.40032958984375,
+        "directionDifferences": 13427,
+        "maskDifferences": 9825,
+        "nonzero": 16117,
+        "onlyReader": 2981,
+        "onlyScalar": 6844,
+        "scalar": 8639,
+        "selected": 4776
+      },
+      "post_mixed": {
+        "agreement": 0.5377197265625,
+        "directionDifferences": 11013,
+        "maskDifferences": 7574,
+        "nonzero": 16117,
+        "onlyReader": 1876,
+        "onlyScalar": 5698,
+        "scalar": 8639,
+        "selected": 4817
+      },
+      "post_permuted": {
+        "agreement": 0.40911865234375,
+        "directionDifferences": 13264,
+        "maskDifferences": 9681,
+        "nonzero": 16117,
+        "onlyReader": 2252,
+        "onlyScalar": 7429,
+        "scalar": 8639,
+        "selected": 3462
+      },
+      "post_rotate": {
+        "agreement": 0.29833984375,
+        "directionDifferences": 15159,
+        "maskDifferences": 11496,
+        "nonzero": 16117,
+        "onlyReader": 3326,
+        "onlyScalar": 8170,
+        "scalar": 8639,
+        "selected": 3795
+      },
+      "post_same_mixed": {
+        "agreement": 0.3321533203125,
+        "directionDifferences": 14603,
+        "maskDifferences": 10942,
+        "nonzero": 16117,
+        "onlyReader": 3215,
+        "onlyScalar": 7727,
+        "scalar": 8639,
+        "selected": 4127
+      },
+      "rotate": {
+        "agreement": 0.24066162109375,
+        "directionDifferences": 16116,
+        "maskDifferences": 12441,
+        "nonzero": 16117,
+        "onlyReader": 3802,
+        "onlyScalar": 8639,
+        "scalar": 8639,
+        "selected": 3802
+      },
+      "same_mixed": {
+        "agreement": 0.2406005859375,
+        "directionDifferences": 16117,
+        "maskDifferences": 12442,
+        "nonzero": 16117,
+        "onlyReader": 3803,
+        "onlyScalar": 8639,
+        "scalar": 8639,
+        "selected": 3803
+      }
+    },
+    "positive": {
+      "direct": {
+        "agreement": 1.0,
+        "directionDifferences": 0,
+        "maskDifferences": 0,
+        "nonzero": 16117,
+        "onlyReader": 0,
+        "onlyScalar": 0,
+        "scalar": 3803,
+        "selected": 3803
+      },
+      "internal": {
+        "agreement": 1.0,
+        "directionDifferences": 0,
+        "maskDifferences": 0,
+        "nonzero": 16117,
+        "onlyReader": 0,
+        "onlyScalar": 0,
+        "scalar": 3803,
+        "selected": 3803
+      },
+      "mixed": {
+        "agreement": 1.0,
+        "directionDifferences": 0,
+        "maskDifferences": 0,
+        "nonzero": 16117,
+        "onlyReader": 0,
+        "onlyScalar": 0,
+        "scalar": 3803,
+        "selected": 3803
+      },
+      "permuted": {
+        "agreement": 1.0,
+        "directionDifferences": 0,
+        "maskDifferences": 0,
+        "nonzero": 16117,
+        "onlyReader": 0,
+        "onlyScalar": 0,
+        "scalar": 3803,
+        "selected": 3803
+      },
+      "post_direct": {
+        "agreement": 0.99993896484375,
+        "directionDifferences": 1,
+        "maskDifferences": 1,
+        "nonzero": 16117,
+        "onlyReader": 0,
+        "onlyScalar": 1,
+        "scalar": 3803,
+        "selected": 3802
+      },
+      "post_internal": {
+        "agreement": 0.84027099609375,
+        "directionDifferences": 2690,
+        "maskDifferences": 2617,
+        "nonzero": 16117,
+        "onlyReader": 1795,
+        "onlyScalar": 822,
+        "scalar": 3803,
+        "selected": 4776
+      },
+      "post_mixed": {
+        "agreement": 0.702880859375,
+        "directionDifferences": 5104,
+        "maskDifferences": 4868,
+        "nonzero": 16117,
+        "onlyReader": 2941,
+        "onlyScalar": 1927,
+        "scalar": 3803,
+        "selected": 4817
+      },
+      "post_permuted": {
+        "agreement": 0.83148193359375,
+        "directionDifferences": 2853,
+        "maskDifferences": 2761,
+        "nonzero": 16117,
+        "onlyReader": 1210,
+        "onlyScalar": 1551,
+        "scalar": 3803,
+        "selected": 3462
+      },
+      "post_rotate": {
+        "agreement": 0.9422607421875,
+        "directionDifferences": 958,
+        "maskDifferences": 946,
+        "nonzero": 16117,
+        "onlyReader": 469,
+        "onlyScalar": 477,
+        "scalar": 3803,
+        "selected": 3795
+      },
+      "post_same_mixed": {
+        "agreement": 0.908447265625,
+        "directionDifferences": 1514,
+        "maskDifferences": 1500,
+        "nonzero": 16117,
+        "onlyReader": 912,
+        "onlyScalar": 588,
+        "scalar": 3803,
+        "selected": 4127
+      },
+      "rotate": {
+        "agreement": 0.99993896484375,
+        "directionDifferences": 1,
+        "maskDifferences": 1,
+        "nonzero": 16117,
+        "onlyReader": 0,
+        "onlyScalar": 1,
+        "scalar": 3803,
+        "selected": 3802
+      },
+      "same_mixed": {
+        "agreement": 1.0,
+        "directionDifferences": 0,
+        "maskDifferences": 0,
+        "nonzero": 16117,
+        "onlyReader": 0,
+        "onlyScalar": 0,
+        "scalar": 3803,
+        "selected": 3803
+      }
+    }
+  },
+  "R1116": {
+    "negative": {
+      "direct": {
+        "directionDifferences": 16114,
+        "nonzero": 16113
+      },
+      "internal": {
+        "directionDifferences": 13316,
+        "nonzero": 16114
+      },
+      "mixed": {
+        "directionDifferences": 10571,
+        "nonzero": 16113
+      },
+      "permuted": {
+        "directionDifferences": 12807,
+        "nonzero": 16114
+      },
+      "rotate": {
+        "directionDifferences": 15026,
+        "nonzero": 16113
+      },
+      "same_mixed": {
+        "directionDifferences": 14472,
+        "nonzero": 16113
+      }
+    },
+    "positive": {
+      "direct": {
+        "directionDifferences": 1,
+        "nonzero": 16113
+      },
+      "internal": {
+        "directionDifferences": 2798,
+        "nonzero": 16114
+      },
+      "mixed": {
+        "directionDifferences": 5544,
+        "nonzero": 16113
+      },
+      "permuted": {
+        "directionDifferences": 3307,
+        "nonzero": 16114
+      },
+      "rotate": {
+        "directionDifferences": 1089,
+        "nonzero": 16113
+      },
+      "same_mixed": {
+        "directionDifferences": 1643,
+        "nonzero": 16113
+      }
+    }
+  },
+  "gate": "ec7eb24b92b82fdd3d091b2c127e5317ef12121dc3083cbdf1025d5b3059b661",
+  "newTargets": 0,
+  "rows": 16384,
+  "run": 1687,
+  "transfer": "cabb228b0e04173aabc78a7b82432255e5f94e58972514014a2cbde4179b1180"
+}

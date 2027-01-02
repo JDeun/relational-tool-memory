@@ -1,0 +1,148 @@
+"""Bilingual questions for a fictional textile weaving museum."""
+
+ROWS = (
+    (
+        (
+            "Is the oldest loom on the ground floor?",
+            "Can visitors touch the oldest loom?",
+            "The oldest loom is on the ground floor. Visitors may touch this loom.",
+            "The oldest loom is on the ground floor. Visitors must not touch this loom.",
+            "The oldest loom is one floor above ground level. Visitors may touch this loom.",
+            "The oldest loom is one floor above ground level. Visitors must not touch this loom.",
+        ),
+        (
+            "가장 오래된 베틀이 1층에 있나요?",
+            "관람객이 가장 오래된 베틀을 만져도 되나요?",
+            "가장 오래된 베틀은 1층에 있습니다. 관람객은 이 베틀을 만져도 됩니다.",
+            "가장 오래된 베틀은 1층에 있습니다. 관람객은 이 베틀을 만지면 안 됩니다.",
+            "가장 오래된 베틀은 2층에 있습니다. 관람객은 이 베틀을 만져도 됩니다.",
+            "가장 오래된 베틀은 2층에 있습니다. 관람객은 이 베틀을 만지면 안 됩니다.",
+        ),
+    ),
+    (
+        (
+            "Does the twill display include wool samples?",
+            "Does the twill display have a magnifying lens?",
+            "The display has a magnifying lens. The twill samples include both wool and cotton.",
+            "The display has no magnifying lens. The twill samples include both wool and cotton.",
+            "The display has a magnifying lens. All the twill samples are pure cotton.",
+            "The display has no magnifying lens. All the twill samples are pure cotton.",
+        ),
+        (
+            "능직 전시물에 양모 견본이 포함되나요?",
+            "능직 전시물에 확대경이 있나요?",
+            "전시물에 확대경이 있습니다. 능직 견본에는 양모와 면이 모두 있습니다.",
+            "전시물에 확대경이 없습니다. 능직 견본에는 양모와 면이 모두 있습니다.",
+            "전시물에 확대경이 있습니다. 능직 견본은 모두 순면입니다.",
+            "전시물에 확대경이 없습니다. 능직 견본은 모두 순면입니다.",
+        ),
+    ),
+    (
+        (
+            "Can I book a loom tour for one group of seven people?",
+            "Can I book a loom tour by phone?",
+            "Loom tours take groups of up to ten people. Bookings are accepted by phone or online.",
+            "Loom tours take groups of up to ten people. Bookings are accepted online only.",
+            "Loom tours take groups of up to five people. Bookings are accepted by phone or online.",
+            "Loom tours take groups of up to five people. Bookings are accepted online only.",
+        ),
+        (
+            "일곱 명이 한 팀으로 베틀 투어를 예약할 수 있나요?",
+            "베틀 투어는 전화로 예약할 수 있나요?",
+            "베틀 투어는 한 팀당 최대 열 명까지 받습니다. 예약은 전화나 온라인으로 받습니다.",
+            "베틀 투어는 한 팀당 최대 열 명까지 받습니다. 예약은 온라인으로만 받습니다.",
+            "베틀 투어는 한 팀당 최대 다섯 명까지 받습니다. 예약은 전화나 온라인으로 받습니다.",
+            "베틀 투어는 한 팀당 최대 다섯 명까지 받습니다. 예약은 온라인으로만 받습니다.",
+        ),
+    ),
+    (
+        (
+            "Is the silk weaving demonstration held on Saturdays?",
+            "Does the silk weaving demonstration last more than half an hour?",
+            "Each demonstration lasts forty minutes. Silk weaving demonstrations take place every Saturday.",
+            "Each demonstration lasts twenty minutes. Silk weaving demonstrations take place every Saturday.",
+            "Each demonstration lasts forty minutes. Silk weaving demonstrations take place on Fridays only.",
+            "Each demonstration lasts twenty minutes. Silk weaving demonstrations take place on Fridays only.",
+        ),
+        (
+            "토요일에 비단 짜기 시연이 있나요?",
+            "비단 짜기 시연은 30분 넘게 진행되나요?",
+            "시연은 한 번에 40분씩 진행됩니다. 비단 짜기 시연은 매주 토요일에 열립니다.",
+            "시연은 한 번에 20분씩 진행됩니다. 비단 짜기 시연은 매주 토요일에 열립니다.",
+            "시연은 한 번에 40분씩 진행됩니다. 비단 짜기 시연은 금요일에만 열립니다.",
+            "시연은 한 번에 20분씩 진행됩니다. 비단 짜기 시연은 금요일에만 열립니다.",
+        ),
+    ),
+    (
+        (
+            "Can I leave with the bookmark I weave?",
+            "Do I get to pick the color of my thread?",
+            "Participants take their finished bookmarks home. Each participant chooses from six yarn colors.",
+            "Participants take their finished bookmarks home. All participants must use blue yarn.",
+            "The museum keeps all finished bookmarks. Each participant chooses from six yarn colors.",
+            "The museum keeps all finished bookmarks. All participants must use blue yarn.",
+        ),
+        (
+            "제가 직접 짠 책갈피를 가지고 돌아갈 수 있나요?",
+            "실 색깔은 제가 골라도 되나요?",
+            "참가자는 완성한 책갈피를 집으로 가져갑니다. 참가자가 여섯 가지 색상의 실 중 하나를 선택합니다.",
+            "참가자는 완성한 책갈피를 집으로 가져갑니다. 참가자는 모두 파란색 실만 사용해야 합니다.",
+            "완성된 책갈피는 모두 박물관에서 보관합니다. 참가자가 여섯 가지 색상의 실 중 하나를 선택합니다.",
+            "완성된 책갈피는 모두 박물관에서 보관합니다. 참가자는 모두 파란색 실만 사용해야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Will the screen show me the pattern on the other side of the cloth?",
+            "Can I watch the threads move at half the normal speed?",
+            "The animation of the moving threads offers playback at half speed and normal speed. The screen shows both the front and back of the patterned fabric.",
+            "The animation of the moving threads plays at normal speed only. The screen shows both the front and back of the patterned fabric.",
+            "The animation of the moving threads offers playback at half speed and normal speed. The screen shows only the front of the patterned fabric.",
+            "The animation of the moving threads plays at normal speed only. The screen shows only the front of the patterned fabric.",
+        ),
+        (
+            "화면으로 천의 뒷면 무늬도 볼 수 있나요?",
+            "실이 움직이는 모습을 원래 속도의 절반으로 볼 수 있나요?",
+            "실의 움직임을 보여 주는 애니메이션은 0.5배속과 1배속으로 재생할 수 있습니다. 화면에 무늬가 있는 직물의 앞뒷면이 모두 나옵니다.",
+            "실의 움직임을 보여 주는 애니메이션은 1배속으로만 재생됩니다. 화면에 무늬가 있는 직물의 앞뒷면이 모두 나옵니다.",
+            "실의 움직임을 보여 주는 애니메이션은 0.5배속과 1배속으로 재생할 수 있습니다. 화면에는 무늬가 있는 직물의 앞면만 나옵니다.",
+            "실의 움직임을 보여 주는 애니메이션은 1배속으로만 재생됩니다. 화면에는 무늬가 있는 직물의 앞면만 나옵니다.",
+        ),
+    ),
+    (
+        (
+            "Can two of us use separate practice looms at the same time?",
+            "Do we have to pay more than the price of admission to use them?",
+            "The practice room has three looms available for simultaneous use. Use of the practice looms costs extra.",
+            "The practice room has three looms available for simultaneous use. Use of the practice looms is included in admission.",
+            "The practice room has just one loom. Use of the practice looms costs extra.",
+            "The practice room has just one loom. Use of the practice looms is included in admission.",
+        ),
+        (
+            "두 사람이 동시에 각자 다른 연습용 베틀을 쓸 수 있나요?",
+            "연습용 베틀을 쓰려면 입장료 말고 돈을 더 내야 하나요?",
+            "실습실에는 동시에 사용할 수 있는 베틀이 세 대 있습니다. 연습용 베틀 이용료는 별도입니다.",
+            "실습실에는 동시에 사용할 수 있는 베틀이 세 대 있습니다. 연습용 베틀 이용료는 입장료에 포함됩니다.",
+            "실습실에는 베틀이 한 대뿐입니다. 연습용 베틀 이용료는 별도입니다.",
+            "실습실에는 베틀이 한 대뿐입니다. 연습용 베틀 이용료는 입장료에 포함됩니다.",
+        ),
+    ),
+    (
+        (
+            "Can I sign up for the weaving class a fortnight in advance?",
+            "If I cancel the day before class, will I get all my money back?",
+            "Cancellations on the day before class receive a full refund. Registration opens three weeks before the weaving class and closes the day before.",
+            "Cancellations on the day before class receive a 50% refund. Registration opens three weeks before the weaving class and closes the day before.",
+            "Cancellations on the day before class receive a full refund. Registration opens one week before the weaving class and closes the day before.",
+            "Cancellations on the day before class receive a 50% refund. Registration opens one week before the weaving class and closes the day before.",
+        ),
+        (
+            "직조 수업을 두 주 전에 미리 신청해도 되나요?",
+            "수업 전날 취소하면 낸 돈을 전부 돌려받을 수 있나요?",
+            "수업 전날 취소 시 전액 환불됩니다. 직조 수업은 수업일 3주 전부터 전날까지 접수합니다.",
+            "수업 전날 취소 시 절반만 환불됩니다. 직조 수업은 수업일 3주 전부터 전날까지 접수합니다.",
+            "수업 전날 취소 시 전액 환불됩니다. 직조 수업은 수업일 1주 전부터 전날까지 접수합니다.",
+            "수업 전날 취소 시 절반만 환불됩니다. 직조 수업은 수업일 1주 전부터 전날까지 접수합니다.",
+        ),
+    ),
+)

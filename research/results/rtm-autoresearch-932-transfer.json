@@ -1,0 +1,223 @@
+{
+  "bestDirect": "bilinear",
+  "brier": {
+    "all": 0.17002308084763662,
+    "bilinear": 0.170233032735071,
+    "cause": 0.17041676551549484,
+    "disagreement": 0.17054858401507755,
+    "early": 0.17035093850245034,
+    "first": 0.17074692808664776,
+    "gemma-e2b": 0.1705691883861381,
+    "high": 0.17064571773771292,
+    "last": 0.17128980484221942,
+    "linear": 0.17053351012389473,
+    "low": 0.17055020369236304,
+    "none": 0.1714077284484375,
+    "olmo-1b": 0.1704064764330859,
+    "qwen-2b": 0.170716037176218,
+    "random": 0.170969827769211,
+    "split": 0.17060020553914396,
+    "trainingPair": 0.17069410272281915,
+    "uncertainty": 0.17074229707735705,
+    "value": 0.17031465527294537,
+    "worst": 0.17058933310907778
+  },
+  "commitment": "12bd6d6882b68672a792db3a64707abd19ca8f1048090b9d15943940fcb1a369",
+  "equalBudgetPass": true,
+  "models": {
+    "gemma-e2b": {
+      "changes": 52,
+      "pass": false,
+      "vsBest": {
+        "bounds": [
+          -0.0005972947484041951,
+          -0.0001013368467928446
+        ],
+        "byPhase": {
+          "changedRule": -0.001253976864729824,
+          "inspectionFault": -0.005008711450578686,
+          "returnedInspection": 0.00024066768499528832,
+          "returnedRule": -0.0003311154393502252,
+          "stableOrBefore": 2.5000888243746182e-05
+        },
+        "gain": -0.00033615565106710435,
+        "matched": -8.311753666243683e-05,
+        "novel": -0.0005343410301279694,
+        "pass": false,
+        "unmatched": -0.0005891937654717719
+      },
+      "vsRemoved": {
+        "bounds": [
+          -0.00047128989141831797,
+          -6.646695403987524e-05
+        ],
+        "byPhase": {
+          "changedRule": -0.0004934409623817299,
+          "inspectionFault": -0.0033755332106432507,
+          "returnedInspection": 0.00011877426132025858,
+          "returnedRule": -0.0002067047714491879,
+          "stableOrBefore": -5.019342878984758e-05
+        },
+        "gain": -0.0002545331131927428,
+        "matched": -6.21666779440891e-05,
+        "novel": -0.00039777848536510797,
+        "pass": false,
+        "unmatched": -0.00044689954844139647
+      }
+    },
+    "olmo-1b": {
+      "changes": 111,
+      "pass": false,
+      "vsBest": {
+        "bounds": [
+          -0.00046448832775436313,
+          7.127724190278502e-05
+        ],
+        "byPhase": {
+          "changedRule": -9.99420398723525e-05,
+          "inspectionFault": -0.0032122548767904665,
+          "returnedInspection": 0.0007900658435059469,
+          "returnedRule": -0.0003313634129878469,
+          "stableOrBefore": -7.583816184132694e-05
+        },
+        "gain": -0.0001734436980148868,
+        "matched": 0.0002624879097219,
+        "novel": -0.0008332968958153389,
+        "pass": false,
+        "unmatched": -0.0006093753057516734
+      },
+      "vsRemoved": {
+        "bounds": [
+          -0.00037653791854042284,
+          0.0001444563748271994
+        ],
+        "byPhase": {
+          "changedRule": 0.0006605938624757413,
+          "inspectionFault": -0.0015790766368550314,
+          "returnedInspection": 0.0006681724198309172,
+          "returnedRule": -0.0002069527450868096,
+          "stableOrBefore": -0.0001510324788749207
+        },
+        "gain": -9.182116014052519e-05,
+        "matched": 0.00028343876844024775,
+        "novel": -0.0006967343510524775,
+        "pass": false,
+        "unmatched": -0.00046708108872129815
+      }
+    },
+    "qwen-2b": {
+      "changes": 87,
+      "pass": false,
+      "vsBest": {
+        "bounds": [
+          -0.0011770645000665297,
+          3.143935601309952e-05
+        ],
+        "byPhase": {
+          "changedRule": -0.0027334208099439824,
+          "inspectionFault": -0.008731796905090688,
+          "returnedInspection": 0.0004795284948549147,
+          "returnedRule": 0.000474647129471598,
+          "stableOrBefore": 5.077520876506321e-05
+        },
+        "gain": -0.00048300444114699766,
+        "matched": 4.958215301713435e-05,
+        "novel": -0.0010883750631078604,
+        "pass": false,
+        "unmatched": -0.0010155910353111296
+      },
+      "vsRemoved": {
+        "bounds": [
+          -0.0011228577567805919,
+          0.00016257041593513503
+        ],
+        "byPhase": {
+          "changedRule": -0.001972884907595888,
+          "inspectionFault": -0.007098618665155253,
+          "returnedInspection": 0.00035763507117988493,
+          "returnedRule": 0.0005990577973726353,
+          "stableOrBefore": -2.4419108268530573e-05
+        },
+        "gain": -0.0004013819032726361,
+        "matched": 7.053301173548206e-05,
+        "novel": -0.0009518125183449991,
+        "pass": false,
+        "unmatched": -0.0008732968182807541
+      }
+    }
+  },
+  "newTargets": 8192,
+  "outcomes": {
+    "932": "3cfda19f85bb68e8f1426844915fcb384d455bd852d87b321951a4b8bd045db1",
+    "933": "d43fbbbcf0a4bc7eb4c9635b0e9ccbdc64239c7325795f63d8a5ea952a5b39ca",
+    "934": "c934a4fca62f5fdaaa221ae70b4f8b1cbccdab3d9cea6d3cf0f299af93c95eda",
+    "935": "fcf38f60d2e6028da31eb4f0fc9e09622139dedc70142355f48f29cd3faea1b0"
+  },
+  "pass": false,
+  "priorUnique": 53504,
+  "runs": [
+    932,
+    933,
+    934,
+    935
+  ],
+  "totalUnique": 61696,
+  "value": {
+    "all": {
+      "bounds": [
+        -0.0010495193960334145,
+        0.00047432431159519445
+      ],
+      "byPhase": {
+        "changedRule": -0.0002400756968722564,
+        "inspectionFault": -0.009724578404480514,
+        "returnedInspection": -0.00010373878967515514,
+        "returnedRule": 8.721918979968319e-05,
+        "stableOrBefore": 0.00039520141897300844
+      },
+      "gain": -0.0002915744253087611,
+      "matched": -7.744251892357977e-05,
+      "novel": -8.709261626340555e-05,
+      "pass": false,
+      "unmatched": -0.0005057063316939424
+    },
+    "none": {
+      "bounds": [
+        0.00028433973506608655,
+        0.0020604259607583447
+      ],
+      "byPhase": {
+        "changedRule": 0.002978823540132803,
+        "inspectionFault": 0.01720258767474095,
+        "returnedInspection": 7.240145865141153e-05,
+        "returnedRule": -0.0002213888864591968,
+        "stableOrBefore": 2.8276621452087253e-06
+      },
+      "gain": 0.0010930731754921154,
+      "matched": 0.0007489892471057609,
+      "novel": 0.0016307385803149628,
+      "pass": true,
+      "unmatched": 0.0014371571038784702
+    },
+    "random": {
+      "bounds": [
+        5.507366232018681e-05,
+        0.0013462454267747185
+      ],
+      "byPhase": {
+        "changedRule": 0.0011841885745617058,
+        "inspectionFault": 0.009427926145378329,
+        "returnedInspection": 0.00012055138034973804,
+        "returnedRule": -3.944214632666501e-05,
+        "stableOrBefore": 9.543503608122495e-05
+      },
+      "gain": 0.0006551724962656031,
+      "matched": 0.0005272248945098576,
+      "novel": 0.0011854887778350828,
+      "pass": true,
+      "unmatched": 0.0007831200980213488
+    }
+  },
+  "vsNoCheckPass": true,
+  "withinEight": true
+}

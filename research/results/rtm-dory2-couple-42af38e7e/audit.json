@@ -1,0 +1,47 @@
+{
+  "affineTies": 784,
+  "cases": 784,
+  "cost": {
+    "commonPerStateRead": 96,
+    "foldedPerState": 6208,
+    "nativePerState": 297984,
+    "oncePerContext": 297984,
+    "pairBreakEvenContexts": 67,
+    "pairFolded": 310400,
+    "pairNative": 595968,
+    "persistentExtra": 6144,
+    "prepareSharedMatrices": 18874368,
+    "valuesPerContext": 97
+  },
+  "densePairs": 8,
+  "exact": {
+    "-1": 235,
+    "0": 314,
+    "1": 235
+  },
+  "examples": {
+    "-1/1": [
+      1,
+      0,
+      2,
+      3
+    ],
+    "1/-1": [
+      1,
+      0,
+      3,
+      2
+    ]
+  },
+  "frozenVsExactRows": 60,
+  "jointExactThenFixed": {
+    "-1/-1": 205,
+    "-1/1": 30,
+    "0/0": 314,
+    "1/-1": 30,
+    "1/1": 205
+  },
+  "maxError": 4.6629367034256575e-15,
+  "passed": true,
+  "signAgreements": 8
+}

@@ -1,0 +1,27 @@
+{
+  "expectedReduction": {
+    "direct": 0.03530664330488925,
+    "olmo-1b/external/0.5": 0.03487098054542967,
+    "olmo-1b/external/1.0": 0.03484957523432435,
+    "olmo-1b/external/2.0": 0.034839391794795865,
+    "olmo-1b/internal/0.5": 0.03422184949527046,
+    "olmo-1b/internal/1.0": 0.03417285906026347,
+    "olmo-1b/internal/2.0": 0.03442738896064291,
+    "qwen-2b/external/0.5": 0.04261018861588697,
+    "qwen-2b/external/1.0": 0.04256176819300736,
+    "qwen-2b/external/2.0": 0.04246639907676488,
+    "qwen-2b/internal/0.5": 0.04239758279340806,
+    "qwen-2b/internal/1.0": 0.04221327811701308,
+    "qwen-2b/internal/2.0": 0.042115707358209624,
+    "rule": 0.04833222055218598
+  },
+  "external": "qwen-2b/external/0.5",
+  "initialBrier": 0.22115867838323694,
+  "inputs": "74160c04fed0a3a2efd9c9a66b47af69e904f899092d59f9e524e2df8fe4aaba",
+  "internal": "qwen-2b/internal/0.5",
+  "models": {
+    "olmo-1b": "959ca165d4c73cd88e91b8059d8a871e02ba85042b59febad6f65b3b77946be0",
+    "qwen-2b": "3867381dd099a5139bc590efa16e353c037e7a52783a57d3df274c689dcac308"
+  },
+  "run": 684
+}

@@ -1,0 +1,616 @@
+{
+  "approximationPass": true,
+  "conditions": {
+    "718": {
+      "brier": {
+        "adaptive": 0.16270454950512234,
+        "context": 0.25032296483910643,
+        "different": 0.16266026964754815,
+        "fixedHalf": 0.16376021210945313,
+        "independent": 0.16266486666168367,
+        "off": 0.2507227041379217,
+        "old": 0.16535301263543023,
+        "on": 0.1631691586590496,
+        "online": 0.166746880228765,
+        "parent": 0.1625231562981637,
+        "partial": 0.1625547393696406,
+        "recall32": 0.1635973656363829,
+        "retain32-8": 0.1624370363729029
+      },
+      "cases": 1024,
+      "comparisons": {
+        "adaptive": {
+          "fixedHalf": {
+            "gain": 0.0010556626043307555,
+            "interval": [
+              0.0001303716124108888,
+              0.001982706733347604
+            ],
+            "novel": 0.002115105852465012,
+            "pass": false,
+            "sectionGains": {
+              "before": 1.4961912373501549e-05,
+              "during": 0.001550787999966154,
+              "return": 0.00130938708634919
+            }
+          },
+          "online": {
+            "gain": 0.004042330723642619,
+            "interval": [
+              0.0015334186429357233,
+              0.006551242804349515
+            ],
+            "novel": 0.006604716369104383,
+            "pass": true,
+            "sectionGains": {
+              "before": -0.00038923760389607823,
+              "during": 0.007408962048414859,
+              "return": 0.004643416439314618
+            }
+          },
+          "recall32": {
+            "gain": 0.0008928161312605402,
+            "interval": [
+              -0.00043227376151137625,
+              0.0022021136421561467
+            ],
+            "novel": 0.0017475884424987928,
+            "pass": false,
+            "sectionGains": {
+              "before": 0.00023493735955964752,
+              "during": -0.00026913105182753004,
+              "return": 0.0016150901621722472
+            }
+          },
+          "retain32-8": {
+            "gain": -0.0002675131322194471,
+            "interval": [
+              -0.0007439668744819926,
+              0.00021162245654663634
+            ],
+            "novel": 3.597973526764827e-05,
+            "pass": false,
+            "sectionGains": {
+              "before": 0.0006293947248461211,
+              "during": -0.0010533744652968706,
+              "return": -0.0003493627717398675
+            }
+          }
+        },
+        "on": {
+          "context": {
+            "gain": 0.08715380618005683,
+            "interval": [
+              0.08029508457344545,
+              0.09395486799489734
+            ],
+            "novel": 0.1274824498007689,
+            "pass": true
+          },
+          "independent": {
+            "gain": -0.0005042919973658928,
+            "interval": [
+              -0.0008208659270642538,
+              -0.00018576648886134233
+            ],
+            "novel": -0.0006205001054644111,
+            "pass": false,
+            "sectionGains": {
+              "before": 0.0003702946059700639,
+              "during": -0.0005560600710699426,
+              "return": -0.0008563086948683459
+            }
+          },
+          "off": {
+            "gain": 0.08755354547887215,
+            "interval": [
+              0.08095451111371364,
+              0.09413809693767827
+            ],
+            "novel": 0.1284281553107206,
+            "pass": true,
+            "sectionGains": {
+              "before": 0.09784811474008279,
+              "during": 0.06524261357080274,
+              "return": 0.09167730226933286
+            }
+          },
+          "old": {
+            "gain": 0.002183853976380653,
+            "interval": [
+              0.0008437541106667274,
+              0.003546741174410015
+            ],
+            "novel": 0.0035279963963582577,
+            "pass": true
+          },
+          "partial": {
+            "gain": -0.0006144192894089659,
+            "interval": [
+              -0.001118553762499658,
+              -0.00011622264268325968
+            ],
+            "novel": -0.0008214099445489407,
+            "pass": false,
+            "sectionGains": {
+              "before": 0.0003641886394560065,
+              "during": -0.0002003983538673373,
+              "return": -0.0011880930688330403
+            }
+          }
+        },
+        "partial": {
+          "adaptive": {
+            "gain": 0.00014981013548173488,
+            "interval": [
+              -0.0005103471489718676,
+              0.0008181866263891997
+            ],
+            "novel": 0.0003129623935863588,
+            "pass": false,
+            "sectionGains": {
+              "before": 0.00015653466871626178,
+              "during": 1.370032484763745e-06,
+              "return": 0.00020350052302639957
+            }
+          },
+          "different": {
+            "gain": 0.00010553027790753944,
+            "interval": [
+              -0.00036001122125407635,
+              0.0005828502405177643
+            ],
+            "novel": 0.00018123784380547582,
+            "pass": false,
+            "sectionGains": {
+              "before": 1.4491812064590543e-05,
+              "during": -0.0003907103795860775,
+              "return": 0.00033326969993006483
+            }
+          },
+          "independent": {
+            "gain": 0.00011012729204307295,
+            "interval": [
+              -0.00038223413304451677,
+              0.0006162349537473902
+            ],
+            "novel": 0.0002009098390845297,
+            "pass": false,
+            "sectionGains": {
+              "before": 6.1059665140572644e-06,
+              "during": -0.000355661717202605,
+              "return": 0.00033178437396469423
+            }
+          },
+          "online": {
+            "gain": 0.004192140859124355,
+            "interval": [
+              0.0015780402226730993,
+              0.006804979426338156
+            ],
+            "novel": 0.006917678762690744,
+            "pass": true,
+            "sectionGains": {
+              "before": -0.00023270293517981645,
+              "during": 0.007410332080899622,
+              "return": 0.0048469169623410165
+            }
+          },
+          "parent": {
+            "gain": -3.158307147694524e-05,
+            "interval": [
+              -0.00018010395783798707,
+              0.00011508046527264931
+            ],
+            "novel": 4.5021665834525476e-05,
+            "pass": false,
+            "sectionGains": {
+              "before": -2.912518795240142e-05,
+              "during": -5.213619056712061e-05,
+              "return": -2.4798020693765686e-05
+            }
+          }
+        },
+        "retain32-8": {
+          "online": {
+            "gain": 0.004309843855862067,
+            "interval": [
+              0.0015348833385963967,
+              0.0070772164110287855
+            ],
+            "novel": 0.006568736633836737,
+            "pass": true,
+            "sectionGains": {
+              "before": -0.0010186323287421995,
+              "during": 0.008462336513711729,
+              "return": 0.004992779211054485
+            }
+          },
+          "recall32": {
+            "gain": 0.0011603292634799868,
+            "interval": [
+              -4.808844590397752e-05,
+              0.0023712591690555848
+            ],
+            "novel": 0.001711608707231144,
+            "pass": false,
+            "sectionGains": {
+              "before": -0.0003944573652864739,
+              "during": 0.0007842434134693413,
+              "return": 0.001964452933912115
+            }
+          }
+        }
+      },
+      "meanChangeProbability": 0.08288327323674047,
+      "mse": 0.00014939270080808445,
+      "sections": {
+        "before": {
+          "brier": {
+            "adaptive": 0.15310420455188017,
+            "context": 0.25077562353400606,
+            "different": 0.15296216169522847,
+            "fixedHalf": 0.15311916646425366,
+            "independent": 0.15295377584967798,
+            "off": 0.25043159598379067,
+            "old": 0.15318139420380636,
+            "on": 0.1525834812437079,
+            "online": 0.15271496694798412,
+            "parent": 0.1529185446952115,
+            "partial": 0.1529476698831639,
+            "recall32": 0.15333914191143982,
+            "retain32-8": 0.15373359927672628
+          },
+          "cases": 241,
+          "meanChangeProbability": 0.019779591764524568
+        },
+        "during": {
+          "brier": {
+            "adaptive": 0.1856936049414784,
+            "context": 0.2501067233900474,
+            "different": 0.18530152452940754,
+            "fixedHalf": 0.18724439294144452,
+            "independent": 0.185336573191791,
+            "off": 0.2511352468336637,
+            "old": 0.18950659443914866,
+            "on": 0.18589263326286093,
+            "online": 0.19310256698989323,
+            "parent": 0.18564009871842652,
+            "partial": 0.18569223490899361,
+            "recall32": 0.18542447388965083,
+            "retain32-8": 0.18464023047618153
+          },
+          "cases": 216,
+          "meanChangeProbability": 0.28221876621036057
+        },
+        "return": {
+          "brier": {
+            "adaptive": 0.15802738400155705,
+            "context": 0.2502129426301574,
+            "different": 0.15815715317846069,
+            "fixedHalf": 0.15933677108790623,
+            "independent": 0.15815566785249535,
+            "off": 0.25068927881669656,
+            "old": 0.16132512263969506,
+            "on": 0.15901197654736368,
+            "online": 0.16267080044087165,
+            "parent": 0.15779908545783689,
+            "partial": 0.15782388347853063,
+            "recall32": 0.1596424741637293,
+            "retain32-8": 0.15767802122981717
+          },
+          "cases": 567,
+          "meanChangeProbability": 0.0337677895550863
+        }
+      }
+    },
+    "719": {
+      "brier": {
+        "adaptive": 0.1528890140601333,
+        "context": 0.2502402096328663,
+        "different": 0.15295687540196598,
+        "fixedHalf": 0.15292356329990534,
+        "independent": 0.1529440912466044,
+        "off": 0.2502498886981397,
+        "old": 0.15529272987761744,
+        "on": 0.15349063236512092,
+        "online": 0.15290270438579667,
+        "parent": 0.15309241523534334,
+        "partial": 0.15311459406429548,
+        "recall32": 0.15436537188828914,
+        "retain32-8": 0.1533226382583539
+      },
+      "cases": 1024,
+      "comparisons": {
+        "adaptive": {
+          "fixedHalf": {
+            "gain": 3.454923977202935e-05,
+            "interval": [
+              -2.553441020173167e-05,
+              9.281823845846876e-05
+            ],
+            "novel": 6.96416674776284e-05,
+            "pass": false,
+            "sectionGains": {}
+          },
+          "online": {
+            "gain": 1.3690325663370843e-05,
+            "interval": [
+              -0.00020976483927775914,
+              0.00023870637329110147
+            ],
+            "novel": 0.00021090797573540022,
+            "pass": false,
+            "sectionGains": {}
+          },
+          "recall32": {
+            "gain": 0.0014763578281558453,
+            "interval": [
+              0.00027690930327926584,
+              0.0026403303616928673
+            ],
+            "novel": 0.0008106174234724343,
+            "pass": false,
+            "sectionGains": {}
+          },
+          "retain32-8": {
+            "gain": 0.0004336241982205769,
+            "interval": [
+              8.703275175337376e-05,
+              0.0007744332935234414
+            ],
+            "novel": 0.00021710429018552302,
+            "pass": false,
+            "sectionGains": {}
+          }
+        },
+        "on": {
+          "context": {
+            "gain": 0.09674957726774543,
+            "interval": [
+              0.09132631112491443,
+              0.10213485290103695
+            ],
+            "novel": 0.14132375318043952,
+            "pass": true
+          },
+          "independent": {
+            "gain": -0.0005465411185165225,
+            "interval": [
+              -0.001042681409134622,
+              -2.762790991909769e-05
+            ],
+            "novel": -0.0006447508350304507,
+            "pass": false,
+            "sectionGains": {}
+          },
+          "off": {
+            "gain": 0.09675925633301877,
+            "interval": [
+              0.09150573071332503,
+              0.10200778114566023
+            ],
+            "novel": 0.1409901620858124,
+            "pass": true,
+            "sectionGains": {}
+          },
+          "old": {
+            "gain": 0.0018020975124965137,
+            "interval": [
+              0.0002159528098946786,
+              0.003444157554619951
+            ],
+            "novel": 0.0018139797998621499,
+            "pass": false
+          },
+          "partial": {
+            "gain": -0.00037603830082544174,
+            "interval": [
+              -0.0007433028807494665,
+              4.1769028593983097e-07
+            ],
+            "novel": -0.0006304131537283622,
+            "pass": false,
+            "sectionGains": {}
+          }
+        },
+        "partial": {
+          "adaptive": {
+            "gain": -0.00022558000416216423,
+            "interval": [
+              -0.0005948526991615747,
+              0.0001495257592703786
+            ],
+            "novel": -9.988410109811288e-05,
+            "pass": false,
+            "sectionGains": {}
+          },
+          "different": {
+            "gain": -0.0001577186623294909,
+            "interval": [
+              -0.0004981541433641905,
+              0.00018659861879956297
+            ],
+            "novel": -9.024429954324504e-06,
+            "pass": false,
+            "sectionGains": {}
+          },
+          "independent": {
+            "gain": -0.00017050281769108103,
+            "interval": [
+              -0.0005079311272377699,
+              0.00017408029096533523
+            ],
+            "novel": -1.433768130208862e-05,
+            "pass": false,
+            "sectionGains": {}
+          },
+          "online": {
+            "gain": -0.00021188967849879338,
+            "interval": [
+              -0.0006410875215250628,
+              0.00021402611863071972
+            ],
+            "novel": 0.00011102387463728732,
+            "pass": false,
+            "sectionGains": {}
+          },
+          "parent": {
+            "gain": -2.21788289521402e-05,
+            "interval": [
+              -7.448432898321293e-05,
+              3.1755950903625674e-05
+            ],
+            "novel": -1.5280004207183555e-05,
+            "pass": false,
+            "sectionGains": {}
+          }
+        },
+        "retain32-8": {
+          "online": {
+            "gain": -0.0004199338725572062,
+            "interval": [
+              -0.0009694781436872811,
+              0.00013819980146548776
+            ],
+            "novel": -6.1963144501232e-06,
+            "pass": false,
+            "sectionGains": {}
+          },
+          "recall32": {
+            "gain": 0.0010427336299352688,
+            "interval": [
+              0.00019162806571257083,
+              0.001882725647082895
+            ],
+            "novel": 0.0005935131332869118,
+            "pass": false,
+            "sectionGains": {}
+          }
+        }
+      },
+      "meanChangeProbability": 0.02508202337883668,
+      "mse": 0.0001559487605546917,
+      "sections": {}
+    }
+  },
+  "internalPass": false,
+  "ordinary": {
+    "ARC-Challenge": {
+      "afterCorrect": 41,
+      "afterLogLoss": 1.3165276646614075,
+      "beforeCorrect": 41,
+      "beforeLogLoss": 1.3165276646614075,
+      "cases": 128,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/eng_Latn": {
+      "afterCorrect": 27,
+      "afterLogLoss": 1.2534287571907043,
+      "beforeCorrect": 27,
+      "beforeLogLoss": 1.2534287571907043,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/jpn_Jpan": {
+      "afterCorrect": 17,
+      "afterLogLoss": 1.4527498483657837,
+      "beforeCorrect": 17,
+      "beforeLogLoss": 1.4527498483657837,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/kor_Hang": {
+      "afterCorrect": 20,
+      "afterLogLoss": 1.3918286263942719,
+      "beforeCorrect": 20,
+      "beforeLogLoss": 1.3918286263942719,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "Belebele/spa_Latn": {
+      "afterCorrect": 19,
+      "afterLogLoss": 1.3880422413349152,
+      "beforeCorrect": 19,
+      "beforeLogLoss": 1.3880422413349152,
+      "cases": 64,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    },
+    "MMLU": {
+      "afterCorrect": 82,
+      "afterLogLoss": 1.2896144620159216,
+      "beforeCorrect": 82,
+      "beforeLogLoss": 1.2896144620159216,
+      "cases": 228,
+      "changedChoices": 0,
+      "maxLogitDelta": 0.0
+    }
+  },
+  "ordinaryPreserved": true,
+  "partialPass": true,
+  "readoutPass": false,
+  "releaseEligible": false,
+  "retentionPass": true,
+  "runs": [
+    718,
+    719
+  ],
+  "seal": "47051655596392caf300df8b56142af7fc45755c53fc1c637ec8a2fe37f1db01",
+  "state": {
+    "active": {
+      "detection": {
+        "activeStepsDetected": 48,
+        "detected": {
+          "count": 6,
+          "meanSteps": 3.8333333333333335,
+          "medianSteps": 4.0
+        },
+        "firstBelowAfterReturnAmongDetected": {
+          "count": 6,
+          "meanSteps": 0.3333333333333333,
+          "medianSteps": 0.0
+        },
+        "precision": 0.9411764705882353,
+        "recall": 0.2222222222222222,
+        "stableFalseAlarms": 0,
+        "stableScopesWithAnyAlarm": 0,
+        "stepsFlagged": 51,
+        "threshold": 0.5
+      },
+      "stateBrier": 0.06783205870509068
+    },
+    "previousActive": {
+      "detection": {
+        "activeStepsDetected": 38,
+        "detected": {
+          "count": 6,
+          "meanSteps": 5.833333333333333,
+          "medianSteps": 6.0
+        },
+        "firstBelowAfterReturnAmongDetected": {
+          "count": 6,
+          "meanSteps": 0.3333333333333333,
+          "medianSteps": 0.0
+        },
+        "precision": 0.95,
+        "recall": 0.17592592592592593,
+        "stableFalseAlarms": 0,
+        "stableScopesWithAnyAlarm": 0,
+        "stepsFlagged": 40,
+        "threshold": 0.5
+      },
+      "stateBrier": 0.07338553467891504
+    }
+  },
+  "stateGain": 0.005553475973824359,
+  "stateInterval": [
+    0.0035308926517448906,
+    0.007592357859674626
+  ],
+  "targetPass": false
+}

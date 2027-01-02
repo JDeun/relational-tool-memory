@@ -1,0 +1,148 @@
+"""Bilingual questions about a fictional festival of ice sculptures."""
+
+ROWS = (
+    (
+        (
+            "Can I reserve seven ice gallery tickets in one booking?",
+            "Does the gallery accept tickets on a phone screen?",
+            "Each booking allows up to eight ice gallery tickets. The gallery accepts tickets on a phone screen or on paper.",
+            "Each booking allows up to eight ice gallery tickets. The gallery accepts paper tickets only.",
+            "Each booking allows up to six ice gallery tickets. The gallery accepts tickets on a phone screen or on paper.",
+            "Each booking allows up to six ice gallery tickets. The gallery accepts paper tickets only.",
+        ),
+        (
+            "얼음 전시관 입장권 일곱 장을 한 번에 예매할 수 있나요?",
+            "전시관에서 휴대폰 화면으로 입장권을 보여 줘도 되나요?",
+            "얼음 전시관 입장권은 한 번에 여덟 장까지 예매할 수 있습니다. 전시관에서는 휴대폰 화면에 띄운 입장권과 종이 입장권을 모두 받습니다.",
+            "얼음 전시관 입장권은 한 번에 여덟 장까지 예매할 수 있습니다. 전시관에서는 종이 입장권만 받습니다.",
+            "얼음 전시관 입장권은 한 번에 여섯 장까지 예매할 수 있습니다. 전시관에서는 휴대폰 화면에 띄운 입장권과 종이 입장권을 모두 받습니다.",
+            "얼음 전시관 입장권은 한 번에 여섯 장까지 예매할 수 있습니다. 전시관에서는 종이 입장권만 받습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the ice dragon have wings?",
+            "Does the light on the dragon change color?",
+            "The light on the dragon changes from blue to green and back. The ice dragon has two outstretched wings.",
+            "The light on the dragon stays blue throughout the display. The ice dragon has two outstretched wings.",
+            "The light on the dragon changes from blue to green and back. The ice dragon has no wings.",
+            "The light on the dragon stays blue throughout the display. The ice dragon has no wings.",
+        ),
+        (
+            "얼음 용 조각에 날개가 있나요?",
+            "용을 비추는 조명의 색이 바뀌나요?",
+            "용을 비추는 조명은 파란색과 초록색으로 번갈아 바뀝니다. 얼음 용 조각에는 활짝 펼친 날개 한 쌍이 있습니다.",
+            "용을 비추는 조명은 전시 내내 파란색으로 고정됩니다. 얼음 용 조각에는 활짝 펼친 날개 한 쌍이 있습니다.",
+            "용을 비추는 조명은 파란색과 초록색으로 번갈아 바뀝니다. 얼음 용 조각에는 날개가 없습니다.",
+            "용을 비추는 조명은 전시 내내 파란색으로 고정됩니다. 얼음 용 조각에는 날개가 없습니다.",
+        ),
+    ),
+    (
+        (
+            "Are there more than three bridges in the miniature ice city?",
+            "Is the clock tower in the center of the ice city?",
+            "The miniature ice city has five bridges. The clock tower stands in the center of the ice city.",
+            "The miniature ice city has five bridges. The clock tower stands at the northern edge of the ice city.",
+            "The miniature ice city has two bridges. The clock tower stands in the center of the ice city.",
+            "The miniature ice city has two bridges. The clock tower stands at the northern edge of the ice city.",
+        ),
+        (
+            "얼음으로 만든 미니어처 도시에 다리가 세 개보다 많나요?",
+            "시계탑은 얼음 도시 한가운데에 있나요?",
+            "얼음으로 만든 미니어처 도시에는 다리가 다섯 개 있습니다. 시계탑은 얼음 도시 한가운데에 있습니다.",
+            "얼음으로 만든 미니어처 도시에는 다리가 다섯 개 있습니다. 시계탑은 얼음 도시 북쪽 끝에 있습니다.",
+            "얼음으로 만든 미니어처 도시에는 다리가 두 개 있습니다. 시계탑은 얼음 도시 한가운데에 있습니다.",
+            "얼음으로 만든 미니어처 도시에는 다리가 두 개 있습니다. 시계탑은 얼음 도시 북쪽 끝에 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I choose the shape of my custom ice lantern?",
+            "Does the lantern price include a wooden base?",
+            "The lantern price includes a wooden base. Customers can choose a round or square ice lantern.",
+            "A wooden base costs extra. Customers can choose a round or square ice lantern.",
+            "The lantern price includes a wooden base. All custom ice lanterns come in a single round shape.",
+            "A wooden base costs extra. All custom ice lanterns come in a single round shape.",
+        ),
+        (
+            "주문 제작하는 얼음 등불의 모양을 고를 수 있나요?",
+            "등불 가격에 나무 받침대가 포함되나요?",
+            "등불 가격에 나무 받침대가 포함됩니다. 얼음 등불은 원형과 사각형 중에서 고를 수 있습니다.",
+            "나무 받침대는 별도로 구매해야 합니다. 얼음 등불은 원형과 사각형 중에서 고를 수 있습니다.",
+            "등불 가격에 나무 받침대가 포함됩니다. 주문 제작하는 얼음 등불은 모두 원형 한 가지로만 만듭니다.",
+            "나무 받침대는 별도로 구매해야 합니다. 주문 제작하는 얼음 등불은 모두 원형 한 가지로만 만듭니다.",
+        ),
+    ),
+    (
+        (
+            "If I leave the sculpture park for lunch, can I come back that afternoon on the same ticket?",
+            "Will I have to pay to leave my bag at the entrance?",
+            "Day passes allow unlimited reentry until closing time. The luggage counter by the gate charges a storage fee.",
+            "Day passes allow unlimited reentry until closing time. The luggage counter by the gate stores bags free of charge.",
+            "Each day pass is good for a single entry with no return visits. The luggage counter by the gate charges a storage fee.",
+            "Each day pass is good for a single entry with no return visits. The luggage counter by the gate stores bags free of charge.",
+        ),
+        (
+            "얼음 조각 공원 밖에서 점심을 먹고 그날 오후에 같은 표로 다시 들어갈 수 있나요?",
+            "입구에 가방을 맡기려면 돈을 내야 하나요?",
+            "당일권으로는 폐장 전까지 횟수 제한 없이 재입장할 수 있습니다. 정문 옆 물품 보관소는 유료입니다.",
+            "당일권으로는 폐장 전까지 횟수 제한 없이 재입장할 수 있습니다. 정문 옆 물품 보관소는 무료입니다.",
+            "당일권은 한 번 입장하면 다시 사용할 수 없습니다. 정문 옆 물품 보관소는 유료입니다.",
+            "당일권은 한 번 입장하면 다시 사용할 수 없습니다. 정문 옆 물품 보관소는 무료입니다.",
+        ),
+    ),
+    (
+        (
+            "Will the guided walk through the ice maze take less than an hour?",
+            "Can I follow what the guide is saying by watching a signer?",
+            "A sign language interpreter accompanies every tour. The ice maze tour lasts 45 minutes.",
+            "Commentary is spoken only, with no sign language interpretation. The ice maze tour lasts 45 minutes.",
+            "A sign language interpreter accompanies every tour. The ice maze tour lasts 75 minutes.",
+            "Commentary is spoken only, with no sign language interpretation. The ice maze tour lasts 75 minutes.",
+        ),
+        (
+            "안내를 받으며 얼음 미로를 둘러보는 데 한 시간도 안 걸리나요?",
+            "안내원의 설명을 수어로도 볼 수 있나요?",
+            "모든 탐방에는 수어 통역사가 동행합니다. 얼음 미로 탐방의 소요 시간은 45분입니다.",
+            "해설은 음성으로만 제공하며 수어 통역은 없습니다. 얼음 미로 탐방의 소요 시간은 45분입니다.",
+            "모든 탐방에는 수어 통역사가 동행합니다. 얼음 미로 탐방의 소요 시간은 75분입니다.",
+            "해설은 음성으로만 제공하며 수어 통역은 없습니다. 얼음 미로 탐방의 소요 시간은 75분입니다.",
+        ),
+    ),
+    (
+        (
+            "Can I give a vote to each of two different ice sculptures?",
+            "Can I tell who is ahead while people are still voting?",
+            "Each visitor may select up to three different entries for the audience award. The current rankings are displayed live throughout the poll.",
+            "Each visitor may select up to three different entries for the audience award. All standings remain secret until the poll closes.",
+            "Each visitor may select just one entry for the audience award. The current rankings are displayed live throughout the poll.",
+            "Each visitor may select just one entry for the audience award. All standings remain secret until the poll closes.",
+        ),
+        (
+            "서로 다른 얼음 조각 두 작품에 한 표씩 줄 수 있나요?",
+            "사람들이 아직 투표하는 중에도 어느 작품이 앞서는지 알 수 있나요?",
+            "관객상 후보 중 관람객 한 명당 서로 다른 작품 세 점까지 선택할 수 있습니다. 투표가 진행되는 동안 순위를 실시간으로 공개합니다.",
+            "관객상 후보 중 관람객 한 명당 서로 다른 작품 세 점까지 선택할 수 있습니다. 투표가 끝날 때까지 모든 순위를 비공개로 유지합니다.",
+            "관객상 후보 중 관람객 한 명당 한 작품만 선택할 수 있습니다. 투표가 진행되는 동안 순위를 실시간으로 공개합니다.",
+            "관객상 후보 중 관람객 한 명당 한 작품만 선택할 수 있습니다. 투표가 끝날 때까지 모든 순위를 비공개로 유지합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I watch a block of ice turn into the winning sculpture from start to finish?",
+            "Can I hear the artist explain why they chose that design?",
+            "The soundtrack includes the sculptor's account of the inspiration behind the design. The festival film shows the entire carving process for the winning piece.",
+            "The film is entirely silent. The festival film shows the entire carving process for the winning piece.",
+            "The soundtrack includes the sculptor's account of the inspiration behind the design. The festival film shows only the finished piece and none of the carving process.",
+            "The film is entirely silent. The festival film shows only the finished piece and none of the carving process.",
+        ),
+        (
+            "얼음 한 덩어리가 우승작으로 바뀌는 모습을 처음부터 끝까지 볼 수 있나요?",
+            "작가가 왜 그런 모양을 택했는지 직접 이야기하는 걸 들을 수 있나요?",
+            "영상에는 조각가가 작품의 발상을 설명하는 목소리가 담겨 있습니다. 축제 영상은 우승작의 제작 과정 전체를 담고 있습니다.",
+            "영상은 소리가 전혀 없는 무성 영상입니다. 축제 영상은 우승작의 제작 과정 전체를 담고 있습니다.",
+            "영상에는 조각가가 작품의 발상을 설명하는 목소리가 담겨 있습니다. 축제 영상은 제작 과정 없이 완성된 우승작만 보여 줍니다.",
+            "영상은 소리가 전혀 없는 무성 영상입니다. 축제 영상은 제작 과정 없이 완성된 우승작만 보여 줍니다.",
+        ),
+    ),
+)

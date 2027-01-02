@@ -1,0 +1,3669 @@
+{
+  "cost": "1/64",
+  "example": {
+    "h": "3/4",
+    "maximin": "skip",
+    "naive": "follow",
+    "q": "1/2",
+    "w": "1/4",
+    "worlds": [
+      {
+        "e": "0",
+        "f": "1",
+        "oracle": "invert",
+        "utility": {
+          "follow": "-1/64",
+          "invert": "63/64",
+          "pay0": "31/64",
+          "pay1": "31/64",
+          "skip": "1/2"
+        }
+      },
+      {
+        "e": "1",
+        "f": "2/3",
+        "oracle": "follow",
+        "utility": {
+          "follow": "63/64",
+          "invert": "-1/64",
+          "pay0": "31/64",
+          "pay1": "31/64",
+          "skip": "1/2"
+        }
+      }
+    ]
+  },
+  "note": "One setting has two endpoint slots, even when they coincide. Loss and gain use net utility versus skipping. Missed gains include wrong direction. Skipped gains require no call. Equal weighting of endpoint slots is descriptive.",
+  "selectionBias": [
+    {
+      "e": "1/4",
+      "h": "1/2",
+      "oracle": "invert",
+      "q": "1/2",
+      "sampleGivenMatch": "1",
+      "sampleGivenMismatch": "1/3",
+      "sampleRate": "1/2",
+      "w": "1"
+    },
+    {
+      "e": "3/4",
+      "h": "1/2",
+      "oracle": "follow",
+      "q": "1/2",
+      "sampleGivenMatch": "1/3",
+      "sampleGivenMismatch": "1",
+      "sampleRate": "1/2",
+      "w": "1"
+    }
+  ],
+  "settings": [
+    {
+      "h": "0",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "1/4",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/8",
+      "maximin": "skip",
+      "naive": "invert",
+      "q": "1/4",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1/6",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1/2",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/4",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/4",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1/3",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/8",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/4",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1/2",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1/6",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/2",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/4",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "2/3",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1/3",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "5/8",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/4",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "5/6",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1/2",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/4",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/4",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "2/3",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "7/8",
+      "maximin": "skip",
+      "naive": "follow",
+      "q": "1/4",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "1/2",
+          "f": "1",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "5/6",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "1/4",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "1",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "0",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "1/4",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/8",
+      "maximin": "skip",
+      "naive": "invert",
+      "q": "1/4",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1/4",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1/4",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "15/64",
+            "invert": "47/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/4",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/4",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1/2",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1/2",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/8",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/4",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "3/4",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "3/4",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "47/64",
+            "invert": "15/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/2",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/4",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "5/8",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/4",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "1/4",
+          "f": "1",
+          "oracle": "skip",
+          "utility": {
+            "follow": "15/64",
+            "invert": "47/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1/4",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/4",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/4",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "1/2",
+          "f": "1",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1/2",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "7/8",
+      "maximin": "skip",
+      "naive": "follow",
+      "q": "1/4",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "3/4",
+          "f": "1",
+          "oracle": "skip",
+          "utility": {
+            "follow": "47/64",
+            "invert": "15/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "3/4",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "1/4",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "1",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "0",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "1/4",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/8",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "1/4",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1/2",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1/6",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "29/192",
+            "invert": "157/192",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/4",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/4",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1/3",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "61/192",
+            "invert": "125/192",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/8",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/4",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "1/6",
+          "f": "1",
+          "oracle": "invert",
+          "utility": {
+            "follow": "29/192",
+            "invert": "157/192",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1/2",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/2",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/4",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "1/3",
+          "f": "1",
+          "oracle": "skip",
+          "utility": {
+            "follow": "61/192",
+            "invert": "125/192",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "2/3",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "125/192",
+            "invert": "61/192",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "5/8",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/4",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "1/2",
+          "f": "1",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "5/6",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "157/192",
+            "invert": "29/192",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/4",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/4",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "2/3",
+          "f": "1",
+          "oracle": "skip",
+          "utility": {
+            "follow": "125/192",
+            "invert": "61/192",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "7/8",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "1/4",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "5/6",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "157/192",
+            "invert": "29/192",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1/2",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "1/4",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "1",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "0",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "1/4",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/8",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "1/4",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "1/8",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "7/64",
+            "invert": "55/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1/8",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "7/64",
+            "invert": "55/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/4",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/4",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "1/4",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "15/64",
+            "invert": "47/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1/4",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "15/64",
+            "invert": "47/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/8",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/4",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "3/8",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "23/64",
+            "invert": "39/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "3/8",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "23/64",
+            "invert": "39/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/2",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/4",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "1/2",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1/2",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "5/8",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/4",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "5/8",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "39/64",
+            "invert": "23/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "5/8",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "39/64",
+            "invert": "23/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/4",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/4",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "3/4",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "47/64",
+            "invert": "15/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "3/4",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "47/64",
+            "invert": "15/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "7/8",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "1/4",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "7/8",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "55/64",
+            "invert": "7/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "7/8",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "55/64",
+            "invert": "7/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "1/4",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "1",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "47/64",
+            "pay1": "15/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "0",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "1/2",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/8",
+      "maximin": "skip",
+      "naive": "invert",
+      "q": "1/2",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1/6",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1/2",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/4",
+      "maximin": "skip",
+      "naive": "invert",
+      "q": "1/2",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1/3",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/8",
+      "maximin": "skip",
+      "naive": "invert",
+      "q": "1/2",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1/2",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1/6",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/2",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/2",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "2/3",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1/3",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "5/8",
+      "maximin": "skip",
+      "naive": "follow",
+      "q": "1/2",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "5/6",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1/2",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/4",
+      "maximin": "skip",
+      "naive": "follow",
+      "q": "1/2",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1",
+          "f": "2/3",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "7/8",
+      "maximin": "skip",
+      "naive": "follow",
+      "q": "1/2",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "1/2",
+          "f": "1",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1",
+          "f": "5/6",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "1/2",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "1",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "0",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "1/2",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/8",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "1/2",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1/4",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1/4",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "15/64",
+            "invert": "47/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/4",
+      "maximin": "skip",
+      "naive": "invert",
+      "q": "1/2",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1/2",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1/2",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/8",
+      "maximin": "skip",
+      "naive": "invert",
+      "q": "1/2",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "3/4",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "3/4",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "47/64",
+            "invert": "15/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/2",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/2",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "5/8",
+      "maximin": "skip",
+      "naive": "follow",
+      "q": "1/2",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "1/4",
+          "f": "1",
+          "oracle": "invert",
+          "utility": {
+            "follow": "15/64",
+            "invert": "47/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1/4",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/4",
+      "maximin": "skip",
+      "naive": "follow",
+      "q": "1/2",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "1/2",
+          "f": "1",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1/2",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "7/8",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "1/2",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "3/4",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "47/64",
+            "invert": "15/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1",
+          "f": "3/4",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "1/2",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "1",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "0",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "1/2",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/8",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "1/2",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1/2",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1/6",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "29/192",
+            "invert": "157/192",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/4",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "1/2",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1/3",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "61/192",
+            "invert": "125/192",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/8",
+      "maximin": "skip",
+      "naive": "invert",
+      "q": "1/2",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "1/6",
+          "f": "1",
+          "oracle": "invert",
+          "utility": {
+            "follow": "29/192",
+            "invert": "157/192",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1/2",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/2",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/2",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "1/3",
+          "f": "1",
+          "oracle": "invert",
+          "utility": {
+            "follow": "61/192",
+            "invert": "125/192",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "2/3",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "125/192",
+            "invert": "61/192",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "5/8",
+      "maximin": "skip",
+      "naive": "follow",
+      "q": "1/2",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "1/2",
+          "f": "1",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "5/6",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "157/192",
+            "invert": "29/192",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/4",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "1/2",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "2/3",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "125/192",
+            "invert": "61/192",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "7/8",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "1/2",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "5/6",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "157/192",
+            "invert": "29/192",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1/2",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "1/2",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "1",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "0",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "1/2",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/8",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "1/2",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "1/8",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "7/64",
+            "invert": "55/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1/8",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "7/64",
+            "invert": "55/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/4",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "1/2",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "1/4",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "15/64",
+            "invert": "47/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1/4",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "15/64",
+            "invert": "47/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/8",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "1/2",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "3/8",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "23/64",
+            "invert": "39/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "3/8",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "23/64",
+            "invert": "39/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/2",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "1/2",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "1/2",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1/2",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "5/8",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "1/2",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "5/8",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "39/64",
+            "invert": "23/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "5/8",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "39/64",
+            "invert": "23/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/4",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "1/2",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "3/4",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "47/64",
+            "invert": "15/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "3/4",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "47/64",
+            "invert": "15/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "7/8",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "1/2",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "7/8",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "55/64",
+            "invert": "7/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "7/8",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "55/64",
+            "invert": "7/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "1/2",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "1",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        },
+        {
+          "e": "1",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "31/64",
+            "pay1": "31/64",
+            "skip": "1/2"
+          }
+        }
+      ]
+    },
+    {
+      "h": "0",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "3/4",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/8",
+      "maximin": "skip",
+      "naive": "invert",
+      "q": "3/4",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1/6",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1/2",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/4",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "3/4",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1/3",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/8",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "3/4",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1/2",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1/6",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/2",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "3/4",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "2/3",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1/3",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "5/8",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "3/4",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "5/6",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1/2",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/4",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "3/4",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "2/3",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "7/8",
+      "maximin": "skip",
+      "naive": "follow",
+      "q": "3/4",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "1/2",
+          "f": "1",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "5/6",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "3/4",
+      "w": "1/4",
+      "worlds": [
+        {
+          "e": "1",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "0",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "3/4",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/8",
+      "maximin": "skip",
+      "naive": "invert",
+      "q": "3/4",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1/4",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1/4",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "15/64",
+            "invert": "47/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/4",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "3/4",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1/2",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1/2",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/8",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "3/4",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "3/4",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "3/4",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "47/64",
+            "invert": "15/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/2",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "3/4",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "5/8",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "3/4",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "1/4",
+          "f": "1",
+          "oracle": "skip",
+          "utility": {
+            "follow": "15/64",
+            "invert": "47/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1/4",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/4",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "3/4",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "1/2",
+          "f": "1",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1/2",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "7/8",
+      "maximin": "skip",
+      "naive": "follow",
+      "q": "3/4",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "3/4",
+          "f": "1",
+          "oracle": "skip",
+          "utility": {
+            "follow": "47/64",
+            "invert": "15/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "3/4",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "3/4",
+      "w": "1/2",
+      "worlds": [
+        {
+          "e": "1",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "0",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "3/4",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/8",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "3/4",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1/2",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1/6",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "29/192",
+            "invert": "157/192",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/4",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "3/4",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "1",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1/3",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "61/192",
+            "invert": "125/192",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/8",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "3/4",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "1/6",
+          "f": "1",
+          "oracle": "invert",
+          "utility": {
+            "follow": "29/192",
+            "invert": "157/192",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1/2",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/2",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "3/4",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "1/3",
+          "f": "1",
+          "oracle": "skip",
+          "utility": {
+            "follow": "61/192",
+            "invert": "125/192",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "2/3",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "125/192",
+            "invert": "61/192",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "5/8",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "3/4",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "1/2",
+          "f": "1",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "5/6",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "157/192",
+            "invert": "29/192",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/4",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "3/4",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "2/3",
+          "f": "1",
+          "oracle": "skip",
+          "utility": {
+            "follow": "125/192",
+            "invert": "61/192",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "7/8",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "3/4",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "5/6",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "157/192",
+            "invert": "29/192",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1/2",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "3/4",
+      "w": "3/4",
+      "worlds": [
+        {
+          "e": "1",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "1",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "0",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "3/4",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "0",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "-1/64",
+            "invert": "63/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/8",
+      "maximin": "invert",
+      "naive": "invert",
+      "q": "3/4",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "1/8",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "7/64",
+            "invert": "55/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1/8",
+          "f": "0",
+          "oracle": "invert",
+          "utility": {
+            "follow": "7/64",
+            "invert": "55/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/4",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "3/4",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "1/4",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "15/64",
+            "invert": "47/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1/4",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "15/64",
+            "invert": "47/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/8",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "3/4",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "3/8",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "23/64",
+            "invert": "39/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "3/8",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "23/64",
+            "invert": "39/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1/2",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "3/4",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "1/2",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1/2",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "31/64",
+            "invert": "31/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "5/8",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "3/4",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "5/8",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "39/64",
+            "invert": "23/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "5/8",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "39/64",
+            "invert": "23/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "3/4",
+      "maximin": "skip",
+      "naive": "skip",
+      "q": "3/4",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "3/4",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "47/64",
+            "invert": "15/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "3/4",
+          "f": "0",
+          "oracle": "skip",
+          "utility": {
+            "follow": "47/64",
+            "invert": "15/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "7/8",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "3/4",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "7/8",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "55/64",
+            "invert": "7/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "7/8",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "55/64",
+            "invert": "7/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    },
+    {
+      "h": "1",
+      "maximin": "follow",
+      "naive": "follow",
+      "q": "3/4",
+      "w": "1",
+      "worlds": [
+        {
+          "e": "1",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        },
+        {
+          "e": "1",
+          "f": "0",
+          "oracle": "follow",
+          "utility": {
+            "follow": "63/64",
+            "invert": "-1/64",
+            "pay0": "15/64",
+            "pay1": "47/64",
+            "skip": "3/4"
+          }
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "maximin": {
+      "anyCall": 44,
+      "anyMissedGain": 51,
+      "anySkippedGain": 51,
+      "bothCall": 44,
+      "endpointCalls": 88,
+      "endpointLosses": 0,
+      "endpointMissedGains": 72,
+      "endpointOracleGains": 160,
+      "endpointSkippedGains": 72,
+      "meanEndpointUtility": "4043/5184",
+      "possibleLoss": 0,
+      "settings": 108
+    },
+    "naive": {
+      "anyCall": 64,
+      "anyMissedGain": 37,
+      "anySkippedGain": 31,
+      "bothCall": 64,
+      "endpointCalls": 128,
+      "endpointLosses": 20,
+      "endpointMissedGains": 52,
+      "endpointOracleGains": 160,
+      "endpointSkippedGains": 46,
+      "meanEndpointUtility": "43/54",
+      "possibleLoss": 20,
+      "settings": 108
+    },
+    "oracle": {
+      "anyCall": 95,
+      "anyMissedGain": 0,
+      "anySkippedGain": 0,
+      "bothCall": 65,
+      "endpointCalls": 160,
+      "endpointLosses": 0,
+      "endpointMissedGains": 0,
+      "endpointOracleGains": 160,
+      "endpointSkippedGains": 0,
+      "meanEndpointUtility": "1135/1296",
+      "possibleLoss": 0,
+      "settings": 108
+    }
+  }
+}

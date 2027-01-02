@@ -1,0 +1,42 @@
+{
+  "testA": {
+    "events": 213,
+    "forced": 0,
+    "known": 129,
+    "max_candidates": 186,
+    "min_candidates": 149,
+    "min_unseen": 148,
+    "pairs": 18,
+    "projects": 24
+  },
+  "testB": {
+    "events": 181,
+    "forced": 0,
+    "known": 120,
+    "max_candidates": 321,
+    "min_candidates": 283,
+    "min_unseen": 282,
+    "pairs": 15,
+    "projects": 24
+  },
+  "trainA": {
+    "events": 191,
+    "forced": 0,
+    "known": 140,
+    "max_candidates": 186,
+    "min_candidates": 137,
+    "min_unseen": 136,
+    "pairs": 21,
+    "projects": 24
+  },
+  "trainB": {
+    "events": 350,
+    "forced": 0,
+    "known": 277,
+    "max_candidates": 320,
+    "min_candidates": 231,
+    "min_unseen": 230,
+    "pairs": 20,
+    "projects": 24
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "newTargets": 0,
+  "panels": {
+    "shifted": {
+      "no_episode": {
+        "excluded": true,
+        "lower": -1.156517034545536e-05,
+        "maxAbs": 0.0022441079080251503,
+        "maxStateTV": 0.0035730464323458634,
+        "meanAbs": 1.2361397207375095e-05,
+        "meanStateTV": 8.91372448064473e-05,
+        "upper": 1.315762406929483e-05
+      },
+      "same_tangent": {
+        "excluded": true,
+        "lower": -2.8404200167915867e-06,
+        "maxAbs": 0.00045571152135981396,
+        "maxStateTV": 0.0005628799973137722,
+        "meanAbs": 2.8829910859597505e-06,
+        "meanStateTV": 3.075991782857675e-05,
+        "upper": 2.925562155127914e-06
+      },
+      "tangent": {
+        "excluded": true,
+        "lower": -4.77790550080294e-06,
+        "maxAbs": 0.000893839258331669,
+        "maxStateTV": 0.0012248701852711737,
+        "meanAbs": 4.021133802897999e-06,
+        "meanStateTV": 6.281708618414156e-05,
+        "upper": 3.2643621049930574e-06
+      }
+    },
+    "usual": {
+      "no_episode": {
+        "excluded": true,
+        "lower": -1.1511514644032202e-05,
+        "maxAbs": 0.0017538704772842861,
+        "maxStateTV": 0.003461413578929996,
+        "meanAbs": 1.4211866198047584e-05,
+        "meanStateTV": 9.92349790101047e-05,
+        "upper": 1.6912217752062966e-05
+      },
+      "same_tangent": {
+        "excluded": true,
+        "lower": -3.5984192209594367e-06,
+        "maxAbs": 0.0002625052105843517,
+        "maxStateTV": 0.0005639438674210266,
+        "meanAbs": 3.405081070192189e-06,
+        "meanStateTV": 3.153154734055833e-05,
+        "upper": 3.2117429194249425e-06
+      },
+      "tangent": {
+        "excluded": true,
+        "lower": -4.525526572232934e-06,
+        "maxAbs": 0.0003465792976065085,
+        "maxStateTV": 0.0011117645095932581,
+        "meanAbs": 4.056428459376991e-06,
+        "meanStateTV": 5.993919597604886e-05,
+        "upper": 3.587330346521049e-06
+      }
+    }
+  },
+  "run": 1671,
+  "source": "b4b7a1db398e46e539cf1cf74c64560259983628defd066d036327c46acabee9"
+}

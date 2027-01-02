@@ -1,0 +1,88 @@
+{
+  "advance": false,
+  "heldTargets": 1024,
+  "newTargets": 0,
+  "results": [
+    {
+      "bounds": [
+        -0.0013152211623010082,
+        0.0013478908911088966
+      ],
+      "breakdown": {
+        "matched": {
+          "checkOnly": 0.008912740933909775,
+          "n": 512,
+          "vsBase": 0.0003261105338349169
+        },
+        "mismatched": {
+          "checkOnly": 0.004549018023897084,
+          "n": 512,
+          "vsBase": 1.527022008022624e-05
+        },
+        "novel": {
+          "checkOnly": 0.008055233299380961,
+          "n": 512,
+          "vsBase": -1.8236701282700997e-05
+        }
+      },
+      "brier": {
+        "anchored": 0.18959532770553927,
+        "base": 0.18976601808249685,
+        "bilinear": 0.18963470632367352,
+        "direct": 0.1901232615570766,
+        "frozen": 0.20848195084721358,
+        "internal": 0.20759750188188644,
+        "off": 0.26763031339875454,
+        "prior": 0.19649689756140026,
+        "withdrawn": 0.21256806916817977
+      },
+      "costs": null,
+      "maxDiff": {},
+      "model": "olmo-1b",
+      "ordinaryPreserved": true,
+      "pass": false,
+      "sha256": "f29ff7deddc2b3006ddfceb2c9f022f3c7e3eba0c0f6ea2714a482d61c8accee"
+    },
+    {
+      "bounds": [
+        -0.0026250620469877475,
+        0.0011184587435334485
+      ],
+      "breakdown": {
+        "matched": {
+          "checkOnly": 0.008912740933909775,
+          "n": 512,
+          "vsBase": 0.0007853756467423924
+        },
+        "mismatched": {
+          "checkOnly": 0.004549018023897084,
+          "n": 512,
+          "vsBase": -0.0019053252707134647
+        },
+        "novel": {
+          "checkOnly": 0.008055233299380961,
+          "n": 512,
+          "vsBase": -0.0006133033796871543
+        }
+      },
+      "brier": {
+        "anchored": 0.19032599289448238,
+        "base": 0.18976601808249685,
+        "bilinear": 0.18963470632367352,
+        "direct": 0.1901232615570766,
+        "frozen": 0.20878105220308413,
+        "internal": 0.20740994499127421,
+        "off": 0.27632519261148847,
+        "prior": 0.19649689756140026,
+        "withdrawn": 0.21385723996797423
+      },
+      "costs": null,
+      "maxDiff": {},
+      "model": "qwen-2b",
+      "ordinaryPreserved": true,
+      "pass": false,
+      "sha256": "458d90da2d22d4195744dbdc2e12d043b62953f9b953e87aa3becc36399e89f1"
+    }
+  ],
+  "run": 842
+}

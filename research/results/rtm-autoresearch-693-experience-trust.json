@@ -1,0 +1,247 @@
+{
+  "brier": {
+    "fixedHalf": 0.15242263054263477,
+    "mix1": 0.15259760535082129,
+    "mix16": 0.1528671265749406,
+    "mix4": 0.15278422249219953,
+    "olmo-1b/off": 0.25073669302731727,
+    "olmo-1b/on": 0.15491123362589942,
+    "online": 0.1529020793098817,
+    "onlineHard": 0.15288744226813777,
+    "onlineTransfer": 0.15198906612925767,
+    "qwen-2b/off": 0.25221124208458195,
+    "qwen-2b/on": 0.1548618684323558,
+    "static": 0.15775474123153874,
+    "staticHard": 0.1576214019012,
+    "staticTransfer": 0.15518076850521376
+  },
+  "cases": 1024,
+  "comparisons": {
+    "mix16": {
+      "online": {
+        "gain": 3.495273494109115e-05,
+        "interval": [
+          2.5547786000704214e-06,
+          6.729780503917918e-05
+        ],
+        "missing": 5.264483292641074e-05,
+        "novel": 5.9063414162248605e-05,
+        "pass": false,
+        "present": 1.7260636955771558e-05
+      }
+    },
+    "olmo-1b/on": {
+      "olmo-1b/off": {
+        "gain": 0.09582545940141787,
+        "interval": [
+          0.08796467118819405,
+          0.10335742199814543
+        ],
+        "missing": 0.09508509514267689,
+        "novel": 0.13970742226521388,
+        "pass": true,
+        "present": 0.09656582366015884
+      },
+      "onlineHard": {
+        "gain": -0.0020237913577616632,
+        "interval": [
+          -0.003121318962178171,
+          -0.0009431891799646202
+        ],
+        "missing": -0.002104290409659458,
+        "novel": -0.0018924059137435023,
+        "pass": false,
+        "present": -0.0019432923058638686
+      }
+    },
+    "online": {
+      "static": {
+        "gain": 0.0048526619216570374,
+        "interval": [
+          0.0029757181412215254,
+          0.006806524812134457
+        ],
+        "missing": 0.007938899240691199,
+        "novel": 0.007169010944079953,
+        "pass": true,
+        "present": 0.0017664246026228756
+      }
+    },
+    "onlineHard": {
+      "online": {
+        "gain": 1.4637041743905342e-05,
+        "interval": [
+          -4.7591707883555944e-05,
+          7.686579137136662e-05
+        ],
+        "missing": 0.0,
+        "novel": -1.5624760758524845e-05,
+        "pass": false,
+        "present": 2.9274083487810684e-05
+      },
+      "onlineTransfer": {
+        "gain": -0.000898376138880111,
+        "interval": [
+          -0.001685065912234145,
+          -0.00011267901318305912
+        ],
+        "missing": -0.0017028903459765043,
+        "novel": -0.0010461354599252412,
+        "pass": false,
+        "present": -9.38619317837175e-05
+      }
+    },
+    "qwen-2b/on": {
+      "onlineHard": {
+        "gain": -0.0019744261642180207,
+        "interval": [
+          -0.003045071500383044,
+          -0.000896886081933144
+        ],
+        "missing": -0.0015496683378259607,
+        "novel": -0.0019385238879753184,
+        "pass": false,
+        "present": -0.00239918399061008
+      },
+      "qwen-2b/off": {
+        "gain": 0.09734937365222618,
+        "interval": [
+          0.08919700899063224,
+          0.10525508031320734
+        ],
+        "missing": 0.09694440339587884,
+        "novel": 0.1415587120477995,
+        "pass": true,
+        "present": 0.0977543439085735
+      }
+    }
+  },
+  "ordinary": {
+    "olmo-1b": {
+      "ARC-Challenge": {
+        "afterCorrect": 41,
+        "afterLogLoss": 1.3165276646614075,
+        "beforeCorrect": 41,
+        "beforeLogLoss": 1.3165276646614075,
+        "cases": 128,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/eng_Latn": {
+        "afterCorrect": 27,
+        "afterLogLoss": 1.2534287571907043,
+        "beforeCorrect": 27,
+        "beforeLogLoss": 1.2534287571907043,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/jpn_Jpan": {
+        "afterCorrect": 17,
+        "afterLogLoss": 1.4527498483657837,
+        "beforeCorrect": 17,
+        "beforeLogLoss": 1.4527498483657837,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/kor_Hang": {
+        "afterCorrect": 20,
+        "afterLogLoss": 1.3918286263942719,
+        "beforeCorrect": 20,
+        "beforeLogLoss": 1.3918286263942719,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/spa_Latn": {
+        "afterCorrect": 19,
+        "afterLogLoss": 1.3880422413349152,
+        "beforeCorrect": 19,
+        "beforeLogLoss": 1.3880422413349152,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "MMLU": {
+        "afterCorrect": 82,
+        "afterLogLoss": 1.2896144620159216,
+        "beforeCorrect": 82,
+        "beforeLogLoss": 1.2896144620159216,
+        "cases": 228,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      }
+    },
+    "qwen-2b": {
+      "ARC-Challenge": {
+        "afterCorrect": 105,
+        "afterLogLoss": 0.4251844398677349,
+        "beforeCorrect": 105,
+        "beforeLogLoss": 0.4251844398677349,
+        "cases": 128,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/eng_Latn": {
+        "afterCorrect": 53,
+        "afterLogLoss": 0.4906788617372513,
+        "beforeCorrect": 53,
+        "beforeLogLoss": 0.4906788617372513,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/jpn_Jpan": {
+        "afterCorrect": 46,
+        "afterLogLoss": 0.7825009226799011,
+        "beforeCorrect": 46,
+        "beforeLogLoss": 0.7825009226799011,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/kor_Hang": {
+        "afterCorrect": 44,
+        "afterLogLoss": 0.8326774090528488,
+        "beforeCorrect": 44,
+        "beforeLogLoss": 0.8326774090528488,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "Belebele/spa_Latn": {
+        "afterCorrect": 44,
+        "afterLogLoss": 0.8280662894248962,
+        "beforeCorrect": 44,
+        "beforeLogLoss": 0.8280662894248962,
+        "cases": 64,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      },
+      "MMLU": {
+        "afterCorrect": 153,
+        "afterLogLoss": 0.7899706290479291,
+        "beforeCorrect": 153,
+        "beforeLogLoss": 0.7899706290479291,
+        "cases": 228,
+        "changedChoices": 0,
+        "maxLogitDelta": 0.0
+      }
+    }
+  },
+  "ordinaryPreserved": true,
+  "pairsPerScope": 1,
+  "passes": {
+    "mix16": false,
+    "olmo-1b/on": false,
+    "online": true,
+    "onlineHard": false,
+    "qwen-2b/on": false
+  },
+  "releaseEligible": false,
+  "run": 693,
+  "seal": "2860e6db3b0f0d382bafd965ee066c159e09bc2a86058ee19841817ca5de2d92",
+  "trustedMissing": 0,
+  "trustedPresent": 488
+}

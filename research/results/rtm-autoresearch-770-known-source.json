@@ -1,0 +1,51 @@
+{
+  "bothStable": false,
+  "earlyOnly": true,
+  "permutations": 1024,
+  "reports": {
+    "fall": {
+      "both": 661,
+      "earlyPass": 668,
+      "firstCost": 0.004553213787773208,
+      "knownOnly": 173,
+      "knownPass": 834,
+      "knownQuantiles": [
+        0.0014687373155481559,
+        0.0034438030318255392,
+        0.0064066454581822325
+      ],
+      "knownRate": 0.814453125,
+      "modelOnly": 7,
+      "modelQuantiles": [
+        0.001170120092069193,
+        0.002488367748492033,
+        0.004386881741823847
+      ],
+      "neither": 183,
+      "nextSevenCost": 0.0005908952834514801
+    },
+    "rise": {
+      "both": 406,
+      "earlyPass": 432,
+      "firstCost": 0.002418226148157266,
+      "knownOnly": 150,
+      "knownPass": 556,
+      "knownQuantiles": [
+        -0.00036629903861436366,
+        0.0022251053143591765,
+        0.004894241248206372
+      ],
+      "knownRate": 0.54296875,
+      "modelOnly": 26,
+      "modelQuantiles": [
+        -0.0001458053817883138,
+        0.0017099154808317106,
+        0.0036931198589890413
+      ],
+      "neither": 442,
+      "nextSevenCost": 0.00022744188841795316
+    }
+  },
+  "run": 770,
+  "source": "cf2b19cad81d10b99423631961d0b48319ce2e77077b3ef2af7d56c5b0e5f63c"
+}

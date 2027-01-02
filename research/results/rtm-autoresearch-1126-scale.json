@@ -1,0 +1,291 @@
+{
+  "heldTargets": 24576,
+  "models": {
+    "gemma-e2b": {
+      "panels": {
+        "827": {
+          "bestDirectOracle": "r1113_canonicalBilinear_both",
+          "ceilingVsPriorBest": -4.3211912367044806e-05,
+          "originalVsDirectOracle": 1.7788108107634013e-05,
+          "possible": false,
+          "priorBest": 6.835131696706094e-05
+        },
+        "848": {
+          "bestDirectOracle": "r1112_canonicalBilinear_both",
+          "ceilingVsPriorBest": -0.00010890181579250003,
+          "originalVsDirectOracle": -0.0001376157716172065,
+          "possible": false,
+          "priorBest": 0.00012720408721938017
+        },
+        "886": {
+          "bestDirectOracle": "r1113_canonicalLinear_both",
+          "ceilingVsPriorBest": 5.250903691128282e-06,
+          "originalVsDirectOracle": -3.211034809131122e-05,
+          "possible": false,
+          "priorBest": 7.261923470830356e-05
+        }
+      },
+      "possible": false
+    },
+    "olmo-1b": {
+      "panels": {
+        "827": {
+          "bestDirectOracle": "r1113_canonicalBilinear_both",
+          "ceilingVsPriorBest": 1.6881731874982686e-05,
+          "originalVsDirectOracle": 1.4247882339432963e-05,
+          "possible": false,
+          "priorBest": 5.145733864953794e-05
+        },
+        "848": {
+          "bestDirectOracle": "r1112_canonicalBilinear_both",
+          "ceilingVsPriorBest": -5.090665484170093e-05,
+          "originalVsDirectOracle": -0.0001331166659515467,
+          "possible": false,
+          "priorBest": 0.0001272040872193782
+        },
+        "886": {
+          "bestDirectOracle": "r1113_canonicalLinear_both",
+          "ceilingVsPriorBest": 2.7531081218748433e-05,
+          "originalVsDirectOracle": -3.025865846727585e-05,
+          "possible": false,
+          "priorBest": 7.261923470828973e-05
+        }
+      },
+      "possible": false
+    },
+    "qwen-2b": {
+      "panels": {
+        "827": {
+          "bestDirectOracle": "r1113_canonicalBilinear_both",
+          "ceilingVsPriorBest": -3.6188496518141374e-05,
+          "originalVsDirectOracle": 6.688100291769195e-06,
+          "possible": false,
+          "priorBest": 5.145733864954097e-05
+        },
+        "848": {
+          "bestDirectOracle": "r1112_canonicalBilinear_both",
+          "ceilingVsPriorBest": -9.073518111176398e-05,
+          "originalVsDirectOracle": -0.00012135014829960081,
+          "possible": false,
+          "priorBest": 0.0001272040872193786
+        },
+        "886": {
+          "bestDirectOracle": "r1113_canonicalLinear_both",
+          "ceilingVsPriorBest": -2.5900262599746696e-05,
+          "originalVsDirectOracle": -5.9712546896809544e-05,
+          "possible": false,
+          "priorBest": 7.284413856222251e-05
+        }
+      },
+      "possible": false
+    }
+  },
+  "newTargets": 0,
+  "raw": "6079ca0c8a3f53d1e07d5c857a0d7a8e8b0ab28b4285d80760d80f8426ef266d",
+  "run": 1126,
+  "scales": {
+    "r1112_canonicalBilinear_both": {
+      "827": {
+        "oracle": 4.064315186465308e-06,
+        "oracleScale": 1.131875381674293,
+        "otherPanelGain": 9.183002046025669e-05,
+        "saturated": -0.00011809390319644536,
+        "transfer": -0.000118093903196445,
+        "transferScale": 225573586.05133492,
+        "unit": 3.741181487573375e-06
+      },
+      "848": {
+        "oracle": 0.00015344114108717562,
+        "oracleScale": 36212.66942290806,
+        "otherPanelGain": 8.24739195171898e-06,
+        "saturated": 0.0001467358565217462,
+        "transfer": 5.450036002260098e-05,
+        "transferScale": 25.468873088739947,
+        "unit": 3.932268092414963e-06
+      },
+      "886": {
+        "oracle": 3.6924184398767246e-05,
+        "oracleScale": 225573586.05133492,
+        "otherPanelGain": 2.6291597569284775e-05,
+        "saturated": 3.487562256144828e-05,
+        "transfer": 2.0956549795948508e-05,
+        "transferScale": 146.16234407607024,
+        "unit": 3.00911414863712e-06
+      }
+    },
+    "r1112_canonicalLinear_both": {
+      "827": {
+        "oracle": 1.6430853649329084e-06,
+        "oracleScale": 0.30682198761501656,
+        "otherPanelGain": 8.018897019149894e-05,
+        "saturated": -0.00011019839963290143,
+        "transfer": -5.7943054881962416e-05,
+        "transferScale": 462.4262920887668,
+        "unit": -5.252276849768182e-06
+      },
+      "848": {
+        "oracle": 0.00010657536599284424,
+        "oracleScale": 98079335.03464942,
+        "otherPanelGain": 1.0624631250253075e-05,
+        "saturated": 0.00010363620797678553,
+        "transfer": 4.557191785695214e-05,
+        "transferScale": 7.618305140519488,
+        "unit": 2.0600273542594997e-05
+      },
+      "886": {
+        "oracle": 6.807326189873996e-05,
+        "oracleScale": 440.069822524711,
+        "otherPanelGain": 1.754803648438238e-05,
+        "saturated": 3.986002472267229e-05,
+        "transfer": 6.760710890047056e-05,
+        "transferScale": 400.1802844626367,
+        "unit": 8.499105575173662e-06
+      }
+    },
+    "r1112_gemma-e2b_both": {
+      "827": {
+        "oracle": 2.513940460001613e-05,
+        "oracleScale": 0.5845340514166935,
+        "otherPanelGain": 3.680207173813936e-05,
+        "saturated": -6.140910617887104e-05,
+        "transfer": 1.7209345984144286e-05,
+        "transferScale": 1.7008776007786366,
+        "unit": 2.1894615477111836e-05
+      },
+      "848": {
+        "oracle": 1.830227142688013e-05,
+        "oracleScale": 0.5484944983931873,
+        "otherPanelGain": 4.413068262418743e-05,
+        "saturated": -5.561787007893984e-05,
+        "transfer": -4.575889368725051e-06,
+        "transferScale": 2.1024600333439425,
+        "unit": 1.5825369469969127e-05
+      },
+      "886": {
+        "oracle": 7.787013839943185e-05,
+        "oracleScale": 3.0148409385200856,
+        "otherPanelGain": 2.1705585441623202e-05,
+        "saturated": -1.95846880328063e-05,
+        "transfer": 4.0925745653030876e-05,
+        "transferScale": 0.5524480066021813,
+        "unit": 5.2252263039398e-05
+      }
+    },
+    "r1112_olmo-1b_both": {
+      "827": {
+        "oracle": 6.833907052452063e-05,
+        "oracleScale": 6.447360530136832,
+        "otherPanelGain": 5.348838545846001e-05,
+        "saturated": 1.898934148927765e-05,
+        "transfer": 4.747148649460973e-05,
+        "transferScale": 3.4888884563335587,
+        "unit": 1.8354389708910786e-05
+      },
+      "848": {
+        "oracle": 7.629743237767726e-05,
+        "oracleScale": 3606.6064672547905,
+        "otherPanelGain": 7.860166576030236e-05,
+        "saturated": 7.629743237767715e-05,
+        "transfer": 1.2133212207273076e-05,
+        "transferScale": 6.043164417819947,
+        "unit": 2.032447513562893e-05
+      },
+      "886": {
+        "oracle": 0.00010015031592703816,
+        "oracleScale": 3.586563478928271,
+        "otherPanelGain": 5.37123964560752e-05,
+        "saturated": 1.5567083766692572e-05,
+        "transfer": 4.391713312690768e-05,
+        "transferScale": 27.029439392210094,
+        "unit": 5.410395266343337e-05
+      }
+    },
+    "r1112_qwen-2b_both": {
+      "827": {
+        "oracle": 1.5268842131399598e-05,
+        "oracleScale": 2.537067435156222,
+        "otherPanelGain": 3.945437506151312e-05,
+        "saturated": -1.7535454356023915e-05,
+        "transfer": 1.5163068971411743e-05,
+        "transferScale": 2.4759127117643915,
+        "unit": 1.0794607661247017e-05
+      },
+      "848": {
+        "oracle": 3.646890610761462e-05,
+        "oracleScale": 1.5046413373116005,
+        "otherPanelGain": 3.110631658274805e-05,
+        "saturated": 7.299930582147079e-06,
+        "transfer": 3.1785151406040274e-05,
+        "transferScale": 2.537067435156222,
+        "unit": 3.2090992787574805e-05
+      },
+      "886": {
+        "oracle": 4.6943875962475814e-05,
+        "oracleScale": 2.5369253054844867,
+        "otherPanelGain": 2.4300474307028696e-05,
+        "saturated": -5.343472426061033e-05,
+        "transfer": 3.465725330101063e-05,
+        "transferScale": 1.3958729577235864,
+        "unit": 2.4650064233899676e-05
+      }
+    },
+    "r1113_canonicalBilinear_both": {
+      "827": {
+        "oracle": 4.106507369477822e-06,
+        "oracleScale": 1.0813771966831256,
+        "otherPanelGain": 6.953121205457684e-05,
+        "saturated": -7.42795084486247e-05,
+        "transfer": -7.839837785088908e-05,
+        "transferScale": 11944.963511989557,
+        "unit": 3.979605640846267e-06
+      },
+      "848": {
+        "oracle": 0.00013103093668790424,
+        "oracleScale": 79783877.00238861,
+        "otherPanelGain": 1.1022271746444429e-05,
+        "saturated": 0.00013103093668790424,
+        "transfer": 5.539452856106987e-05,
+        "transferScale": 24.87780106489422,
+        "unit": 4.405811428137959e-06
+      },
+      "886": {
+        "oracle": 3.77640501616341e-05,
+        "oracleScale": 32.158047009172826,
+        "otherPanelGain": 2.83757141196399e-05,
+        "saturated": -1.583561874177649e-06,
+        "transfer": -7.487566429535842e-08,
+        "transferScale": 79783877.00238861,
+        "unit": 2.795230781318853e-06
+      }
+    },
+    "r1113_canonicalLinear_both": {
+      "827": {
+        "oracle": 1.8316440735354905e-06,
+        "oracleScale": 0.309112985007447,
+        "otherPanelGain": 8.70892328342115e-05,
+        "saturated": -7.57538816879054e-05,
+        "transfer": -5.792805505737196e-05,
+        "transferScale": 601.9789831125389,
+        "unit": -5.77451967365232e-06
+      },
+      "848": {
+        "oracle": 0.00011300199403011955,
+        "oracleScale": 219107844.7507327,
+        "otherPanelGain": 1.3792473331352015e-05,
+        "saturated": 0.00011300199403011951,
+        "transfer": 8.930781380870943e-05,
+        "transferScale": 506.8840024931108,
+        "unit": 1.9409062961342045e-05
+      },
+      "886": {
+        "oracle": 8.436261113070922e-05,
+        "oracleScale": 501.68899897656337,
+        "otherPanelGain": 1.8624056171107218e-05,
+        "saturated": 4.333277409456689e-05,
+        "transfer": 3.974348746967638e-05,
+        "transferScale": 219107844.7507327,
+        "unit": 1.017928182431517e-05
+      }
+    }
+  }
+}

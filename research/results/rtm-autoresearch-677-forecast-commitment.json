@@ -1,0 +1,51 @@
+{
+  "archiveSha256": "c47c8da3960d6371b42610d1249637ef6ec9e61956b5536c6e45dc6c324c9f54",
+  "candidates": [
+    {
+      "bridgeSha256": "4d2800ba51883cf97c48d397b5a0caf998edbda74a37248c1ab2020cb15883e3",
+      "coverage": 1024,
+      "forecastInputs": "09ea44070c1675ba69e8bed0a32a52fb5bd272afdc5209cdf30fcb377cc4b505",
+      "forecastSha256": "fcf3e80e57ce513417b9dbd90814c939214c51e6b129c4572bc99488af2ddf11",
+      "model": "gemma-12b",
+      "predictorSha256": "3c60eef8dfdab457a504541d91d89cd6a5906e6efd092cb42bbee52a963a0d5b",
+      "revision": "1a2c7729392586f5ecddae8807ee2ef741eabb9a",
+      "sourceReportSha256": "fb037ea45387d90f6837de354fccab7cdf4d09ecc92cf2389ba8e9ef7383a493"
+    },
+    {
+      "bridgeSha256": "65d7f3c5298eedbed4928cb9395c3178246feb2d5ff7e861d0fb2824303b34e5",
+      "coverage": 1024,
+      "forecastInputs": "09ea44070c1675ba69e8bed0a32a52fb5bd272afdc5209cdf30fcb377cc4b505",
+      "forecastSha256": "08d33be2d93d9d26e3d25a83ccb1c45408e704ed88a8639ca614ef6c2ba9aaf2",
+      "model": "gemma-e4b",
+      "predictorSha256": "ed47e0608b4b3bf5ed3e3e3b713181c7e3529adde269aade12d30aa13a493ec5",
+      "revision": "11b8250ef59eb3ebc5dae7b21144d7b84f2c06dd",
+      "sourceReportSha256": "727f4236cbf133a1e4ea9b79ddab1e8ac259d8190c381e5b701ccb1577139c3b"
+    },
+    {
+      "bridgeSha256": "8cf8932cb903bf9b7528cb008923930ad4ffbaf16b27ace792153bbf226e399f",
+      "coverage": 1024,
+      "forecastInputs": "09ea44070c1675ba69e8bed0a32a52fb5bd272afdc5209cdf30fcb377cc4b505",
+      "forecastSha256": "6d26da6dd757af855283ab09405ba96485c4768ff0ade5600d1f80c44727f4b0",
+      "model": "olmo3-7b",
+      "predictorSha256": "ed47e0608b4b3bf5ed3e3e3b713181c7e3529adde269aade12d30aa13a493ec5",
+      "revision": "a81bae42db3975be1671e27b9c9a56da1a9f980f",
+      "sourceReportSha256": "d3003d5873041ab355bbc28a8f8c4641ba24b5df4c94dc765e75becdb8eb0c8a"
+    },
+    {
+      "bridgeSha256": "ae545cc6a67b7ccb85e56a766849667c664c2929de97e9612fe3faf5f12a4e64",
+      "coverage": 1024,
+      "forecastInputs": "09ea44070c1675ba69e8bed0a32a52fb5bd272afdc5209cdf30fcb377cc4b505",
+      "forecastSha256": "c1faa20ab3e50c6a398501212a92c540f8db7b1eac63a540f4e41ae050772663",
+      "model": "qwen-4b",
+      "predictorSha256": "ed47e0608b4b3bf5ed3e3e3b713181c7e3529adde269aade12d30aa13a493ec5",
+      "revision": "1001bb4d826a52d1f399e183466143f4da7b741b",
+      "sourceReportSha256": "36346283432459a2016bd967a399c4e93499393633addc11981f6f847c57e99f"
+    }
+  ],
+  "cases": 1024,
+  "commitment": "d85a976103e2b5696d93d6c6066255e7edd3f0ce1fd4a1ba31e6de6deec0be21",
+  "evidenceRelease": "2f8817cf0eda562e56b228d541ace01439d41872",
+  "evidenceSeal": "09ea44070c1675ba69e8bed0a32a52fb5bd272afdc5209cdf30fcb377cc4b505",
+  "run": 677,
+  "scopes": 16
+}

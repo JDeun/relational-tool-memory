@@ -1,0 +1,946 @@
+{
+  "denominator": 16,
+  "groupUnit": "retained tables and output, per edited table index",
+  "joint": {
+    "actions": {
+      "H": {
+        "ambiguousGroups": 726,
+        "maxDistinct": 3,
+        "witness": {
+          "alternatives": [
+            {
+              "actions": {
+                "H": 2,
+                "J": 2,
+                "balanced": 2
+              },
+              "after": [
+                0,
+                0,
+                8,
+                8
+              ],
+              "latent": [
+                0,
+                0,
+                8,
+                8
+              ]
+            },
+            {
+              "actions": {
+                "H": 3,
+                "J": 3,
+                "balanced": 3
+              },
+              "after": [
+                1,
+                0,
+                7,
+                8
+              ],
+              "latent": [
+                1,
+                0,
+                8,
+                7
+              ]
+            },
+            {
+              "actions": {
+                "H": 0,
+                "J": 0,
+                "balanced": 0
+              },
+              "after": [
+                8,
+                0,
+                0,
+                8
+              ],
+              "latent": [
+                8,
+                0,
+                8,
+                0
+              ]
+            }
+          ],
+          "before": [
+            8,
+            0,
+            0,
+            8
+          ],
+          "editedTableIndex": 0,
+          "tables": [
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "J": {
+        "ambiguousGroups": 706,
+        "maxDistinct": 4,
+        "witness": {
+          "alternatives": [
+            {
+              "actions": {
+                "H": 3,
+                "J": 1,
+                "balanced": 3
+              },
+              "after": [
+                0,
+                6,
+                5,
+                5
+              ],
+              "latent": [
+                0,
+                5,
+                5,
+                6
+              ]
+            },
+            {
+              "actions": {
+                "H": 3,
+                "J": 3,
+                "balanced": 3
+              },
+              "after": [
+                1,
+                5,
+                5,
+                5
+              ],
+              "latent": [
+                1,
+                5,
+                5,
+                5
+              ]
+            },
+            {
+              "actions": {
+                "H": 2,
+                "J": 2,
+                "balanced": 2
+              },
+              "after": [
+                3,
+                3,
+                5,
+                5
+              ],
+              "latent": [
+                3,
+                5,
+                5,
+                3
+              ]
+            },
+            {
+              "actions": {
+                "H": 2,
+                "J": 0,
+                "balanced": 2
+              },
+              "after": [
+                6,
+                0,
+                5,
+                5
+              ],
+              "latent": [
+                6,
+                5,
+                5,
+                0
+              ]
+            }
+          ],
+          "before": [
+            6,
+            0,
+            5,
+            5
+          ],
+          "editedTableIndex": 1,
+          "tables": [
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      },
+      "balanced": {
+        "ambiguousGroups": 714,
+        "maxDistinct": 4,
+        "witness": {
+          "alternatives": [
+            {
+              "actions": {
+                "H": 3,
+                "J": 1,
+                "balanced": 1
+              },
+              "after": [
+                0,
+                7,
+                4,
+                5
+              ],
+              "latent": [
+                0,
+                4,
+                5,
+                7
+              ]
+            },
+            {
+              "actions": {
+                "H": 3,
+                "J": 1,
+                "balanced": 3
+              },
+              "after": [
+                1,
+                6,
+                4,
+                5
+              ],
+              "latent": [
+                1,
+                4,
+                5,
+                6
+              ]
+            },
+            {
+              "actions": {
+                "H": 2,
+                "J": 0,
+                "balanced": 2
+              },
+              "after": [
+                5,
+                2,
+                4,
+                5
+              ],
+              "latent": [
+                5,
+                4,
+                5,
+                2
+              ]
+            },
+            {
+              "actions": {
+                "H": 2,
+                "J": 0,
+                "balanced": 0
+              },
+              "after": [
+                6,
+                1,
+                4,
+                5
+              ],
+              "latent": [
+                6,
+                4,
+                5,
+                1
+              ]
+            }
+          ],
+          "before": [
+            7,
+            0,
+            4,
+            5
+          ],
+          "editedTableIndex": 1,
+          "tables": [
+            [
+              0,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "ambiguousDistributions": 1632,
+    "ambiguousStates": 816,
+    "cases": 15504,
+    "distributionWitness": {
+      "alternatives": [
+        {
+          "actions": {
+            "H": 2,
+            "J": 2,
+            "balanced": 2
+          },
+          "after": [
+            0,
+            0,
+            16,
+            0
+          ],
+          "latent": [
+            0,
+            0,
+            0,
+            16
+          ]
+        },
+        {
+          "actions": {
+            "H": 2,
+            "J": 2,
+            "balanced": 2
+          },
+          "after": [
+            1,
+            0,
+            15,
+            0
+          ],
+          "latent": [
+            1,
+            0,
+            0,
+            15
+          ]
+        },
+        {
+          "actions": {
+            "H": 2,
+            "J": 2,
+            "balanced": 2
+          },
+          "after": [
+            2,
+            0,
+            14,
+            0
+          ],
+          "latent": [
+            2,
+            0,
+            0,
+            14
+          ]
+        },
+        {
+          "actions": {
+            "H": 2,
+            "J": 2,
+            "balanced": 2
+          },
+          "after": [
+            3,
+            0,
+            13,
+            0
+          ],
+          "latent": [
+            3,
+            0,
+            0,
+            13
+          ]
+        },
+        {
+          "actions": {
+            "H": 2,
+            "J": 2,
+            "balanced": 2
+          },
+          "after": [
+            4,
+            0,
+            12,
+            0
+          ],
+          "latent": [
+            4,
+            0,
+            0,
+            12
+          ]
+        },
+        {
+          "actions": {
+            "H": 2,
+            "J": 2,
+            "balanced": 2
+          },
+          "after": [
+            5,
+            0,
+            11,
+            0
+          ],
+          "latent": [
+            5,
+            0,
+            0,
+            11
+          ]
+        },
+        {
+          "actions": {
+            "H": 2,
+            "J": 2,
+            "balanced": 2
+          },
+          "after": [
+            6,
+            0,
+            10,
+            0
+          ],
+          "latent": [
+            6,
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "actions": {
+            "H": 2,
+            "J": 2,
+            "balanced": 2
+          },
+          "after": [
+            7,
+            0,
+            9,
+            0
+          ],
+          "latent": [
+            7,
+            0,
+            0,
+            9
+          ]
+        },
+        {
+          "actions": {
+            "H": 0,
+            "J": 0,
+            "balanced": 0
+          },
+          "after": [
+            8,
+            0,
+            8,
+            0
+          ],
+          "latent": [
+            8,
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "actions": {
+            "H": 0,
+            "J": 0,
+            "balanced": 0
+          },
+          "after": [
+            9,
+            0,
+            7,
+            0
+          ],
+          "latent": [
+            9,
+            0,
+            0,
+            7
+          ]
+        },
+        {
+          "actions": {
+            "H": 0,
+            "J": 0,
+            "balanced": 0
+          },
+          "after": [
+            10,
+            0,
+            6,
+            0
+          ],
+          "latent": [
+            10,
+            0,
+            0,
+            6
+          ]
+        },
+        {
+          "actions": {
+            "H": 0,
+            "J": 0,
+            "balanced": 0
+          },
+          "after": [
+            11,
+            0,
+            5,
+            0
+          ],
+          "latent": [
+            11,
+            0,
+            0,
+            5
+          ]
+        },
+        {
+          "actions": {
+            "H": 0,
+            "J": 0,
+            "balanced": 0
+          },
+          "after": [
+            12,
+            0,
+            4,
+            0
+          ],
+          "latent": [
+            12,
+            0,
+            0,
+            4
+          ]
+        },
+        {
+          "actions": {
+            "H": 0,
+            "J": 0,
+            "balanced": 0
+          },
+          "after": [
+            13,
+            0,
+            3,
+            0
+          ],
+          "latent": [
+            13,
+            0,
+            0,
+            3
+          ]
+        },
+        {
+          "actions": {
+            "H": 0,
+            "J": 0,
+            "balanced": 0
+          },
+          "after": [
+            14,
+            0,
+            2,
+            0
+          ],
+          "latent": [
+            14,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "actions": {
+            "H": 0,
+            "J": 0,
+            "balanced": 0
+          },
+          "after": [
+            15,
+            0,
+            1,
+            0
+          ],
+          "latent": [
+            15,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "actions": {
+            "H": 0,
+            "J": 0,
+            "balanced": 0
+          },
+          "after": [
+            16,
+            0,
+            0,
+            0
+          ],
+          "latent": [
+            16,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "before": [
+        16,
+        0,
+        0,
+        0
+      ],
+      "editedTableIndex": 0,
+      "tables": [
+        [
+          0,
+          1,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          1,
+          0
+        ]
+      ]
+    },
+    "extraBits": 5,
+    "groups": 5712,
+    "maxDistinctDistributions": 17,
+    "retainedStates": 2856,
+    "withQ11": {
+      "actionErrors": 0,
+      "checked": 15504,
+      "distributionErrors": 0
+    }
+  },
+  "order": [
+    "00",
+    "01",
+    "10",
+    "11"
+  ],
+  "single": {
+    "actions": {
+      "single": {
+        "ambiguousGroups": 51,
+        "maxDistinct": 2,
+        "witness": {
+          "alternatives": [
+            {
+              "actions": {
+                "single": 1
+              },
+              "after": 16,
+              "latent": [
+                0,
+                0,
+                0,
+                16
+              ]
+            },
+            {
+              "actions": {
+                "single": 0
+              },
+              "after": 8,
+              "latent": [
+                8,
+                0,
+                0,
+                8
+              ]
+            }
+          ],
+          "before": 0,
+          "editedTableIndex": 0,
+          "tables": [
+            [
+              0,
+              1,
+              1,
+              0
+            ]
+          ]
+        }
+      }
+    },
+    "ambiguousDistributions": 96,
+    "ambiguousStates": 96,
+    "cases": 5814,
+    "distributionWitness": {
+      "alternatives": [
+        {
+          "actions": {
+            "single": 1
+          },
+          "after": 16,
+          "latent": [
+            0,
+            0,
+            0,
+            16
+          ]
+        },
+        {
+          "actions": {
+            "single": 1
+          },
+          "after": 15,
+          "latent": [
+            1,
+            0,
+            0,
+            15
+          ]
+        },
+        {
+          "actions": {
+            "single": 1
+          },
+          "after": 14,
+          "latent": [
+            2,
+            0,
+            0,
+            14
+          ]
+        },
+        {
+          "actions": {
+            "single": 1
+          },
+          "after": 13,
+          "latent": [
+            3,
+            0,
+            0,
+            13
+          ]
+        },
+        {
+          "actions": {
+            "single": 1
+          },
+          "after": 12,
+          "latent": [
+            4,
+            0,
+            0,
+            12
+          ]
+        },
+        {
+          "actions": {
+            "single": 1
+          },
+          "after": 11,
+          "latent": [
+            5,
+            0,
+            0,
+            11
+          ]
+        },
+        {
+          "actions": {
+            "single": 1
+          },
+          "after": 10,
+          "latent": [
+            6,
+            0,
+            0,
+            10
+          ]
+        },
+        {
+          "actions": {
+            "single": 1
+          },
+          "after": 9,
+          "latent": [
+            7,
+            0,
+            0,
+            9
+          ]
+        },
+        {
+          "actions": {
+            "single": 0
+          },
+          "after": 8,
+          "latent": [
+            8,
+            0,
+            0,
+            8
+          ]
+        },
+        {
+          "actions": {
+            "single": 0
+          },
+          "after": 7,
+          "latent": [
+            9,
+            0,
+            0,
+            7
+          ]
+        },
+        {
+          "actions": {
+            "single": 0
+          },
+          "after": 6,
+          "latent": [
+            10,
+            0,
+            0,
+            6
+          ]
+        },
+        {
+          "actions": {
+            "single": 0
+          },
+          "after": 5,
+          "latent": [
+            11,
+            0,
+            0,
+            5
+          ]
+        },
+        {
+          "actions": {
+            "single": 0
+          },
+          "after": 4,
+          "latent": [
+            12,
+            0,
+            0,
+            4
+          ]
+        },
+        {
+          "actions": {
+            "single": 0
+          },
+          "after": 3,
+          "latent": [
+            13,
+            0,
+            0,
+            3
+          ]
+        },
+        {
+          "actions": {
+            "single": 0
+          },
+          "after": 2,
+          "latent": [
+            14,
+            0,
+            0,
+            2
+          ]
+        },
+        {
+          "actions": {
+            "single": 0
+          },
+          "after": 1,
+          "latent": [
+            15,
+            0,
+            0,
+            1
+          ]
+        },
+        {
+          "actions": {
+            "single": 0
+          },
+          "after": 0,
+          "latent": [
+            16,
+            0,
+            0,
+            0
+          ]
+        }
+      ],
+      "before": 0,
+      "editedTableIndex": 0,
+      "tables": [
+        [
+          0,
+          1,
+          1,
+          0
+        ]
+      ]
+    },
+    "extraBits": 5,
+    "groups": 102,
+    "maxDistinctDistributions": 17,
+    "retainedStates": 102,
+    "withQ11": {
+      "actionErrors": 0,
+      "checked": 5814,
+      "distributionErrors": 0
+    }
+  }
+}

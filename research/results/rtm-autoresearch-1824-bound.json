@@ -1,0 +1,776 @@
+{
+  "panels": {
+    "fresh_shifted": {
+      "0.01": {
+        "matched": {
+          "masked_internal": {
+            "always": -5.662356172254638e-07,
+            "endpoints": 1.8582893307765165e-06,
+            "interior": 0,
+            "upper": 1.8582893307760316e-06
+          },
+          "weight_damaged": {
+            "always": 0.000671070464807938,
+            "endpoints": 0.0008181137621187789,
+            "interior": 42,
+            "upper": 0.0008207499151303662
+          },
+          "weight_internal": {
+            "always": 0.000660251715845119,
+            "endpoints": 0.0008026391018416581,
+            "interior": 35,
+            "upper": 0.0008050527150076052
+          }
+        },
+        "mismatch": {
+          "masked_internal": {
+            "always": -7.335922961251061e-06,
+            "endpoints": 1.6571222003982476e-05,
+            "interior": 0,
+            "upper": 1.657122200398383e-05
+          },
+          "weight_damaged": {
+            "always": 0.0008053115315670631,
+            "endpoints": 0.002015095072623745,
+            "interior": 29,
+            "upper": 0.0020236890367194347
+          },
+          "weight_internal": {
+            "always": 0.000816535698249162,
+            "endpoints": 0.0020071217706953866,
+            "interior": 29,
+            "upper": 0.0020146506691482388
+          }
+        }
+      },
+      "0.1": {
+        "matched": {
+          "masked_internal": {
+            "always": 3.832525039035956e-06,
+            "endpoints": 4.341500808452993e-06,
+            "interior": 0,
+            "upper": 4.341500808453663e-06
+          },
+          "weight_damaged": {
+            "always": 6.69403004665892e-05,
+            "endpoints": 0.00043595685468944095,
+            "interior": 18,
+            "upper": 0.00044277015723372023
+          },
+          "weight_internal": {
+            "always": 6.727326451789376e-05,
+            "endpoints": 0.00043404731466688544,
+            "interior": 16,
+            "upper": 0.00043876037562476475
+          }
+        },
+        "mismatch": {
+          "masked_internal": {
+            "always": -8.037273706498961e-06,
+            "endpoints": 6.846762294990924e-06,
+            "interior": 0,
+            "upper": 6.846762294992222e-06
+          },
+          "weight_damaged": {
+            "always": -0.00028888684036010743,
+            "endpoints": 0.0006768943142173294,
+            "interior": 15,
+            "upper": 0.0006788308525484088
+          },
+          "weight_internal": {
+            "always": -0.00029194561367533705,
+            "endpoints": 0.0006720366024248297,
+            "interior": 14,
+            "upper": 0.0006736855597163742
+          }
+        }
+      },
+      "0.25": {
+        "matched": {
+          "masked_internal": {
+            "always": 4.5697457836757086e-05,
+            "endpoints": 0.00012700888488435138,
+            "interior": 1,
+            "upper": 0.0001270088848843523
+          },
+          "weight_damaged": {
+            "always": -0.0001759668060444111,
+            "endpoints": 0.0003319511960768999,
+            "interior": 22,
+            "upper": 0.00033780539986210577
+          },
+          "weight_internal": {
+            "always": -0.00013128861312934994,
+            "endpoints": 0.0002597865560488857,
+            "interior": 20,
+            "upper": 0.00026261478779274905
+          }
+        },
+        "mismatch": {
+          "masked_internal": {
+            "always": 3.9462085289443005e-05,
+            "endpoints": 5.288132257052034e-05,
+            "interior": 0,
+            "upper": 5.288132257052074e-05
+          },
+          "weight_damaged": {
+            "always": -0.0003392716690837222,
+            "endpoints": 0.00043037083819771817,
+            "interior": 25,
+            "upper": 0.0004326169061753468
+          },
+          "weight_internal": {
+            "always": -0.0003024283806809741,
+            "endpoints": 0.00042163553989628774,
+            "interior": 24,
+            "upper": 0.0004229638429210251
+          }
+        }
+      }
+    },
+    "fresh_usual": {
+      "0.01": {
+        "matched": {
+          "masked_internal": {
+            "always": 4.342001948880004e-06,
+            "endpoints": 2.1677196626597145e-05,
+            "interior": 0,
+            "upper": 2.167719662659655e-05
+          },
+          "weight_damaged": {
+            "always": -0.001760825272133053,
+            "endpoints": 0.0016815150236622,
+            "interior": 41,
+            "upper": 0.0016840249205991981
+          },
+          "weight_internal": {
+            "always": -0.001714164637562665,
+            "endpoints": 0.0016349081928148609,
+            "interior": 38,
+            "upper": 0.0016370446803160505
+          }
+        },
+        "mismatch": {
+          "masked_internal": {
+            "always": -1.114918803712474e-05,
+            "endpoints": 1.1775654646500969e-05,
+            "interior": 0,
+            "upper": 1.177565464650069e-05
+          },
+          "weight_damaged": {
+            "always": -0.0003245325598805114,
+            "endpoints": 0.0010579272342756839,
+            "interior": 41,
+            "upper": 0.0010646468028513464
+          },
+          "weight_internal": {
+            "always": -0.00029454162055339323,
+            "endpoints": 0.001045328396274653,
+            "interior": 41,
+            "upper": 0.0010514669571295013
+          }
+        }
+      },
+      "0.1": {
+        "matched": {
+          "masked_internal": {
+            "always": -1.3326897800857176e-05,
+            "endpoints": 1.0369283025667022e-05,
+            "interior": 0,
+            "upper": 1.0369283025666737e-05
+          },
+          "weight_damaged": {
+            "always": -0.0008118425033480915,
+            "endpoints": 0.0010420871885016023,
+            "interior": 23,
+            "upper": 0.0010434854797140912
+          },
+          "weight_internal": {
+            "always": -0.0008061989007599387,
+            "endpoints": 0.0010121826084258264,
+            "interior": 22,
+            "upper": 0.0010132927511138233
+          }
+        },
+        "mismatch": {
+          "masked_internal": {
+            "always": -2.263743842983669e-06,
+            "endpoints": 2.07613891679139e-05,
+            "interior": 0,
+            "upper": 2.076138916791376e-05
+          },
+          "weight_damaged": {
+            "always": -0.0009618859659414328,
+            "endpoints": 0.0008835270264463924,
+            "interior": 38,
+            "upper": 0.0008842135584224264
+          },
+          "weight_internal": {
+            "always": -0.0009353926361258084,
+            "endpoints": 0.0008776621020751577,
+            "interior": 35,
+            "upper": 0.0008782290441119131
+          }
+        }
+      },
+      "0.25": {
+        "matched": {
+          "masked_internal": {
+            "always": 0.00016428336669397956,
+            "endpoints": 0.00020379185556215217,
+            "interior": 0,
+            "upper": 0.00020379185556215206
+          },
+          "weight_damaged": {
+            "always": -0.0005800952737874587,
+            "endpoints": 0.0007885139343970735,
+            "interior": 25,
+            "upper": 0.0007902948239433653
+          },
+          "weight_internal": {
+            "always": -0.00041830670569512323,
+            "endpoints": 0.0007506107651167189,
+            "interior": 24,
+            "upper": 0.0007522932628195485
+          }
+        },
+        "mismatch": {
+          "masked_internal": {
+            "always": 0.00017624199540477596,
+            "endpoints": 0.00022191536540207952,
+            "interior": 3,
+            "upper": 0.0002219153832806697
+          },
+          "weight_damaged": {
+            "always": -0.000990662445581053,
+            "endpoints": 0.0007263993520350608,
+            "interior": 33,
+            "upper": 0.0007268760365989008
+          },
+          "weight_internal": {
+            "always": -0.000835769795996381,
+            "endpoints": 0.0006881567737791495,
+            "interior": 30,
+            "upper": 0.0006886098082947226
+          }
+        }
+      }
+    },
+    "new_shifted": {
+      "0.01": {
+        "matched": {
+          "masked_internal": {
+            "always": -9.320891398400633e-06,
+            "endpoints": 1.0741437983158308e-05,
+            "interior": 1,
+            "upper": 1.07414414969111e-05
+          },
+          "weight_damaged": {
+            "always": 0.0014995636730597442,
+            "endpoints": 0.002552199022625345,
+            "interior": 44,
+            "upper": 0.002556777482025771
+          },
+          "weight_internal": {
+            "always": 0.0014802083531063523,
+            "endpoints": 0.0025097485509730445,
+            "interior": 42,
+            "upper": 0.002513783221878305
+          }
+        },
+        "mismatch": {
+          "masked_internal": {
+            "always": -3.288314853026739e-05,
+            "endpoints": 1.1460306020638353e-05,
+            "interior": 0,
+            "upper": 1.1460306020637272e-05
+          },
+          "weight_damaged": {
+            "always": 0.0040715948856368525,
+            "endpoints": 0.004379631010285006,
+            "interior": 45,
+            "upper": 0.004396329218378391
+          },
+          "weight_internal": {
+            "always": 0.003996600485912589,
+            "endpoints": 0.004297895345820406,
+            "interior": 44,
+            "upper": 0.004313575012997327
+          }
+        }
+      },
+      "0.1": {
+        "matched": {
+          "masked_internal": {
+            "always": 3.1897227333316637e-06,
+            "endpoints": 1.4094537939221909e-05,
+            "interior": 2,
+            "upper": 1.4094669984522826e-05
+          },
+          "weight_damaged": {
+            "always": 0.00024044628471065185,
+            "endpoints": 0.0009049183946699893,
+            "interior": 20,
+            "upper": 0.0009050038098008239
+          },
+          "weight_internal": {
+            "always": 0.0002383879803504866,
+            "endpoints": 0.0008909556317276671,
+            "interior": 18,
+            "upper": 0.0008910206143301792
+          }
+        },
+        "mismatch": {
+          "masked_internal": {
+            "always": 1.6207432600348375e-05,
+            "endpoints": 4.011242957505096e-05,
+            "interior": 1,
+            "upper": 4.011247149418132e-05
+          },
+          "weight_damaged": {
+            "always": 0.0008510503339076064,
+            "endpoints": 0.001593602637100087,
+            "interior": 26,
+            "upper": 0.001605102883279511
+          },
+          "weight_internal": {
+            "always": 0.0008438715212363141,
+            "endpoints": 0.0015547997822552492,
+            "interior": 25,
+            "upper": 0.0015655599380017037
+          }
+        }
+      },
+      "0.25": {
+        "matched": {
+          "masked_internal": {
+            "always": 8.608542443368245e-05,
+            "endpoints": 9.723531484085442e-05,
+            "interior": 0,
+            "upper": 9.723531484085452e-05
+          },
+          "weight_damaged": {
+            "always": -0.0002665179982362191,
+            "endpoints": 0.00046380752139386596,
+            "interior": 22,
+            "upper": 0.00046609993720386756
+          },
+          "weight_internal": {
+            "always": -0.00016317019868894355,
+            "endpoints": 0.0004547572254697857,
+            "interior": 19,
+            "upper": 0.0004552084418666009
+          }
+        },
+        "mismatch": {
+          "masked_internal": {
+            "always": 0.00024049163297349245,
+            "endpoints": 0.0002530940031544715,
+            "interior": 2,
+            "upper": 0.00025309402532135193
+          },
+          "weight_damaged": {
+            "always": -0.00031290705514826043,
+            "endpoints": 0.0006119464012504985,
+            "interior": 33,
+            "upper": 0.0006140683375193767
+          },
+          "weight_internal": {
+            "always": -0.00011229063633681933,
+            "endpoints": 0.0005991226866413445,
+            "interior": 29,
+            "upper": 0.000601107591447065
+          }
+        }
+      }
+    },
+    "new_usual": {
+      "0.01": {
+        "matched": {
+          "masked_internal": {
+            "always": 2.241379979703336e-05,
+            "endpoints": 3.946415825065339e-05,
+            "interior": 2,
+            "upper": 3.946415829341665e-05
+          },
+          "weight_damaged": {
+            "always": 0.0011956288504024158,
+            "endpoints": 0.0018878887460326026,
+            "interior": 32,
+            "upper": 0.0018916830361706786
+          },
+          "weight_internal": {
+            "always": 0.0011910938784725964,
+            "endpoints": 0.0018465186708634014,
+            "interior": 30,
+            "upper": 0.0018501357697283342
+          }
+        },
+        "mismatch": {
+          "masked_internal": {
+            "always": 2.4505598880697197e-05,
+            "endpoints": 2.8634240578834056e-05,
+            "interior": 0,
+            "upper": 2.863424057883513e-05
+          },
+          "weight_damaged": {
+            "always": 0.0004636731765864345,
+            "endpoints": 0.0009778245984569164,
+            "interior": 40,
+            "upper": 0.000982144286077357
+          },
+          "weight_internal": {
+            "always": 0.00045739135985511616,
+            "endpoints": 0.0009489092622348797,
+            "interior": 39,
+            "upper": 0.0009528770607532098
+          }
+        }
+      },
+      "0.1": {
+        "matched": {
+          "masked_internal": {
+            "always": 1.3585567904945288e-05,
+            "endpoints": 2.8038175960584267e-05,
+            "interior": 1,
+            "upper": 2.803817787833695e-05
+          },
+          "weight_damaged": {
+            "always": 2.86447098306092e-06,
+            "endpoints": 0.0009763535626415582,
+            "interior": 17,
+            "upper": 0.000976589399856494
+          },
+          "weight_internal": {
+            "always": 6.171472189701715e-06,
+            "endpoints": 0.0009539093212808306,
+            "interior": 15,
+            "upper": 0.0009540135121091841
+          }
+        },
+        "mismatch": {
+          "masked_internal": {
+            "always": 1.2806554457517189e-05,
+            "endpoints": 1.4990107697829068e-05,
+            "interior": 1,
+            "upper": 1.4990107710642167e-05
+          },
+          "weight_damaged": {
+            "always": 1.799287261235059e-05,
+            "endpoints": 0.0008260756059682017,
+            "interior": 27,
+            "upper": 0.0008435752393937608
+          },
+          "weight_internal": {
+            "always": 2.027552431778794e-05,
+            "endpoints": 0.0008177802596626912,
+            "interior": 22,
+            "upper": 0.0008323454598093303
+          }
+        }
+      },
+      "0.25": {
+        "matched": {
+          "masked_internal": {
+            "always": 7.37034192087354e-05,
+            "endpoints": 8.985302190152865e-05,
+            "interior": 1,
+            "upper": 8.996557034396868e-05
+          },
+          "weight_damaged": {
+            "always": -0.00035981857467397933,
+            "endpoints": 0.0006653302144947349,
+            "interior": 24,
+            "upper": 0.0006698185491414394
+          },
+          "weight_internal": {
+            "always": -0.0003107574142727352,
+            "endpoints": 0.000649971415573854,
+            "interior": 23,
+            "upper": 0.0006510172481993869
+          }
+        },
+        "mismatch": {
+          "masked_internal": {
+            "always": 4.594660052684477e-05,
+            "endpoints": 5.8862353943530395e-05,
+            "interior": 1,
+            "upper": 5.893470066731769e-05
+          },
+          "weight_damaged": {
+            "always": -0.0002939758753197053,
+            "endpoints": 0.0006072978113300766,
+            "interior": 30,
+            "upper": 0.0006177034961582232
+          },
+          "weight_internal": {
+            "always": -0.00025171336058391053,
+            "endpoints": 0.0006002370757103018,
+            "interior": 27,
+            "upper": 0.0006100246457969738
+          }
+        }
+      }
+    },
+    "old_shifted": {
+      "0.01": {
+        "matched": {
+          "masked_internal": {
+            "always": 3.625220111096019e-05,
+            "endpoints": 5.4672737978053756e-05,
+            "interior": 1,
+            "upper": 5.4672738264413965e-05
+          },
+          "weight_damaged": {
+            "always": 0.0005140391364347265,
+            "endpoints": 0.0020319033213183923,
+            "interior": 45,
+            "upper": 0.0020395263758102226
+          },
+          "weight_internal": {
+            "always": 0.0003729847754229133,
+            "endpoints": 0.0018320715387500114,
+            "interior": 41,
+            "upper": 0.0018387090562699672
+          }
+        },
+        "mismatch": {
+          "masked_internal": {
+            "always": 2.5374265339526102e-05,
+            "endpoints": 3.60757068011662e-05,
+            "interior": 0,
+            "upper": 3.607570680116604e-05
+          },
+          "weight_damaged": {
+            "always": -0.0025950784765562257,
+            "endpoints": 0.0007684698808371904,
+            "interior": 42,
+            "upper": 0.0007759558559018587
+          },
+          "weight_internal": {
+            "always": -0.002481615170278906,
+            "endpoints": 0.0007718945755913691,
+            "interior": 37,
+            "upper": 0.000778792465613785
+          }
+        }
+      },
+      "0.1": {
+        "matched": {
+          "masked_internal": {
+            "always": 1.951754201623548e-05,
+            "endpoints": 2.446866519827095e-05,
+            "interior": 2,
+            "upper": 2.4469512872488547e-05
+          },
+          "weight_damaged": {
+            "always": 0.00011604838293937678,
+            "endpoints": 0.0009930546669642745,
+            "interior": 20,
+            "upper": 0.000994761638426324
+          },
+          "weight_internal": {
+            "always": 8.954340267799499e-05,
+            "endpoints": 0.0009459905205449268,
+            "interior": 14,
+            "upper": 0.00094695854258577
+          }
+        },
+        "mismatch": {
+          "masked_internal": {
+            "always": 1.1945087064178078e-05,
+            "endpoints": 2.0818365119217947e-05,
+            "interior": 1,
+            "upper": 2.0818370900246185e-05
+          },
+          "weight_damaged": {
+            "always": -0.0008970659467907367,
+            "endpoints": 0.0005812874580609855,
+            "interior": 35,
+            "upper": 0.0005860123284844984
+          },
+          "weight_internal": {
+            "always": -0.0008505212724741848,
+            "endpoints": 0.0005864504927470132,
+            "interior": 33,
+            "upper": 0.0005902203766940766
+          }
+        }
+      },
+      "0.25": {
+        "matched": {
+          "masked_internal": {
+            "always": 3.313388428273277e-05,
+            "endpoints": 6.959402818336818e-05,
+            "interior": 0,
+            "upper": 6.959402818336925e-05
+          },
+          "weight_damaged": {
+            "always": 1.61349801527675e-05,
+            "endpoints": 0.0007025378630939877,
+            "interior": 21,
+            "upper": 0.0007028266277877806
+          },
+          "weight_internal": {
+            "always": 3.807089758394437e-05,
+            "endpoints": 0.0006476132330675,
+            "interior": 19,
+            "upper": 0.0006478745045572243
+          }
+        },
+        "mismatch": {
+          "masked_internal": {
+            "always": 4.727363127315615e-05,
+            "endpoints": 6.143901054677094e-05,
+            "interior": 0,
+            "upper": 6.14390105467712e-05
+          },
+          "weight_damaged": {
+            "always": -0.0004223400921070986,
+            "endpoints": 0.0003244666793140193,
+            "interior": 44,
+            "upper": 0.0003287332278668994
+          },
+          "weight_internal": {
+            "always": -0.0003454855620563091,
+            "endpoints": 0.00033432448271499834,
+            "interior": 42,
+            "upper": 0.00033818444044623596
+          }
+        }
+      }
+    },
+    "old_usual": {
+      "0.01": {
+        "matched": {
+          "masked_internal": {
+            "always": 1.6228115163440695e-05,
+            "endpoints": 1.8552493900307003e-05,
+            "interior": 2,
+            "upper": 1.856029496051081e-05
+          },
+          "weight_damaged": {
+            "always": 0.0005700996430437258,
+            "endpoints": 0.00103180451932809,
+            "interior": 25,
+            "upper": 0.001034484984708388
+          },
+          "weight_internal": {
+            "always": 0.0005771195139066303,
+            "endpoints": 0.0010183030306443212,
+            "interior": 27,
+            "upper": 0.0010208877080584476
+          }
+        },
+        "mismatch": {
+          "masked_internal": {
+            "always": -0.00011481935521078601,
+            "endpoints": 1.1747405306911156e-05,
+            "interior": 1,
+            "upper": 1.1778596551236286e-05
+          },
+          "weight_damaged": {
+            "always": 0.0014552952013055192,
+            "endpoints": 0.0018967718118689419,
+            "interior": 40,
+            "upper": 0.0019012117835850596
+          },
+          "weight_internal": {
+            "always": 0.0012283774106155684,
+            "endpoints": 0.0016529731693529285,
+            "interior": 38,
+            "upper": 0.0016561587805304784
+          }
+        }
+      },
+      "0.1": {
+        "matched": {
+          "masked_internal": {
+            "always": 1.0339407310742724e-05,
+            "endpoints": 1.9278518365614722e-05,
+            "interior": 0,
+            "upper": 1.9278518365614854e-05
+          },
+          "weight_damaged": {
+            "always": -0.00034314333708282467,
+            "endpoints": 0.0007629210734132601,
+            "interior": 18,
+            "upper": 0.0007672335412347894
+          },
+          "weight_internal": {
+            "always": -0.00033255151396642654,
+            "endpoints": 0.0007710135826167139,
+            "interior": 18,
+            "upper": 0.0007752779537148125
+          }
+        },
+        "mismatch": {
+          "masked_internal": {
+            "always": -2.4213798589672886e-05,
+            "endpoints": 1.3889970904277022e-05,
+            "interior": 1,
+            "upper": 1.3889970965275745e-05
+          },
+          "weight_damaged": {
+            "always": 0.0004158815608446183,
+            "endpoints": 0.0009836895285014419,
+            "interior": 25,
+            "upper": 0.0009852139608007438
+          },
+          "weight_internal": {
+            "always": 0.00035100145522506097,
+            "endpoints": 0.0009059107969560944,
+            "interior": 25,
+            "upper": 0.0009073525744284434
+          }
+        }
+      },
+      "0.25": {
+        "matched": {
+          "masked_internal": {
+            "always": 8.870361042141846e-05,
+            "endpoints": 0.00011386136284963783,
+            "interior": 0,
+            "upper": 0.0001138613628496388
+          },
+          "weight_damaged": {
+            "always": -0.0005686566291476486,
+            "endpoints": 0.0005847717260281719,
+            "interior": 24,
+            "upper": 0.0005906000495184881
+          },
+          "weight_internal": {
+            "always": -0.0005113560609572348,
+            "endpoints": 0.0005742327775333927,
+            "interior": 23,
+            "upper": 0.0005799789170225671
+          }
+        },
+        "mismatch": {
+          "masked_internal": {
+            "always": 1.560966157911199e-05,
+            "endpoints": 6.784643610672829e-05,
+            "interior": 0,
+            "upper": 6.784643610672742e-05
+          },
+          "weight_damaged": {
+            "always": 6.953180060042078e-05,
+            "endpoints": 0.000629285147461766,
+            "interior": 26,
+            "upper": 0.0006427204196264481
+          },
+          "weight_internal": {
+            "always": 8.471125766660875e-05,
+            "endpoints": 0.0005876569803689387,
+            "interior": 26,
+            "upper": 0.00060000321214477
+          }
+        }
+      }
+    }
+  },
+  "predictions": "1982c884f29b78d51c31056c2af2cb27b4b627e876a469c8ba14e7409a132913",
+  "reference": "4641b1356f3eeb8133a0a028cc2e5cc17d9314b473e6ea13950d160a1601ce17",
+  "run": 1824,
+  "usesLabels": true
+}

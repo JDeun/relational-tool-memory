@@ -1,0 +1,148 @@
+"""Bilingual questions about a fictional build service and its developer tools."""
+
+ROWS = (
+    (
+        (
+            "Can I upload a 300 MB build artifact?",
+            "Will my artifact still be available ten days after upload?",
+            "Each file can be up to 500 MB. The service keeps artifacts for two weeks.",
+            "Each file can be up to 500 MB. The service keeps artifacts for one week.",
+            "Each file can be up to 200 MB. The service keeps artifacts for two weeks.",
+            "Each file can be up to 200 MB. The service keeps artifacts for one week.",
+        ),
+        (
+            "300MB짜리 빌드 산출물을 올릴 수 있나요?",
+            "업로드한 지 열흘이 지나도 산출물을 받을 수 있나요?",
+            "파일 하나당 500MB까지 허용합니다. 산출물 보관 기간은 2주입니다.",
+            "파일 하나당 500MB까지 허용합니다. 산출물 보관 기간은 1주입니다.",
+            "파일 하나당 200MB까지 허용합니다. 산출물 보관 기간은 2주입니다.",
+            "파일 하나당 200MB까지 허용합니다. 산출물 보관 기간은 1주입니다.",
+        ),
+    ),
+    (
+        (
+            "Can I list only failed runs through the API?",
+            "Can the runs API return 60 entries on one page?",
+            "A page holds up to 100 runs. The API lets you filter by run status.",
+            "A page holds up to 50 runs. The API lets you filter by run status.",
+            "A page holds up to 100 runs. The API always returns all statuses together.",
+            "A page holds up to 50 runs. The API always returns all statuses together.",
+        ),
+        (
+            "API에서 실패한 실행 내역만 골라서 조회할 수 있나요?",
+            "실행 내역 API에서 한 페이지에 60건을 받을 수 있나요?",
+            "페이지당 최대 100건을 반환합니다. 실행 상태로 조회 범위를 좁힐 수 있습니다.",
+            "페이지당 최대 50건을 반환합니다. 실행 상태로 조회 범위를 좁힐 수 있습니다.",
+            "페이지당 최대 100건을 반환합니다. API는 항상 모든 상태의 실행 내역을 함께 반환합니다.",
+            "페이지당 최대 50건을 반환합니다. API는 항상 모든 상태의 실행 내역을 함께 반환합니다.",
+        ),
+    ),
+    (
+        (
+            "Does a new release tag trigger a build?",
+            "Can I start this pipeline by hand?",
+            "Pushing a release tag starts a build. The dashboard offers a manual start button.",
+            "Pushing a release tag starts a build. The pipeline accepts only automated triggers.",
+            "The builder ignores release tags. The dashboard offers a manual start button.",
+            "The builder ignores release tags. The pipeline accepts only automated triggers.",
+        ),
+        (
+            "릴리스 태그를 새로 올리면 빌드가 시작되나요?",
+            "이 파이프라인을 직접 실행할 수 있나요?",
+            "릴리스 태그를 올리면 빌드를 시작합니다. 대시보드에 수동 실행 버튼이 있습니다.",
+            "릴리스 태그를 올리면 빌드를 시작합니다. 파이프라인은 자동 실행만 지원합니다.",
+            "빌드 시스템은 릴리스 태그를 무시합니다. 대시보드에 수동 실행 버튼이 있습니다.",
+            "빌드 시스템은 릴리스 태그를 무시합니다. 파이프라인은 자동 실행만 지원합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I run three jobs at once in this project?",
+            "Does a job time out before it reaches 45 minutes?",
+            "The runner stops each job after 30 minutes. The project has four parallel slots.",
+            "The runner stops each job after 60 minutes. The project has four parallel slots.",
+            "The runner stops each job after 30 minutes. The project has two parallel slots.",
+            "The runner stops each job after 60 minutes. The project has two parallel slots.",
+        ),
+        (
+            "이 프로젝트에서 작업 세 개를 동시에 돌릴 수 있나요?",
+            "작업 시간이 45분이 되기 전에 제한 시간에 걸리나요?",
+            "실행기는 30분이 지나면 작업을 중단합니다. 프로젝트당 네 개까지 병렬 실행할 수 있습니다.",
+            "실행기는 60분이 지나면 작업을 중단합니다. 프로젝트당 네 개까지 병렬 실행할 수 있습니다.",
+            "실행기는 30분이 지나면 작업을 중단합니다. 프로젝트당 두 개까지 병렬 실행할 수 있습니다.",
+            "실행기는 60분이 지나면 작업을 중단합니다. 프로젝트당 두 개까지 병렬 실행할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can the CLI show logs while a build is running?",
+            "Does each log line show the time by default?",
+            "The CLI streams live build output. Timestamps are on by default.",
+            "The CLI streams live build output. Timestamps require an extra flag.",
+            "The CLI shows logs only after the build ends. Timestamps are on by default.",
+            "The CLI shows logs only after the build ends. Timestamps require an extra flag.",
+        ),
+        (
+            "빌드 도중에 CLI로 로그를 볼 수 있나요?",
+            "기본 설정에서 로그에 줄마다 시간이 찍히나요?",
+            "CLI는 빌드 출력을 실시간으로 보여 줍니다. 기본값으로 각 줄에 시각을 표시합니다.",
+            "CLI는 빌드 출력을 실시간으로 보여 줍니다. 시각을 표시하려면 옵션을 추가해야 합니다.",
+            "CLI에서는 빌드 종료 후에만 로그를 볼 수 있습니다. 기본값으로 각 줄에 시각을 표시합니다.",
+            "CLI에서는 빌드 종료 후에만 로그를 볼 수 있습니다. 시각을 표시하려면 옵션을 추가해야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Will the test runner retry a failed test automatically?",
+            "Can I export the test report as JSON?",
+            "Report exports support JSON and XML. The runner repeats each failed test once.",
+            "Report exports support XML only. The runner repeats each failed test once.",
+            "Report exports support JSON and XML. All retries require a manual request.",
+            "Report exports support XML only. All retries require a manual request.",
+        ),
+        (
+            "테스트가 실패하면 실행기가 자동으로 다시 시도하나요?",
+            "테스트 보고서를 JSON으로 내보낼 수 있나요?",
+            "보고서 내보내기는 JSON과 XML을 지원합니다. 실행기는 실패한 테스트를 한 번 더 돌립니다.",
+            "보고서 내보내기는 XML만 지원합니다. 실행기는 실패한 테스트를 한 번 더 돌립니다.",
+            "보고서 내보내기는 JSON과 XML을 지원합니다. 재시도는 매번 직접 요청해야 합니다.",
+            "보고서 내보내기는 XML만 지원합니다. 재시도는 매번 직접 요청해야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Does clearing the build cache remove every branch's entries?",
+            "Can I check the cache size without starting a build?",
+            "A cache reset covers all branches. The dashboard shows usage even when idle.",
+            "A cache reset covers all branches. Cache size is visible only during a build.",
+            "A cache reset affects only the selected branch. The dashboard shows usage even when idle.",
+            "A cache reset affects only the selected branch. Cache size is visible only during a build.",
+        ),
+        (
+            "빌드 캐시를 비우면 모든 브랜치의 항목이 지워지나요?",
+            "빌드를 시작하지 않고도 캐시 크기를 확인할 수 있나요?",
+            "캐시 초기화는 전체 브랜치에 적용됩니다. 대시보드에서 대기 중에도 캐시 사용량을 볼 수 있습니다.",
+            "캐시 초기화는 전체 브랜치에 적용됩니다. 캐시 용량은 빌드 실행 중에만 표시됩니다.",
+            "캐시 초기화는 선택한 브랜치에만 적용됩니다. 대시보드에서 대기 중에도 캐시 사용량을 볼 수 있습니다.",
+            "캐시 초기화는 선택한 브랜치에만 적용됩니다. 캐시 용량은 빌드 실행 중에만 표시됩니다.",
+        ),
+    ),
+    (
+        (
+            "Can I send build notifications to two webhooks at once?",
+            "Will I get a notification if a build is canceled?",
+            "Alerts include canceled builds. Each project supports up to three webhook destinations.",
+            "Alerts cover only successful and failed builds. Each project supports up to three webhook destinations.",
+            "Alerts include canceled builds. Each project allows just one webhook destination.",
+            "Alerts cover only successful and failed builds. Each project allows just one webhook destination.",
+        ),
+        (
+            "빌드 알림을 웹훅 두 곳으로 동시에 보낼 수 있나요?",
+            "빌드가 취소돼도 알림이 오나요?",
+            "취소된 빌드도 알림 대상입니다. 프로젝트당 웹훅 수신처를 세 곳까지 등록할 수 있습니다.",
+            "성공하거나 실패한 빌드만 알립니다. 프로젝트당 웹훅 수신처를 세 곳까지 등록할 수 있습니다.",
+            "취소된 빌드도 알림 대상입니다. 프로젝트당 웹훅 수신처를 한 곳만 등록할 수 있습니다.",
+            "성공하거나 실패한 빌드만 알립니다. 프로젝트당 웹훅 수신처를 한 곳만 등록할 수 있습니다.",
+        ),
+    ),
+)

@@ -1,0 +1,1185 @@
+{
+  "bin_order": "zero-based [equal_F, E_sum]",
+  "bins": [
+    [
+      false,
+      0
+    ],
+    [
+      false,
+      1
+    ],
+    [
+      false,
+      2
+    ],
+    [
+      true,
+      0
+    ],
+    [
+      true,
+      1
+    ],
+    [
+      true,
+      2
+    ]
+  ],
+  "edit_key": "Original signature, occupied old bin, distinct new bin.",
+  "edits": 23760,
+  "histograms": 1287,
+  "n": 8,
+  "one_edit_bound": "Sum over original signatures of the largest number of distinct resulting signatures for any one feasible edit, at least one per original signature.",
+  "policy_format": "Z(bit0,bit1), E(bit0,bit1), permit(denied,granted). Leaves are answers, joint encoded as 2*F+Z.",
+  "q_values": [
+    "0",
+    "1/4",
+    "1/2",
+    "3/4",
+    "1"
+  ],
+  "rows": [
+    {
+      "bits": 2,
+      "conflicting_keys": 50,
+      "edit_keys": 90,
+      "example": {
+        "before": {
+          "F@0": "Z(1,0)"
+        },
+        "cases": [
+          {
+            "after": "Z(1,0)",
+            "edited": [
+              7,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "after": "0",
+            "edited": [
+              3,
+              2,
+              3,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              4,
+              1,
+              3,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "distinguishing_query": "F@0",
+        "new_bin": 1,
+        "old_bin": 0
+      },
+      "group_sizes": [
+        277,
+        505,
+        505
+      ],
+      "groups": 3,
+      "kind": "F",
+      "one_edit_bits_lower_bound": 3,
+      "one_edit_codes_lower_bound": 8,
+      "q": "0",
+      "signature_updatable": false
+    },
+    {
+      "bits": 0,
+      "conflicting_keys": 0,
+      "edit_keys": 30,
+      "example": null,
+      "group_sizes": [
+        1287
+      ],
+      "groups": 1,
+      "kind": "Z",
+      "one_edit_bits_lower_bound": 0,
+      "one_edit_codes_lower_bound": 1,
+      "q": "0",
+      "signature_updatable": true
+    },
+    {
+      "bits": 2,
+      "conflicting_keys": 56,
+      "edit_keys": 90,
+      "example": {
+        "before": {
+          "joint@0": "Z(2,1)"
+        },
+        "cases": [
+          {
+            "after": "Z(2,1)",
+            "edited": [
+              7,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "after": "E(0,1)",
+            "edited": [
+              5,
+              1,
+              2,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              6,
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "distinguishing_query": "joint@0",
+        "new_bin": 1,
+        "old_bin": 0
+      },
+      "group_sizes": [
+        152,
+        152,
+        983
+      ],
+      "groups": 3,
+      "kind": "joint",
+      "one_edit_bits_lower_bound": 3,
+      "one_edit_codes_lower_bound": 6,
+      "q": "0",
+      "signature_updatable": false
+    },
+    {
+      "bits": 3,
+      "conflicting_keys": 106,
+      "edit_keys": 150,
+      "example": {
+        "before": {
+          "F@0": "Z(1,0)",
+          "Z@0": "Z(0,1)",
+          "joint@0": "Z(2,1)"
+        },
+        "cases": [
+          {
+            "after": "Z(2,1)",
+            "edited": [
+              7,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "after": "E(0,1)",
+            "edited": [
+              5,
+              1,
+              2,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              6,
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "distinguishing_query": "joint@0",
+        "new_bin": 1,
+        "old_bin": 0
+      },
+      "group_sizes": [
+        152,
+        152,
+        277,
+        353,
+        353
+      ],
+      "groups": 5,
+      "kind": "all",
+      "one_edit_bits_lower_bound": 4,
+      "one_edit_codes_lower_bound": 12,
+      "q": "0",
+      "signature_updatable": false
+    },
+    {
+      "bits": 2,
+      "conflicting_keys": 28,
+      "edit_keys": 90,
+      "example": {
+        "before": {
+          "F@1/4": "Z(permit(1,E(0,1)),permit(0,E(1,0)))"
+        },
+        "cases": [
+          {
+            "after": "Z(permit(1,E(0,1)),permit(0,E(1,0)))",
+            "edited": [
+              7,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "after": "Z(permit(0,E(0,1)),permit(0,E(1,0)))",
+            "edited": [
+              3,
+              2,
+              3,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              4,
+              1,
+              3,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "distinguishing_query": "F@1/4",
+        "new_bin": 1,
+        "old_bin": 0
+      },
+      "group_sizes": [
+        55,
+        616,
+        616
+      ],
+      "groups": 3,
+      "kind": "F",
+      "one_edit_bits_lower_bound": 3,
+      "one_edit_codes_lower_bound": 7,
+      "q": "1/4",
+      "signature_updatable": false
+    },
+    {
+      "bits": 0,
+      "conflicting_keys": 0,
+      "edit_keys": 30,
+      "example": null,
+      "group_sizes": [
+        1287
+      ],
+      "groups": 1,
+      "kind": "Z",
+      "one_edit_bits_lower_bound": 0,
+      "one_edit_codes_lower_bound": 1,
+      "q": "1/4",
+      "signature_updatable": true
+    },
+    {
+      "bits": 2,
+      "conflicting_keys": 56,
+      "edit_keys": 90,
+      "example": {
+        "before": {
+          "joint@1/4": "Z(permit(2,E(0,2)),permit(1,E(3,1)))"
+        },
+        "cases": [
+          {
+            "after": "Z(permit(2,E(0,2)),permit(1,E(3,1)))",
+            "edited": [
+              7,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "after": "E(permit(0,Z(0,3)),permit(1,Z(2,1)))",
+            "edited": [
+              5,
+              1,
+              2,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              6,
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "distinguishing_query": "joint@1/4",
+        "new_bin": 1,
+        "old_bin": 0
+      },
+      "group_sizes": [
+        152,
+        152,
+        983
+      ],
+      "groups": 3,
+      "kind": "joint",
+      "one_edit_bits_lower_bound": 3,
+      "one_edit_codes_lower_bound": 6,
+      "q": "1/4",
+      "signature_updatable": false
+    },
+    {
+      "bits": 3,
+      "conflicting_keys": 84,
+      "edit_keys": 150,
+      "example": {
+        "before": {
+          "F@1/4": "Z(permit(1,E(0,1)),permit(0,E(1,0)))",
+          "Z@1/4": "Z(permit(0,0),permit(1,1))",
+          "joint@1/4": "Z(permit(2,E(0,2)),permit(1,E(3,1)))"
+        },
+        "cases": [
+          {
+            "after": "Z(permit(2,E(0,2)),permit(1,E(3,1)))",
+            "edited": [
+              7,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "after": "E(permit(0,Z(0,3)),permit(1,Z(2,1)))",
+            "edited": [
+              5,
+              1,
+              2,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              6,
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "distinguishing_query": "joint@1/4",
+        "new_bin": 1,
+        "old_bin": 0
+      },
+      "group_sizes": [
+        55,
+        152,
+        152,
+        464,
+        464
+      ],
+      "groups": 5,
+      "kind": "all",
+      "one_edit_bits_lower_bound": 4,
+      "one_edit_codes_lower_bound": 11,
+      "q": "1/4",
+      "signature_updatable": false
+    },
+    {
+      "bits": 2,
+      "conflicting_keys": 28,
+      "edit_keys": 90,
+      "example": {
+        "before": {
+          "F@1/2": "Z(permit(1,E(0,1)),permit(0,E(1,0)))"
+        },
+        "cases": [
+          {
+            "after": "Z(permit(1,E(0,1)),permit(0,E(1,0)))",
+            "edited": [
+              7,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "after": "Z(permit(0,E(0,1)),permit(0,E(1,0)))",
+            "edited": [
+              3,
+              2,
+              3,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              4,
+              1,
+              3,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "distinguishing_query": "F@1/2",
+        "new_bin": 1,
+        "old_bin": 0
+      },
+      "group_sizes": [
+        55,
+        616,
+        616
+      ],
+      "groups": 3,
+      "kind": "F",
+      "one_edit_bits_lower_bound": 3,
+      "one_edit_codes_lower_bound": 7,
+      "q": "1/2",
+      "signature_updatable": false
+    },
+    {
+      "bits": 0,
+      "conflicting_keys": 0,
+      "edit_keys": 30,
+      "example": null,
+      "group_sizes": [
+        1287
+      ],
+      "groups": 1,
+      "kind": "Z",
+      "one_edit_bits_lower_bound": 0,
+      "one_edit_codes_lower_bound": 1,
+      "q": "1/2",
+      "signature_updatable": true
+    },
+    {
+      "bits": 2,
+      "conflicting_keys": 56,
+      "edit_keys": 90,
+      "example": {
+        "before": {
+          "joint@1/2": "Z(permit(2,E(0,2)),permit(1,E(3,1)))"
+        },
+        "cases": [
+          {
+            "after": "Z(permit(2,E(0,2)),permit(1,E(3,1)))",
+            "edited": [
+              7,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "after": "E(permit(0,Z(0,3)),permit(1,Z(2,1)))",
+            "edited": [
+              5,
+              1,
+              2,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              6,
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "distinguishing_query": "joint@1/2",
+        "new_bin": 1,
+        "old_bin": 0
+      },
+      "group_sizes": [
+        152,
+        152,
+        983
+      ],
+      "groups": 3,
+      "kind": "joint",
+      "one_edit_bits_lower_bound": 3,
+      "one_edit_codes_lower_bound": 6,
+      "q": "1/2",
+      "signature_updatable": false
+    },
+    {
+      "bits": 3,
+      "conflicting_keys": 84,
+      "edit_keys": 150,
+      "example": {
+        "before": {
+          "F@1/2": "Z(permit(1,E(0,1)),permit(0,E(1,0)))",
+          "Z@1/2": "Z(permit(0,0),permit(1,1))",
+          "joint@1/2": "Z(permit(2,E(0,2)),permit(1,E(3,1)))"
+        },
+        "cases": [
+          {
+            "after": "Z(permit(2,E(0,2)),permit(1,E(3,1)))",
+            "edited": [
+              7,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "after": "E(permit(0,Z(0,3)),permit(1,Z(2,1)))",
+            "edited": [
+              5,
+              1,
+              2,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              6,
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "distinguishing_query": "joint@1/2",
+        "new_bin": 1,
+        "old_bin": 0
+      },
+      "group_sizes": [
+        55,
+        152,
+        152,
+        464,
+        464
+      ],
+      "groups": 5,
+      "kind": "all",
+      "one_edit_bits_lower_bound": 4,
+      "one_edit_codes_lower_bound": 11,
+      "q": "1/2",
+      "signature_updatable": false
+    },
+    {
+      "bits": 2,
+      "conflicting_keys": 28,
+      "edit_keys": 90,
+      "example": {
+        "before": {
+          "F@3/4": "Z(permit(1,E(0,1)),permit(0,E(1,0)))"
+        },
+        "cases": [
+          {
+            "after": "Z(permit(1,E(0,1)),permit(0,E(1,0)))",
+            "edited": [
+              7,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "after": "Z(permit(0,E(0,1)),permit(0,E(1,0)))",
+            "edited": [
+              3,
+              2,
+              3,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              4,
+              1,
+              3,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "distinguishing_query": "F@3/4",
+        "new_bin": 1,
+        "old_bin": 0
+      },
+      "group_sizes": [
+        55,
+        616,
+        616
+      ],
+      "groups": 3,
+      "kind": "F",
+      "one_edit_bits_lower_bound": 3,
+      "one_edit_codes_lower_bound": 7,
+      "q": "3/4",
+      "signature_updatable": false
+    },
+    {
+      "bits": 0,
+      "conflicting_keys": 0,
+      "edit_keys": 30,
+      "example": null,
+      "group_sizes": [
+        1287
+      ],
+      "groups": 1,
+      "kind": "Z",
+      "one_edit_bits_lower_bound": 0,
+      "one_edit_codes_lower_bound": 1,
+      "q": "3/4",
+      "signature_updatable": true
+    },
+    {
+      "bits": 2,
+      "conflicting_keys": 56,
+      "edit_keys": 90,
+      "example": {
+        "before": {
+          "joint@3/4": "Z(permit(2,E(0,2)),permit(1,E(3,1)))"
+        },
+        "cases": [
+          {
+            "after": "Z(permit(2,E(0,2)),permit(1,E(3,1)))",
+            "edited": [
+              7,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "after": "E(permit(0,Z(0,3)),permit(1,Z(2,1)))",
+            "edited": [
+              5,
+              1,
+              2,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              6,
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "distinguishing_query": "joint@3/4",
+        "new_bin": 1,
+        "old_bin": 0
+      },
+      "group_sizes": [
+        152,
+        152,
+        983
+      ],
+      "groups": 3,
+      "kind": "joint",
+      "one_edit_bits_lower_bound": 3,
+      "one_edit_codes_lower_bound": 6,
+      "q": "3/4",
+      "signature_updatable": false
+    },
+    {
+      "bits": 3,
+      "conflicting_keys": 84,
+      "edit_keys": 150,
+      "example": {
+        "before": {
+          "F@3/4": "Z(permit(1,E(0,1)),permit(0,E(1,0)))",
+          "Z@3/4": "Z(permit(0,0),permit(1,1))",
+          "joint@3/4": "Z(permit(2,E(0,2)),permit(1,E(3,1)))"
+        },
+        "cases": [
+          {
+            "after": "Z(permit(2,E(0,2)),permit(1,E(3,1)))",
+            "edited": [
+              7,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "after": "E(permit(0,Z(0,3)),permit(1,Z(2,1)))",
+            "edited": [
+              5,
+              1,
+              2,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              6,
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "distinguishing_query": "joint@3/4",
+        "new_bin": 1,
+        "old_bin": 0
+      },
+      "group_sizes": [
+        55,
+        152,
+        152,
+        464,
+        464
+      ],
+      "groups": 5,
+      "kind": "all",
+      "one_edit_bits_lower_bound": 4,
+      "one_edit_codes_lower_bound": 11,
+      "q": "3/4",
+      "signature_updatable": false
+    },
+    {
+      "bits": 0,
+      "conflicting_keys": 0,
+      "edit_keys": 30,
+      "example": null,
+      "group_sizes": [
+        1287
+      ],
+      "groups": 1,
+      "kind": "F",
+      "one_edit_bits_lower_bound": 0,
+      "one_edit_codes_lower_bound": 1,
+      "q": "1",
+      "signature_updatable": true
+    },
+    {
+      "bits": 0,
+      "conflicting_keys": 0,
+      "edit_keys": 30,
+      "example": null,
+      "group_sizes": [
+        1287
+      ],
+      "groups": 1,
+      "kind": "Z",
+      "one_edit_bits_lower_bound": 0,
+      "one_edit_codes_lower_bound": 1,
+      "q": "1",
+      "signature_updatable": true
+    },
+    {
+      "bits": 0,
+      "conflicting_keys": 0,
+      "edit_keys": 30,
+      "example": null,
+      "group_sizes": [
+        1287
+      ],
+      "groups": 1,
+      "kind": "joint",
+      "one_edit_bits_lower_bound": 0,
+      "one_edit_codes_lower_bound": 1,
+      "q": "1",
+      "signature_updatable": true
+    },
+    {
+      "bits": 0,
+      "conflicting_keys": 0,
+      "edit_keys": 30,
+      "example": null,
+      "group_sizes": [
+        1287
+      ],
+      "groups": 1,
+      "kind": "all",
+      "one_edit_bits_lower_bound": 0,
+      "one_edit_codes_lower_bound": 1,
+      "q": "1",
+      "signature_updatable": true
+    },
+    {
+      "bits": 3,
+      "conflicting_keys": 58,
+      "edit_keys": 150,
+      "example": {
+        "before": {
+          "F@0": "Z(1,0)",
+          "F@1": "Z(E(0,1),E(1,0))",
+          "F@1/2": "Z(permit(1,E(0,1)),permit(0,E(1,0)))",
+          "F@1/4": "Z(permit(1,E(0,1)),permit(0,E(1,0)))",
+          "F@3/4": "Z(permit(1,E(0,1)),permit(0,E(1,0)))"
+        },
+        "cases": [
+          {
+            "after": "Z(1,0)",
+            "edited": [
+              7,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "after": "0",
+            "edited": [
+              3,
+              2,
+              3,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              4,
+              1,
+              3,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "distinguishing_query": "F@0",
+        "new_bin": 1,
+        "old_bin": 0
+      },
+      "group_sizes": [
+        55,
+        111,
+        111,
+        505,
+        505
+      ],
+      "groups": 5,
+      "kind": "F",
+      "one_edit_bits_lower_bound": 5,
+      "one_edit_codes_lower_bound": 17,
+      "q": "common",
+      "signature_updatable": false
+    },
+    {
+      "bits": 0,
+      "conflicting_keys": 0,
+      "edit_keys": 30,
+      "example": null,
+      "group_sizes": [
+        1287
+      ],
+      "groups": 1,
+      "kind": "Z",
+      "one_edit_bits_lower_bound": 0,
+      "one_edit_codes_lower_bound": 1,
+      "q": "common",
+      "signature_updatable": true
+    },
+    {
+      "bits": 2,
+      "conflicting_keys": 56,
+      "edit_keys": 90,
+      "example": {
+        "before": {
+          "joint@0": "Z(2,1)",
+          "joint@1": "Z(E(0,2),E(3,1))",
+          "joint@1/2": "Z(permit(2,E(0,2)),permit(1,E(3,1)))",
+          "joint@1/4": "Z(permit(2,E(0,2)),permit(1,E(3,1)))",
+          "joint@3/4": "Z(permit(2,E(0,2)),permit(1,E(3,1)))"
+        },
+        "cases": [
+          {
+            "after": "Z(2,1)",
+            "edited": [
+              7,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "after": "E(0,1)",
+            "edited": [
+              5,
+              1,
+              2,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              6,
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "distinguishing_query": "joint@0",
+        "new_bin": 1,
+        "old_bin": 0
+      },
+      "group_sizes": [
+        152,
+        152,
+        983
+      ],
+      "groups": 3,
+      "kind": "joint",
+      "one_edit_bits_lower_bound": 3,
+      "one_edit_codes_lower_bound": 6,
+      "q": "common",
+      "signature_updatable": false
+    },
+    {
+      "bits": 3,
+      "conflicting_keys": 114,
+      "edit_keys": 210,
+      "example": {
+        "before": {
+          "F@0": "Z(1,0)",
+          "F@1": "Z(E(0,1),E(1,0))",
+          "F@1/2": "Z(permit(1,E(0,1)),permit(0,E(1,0)))",
+          "F@1/4": "Z(permit(1,E(0,1)),permit(0,E(1,0)))",
+          "F@3/4": "Z(permit(1,E(0,1)),permit(0,E(1,0)))",
+          "Z@0": "Z(0,1)",
+          "Z@1": "Z(0,1)",
+          "Z@1/2": "Z(permit(0,0),permit(1,1))",
+          "Z@1/4": "Z(permit(0,0),permit(1,1))",
+          "Z@3/4": "Z(permit(0,0),permit(1,1))",
+          "joint@0": "Z(2,1)",
+          "joint@1": "Z(E(0,2),E(3,1))",
+          "joint@1/2": "Z(permit(2,E(0,2)),permit(1,E(3,1)))",
+          "joint@1/4": "Z(permit(2,E(0,2)),permit(1,E(3,1)))",
+          "joint@3/4": "Z(permit(2,E(0,2)),permit(1,E(3,1)))"
+        },
+        "cases": [
+          {
+            "after": "Z(2,1)",
+            "edited": [
+              7,
+              1,
+              0,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              8,
+              0,
+              0,
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "after": "E(0,1)",
+            "edited": [
+              5,
+              1,
+              2,
+              0,
+              0,
+              0
+            ],
+            "histogram": [
+              6,
+              0,
+              2,
+              0,
+              0,
+              0
+            ]
+          }
+        ],
+        "distinguishing_query": "joint@0",
+        "new_bin": 1,
+        "old_bin": 0
+      },
+      "group_sizes": [
+        55,
+        111,
+        111,
+        152,
+        152,
+        353,
+        353
+      ],
+      "groups": 7,
+      "kind": "all",
+      "one_edit_bits_lower_bound": 5,
+      "one_edit_codes_lower_bound": 21,
+      "q": "common",
+      "signature_updatable": false
+    }
+  ],
+  "signature": "Policies by kind@q. all includes all requests, common all q.",
+  "study": "MOONDIAL"
+}

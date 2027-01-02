@@ -1,0 +1,148 @@
+"""Fictional software tool observations in English and Korean."""
+
+ROWS = (
+    (
+        (
+            "Does the weather API forecast cover exactly three days?",
+            "Are wind speeds in kilometers per hour?",
+            "The API returned a 3-day forecast with wind speeds in km/h.",
+            "The API returned a 3-day forecast with wind speeds in m/s.",
+            "The API returned a 7-day forecast with wind speeds in km/h.",
+            "The API returned a 7-day forecast with wind speeds in m/s.",
+        ),
+        (
+            "날씨 API가 반환한 예보 기간이 정확히 사흘인가요?",
+            "풍속 단위가 시속 킬로미터인가요?",
+            "API가 3일 치 예보를 반환했고 풍속 단위는 km/h입니다.",
+            "API가 3일 치 예보를 반환했고 풍속 단위는 m/s입니다.",
+            "API가 7일 치 예보를 반환했고 풍속 단위는 km/h입니다.",
+            "API가 7일 치 예보를 반환했고 풍속 단위는 m/s입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the table reader split fields at commas?",
+            "Does it read the column names from the first row?",
+            "Column names come from row 1. The field separator is a comma.",
+            "Column names come from row 2. The field separator is a comma.",
+            "Column names come from row 1. The field separator is a tab.",
+            "Column names come from row 2. The field separator is a tab.",
+        ),
+        (
+            "표를 읽을 때 쉼표로 필드를 구분하나요?",
+            "첫 번째 행에서 열 이름을 읽어 오나요?",
+            "열 이름은 1행에서 읽고 필드는 쉼표로 구분합니다.",
+            "열 이름은 2행에서 읽고 필드는 쉼표로 구분합니다.",
+            "열 이름은 1행에서 읽고 필드는 탭으로 구분합니다.",
+            "열 이름은 2행에서 읽고 필드는 탭으로 구분합니다.",
+        ),
+    ),
+    (
+        (
+            "Does the MCP search tool require a city name?",
+            "Is the result limit per search higher than ten?",
+            "The city field is required. Each search returns at most 20 results.",
+            "The city field is required. Each search returns at most 8 results.",
+            "The city field is optional. Each search returns at most 20 results.",
+            "The city field is optional. Each search returns at most 8 results.",
+        ),
+        (
+            "MCP 검색 도구에 도시 이름을 반드시 입력해야 하나요?",
+            "검색 한 번당 최대 결과 수가 10개를 넘나요?",
+            "도시 이름은 필수 항목이며 검색 결과는 한 번에 최대 20개입니다.",
+            "도시 이름은 필수 항목이며 검색 결과는 한 번에 최대 8개입니다.",
+            "도시 이름은 선택 항목이며 검색 결과는 한 번에 최대 20개입니다.",
+            "도시 이름은 선택 항목이며 검색 결과는 한 번에 최대 8개입니다.",
+        ),
+    ),
+    (
+        (
+            "Did the web framework render the dashboard in dark mode?",
+            "Are the cards arranged in three columns?",
+            "The dashboard shows three columns of cards in dark mode.",
+            "The dashboard shows two columns of cards in dark mode.",
+            "The dashboard shows three columns of cards in light mode.",
+            "The dashboard shows two columns of cards in light mode.",
+        ),
+        (
+            "웹 프레임워크가 대시보드를 다크 모드로 표시했나요?",
+            "카드가 세 열로 배치됐나요?",
+            "대시보드에 카드가 세 열로 배치됐고 화면은 다크 모드입니다.",
+            "대시보드에 카드가 두 열로 배치됐고 화면은 다크 모드입니다.",
+            "대시보드에 카드가 세 열로 배치됐고 화면은 라이트 모드입니다.",
+            "대시보드에 카드가 두 열로 배치됐고 화면은 라이트 모드입니다.",
+        ),
+    ),
+    (
+        (
+            "Is the converted image wider than it is tall?",
+            "Did the image library save it as a PNG file?",
+            "The output is 900 pixels wide and 600 tall, saved as PNG.",
+            "The output is 900 pixels wide and 600 tall, saved as JPEG.",
+            "The output is 400 pixels wide and 600 tall, saved as PNG.",
+            "The output is 400 pixels wide and 600 tall, saved as JPEG.",
+        ),
+        (
+            "변환한 이미지의 가로가 세로보다 긴가요?",
+            "이미지 라이브러리가 PNG 파일로 저장했나요?",
+            "가로 900픽셀, 세로 600픽셀인 이미지를 PNG로 저장했습니다.",
+            "가로 900픽셀, 세로 600픽셀인 이미지를 JPEG로 저장했습니다.",
+            "가로 400픽셀, 세로 600픽셀인 이미지를 PNG로 저장했습니다.",
+            "가로 400픽셀, 세로 600픽셀인 이미지를 JPEG로 저장했습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the file watcher check for changes every five seconds?",
+            "Does it monitor the Downloads folder?",
+            "The watcher checks the Downloads folder every 5 seconds.",
+            "The watcher checks the Pictures folder every 5 seconds.",
+            "The watcher checks the Downloads folder every 15 seconds.",
+            "The watcher checks the Pictures folder every 15 seconds.",
+        ),
+        (
+            "파일 감시기가 5초마다 변경 사항을 확인하나요?",
+            "감시 대상이 다운로드 폴더인가요?",
+            "다운로드 폴더의 변경 사항을 5초마다 확인합니다.",
+            "사진 폴더의 변경 사항을 5초마다 확인합니다.",
+            "다운로드 폴더의 변경 사항을 15초마다 확인합니다.",
+            "사진 폴더의 변경 사항을 15초마다 확인합니다.",
+        ),
+    ),
+    (
+        (
+            "Is the job queue paused?",
+            "Are fewer than five jobs waiting?",
+            "The queue is paused with 3 jobs waiting.",
+            "The queue is paused with 9 jobs waiting.",
+            "The queue is running with 3 jobs waiting.",
+            "The queue is running with 9 jobs waiting.",
+        ),
+        (
+            "작업 대기열이 일시 정지 상태인가요?",
+            "대기 중인 작업이 5건 미만인가요?",
+            "대기열은 일시 정지 상태이고 작업 3건이 대기 중입니다.",
+            "대기열은 일시 정지 상태이고 작업 9건이 대기 중입니다.",
+            "대기열은 실행 중이고 작업 3건이 대기 중입니다.",
+            "대기열은 실행 중이고 작업 9건이 대기 중입니다.",
+        ),
+    ),
+    (
+        (
+            "Does the calendar widget start the week on Monday?",
+            "Does it show the whole month at once?",
+            "The widget shows one month at a time. Weeks start on Monday.",
+            "The widget shows one week at a time. Weeks start on Monday.",
+            "The widget shows one month at a time. Weeks start on Sunday.",
+            "The widget shows one week at a time. Weeks start on Sunday.",
+        ),
+        (
+            "달력 위젯에서 한 주가 월요일에 시작하나요?",
+            "한 달 전체를 한 번에 보여 주나요?",
+            "한 번에 한 달씩 표시하고 한 주는 월요일에 시작합니다.",
+            "한 번에 한 주씩 표시하고 한 주는 월요일에 시작합니다.",
+            "한 번에 한 달씩 표시하고 한 주는 일요일에 시작합니다.",
+            "한 번에 한 주씩 표시하고 한 주는 일요일에 시작합니다.",
+        ),
+    ),
+)

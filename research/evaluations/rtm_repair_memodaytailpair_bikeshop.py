@@ -1,0 +1,148 @@
+"""Paired facts about a fictional bicycle repair shop and its maintenance booking tools."""
+
+ROWS = (
+    (
+        (
+            "Can I drop off my bike at 8 on Saturday morning?",
+            "Do I need a booking for a flat tire?",
+            "Saturday intake starts at 7 in the morning. We fix flats by appointment only.",
+            "Saturday intake starts at 7 in the morning. We take walk-ins for flat repairs.",
+            "Saturday intake starts at 9 in the morning. We fix flats by appointment only.",
+            "Saturday intake starts at 9 in the morning. We take walk-ins for flat repairs.",
+        ),
+        (
+            "토요일 아침 8시에 자전거를 맡길 수 있나요?",
+            "펑크 수리를 받으려면 예약이 필요한가요?",
+            "토요일에는 오전 7시부터 접수합니다. 펑크 수리는 예약한 분만 받습니다.",
+            "토요일에는 오전 7시부터 접수합니다. 펑크 수리는 예약 없이도 받습니다.",
+            "토요일에는 오전 9시부터 접수합니다. 펑크 수리는 예약한 분만 받습니다.",
+            "토요일에는 오전 9시부터 접수합니다. 펑크 수리는 예약 없이도 받습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I attach three photos to a repair request?",
+            "Does the form require the frame number?",
+            "You must enter the frame number to submit the form. Each request holds up to four photos.",
+            "You can leave the frame number blank. Each request holds up to four photos.",
+            "You must enter the frame number to submit the form. Each request holds up to two photos.",
+            "You can leave the frame number blank. Each request holds up to two photos.",
+        ),
+        (
+            "수리 신청서에 사진 세 장을 첨부할 수 있나요?",
+            "차대 번호는 필수 입력 항목인가요?",
+            "차대 번호를 입력해야 신청서를 제출할 수 있습니다. 신청서 한 건에 사진을 네 장까지 올릴 수 있습니다.",
+            "차대 번호는 비워 두셔도 됩니다. 신청서 한 건에 사진을 네 장까지 올릴 수 있습니다.",
+            "차대 번호를 입력해야 신청서를 제출할 수 있습니다. 신청서 한 건에 사진을 두 장까지 올릴 수 있습니다.",
+            "차대 번호는 비워 두셔도 됩니다. 신청서 한 건에 사진을 두 장까지 올릴 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the basic tune-up include chain cleaning?",
+            "Is the price the same for electric bikes?",
+            "Chain cleaning is part of the basic tune-up. The basic rate covers electric bikes at no extra charge.",
+            "Chain cleaning is part of the basic tune-up. Electric bikes carry a surcharge.",
+            "Chain cleaning costs extra. The basic rate covers electric bikes at no extra charge.",
+            "Chain cleaning costs extra. Electric bikes carry a surcharge.",
+        ),
+        (
+            "기본 정비에 체인 세척도 포함되나요?",
+            "전기 자전거도 정비 요금이 같은가요?",
+            "기본 정비에 체인 세척이 포함됩니다. 전기 자전거에도 같은 기본요금을 적용합니다.",
+            "기본 정비에 체인 세척이 포함됩니다. 전기 자전거에는 추가 요금이 붙습니다.",
+            "체인 세척은 별도 요금을 받습니다. 전기 자전거에도 같은 기본요금을 적용합니다.",
+            "체인 세척은 별도 요금을 받습니다. 전기 자전거에는 추가 요금이 붙습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I move my booking online two hours before the visit?",
+            "Will I get a text after a change?",
+            "We confirm changes by text message. Online changes close one hour before the visit.",
+            "We confirm changes by email only. Online changes close one hour before the visit.",
+            "We confirm changes by text message. Online changes close four hours before the visit.",
+            "We confirm changes by email only. Online changes close four hours before the visit.",
+        ),
+        (
+            "방문 두 시간 전에도 온라인으로 예약을 옮길 수 있나요?",
+            "변경 후에 확인 문자가 오나요?",
+            "변경 내용을 문자로 알려 드립니다. 온라인 변경은 방문 한 시간 전까지 가능합니다.",
+            "변경 내용은 이메일로만 알려 드립니다. 온라인 변경은 방문 한 시간 전까지 가능합니다.",
+            "변경 내용을 문자로 알려 드립니다. 온라인 변경은 방문 네 시간 전까지 가능합니다.",
+            "변경 내용은 이메일로만 알려 드립니다. 온라인 변경은 방문 네 시간 전까지 가능합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I borrow a bike for three days during repairs?",
+            "Does the loan come with a lock?",
+            "The loan period is up to five days. We lend each bike with a lock.",
+            "The loan period is up to five days. Borrowers must bring their own lock.",
+            "The loan period is up to two days. We lend each bike with a lock.",
+            "The loan period is up to two days. Borrowers must bring their own lock.",
+        ),
+        (
+            "수리 기간에 대체 자전거를 사흘 동안 빌릴 수 있나요?",
+            "대여할 때 자물쇠도 주나요?",
+            "대여 기간은 최대 닷새입니다. 자전거와 자물쇠를 함께 빌려 드립니다.",
+            "대여 기간은 최대 닷새입니다. 자물쇠는 직접 가져오셔야 합니다.",
+            "대여 기간은 최대 이틀입니다. 자전거와 자물쇠를 함께 빌려 드립니다.",
+            "대여 기간은 최대 이틀입니다. 자물쇠는 직접 가져오셔야 합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I approve just one item in an online estimate?",
+            "Will the estimate still be valid after six days?",
+            "The estimate is valid for ten days. You can approve individual repairs online.",
+            "The estimate expires after four days. You can approve individual repairs online.",
+            "The estimate is valid for ten days. Online approval applies to the entire estimate only.",
+            "The estimate expires after four days. Online approval applies to the entire estimate only.",
+        ),
+        (
+            "온라인 견적서에서 한 항목만 승인할 수 있나요?",
+            "견적을 받은 지 엿새가 지나도 유효한가요?",
+            "견적은 열흘간 유효합니다. 온라인에서 수리 항목별로 승인할 수 있습니다.",
+            "견적은 나흘 뒤에 만료됩니다. 온라인에서 수리 항목별로 승인할 수 있습니다.",
+            "견적은 열흘간 유효합니다. 온라인에서는 견적 전체만 한꺼번에 승인할 수 있습니다.",
+            "견적은 나흘 뒤에 만료됩니다. 온라인에서는 견적 전체만 한꺼번에 승인할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I collect my bike after the counter closes?",
+            "Can a friend pick it up for me?",
+            "The pickup room stays open all night. A friend can collect the bike with your permission.",
+            "The pickup room stays open all night. Only the owner can collect the bike.",
+            "Pickup ends when the counter closes. A friend can collect the bike with your permission.",
+            "Pickup ends when the counter closes. Only the owner can collect the bike.",
+        ),
+        (
+            "접수대가 문을 닫은 뒤에도 자전거를 찾아갈 수 있나요?",
+            "친구가 대신 찾아가도 되나요?",
+            "자전거 인도실은 밤새 열려 있습니다. 본인이 동의하면 친구가 대신 찾아갈 수 있습니다.",
+            "자전거 인도실은 밤새 열려 있습니다. 자전거는 소유자 본인만 찾아갈 수 있습니다.",
+            "접수대가 문을 닫으면 자전거 인도도 끝납니다. 본인이 동의하면 친구가 대신 찾아갈 수 있습니다.",
+            "접수대가 문을 닫으면 자전거 인도도 끝납니다. 자전거는 소유자 본인만 찾아갈 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the service log show the mileage at each visit?",
+            "Can I download a year of records in one file?",
+            "You can export a full year in one file. Each entry includes the odometer reading.",
+            "Each export covers at most one month. Each entry includes the odometer reading.",
+            "You can export a full year in one file. The log omits mileage.",
+            "Each export covers at most one month. The log omits mileage.",
+        ),
+        (
+            "정비 기록에 방문 당시의 누적 주행 거리가 나오나요?",
+            "일 년 치 기록을 파일 하나로 받을 수 있나요?",
+            "일 년 치를 한 파일로 내려받을 수 있습니다. 방문할 때마다 기록에 누적 주행 거리가 표시됩니다.",
+            "한 번에 최대 한 달 치만 내려받을 수 있습니다. 방문할 때마다 기록에 누적 주행 거리가 표시됩니다.",
+            "일 년 치를 한 파일로 내려받을 수 있습니다. 정비 기록에는 주행 거리가 표시되지 않습니다.",
+            "한 번에 최대 한 달 치만 내려받을 수 있습니다. 정비 기록에는 주행 거리가 표시되지 않습니다.",
+        ),
+    ),
+)

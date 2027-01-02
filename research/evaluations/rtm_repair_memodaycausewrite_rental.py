@@ -1,0 +1,148 @@
+"""Bilingual questions about a fictional camera and lighting rental service."""
+
+ROWS = (
+    (
+        (
+            "Can I rent three camera bodies in one order?",
+            "Does each camera body come in a hard case?",
+            "You can rent up to four camera bodies per order. Each body comes in a hard case.",
+            "You can rent up to four camera bodies per order. Each body comes in a soft pouch.",
+            "You can rent up to two camera bodies per order. Each body comes in a hard case.",
+            "You can rent up to two camera bodies per order. Each body comes in a soft pouch.",
+        ),
+        (
+            "한 번에 카메라 본체 세 대를 빌릴 수 있나요?",
+            "카메라 본체마다 하드 케이스가 제공되나요?",
+            "한 번에 카메라 본체를 네 대까지 빌릴 수 있습니다. 본체마다 하드 케이스를 제공합니다.",
+            "한 번에 카메라 본체를 네 대까지 빌릴 수 있습니다. 본체마다 부드러운 천 주머니를 제공합니다.",
+            "한 번에 카메라 본체를 두 대까지 빌릴 수 있습니다. 본체마다 하드 케이스를 제공합니다.",
+            "한 번에 카메라 본체를 두 대까지 빌릴 수 있습니다. 본체마다 부드러운 천 주머니를 제공합니다.",
+        ),
+    ),
+    (
+        (
+            "Is the equipment pickup desk open on Sundays?",
+            "Does the pickup desk accept a passport as proof of identity?",
+            "The desk accepts a passport or a driver's license as proof of identity. The equipment pickup desk opens every day.",
+            "The desk accepts only a driver's license as proof of identity. The equipment pickup desk opens every day.",
+            "The desk accepts a passport or a driver's license as proof of identity. The equipment pickup desk opens Monday through Saturday only.",
+            "The desk accepts only a driver's license as proof of identity. The equipment pickup desk opens Monday through Saturday only.",
+        ),
+        (
+            "일요일에도 장비 수령 창구가 열리나요?",
+            "장비 수령 창구에서 신분증으로 여권을 받나요?",
+            "창구에서는 신분증으로 여권이나 운전면허증을 받습니다. 장비 수령 창구는 매일 엽니다.",
+            "창구에서는 신분증으로 운전면허증만 받습니다. 장비 수령 창구는 매일 엽니다.",
+            "창구에서는 신분증으로 여권이나 운전면허증을 받습니다. 장비 수령 창구는 월요일부터 토요일까지만 엽니다.",
+            "창구에서는 신분증으로 운전면허증만 받습니다. 장비 수령 창구는 월요일부터 토요일까지만 엽니다.",
+        ),
+    ),
+    (
+        (
+            "Can the LED panel run for three hours at full brightness on one charge?",
+            "Does the LED panel rental include a charger?",
+            "At full brightness the LED panel runs for four hours on one charge. The rental includes a charger.",
+            "At full brightness the LED panel runs for four hours on one charge. The charger costs extra to rent.",
+            "At full brightness the LED panel runs for two hours on one charge. The rental includes a charger.",
+            "At full brightness the LED panel runs for two hours on one charge. The charger costs extra to rent.",
+        ),
+        (
+            "LED 패널을 한 번 충전해서 최대 밝기로 세 시간 동안 쓸 수 있나요?",
+            "LED 패널 대여료에 충전기도 포함되나요?",
+            "LED 패널은 한 번 충전하면 최대 밝기로 네 시간 작동합니다. 대여료에 충전기도 포함됩니다.",
+            "LED 패널은 한 번 충전하면 최대 밝기로 네 시간 작동합니다. 충전기는 대여료를 따로 받습니다.",
+            "LED 패널은 한 번 충전하면 최대 밝기로 두 시간 작동합니다. 대여료에 충전기도 포함됩니다.",
+            "LED 패널은 한 번 충전하면 최대 밝기로 두 시간 작동합니다. 충전기는 대여료를 따로 받습니다.",
+        ),
+    ),
+    (
+        (
+            "Does the zoom lens reach a focal length of 300 mm?",
+            "Does the zoom lens support autofocus?",
+            "The lens supports autofocus. The zoom range is 100 to 400 mm.",
+            "The lens has manual focus only. The zoom range is 100 to 400 mm.",
+            "The lens supports autofocus. The zoom range is 70 to 200 mm.",
+            "The lens has manual focus only. The zoom range is 70 to 200 mm.",
+        ),
+        (
+            "줌 렌즈의 초점 거리를 300mm로 맞출 수 있나요?",
+            "줌 렌즈가 자동 초점을 지원하나요?",
+            "렌즈는 자동 초점을 지원합니다. 줌 렌즈의 초점 거리 범위는 100mm에서 400mm까지입니다.",
+            "렌즈는 수동으로만 초점을 맞춥니다. 줌 렌즈의 초점 거리 범위는 100mm에서 400mm까지입니다.",
+            "렌즈는 자동 초점을 지원합니다. 줌 렌즈의 초점 거리 범위는 70mm에서 200mm까지입니다.",
+            "렌즈는 수동으로만 초점을 맞춥니다. 줌 렌즈의 초점 거리 범위는 70mm에서 200mm까지입니다.",
+        ),
+    ),
+    (
+        (
+            "May I take this lamp outside for a shoot in the park?",
+            "Can I dim it from across the room?",
+            "The rental agreement permits outdoor use. A wireless remote controls the light output.",
+            "The rental agreement permits outdoor use. Brightness is adjustable only at the knob on the unit.",
+            "The rental agreement restricts use to indoor spaces. A wireless remote controls the light output.",
+            "The rental agreement restricts use to indoor spaces. Brightness is adjustable only at the knob on the unit.",
+        ),
+        (
+            "공원에서 촬영할 때 이 조명을 써도 되나요?",
+            "방 건너편에서 빛을 약하게 만들 수 있나요?",
+            "대여 약관상 야외 사용이 허용됩니다. 무선 리모컨으로 광량을 조절합니다.",
+            "대여 약관상 야외 사용이 허용됩니다. 본체의 다이얼로만 밝기를 조절합니다.",
+            "대여 약관상 실내에서만 사용해야 합니다. 무선 리모컨으로 광량을 조절합니다.",
+            "대여 약관상 실내에서만 사용해야 합니다. 본체의 다이얼로만 밝기를 조절합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I keep the kit for a fortnight on a single booking?",
+            "Can the shop bring it to my doorstep?",
+            "Home delivery is available. The maximum rental period is 21 days.",
+            "Collection in store is the only option. The maximum rental period is 21 days.",
+            "Home delivery is available. The maximum rental period is 10 days.",
+            "Collection in store is the only option. The maximum rental period is 10 days.",
+        ),
+        (
+            "한 번 예약해서 두 주 내내 장비를 써도 되나요?",
+            "가게에서 저희 집까지 가져다줄 수 있나요?",
+            "자택 배송이 가능합니다. 최장 대여 기간은 21일입니다.",
+            "매장 방문 수령만 가능합니다. 최장 대여 기간은 21일입니다.",
+            "자택 배송이 가능합니다. 최장 대여 기간은 10일입니다.",
+            "매장 방문 수령만 가능합니다. 최장 대여 기간은 10일입니다.",
+        ),
+    ),
+    (
+        (
+            "Can it support a camera and lens weighing five kilos together?",
+            "Can I turn the mounted camera upright for a portrait?",
+            "The tripod has a load limit of 8 kg. Its head rotates from landscape to vertical framing.",
+            "The tripod has a load limit of 8 kg. Its head allows landscape framing only.",
+            "The tripod has a load limit of 3 kg. Its head rotates from landscape to vertical framing.",
+            "The tripod has a load limit of 3 kg. Its head allows landscape framing only.",
+        ),
+        (
+            "카메라와 렌즈를 합쳐서 5킬로그램인데 견딜 수 있나요?",
+            "카메라를 장착한 채로 세워서 인물 사진을 찍을 수 있나요?",
+            "삼각대의 허용 하중은 8kg입니다. 헤드를 돌려 세로 구도로 전환할 수 있습니다.",
+            "삼각대의 허용 하중은 8kg입니다. 헤드는 가로 구도로만 고정됩니다.",
+            "삼각대의 허용 하중은 3kg입니다. 헤드를 돌려 세로 구도로 전환할 수 있습니다.",
+            "삼각대의 허용 하중은 3kg입니다. 헤드는 가로 구도로만 고정됩니다.",
+        ),
+    ),
+    (
+        (
+            "Will I have a spare power pack after fitting one in the camera?",
+            "Is there room for a hundred gigabytes of footage on the supplied card?",
+            "The memory card holds 128 GB. The box contains two batteries.",
+            "The memory card holds 64 GB. The box contains two batteries.",
+            "The memory card holds 128 GB. The box contains one battery.",
+            "The memory card holds 64 GB. The box contains one battery.",
+        ),
+        (
+            "카메라에 전지를 하나 넣어도 예비로 쓸 게 남나요?",
+            "함께 주는 카드에 백 기가바이트 분량의 영상을 담을 수 있나요?",
+            "메모리 카드 용량은 128GB입니다. 구성품에 배터리 두 개가 들어 있습니다.",
+            "메모리 카드 용량은 64GB입니다. 구성품에 배터리 두 개가 들어 있습니다.",
+            "메모리 카드 용량은 128GB입니다. 구성품에 배터리 한 개가 들어 있습니다.",
+            "메모리 카드 용량은 64GB입니다. 구성품에 배터리 한 개가 들어 있습니다.",
+        ),
+    ),
+)

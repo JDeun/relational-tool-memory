@@ -1,0 +1,148 @@
+"""Bilingual questions about a fictional community garden service."""
+
+ROWS = (
+    (
+        (
+            "Can one household reserve two garden plots?",
+            "Does the plot fee include compost?",
+            "Each household may reserve up to two garden plots. Compost is included in the plot fee.",
+            "Each household may reserve up to two garden plots. Compost costs extra on top of the plot fee.",
+            "Each household may reserve one garden plot at most. Compost is included in the plot fee.",
+            "Each household may reserve one garden plot at most. Compost costs extra on top of the plot fee.",
+        ),
+        (
+            "한 가구가 텃밭 두 구획을 예약할 수 있나요?",
+            "텃밭 이용료에 퇴비가 포함되나요?",
+            "한 가구당 텃밭 두 구획까지 예약할 수 있습니다. 텃밭 이용료에 퇴비가 포함됩니다.",
+            "한 가구당 텃밭 두 구획까지 예약할 수 있습니다. 퇴비는 텃밭 이용료와 별도로 구매합니다.",
+            "한 가구당 텃밭 한 구획까지 예약할 수 있습니다. 텃밭 이용료에 퇴비가 포함됩니다.",
+            "한 가구당 텃밭 한 구획까지 예약할 수 있습니다. 퇴비는 텃밭 이용료와 별도로 구매합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I book the greenhouse for a Saturday?",
+            "Can I cancel a greenhouse booking in the app?",
+            "You can cancel a booking in the app or by phone. Greenhouse bookings are available every day of the week.",
+            "You can cancel a booking by phone only. Greenhouse bookings are available every day of the week.",
+            "You can cancel a booking in the app or by phone. Greenhouse bookings are available Monday through Friday only.",
+            "You can cancel a booking by phone only. Greenhouse bookings are available Monday through Friday only.",
+        ),
+        (
+            "토요일에 온실을 이용하도록 예약할 수 있나요?",
+            "앱에서 온실 예약을 취소할 수 있나요?",
+            "예약 취소는 앱이나 전화로 가능합니다. 온실은 매일 예약제로 운영합니다.",
+            "예약 취소는 전화로만 가능합니다. 온실은 매일 예약제로 운영합니다.",
+            "예약 취소는 앱이나 전화로 가능합니다. 온실은 월요일부터 금요일까지만 예약제로 운영합니다.",
+            "예약 취소는 전화로만 가능합니다. 온실은 월요일부터 금요일까지만 예약제로 운영합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I collect four seed packets in one visit?",
+            "Must I return seeds after the harvest?",
+            "The seed library gives out up to five packets per visit. Returning seeds after the harvest is required.",
+            "The seed library gives out up to five packets per visit. Returning seeds after the harvest is optional.",
+            "The seed library gives out up to three packets per visit. Returning seeds after the harvest is required.",
+            "The seed library gives out up to three packets per visit. Returning seeds after the harvest is optional.",
+        ),
+        (
+            "한 번 방문해서 씨앗 네 봉지를 받을 수 있나요?",
+            "수확 후에 씨앗을 꼭 반납해야 하나요?",
+            "씨앗 도서관은 한 번 방문할 때 다섯 봉지까지 제공합니다. 수확 후 씨앗 반납은 의무입니다.",
+            "씨앗 도서관은 한 번 방문할 때 다섯 봉지까지 제공합니다. 수확 후 씨앗 반납은 선택 사항입니다.",
+            "씨앗 도서관은 한 번 방문할 때 세 봉지까지 제공합니다. 수확 후 씨앗 반납은 의무입니다.",
+            "씨앗 도서관은 한 번 방문할 때 세 봉지까지 제공합니다. 수확 후 씨앗 반납은 선택 사항입니다.",
+        ),
+    ),
+    (
+        (
+            "Do I need a key to open the tool shed?",
+            "Can I borrow a shovel overnight?",
+            "You may borrow a shovel until the following evening. The tool shed opens with a key only.",
+            "You must return a borrowed shovel on the same day. The tool shed opens with a key only.",
+            "You may borrow a shovel until the following evening. The tool shed opens with a keypad code alone.",
+            "You must return a borrowed shovel on the same day. The tool shed opens with a keypad code alone.",
+        ),
+        (
+            "농기구 창고를 열려면 열쇠가 꼭 필요한가요?",
+            "삽을 빌려서 하룻밤 동안 가지고 있어도 되나요?",
+            "빌린 삽은 다음 날 저녁까지 반납하면 됩니다. 농기구 창고는 열쇠로만 열립니다.",
+            "빌린 삽은 당일에 반납해야 합니다. 농기구 창고는 열쇠로만 열립니다.",
+            "빌린 삽은 다음 날 저녁까지 반납하면 됩니다. 농기구 창고는 비밀번호만 입력하면 열립니다.",
+            "빌린 삽은 당일에 반납해야 합니다. 농기구 창고는 비밀번호만 입력하면 열립니다.",
+        ),
+    ),
+    (
+        (
+            "Can I arrange for someone to water my plants 30 hours from now?",
+            "Will I be billed separately for each watering?",
+            "The irrigation service requires at least 24 hours of notice. Each visit carries a separate charge.",
+            "The irrigation service requires at least 24 hours of notice. A flat monthly rate covers all visits.",
+            "The irrigation service requires at least 72 hours of notice. Each visit carries a separate charge.",
+            "The irrigation service requires at least 72 hours of notice. A flat monthly rate covers all visits.",
+        ),
+        (
+            "지금 부탁하면 30시간 뒤에 작물에 물을 주러 오실 수 있나요?",
+            "물을 줄 때마다 돈을 따로 내나요?",
+            "관수 대행은 최소 24시간 전에 신청해야 합니다. 방문 횟수에 따라 건별로 과금합니다.",
+            "관수 대행은 최소 24시간 전에 신청해야 합니다. 방문 횟수와 관계없이 월 정액을 받습니다.",
+            "관수 대행은 최소 72시간 전에 신청해야 합니다. 방문 횟수에 따라 건별로 과금합니다.",
+            "관수 대행은 최소 72시간 전에 신청해야 합니다. 방문 횟수와 관계없이 월 정액을 받습니다.",
+        ),
+    ),
+    (
+        (
+            "Can a child aged nine join the planting class?",
+            "Must I bring my own gloves?",
+            "Participants must supply their own gardening gloves. The gardening workshop admits participants aged eight and up.",
+            "The instructor provides a pair of gloves for every participant. The gardening workshop admits participants aged eight and up.",
+            "Participants must supply their own gardening gloves. The gardening workshop admits participants aged twelve and up.",
+            "The instructor provides a pair of gloves for every participant. The gardening workshop admits participants aged twelve and up.",
+        ),
+        (
+            "아홉 살 아이도 모종 심기 수업을 들을 수 있나요?",
+            "장갑은 각자 챙겨 가야 하나요?",
+            "손을 보호할 작업용 장갑은 개인 지참입니다. 모종 심기 체험의 참가 연령은 8세 이상입니다.",
+            "손을 보호할 작업용 장갑은 주최 측이 전원에게 지급합니다. 모종 심기 체험의 참가 연령은 8세 이상입니다.",
+            "손을 보호할 작업용 장갑은 개인 지참입니다. 모종 심기 체험의 참가 연령은 12세 이상입니다.",
+            "손을 보호할 작업용 장갑은 주최 측이 전원에게 지급합니다. 모종 심기 체험의 참가 연령은 12세 이상입니다.",
+        ),
+    ),
+    (
+        (
+            "Will my spot on the waiting list carry over into January?",
+            "If a space comes up, will I hear about it on paper?",
+            "Pending applications remain active across calendar years. Vacancy notices go out by postal letter.",
+            "Pending applications remain active across calendar years. Vacancy notices go out by email only.",
+            "Pending applications expire every December 31. Vacancy notices go out by postal letter.",
+            "Pending applications expire every December 31. Vacancy notices go out by email only.",
+        ),
+        (
+            "해가 바뀌어도 텃밭 대기 순번이 유지되나요?",
+            "자리가 나면 종이로 된 안내문을 받나요?",
+            "배정 대기 신청은 이듬해에도 유효합니다. 빈 구획이 생기면 우편으로 편지를 보냅니다.",
+            "배정 대기 신청은 이듬해에도 유효합니다. 빈 구획이 생기면 이메일로만 알립니다.",
+            "배정 대기 신청은 매년 12월 말에 만료됩니다. 빈 구획이 생기면 우편으로 편지를 보냅니다.",
+            "배정 대기 신청은 매년 12월 말에 만료됩니다. 빈 구획이 생기면 이메일로만 알립니다.",
+        ),
+    ),
+    (
+        (
+            "Can I leave my tomatoes in cold storage for two full days?",
+            "Can I pick up my tomatoes at nine in the evening?",
+            "Collection is available around the clock. The produce fridge allows a maximum stay of 72 hours.",
+            "Collection is restricted to the hours between 8 AM and 6 PM. The produce fridge allows a maximum stay of 72 hours.",
+            "Collection is available around the clock. The produce fridge allows a maximum stay of 24 hours.",
+            "Collection is restricted to the hours between 8 AM and 6 PM. The produce fridge allows a maximum stay of 24 hours.",
+        ),
+        (
+            "수확한 토마토를 이틀 꼬박 차갑게 보관해도 되나요?",
+            "밤 아홉 시에 찾으러 가도 되나요?",
+            "반출은 연중무휴 24시간 가능합니다. 공동 냉장고의 농산물 보관 한도는 72시간입니다.",
+            "반출은 오전 8시부터 오후 6시까지만 가능합니다. 공동 냉장고의 농산물 보관 한도는 72시간입니다.",
+            "반출은 연중무휴 24시간 가능합니다. 공동 냉장고의 농산물 보관 한도는 24시간입니다.",
+            "반출은 오전 8시부터 오후 6시까지만 가능합니다. 공동 냉장고의 농산물 보관 한도는 24시간입니다.",
+        ),
+    ),
+)

@@ -1,0 +1,446 @@
+{
+  "candidate": false,
+  "matchesContraction": true,
+  "perSeed": {
+    "995301": {
+      "changedDecisions": 168,
+      "hits": {
+        "direct0": 353,
+        "direct0Bit": 328,
+        "direct2": 273,
+        "direct2Bit": 272,
+        "internal": 314,
+        "kernel": 333,
+        "raw": 363,
+        "rawBit": 368,
+        "removed": 256,
+        "reversed": 260,
+        "triangle": 314
+      },
+      "maxError": {
+        "linear": 6.661338147750939e-16,
+        "readout": 6.661338147750939e-16,
+        "states": 4.440892098500626e-16
+      },
+      "overridesRecognized": 64,
+      "withdrawReapply": true
+    },
+    "995302": {
+      "changedDecisions": 52,
+      "hits": {
+        "direct0": 280,
+        "direct0Bit": 260,
+        "direct2": 275,
+        "direct2Bit": 274,
+        "internal": 256,
+        "kernel": 267,
+        "raw": 366,
+        "rawBit": 366,
+        "removed": 256,
+        "reversed": 250,
+        "triangle": 256
+      },
+      "maxError": {
+        "linear": 7.771561172376096e-16,
+        "readout": 6.661338147750939e-16,
+        "states": 3.3306690738754696e-16
+      },
+      "overridesRecognized": 12,
+      "withdrawReapply": true
+    },
+    "995303": {
+      "changedDecisions": 158,
+      "hits": {
+        "direct0": 300,
+        "direct0Bit": 292,
+        "direct2": 309,
+        "direct2Bit": 278,
+        "internal": 297,
+        "kernel": 284,
+        "raw": 357,
+        "rawBit": 366,
+        "removed": 256,
+        "reversed": 257,
+        "triangle": 297
+      },
+      "maxError": {
+        "linear": 6.106226635438361e-16,
+        "readout": 4.440892098500626e-16,
+        "states": 5.204170427930421e-16
+      },
+      "overridesRecognized": 32,
+      "withdrawReapply": true
+    },
+    "995304": {
+      "changedDecisions": 144,
+      "hits": {
+        "direct0": 340,
+        "direct0Bit": 324,
+        "direct2": 320,
+        "direct2Bit": 320,
+        "internal": 314,
+        "kernel": 331,
+        "raw": 359,
+        "rawBit": 362,
+        "removed": 256,
+        "reversed": 258,
+        "triangle": 314
+      },
+      "maxError": {
+        "linear": 6.661338147750939e-16,
+        "readout": 8.881784197001252e-16,
+        "states": 4.440892098500626e-16
+      },
+      "overridesRecognized": 96,
+      "withdrawReapply": true
+    },
+    "995305": {
+      "changedDecisions": 248,
+      "hits": {
+        "direct0": 377,
+        "direct0Bit": 364,
+        "direct2": 337,
+        "direct2Bit": 332,
+        "internal": 342,
+        "kernel": 338,
+        "raw": 375,
+        "rawBit": 382,
+        "removed": 256,
+        "reversed": 268,
+        "triangle": 342
+      },
+      "maxError": {
+        "linear": 4.440892098500626e-16,
+        "readout": 6.661338147750939e-16,
+        "states": 2.220446049250313e-16
+      },
+      "overridesRecognized": 84,
+      "withdrawReapply": true
+    },
+    "995306": {
+      "changedDecisions": 158,
+      "hits": {
+        "direct0": 321,
+        "direct0Bit": 314,
+        "direct2": 352,
+        "direct2Bit": 334,
+        "internal": 317,
+        "kernel": 318,
+        "raw": 351,
+        "rawBit": 358,
+        "removed": 256,
+        "reversed": 252,
+        "triangle": 317
+      },
+      "maxError": {
+        "linear": 6.661338147750939e-16,
+        "readout": 8.881784197001252e-16,
+        "states": 6.661338147750939e-16
+      },
+      "overridesRecognized": 64,
+      "withdrawReapply": true
+    },
+    "995307": {
+      "changedDecisions": 196,
+      "hits": {
+        "direct0": 344,
+        "direct0Bit": 318,
+        "direct2": 314,
+        "direct2Bit": 298,
+        "internal": 330,
+        "kernel": 328,
+        "raw": 346,
+        "rawBit": 348,
+        "removed": 256,
+        "reversed": 267,
+        "triangle": 330
+      },
+      "maxError": {
+        "linear": 6.661338147750939e-16,
+        "readout": 3.3306690738754696e-16,
+        "states": 3.3306690738754696e-16
+      },
+      "overridesRecognized": 24,
+      "withdrawReapply": true
+    },
+    "995308": {
+      "changedDecisions": 152,
+      "hits": {
+        "direct0": 358,
+        "direct0Bit": 348,
+        "direct2": 313,
+        "direct2Bit": 300,
+        "internal": 314,
+        "kernel": 351,
+        "raw": 395,
+        "rawBit": 380,
+        "removed": 256,
+        "reversed": 275,
+        "triangle": 314
+      },
+      "maxError": {
+        "linear": 6.661338147750939e-16,
+        "readout": 8.881784197001252e-16,
+        "states": 7.216449660063518e-16
+      },
+      "overridesRecognized": 76,
+      "withdrawReapply": true
+    }
+  },
+  "total": {
+    "arms": {
+      "direct0": {
+        "bothCorrect": 852,
+        "correctOverrides": 761,
+        "expectedFlip": 1024,
+        "expectedHold": 1024,
+        "falseConstants": 896,
+        "forceHits": 1595,
+        "hits": 2673,
+        "inconsistentOverrides": 73,
+        "matchedFlip": 128,
+        "matchedHold": 951,
+        "ordinaryHits": 1078,
+        "perfect": 0,
+        "wrongOverrides": 190
+      },
+      "direct0Bit": {
+        "bothCorrect": 807,
+        "correctOverrides": 607,
+        "expectedFlip": 1024,
+        "expectedHold": 1024,
+        "falseConstants": 700,
+        "forceHits": 1448,
+        "hits": 2548,
+        "inconsistentOverrides": 234,
+        "matchedFlip": 324,
+        "matchedHold": 790,
+        "ordinaryHits": 1100,
+        "perfect": 2,
+        "wrongOverrides": 183
+      },
+      "direct2": {
+        "bothCorrect": 746,
+        "correctOverrides": 684,
+        "expectedFlip": 1024,
+        "expectedHold": 1024,
+        "falseConstants": 919,
+        "forceHits": 1450,
+        "hits": 2493,
+        "inconsistentOverrides": 82,
+        "matchedFlip": 105,
+        "matchedHold": 942,
+        "ordinaryHits": 1043,
+        "perfect": 0,
+        "wrongOverrides": 258
+      },
+      "direct2Bit": {
+        "bothCorrect": 709,
+        "correctOverrides": 567,
+        "expectedFlip": 1024,
+        "expectedHold": 1024,
+        "falseConstants": 772,
+        "forceHits": 1352,
+        "hits": 2408,
+        "inconsistentOverrides": 218,
+        "matchedFlip": 252,
+        "matchedHold": 806,
+        "ordinaryHits": 1056,
+        "perfect": 3,
+        "wrongOverrides": 239
+      },
+      "internal": {
+        "bothCorrect": 754,
+        "correctOverrides": 550,
+        "expectedFlip": 1024,
+        "expectedHold": 1024,
+        "falseConstants": 655,
+        "forceHits": 1421,
+        "hits": 2484,
+        "inconsistentOverrides": 321,
+        "matchedFlip": 369,
+        "matchedHold": 703,
+        "ordinaryHits": 1063,
+        "perfect": 0,
+        "wrongOverrides": 153
+      },
+      "kernel": {
+        "bothCorrect": 779,
+        "correctOverrides": 676,
+        "expectedFlip": 1024,
+        "expectedHold": 1024,
+        "falseConstants": 838,
+        "forceHits": 1506,
+        "hits": 2550,
+        "inconsistentOverrides": 154,
+        "matchedFlip": 186,
+        "matchedHold": 870,
+        "ordinaryHits": 1044,
+        "perfect": 0,
+        "wrongOverrides": 194
+      },
+      "raw": {
+        "bothCorrect": 1011,
+        "correctOverrides": 832,
+        "expectedFlip": 1024,
+        "expectedHold": 1024,
+        "falseConstants": 816,
+        "forceHits": 1738,
+        "hits": 2912,
+        "inconsistentOverrides": 74,
+        "matchedFlip": 208,
+        "matchedHold": 950,
+        "ordinaryHits": 1174,
+        "perfect": 0,
+        "wrongOverrides": 118
+      },
+      "rawBit": {
+        "bothCorrect": 1067,
+        "correctOverrides": 698,
+        "expectedFlip": 1024,
+        "expectedHold": 1024,
+        "falseConstants": 574,
+        "forceHits": 1618,
+        "hits": 2930,
+        "inconsistentOverrides": 222,
+        "matchedFlip": 450,
+        "matchedHold": 802,
+        "ordinaryHits": 1312,
+        "perfect": 22,
+        "wrongOverrides": 104
+      },
+      "removed": {
+        "bothCorrect": 512,
+        "correctOverrides": 284,
+        "expectedFlip": 1024,
+        "expectedHold": 1024,
+        "falseConstants": 568,
+        "forceHits": 1024,
+        "hits": 2048,
+        "inconsistentOverrides": 456,
+        "matchedFlip": 456,
+        "matchedHold": 568,
+        "ordinaryHits": 1024,
+        "perfect": 0,
+        "wrongOverrides": 284
+      },
+      "reversed": {
+        "bothCorrect": 553,
+        "correctOverrides": 333,
+        "expectedFlip": 1024,
+        "expectedHold": 1024,
+        "falseConstants": 613,
+        "forceHits": 1034,
+        "hits": 2087,
+        "inconsistentOverrides": 368,
+        "matchedFlip": 411,
+        "matchedHold": 656,
+        "ordinaryHits": 1053,
+        "perfect": 0,
+        "wrongOverrides": 323
+      },
+      "triangle": {
+        "bothCorrect": 754,
+        "correctOverrides": 550,
+        "expectedFlip": 1024,
+        "expectedHold": 1024,
+        "falseConstants": 655,
+        "forceHits": 1421,
+        "hits": 2484,
+        "inconsistentOverrides": 321,
+        "matchedFlip": 369,
+        "matchedHold": 703,
+        "ordinaryHits": 1063,
+        "perfect": 0,
+        "wrongOverrides": 153
+      }
+    },
+    "backgrounds": 256,
+    "comparisons": {
+      "direct0": {
+        "bothCorrectDelta": -98,
+        "delta": -189,
+        "fixed": 474,
+        "lost": 663,
+        "perfectDelta": 0,
+        "worstLeaveOneOut": -194
+      },
+      "direct0Bit": {
+        "bothCorrectDelta": -53,
+        "delta": -64,
+        "fixed": 638,
+        "lost": 702,
+        "perfectDelta": -2,
+        "worstLeaveOneOut": -69
+      },
+      "direct2": {
+        "bothCorrectDelta": 8,
+        "delta": -9,
+        "fixed": 726,
+        "lost": 735,
+        "perfectDelta": 0,
+        "worstLeaveOneOut": -16
+      },
+      "direct2Bit": {
+        "bothCorrectDelta": 45,
+        "delta": 76,
+        "fixed": 814,
+        "lost": 738,
+        "perfectDelta": -3,
+        "worstLeaveOneOut": 70
+      },
+      "kernel": {
+        "bothCorrectDelta": -25,
+        "delta": -66,
+        "fixed": 652,
+        "lost": 718,
+        "perfectDelta": 0,
+        "worstLeaveOneOut": -74
+      },
+      "raw": {
+        "bothCorrectDelta": -257,
+        "delta": -428,
+        "fixed": 515,
+        "lost": 943,
+        "perfectDelta": 0,
+        "worstLeaveOneOut": -433
+      },
+      "rawBit": {
+        "bothCorrectDelta": -313,
+        "delta": -446,
+        "fixed": 567,
+        "lost": 1013,
+        "perfectDelta": -22,
+        "worstLeaveOneOut": -450
+      },
+      "removed": {
+        "bothCorrectDelta": 242,
+        "delta": 436,
+        "fixed": 975,
+        "lost": 539,
+        "perfectDelta": 0,
+        "worstLeaveOneOut": 429
+      },
+      "reversed": {
+        "bothCorrectDelta": 201,
+        "delta": 397,
+        "fixed": 633,
+        "lost": 236,
+        "perfectDelta": 0,
+        "worstLeaveOneOut": 389
+      },
+      "triangle": {
+        "bothCorrectDelta": 0,
+        "delta": 0,
+        "fixed": 0,
+        "lost": 0,
+        "perfectDelta": 0,
+        "worstLeaveOneOut": 0
+      }
+    },
+    "forceRows": 2048,
+    "ordinaryRows": 2048,
+    "pairs": 2048,
+    "rows": 4096
+  }
+}

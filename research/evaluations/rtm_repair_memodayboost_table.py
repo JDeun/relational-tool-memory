@@ -1,0 +1,148 @@
+"""Bilingual questions about a fictional spreadsheet and table automation service."""
+
+ROWS = (
+    (
+        (
+            "Can I import a tab-separated file?",
+            "Can the importer use the first line as column names?",
+            "The importer accepts tabs and commas as delimiters. The first row can supply headers.",
+            "The importer accepts tabs and commas as delimiters. The first row always becomes a data record.",
+            "The importer accepts only commas as delimiters. The first row can supply headers.",
+            "The importer accepts only commas as delimiters. The first row always becomes a data record.",
+        ),
+        (
+            "탭으로 구분된 파일을 불러올 수 있나요?",
+            "가져올 때 첫 줄을 열 이름으로 쓸 수 있나요?",
+            "구분자로 탭과 쉼표를 지원합니다. 첫 행을 머리글로 지정할 수 있습니다.",
+            "구분자로 탭과 쉼표를 지원합니다. 첫 행은 항상 데이터로 처리합니다.",
+            "구분자는 쉼표만 지원합니다. 첫 행을 머리글로 지정할 수 있습니다.",
+            "구분자는 쉼표만 지원합니다. 첫 행은 항상 데이터로 처리합니다.",
+        ),
+    ),
+    (
+        (
+            "Can I save six filtered views of one table?",
+            "Are new views private by default?",
+            "Only the creator sees a new view initially. Each table holds up to eight saved views.",
+            "Everyone on the team sees a new view immediately. Each table holds up to eight saved views.",
+            "Only the creator sees a new view initially. Each table holds up to four saved views.",
+            "Everyone on the team sees a new view immediately. Each table holds up to four saved views.",
+        ),
+        (
+            "한 표에 필터를 적용한 보기를 여섯 개 저장할 수 있나요?",
+            "새 보기는 기본적으로 비공개인가요?",
+            "새로 만든 보기는 작성자에게만 표시됩니다. 표마다 보기를 여덟 개까지 저장할 수 있습니다.",
+            "새 보기는 즉시 팀 전체에 공개됩니다. 표마다 보기를 여덟 개까지 저장할 수 있습니다.",
+            "새로 만든 보기는 작성자에게만 표시됩니다. 표마다 보기를 네 개까지 저장할 수 있습니다.",
+            "새 보기는 즉시 팀 전체에 공개됩니다. 표마다 보기를 네 개까지 저장할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Does a PDF export include hidden columns?",
+            "Can I print the header on every page of the PDF?",
+            "The PDF contains all columns, including hidden ones. Headers can repeat on each page.",
+            "The PDF contains all columns, including hidden ones. Headers appear on the first page only.",
+            "The PDF contains visible columns only. Headers can repeat on each page.",
+            "The PDF contains visible columns only. Headers appear on the first page only.",
+        ),
+        (
+            "PDF로 내보내면 숨긴 열도 포함되나요?",
+            "PDF의 모든 페이지에 머리글을 인쇄할 수 있나요?",
+            "숨긴 열까지 모두 PDF에 넣습니다. 쪽마다 머리글을 반복할 수 있습니다.",
+            "숨긴 열까지 모두 PDF에 넣습니다. 머리글은 첫 쪽에만 표시됩니다.",
+            "화면에 보이는 열만 PDF에 넣습니다. 쪽마다 머리글을 반복할 수 있습니다.",
+            "화면에 보이는 열만 PDF에 넣습니다. 머리글은 첫 쪽에만 표시됩니다.",
+        ),
+    ),
+    (
+        (
+            "Can the API append 150 rows in one request?",
+            "If one row is invalid, will the API reject the whole batch?",
+            "One invalid row cancels the entire batch. The append limit is 200 rows per call.",
+            "Valid rows are saved even if another row is invalid. The append limit is 200 rows per call.",
+            "One invalid row cancels the entire batch. The append limit is 100 rows per call.",
+            "Valid rows are saved even if another row is invalid. The append limit is 100 rows per call.",
+        ),
+        (
+            "API 요청 한 번으로 150행을 추가할 수 있나요?",
+            "한 행에 오류가 있으면 API가 일괄 요청 전체를 거부하나요?",
+            "한 행이라도 잘못되면 일괄 처리가 취소됩니다. 한 번에 200행까지 추가할 수 있습니다.",
+            "오류가 있는 행을 빼고 나머지는 저장합니다. 한 번에 200행까지 추가할 수 있습니다.",
+            "한 행이라도 잘못되면 일괄 처리가 취소됩니다. 한 번에 100행까지 추가할 수 있습니다.",
+            "오류가 있는 행을 빼고 나머지는 저장합니다. 한 번에 100행까지 추가할 수 있습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I check for duplicates using two columns together?",
+            "Can I keep the last occurrence of each duplicate?",
+            "A matching key can combine several columns. The cleanup tool lets you retain the first or last match.",
+            "A matching key can combine several columns. The cleanup tool always retains the first match.",
+            "Matching uses a single column only. The cleanup tool lets you retain the first or last match.",
+            "Matching uses a single column only. The cleanup tool always retains the first match.",
+        ),
+        (
+            "두 열을 묶어서 중복 여부를 확인할 수 있나요?",
+            "중복된 항목 중 마지막 것을 남길 수 있나요?",
+            "여러 열을 조합해 중복을 판별합니다. 정리할 때 처음 항목과 마지막 항목 중 하나를 선택합니다.",
+            "여러 열을 조합해 중복을 판별합니다. 정리할 때 항상 처음 항목을 남깁니다.",
+            "중복 검사 기준은 한 열로 제한됩니다. 정리할 때 처음 항목과 마지막 항목 중 하나를 선택합니다.",
+            "중복 검사 기준은 한 열로 제한됩니다. 정리할 때 항상 처음 항목을 남깁니다.",
+        ),
+    ),
+    (
+        (
+            "Can I schedule a refresh every 20 minutes?",
+            "Will the owner receive an email if a refresh fails?",
+            "Refresh errors trigger an email to the owner. Any interval of at least 15 minutes is allowed.",
+            "Refresh errors appear only in the activity log. Any interval of at least 15 minutes is allowed.",
+            "Refresh errors trigger an email to the owner. The shortest interval is 30 minutes.",
+            "Refresh errors appear only in the activity log. The shortest interval is 30 minutes.",
+        ),
+        (
+            "20분 간격으로 새로고침을 예약할 수 있나요?",
+            "새로고침에 실패하면 소유자에게 이메일이 가나요?",
+            "오류가 생기면 소유자에게 메일을 보냅니다. 15분 이상이면 원하는 주기를 지정할 수 있습니다.",
+            "오류는 활동 기록에만 남습니다. 15분 이상이면 원하는 주기를 지정할 수 있습니다.",
+            "오류가 생기면 소유자에게 메일을 보냅니다. 가장 짧은 주기는 30분입니다.",
+            "오류는 활동 기록에만 남습니다. 가장 짧은 주기는 30분입니다.",
+        ),
+    ),
+    (
+        (
+            "Does copying a sheet preserve its formulas?",
+            "Are cell comments copied to the new sheet?",
+            "The duplicate keeps the original formulas. Comments travel with their cells.",
+            "The duplicate keeps the original formulas. Comments stay on the source sheet alone.",
+            "The duplicate replaces formulas with their current values. Comments travel with their cells.",
+            "The duplicate replaces formulas with their current values. Comments stay on the source sheet alone.",
+        ),
+        (
+            "시트를 복제하면 수식이 그대로 남나요?",
+            "셀에 달린 댓글도 새 시트에 복사되나요?",
+            "복제본에서도 원래 수식이 유지됩니다. 댓글은 셀과 함께 복사됩니다.",
+            "복제본에서도 원래 수식이 유지됩니다. 댓글은 원본 시트에만 남습니다.",
+            "복제본에서는 수식이 현재 계산값으로 바뀝니다. 댓글은 셀과 함께 복사됩니다.",
+            "복제본에서는 수식이 현재 계산값으로 바뀝니다. 댓글은 원본 시트에만 남습니다.",
+        ),
+    ),
+    (
+        (
+            "Can I restore a deleted table after twelve days?",
+            "Does restoring a table bring back its charts?",
+            "Recovery includes the linked charts. Deleted tables remain recoverable for three weeks.",
+            "Recovery excludes the linked charts. Deleted tables remain recoverable for three weeks.",
+            "Recovery includes the linked charts. Deleted tables remain recoverable for seven days.",
+            "Recovery excludes the linked charts. Deleted tables remain recoverable for seven days.",
+        ),
+        (
+            "표를 삭제한 지 열이틀이 지나도 복구할 수 있나요?",
+            "표를 복구할 때 연결된 차트도 돌아오나요?",
+            "연결된 차트도 함께 복원합니다. 삭제 후 3주 동안 표를 되살릴 수 있습니다.",
+            "연결된 차트는 복원 대상에서 제외됩니다. 삭제 후 3주 동안 표를 되살릴 수 있습니다.",
+            "연결된 차트도 함께 복원합니다. 삭제 후 7일 동안 표를 되살릴 수 있습니다.",
+            "연결된 차트는 복원 대상에서 제외됩니다. 삭제 후 7일 동안 표를 되살릴 수 있습니다.",
+        ),
+    ),
+)

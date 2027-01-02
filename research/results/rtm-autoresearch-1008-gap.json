@@ -1,0 +1,176 @@
+{
+  "forecasts": "014e89641c7b8120925cfaa1d5c8381c738bcfdaea749d600227ce13872a1f89",
+  "heldTargets": 8192,
+  "newTargets": 0,
+  "run": 1008,
+  "vs": {
+    "apply": {
+      "all": {
+        "common": -8.216139957687563e-05,
+        "gain": -5.217077103439703e-05,
+        "gap": 2.999062854247858e-05,
+        "pairs": 4096,
+        "sameContribution": -1.816785263574181e-05,
+        "unequal": 450,
+        "unequalContribution": 4.815848117822039e-05
+      },
+      "before": {
+        "common": 0.00013965014632834777,
+        "gain": 0.00013965014632834777,
+        "gap": 0.0,
+        "pairs": 1310,
+        "sameContribution": 0.0,
+        "unequal": 0,
+        "unequalContribution": 0.0
+      },
+      "changed": {
+        "common": 0.00027971160225836084,
+        "gain": 0.0005436341758360384,
+        "gap": 0.0002639225735776775,
+        "pairs": 887,
+        "sameContribution": 4.1535720245106294e-05,
+        "unequal": 450,
+        "unequalContribution": 0.00022238685333257128
+      },
+      "hidden": {
+        "common": 9.202982022849122e-05,
+        "gain": 9.202982022849122e-05,
+        "gap": 0.0,
+        "pairs": 425,
+        "sameContribution": 0.0,
+        "unequal": 218,
+        "unequalContribution": 0.0
+      },
+      "returned": {
+        "common": -0.0004042016722275852,
+        "gain": -0.0004627891963210069,
+        "gap": -5.858752409342166e-05,
+        "pairs": 1899,
+        "sameContribution": -5.858752409342166e-05,
+        "unequal": 0,
+        "unequalContribution": 0.0
+      },
+      "revealed": {
+        "common": 0.0004523625922209033,
+        "gain": 0.0009590710830507734,
+        "gap": 0.00050670849082987,
+        "pairs": 462,
+        "sameContribution": 7.974498670434911e-05,
+        "unequal": 232,
+        "unequalContribution": 0.00042696350412552104
+      }
+    },
+    "ignore": {
+      "all": {
+        "common": 0.00485633542878237,
+        "gain": 0.005119945777330489,
+        "gap": 0.00026361034854811914,
+        "pairs": 4096,
+        "sameContribution": 4.390422700719549e-05,
+        "unequal": 450,
+        "unequalContribution": 0.00021970612154092371
+      },
+      "before": {
+        "common": 0.01082000113189671,
+        "gain": 0.01082000113189671,
+        "gap": 0.0,
+        "pairs": 1310,
+        "sameContribution": 0.0,
+        "unequal": 0,
+        "unequalContribution": 0.0
+      },
+      "changed": {
+        "common": -0.002071336490200493,
+        "gain": -0.001433914845831998,
+        "gap": 0.0006374216443684948,
+        "pairs": 887,
+        "sameContribution": -0.00037714010741462075,
+        "unequal": 450,
+        "unequalContribution": 0.0010145617517831156
+      },
+      "hidden": {
+        "common": -0.003545878574627205,
+        "gain": -0.0035458785746272053,
+        "gap": 0.0,
+        "pairs": 425,
+        "sameContribution": 0.0,
+        "unequal": 218,
+        "unequalContribution": 0.0
+      },
+      "returned": {
+        "common": 0.003978211637870319,
+        "gain": 0.004249067345662968,
+        "gap": 0.00027085570779264944,
+        "pairs": 1899,
+        "sameContribution": 0.00027085570779264944,
+        "unequal": 0,
+        "unequalContribution": 0.0
+      },
+      "revealed": {
+        "common": -0.000714885438509254,
+        "gain": 0.0005089089306570987,
+        "gap": 0.0012237943691663525,
+        "pairs": 462,
+        "sameContribution": -0.0007240763534129191,
+        "unequal": 232,
+        "unequalContribution": 0.0019478707225792718
+      }
+    },
+    "soft": {
+      "all": {
+        "common": 3.231697754174597e-05,
+        "gain": 3.8755075401169884e-05,
+        "gap": 6.438097859423915e-06,
+        "pairs": 4096,
+        "sameContribution": -7.997439302102978e-06,
+        "unequal": 450,
+        "unequalContribution": 1.4435537161526895e-05
+      },
+      "before": {
+        "common": 0.00017981369611347794,
+        "gain": 0.00017981369611347794,
+        "gap": 0.0,
+        "pairs": 1310,
+        "sameContribution": 0.0,
+        "unequal": 0,
+        "unequalContribution": 0.0
+      },
+      "changed": {
+        "common": 1.5258572897674748e-06,
+        "gain": 7.239456647309669e-05,
+        "gap": 7.086870918332926e-05,
+        "pairs": 887,
+        "sameContribution": 4.208100148814988e-06,
+        "unequal": 450,
+        "unequalContribution": 6.666060903451427e-05
+      },
+      "hidden": {
+        "common": -0.0002420536367390705,
+        "gain": -0.00024205363673907007,
+        "gap": 0.0,
+        "pairs": 425,
+        "sameContribution": 0.0,
+        "unequal": 218,
+        "unequalContribution": 0.0
+      },
+      "returned": {
+        "common": -5.504951938582846e-05,
+        "gain": -7.426494656508737e-05,
+        "gap": -1.921542717925892e-05,
+        "pairs": 1899,
+        "sameContribution": -1.921542717925892e-05,
+        "unequal": 0,
+        "unequalContribution": 0.0
+      },
+      "revealed": {
+        "common": 0.0002255979026626163,
+        "gain": 0.00036165968847563107,
+        "gap": 0.00013606178581301528,
+        "pairs": 462,
+        "sameContribution": 8.079187948049558e-06,
+        "unequal": 232,
+        "unequalContribution": 0.00012798259786496571
+      }
+    }
+  }
+}

@@ -1,0 +1,786 @@
+{
+  "a4": {
+    "bounds": {
+      "recent_only": {
+        "minimum_refinements": 78,
+        "needed_gain": 74.1970045439125,
+        "size": 256
+      },
+      "single": {
+        "minimum_refinements": 1,
+        "needed_gain": 0.46937638443500873,
+        "size": 256
+      }
+    },
+    "regret": {
+      "after": {
+        "acquire": 3.728049088932097,
+        "assign": 0.20987519151444345,
+        "assign_after_check": 0.005219411850051703,
+        "assign_after_skip": 0.20465577966439175,
+        "excess_count": 6,
+        "excess_loss": 0.751440738957045,
+        "missed_count": 19,
+        "missed_loss": 2.909010563179943,
+        "other_loss": 0.06759778679510964,
+        "value": 689.822621022405
+      },
+      "inside": {
+        "acquire": 3.728049088932097,
+        "assign": 0.20987519151444345,
+        "assign_after_check": 0.005219411850051703,
+        "assign_after_skip": 0.20465577966439175,
+        "excess_count": 6,
+        "excess_loss": 0.751440738957045,
+        "missed_count": 19,
+        "missed_loss": 2.909010563179943,
+        "other_loss": 0.06759778679510964,
+        "value": 689.822621022405
+      },
+      "mixture": {
+        "acquire": 3.92628552543041,
+        "assign": 0.20755612660633926,
+        "assign_after_check": 0.002900346941947518,
+        "assign_after_skip": 0.20465577966439175,
+        "excess_count": 6,
+        "excess_loss": 0.751440738957045,
+        "missed_count": 21,
+        "missed_loss": 3.1394552207452255,
+        "other_loss": 0.03538956572813978,
+        "value": 689.6267036508148
+      },
+      "no_read": {
+        "acquire": 3.2861651803937786,
+        "assign": 0.20987519151444323,
+        "assign_after_check": 0.005219411850051259,
+        "assign_after_skip": 0.20465577966439197,
+        "excess_count": 5,
+        "excess_loss": 0.341138998629952,
+        "missed_count": 19,
+        "missed_loss": 2.909010563179943,
+        "other_loss": 0.036015618583884024,
+        "value": 690.2645049309433
+      },
+      "off": {
+        "acquire": 3.891316027128268,
+        "assign": 0.209875191514443,
+        "assign_after_check": 0.005219411850051259,
+        "assign_after_skip": 0.20465577966439175,
+        "excess_count": 6,
+        "excess_loss": 0.751440738957045,
+        "missed_count": 20,
+        "missed_loss": 3.1038596695873393,
+        "other_loss": 0.036015618583884024,
+        "value": 689.6593540842089
+      },
+      "recent_only": {
+        "acquire": 20.148112223393525,
+        "assign": 57.98681660096551,
+        "assign_after_check": 23.26554244237766,
+        "assign_after_skip": 34.72127415858785,
+        "excess_count": 36,
+        "excess_loss": 9.058956856932085,
+        "missed_count": 8,
+        "missed_loss": 2.0260140674276297,
+        "other_loss": 9.063141299033811,
+        "value": 615.6256164784925
+      },
+      "single": {
+        "acquire": 4.314040929412959,
+        "assign": 0.09325973546864796,
+        "assign_after_check": 0.09304476073683254,
+        "assign_after_skip": 0.00021497473181542048,
+        "excess_count": 13,
+        "excess_loss": 2.5573953204543094,
+        "missed_count": 19,
+        "missed_loss": 1.711249611961174,
+        "other_loss": 0.04539599699747576,
+        "value": 689.35324463797
+      },
+      "target_prior": {
+        "acquire": 0.0,
+        "assign": -1.3322676295501878e-15,
+        "assign_after_check": 1.7763568394002505e-15,
+        "assign_after_skip": -3.1086244689504383e-15,
+        "excess_count": 0,
+        "excess_loss": 0.0,
+        "missed_count": 0,
+        "missed_loss": 0.0,
+        "other_loss": 0.0,
+        "value": 693.7605453028514
+      }
+    }
+  },
+  "a4-a5-b4-b5": {
+    "bounds": {
+      "recent_only": {
+        "minimum_refinements": 362,
+        "needed_gain": 334.34801240475963,
+        "size": 1024
+      },
+      "single": {
+        "minimum_refinements": 18,
+        "needed_gain": 8.508809982717139,
+        "size": 1024
+      }
+    },
+    "regret": {
+      "after": {
+        "acquire": 9.35992278565659,
+        "assign": 2.2988895123657955,
+        "assign_after_check": 0.1136673233550407,
+        "assign_after_skip": 2.185222189010755,
+        "excess_count": 16,
+        "excess_loss": 1.4614859574452024,
+        "missed_count": 57,
+        "missed_loss": 6.998757174542002,
+        "other_loss": 0.8996796536693875,
+        "value": 2493.4320290141086
+      },
+      "inside": {
+        "acquire": 9.148869645428912,
+        "assign": 2.298870305795037,
+        "assign_after_check": 0.11366738542338872,
+        "assign_after_skip": 2.185202920371648,
+        "excess_count": 16,
+        "excess_loss": 1.4614859574452024,
+        "missed_count": 57,
+        "missed_loss": 6.998757174542002,
+        "other_loss": 0.6886265134417077,
+        "value": 2493.6431013609067
+      },
+      "mixture": {
+        "acquire": 9.645280668653497,
+        "assign": 1.98325781979015,
+        "assign_after_check": 0.09864403136829103,
+        "assign_after_skip": 1.8846137884218588,
+        "excess_count": 14,
+        "excess_loss": 1.3848236049184337,
+        "missed_count": 61,
+        "missed_loss": 7.369130887237928,
+        "other_loss": 0.891326176497136,
+        "value": 2493.4623028236874
+      },
+      "no_read": {
+        "acquire": 8.759848185641683,
+        "assign": 2.2986766514146906,
+        "assign_after_check": 0.11347445284120905,
+        "assign_after_skip": 2.1852021985734815,
+        "excess_count": 16,
+        "excess_loss": 1.064329622776176,
+        "missed_count": 57,
+        "missed_loss": 6.998757174542002,
+        "other_loss": 0.6967613883235059,
+        "value": 2494.0323164750744
+      },
+      "off": {
+        "acquire": 9.543707185247325,
+        "assign": 2.298655017981478,
+        "assign_after_check": 0.11345281940799756,
+        "assign_after_skip": 2.1852021985734806,
+        "excess_count": 17,
+        "excess_loss": 1.512967279276368,
+        "missed_count": 57,
+        "missed_loss": 7.138787676618076,
+        "other_loss": 0.8919522293528802,
+        "value": 2493.248479108902
+      },
+      "recent_only": {
+        "acquire": 91.50239038644506,
+        "assign": 254.29336196953867,
+        "assign_after_check": 108.13747596614819,
+        "assign_after_skip": 146.1558860033905,
+        "excess_count": 138,
+        "excess_loss": 32.5012620097143,
+        "missed_count": 43,
+        "missed_loss": 9.822785595296782,
+        "other_loss": 49.17834278143399,
+        "value": 2159.295088956147
+      },
+      "single": {
+        "acquire": 15.014969777421552,
+        "assign": 4.9415801565196835,
+        "assign_after_check": 2.0902072343784535,
+        "assign_after_skip": 2.85137292214123,
+        "excess_count": 47,
+        "excess_loss": 8.13994818347971,
+        "missed_count": 55,
+        "missed_loss": 4.764641827996923,
+        "other_loss": 2.110379765944918,
+        "value": 2485.1342913781896
+      },
+      "target_prior": {
+        "acquire": 1.1102230246251565e-15,
+        "assign": 6.106226635438361e-15,
+        "assign_after_check": 1.0769163338864018e-14,
+        "assign_after_skip": -4.6629367034256575e-15,
+        "excess_count": 0,
+        "excess_loss": 0.0,
+        "missed_count": 0,
+        "missed_loss": 0.0,
+        "other_loss": 1.1102230246251565e-15,
+        "value": 2505.0908413121306
+      }
+    }
+  },
+  "a4-b4": {
+    "bounds": {
+      "recent_only": {
+        "minimum_refinements": 157,
+        "needed_gain": 153.4698306839507,
+        "size": 512
+      },
+      "single": {
+        "minimum_refinements": 6,
+        "needed_gain": 2.8193074628484283,
+        "size": 512
+      }
+    },
+    "regret": {
+      "after": {
+        "acquire": 5.72062784126549,
+        "assign": 1.435670991279933,
+        "assign_after_check": 0.01699164100792183,
+        "assign_after_skip": 1.4186793502720112,
+        "excess_count": 10,
+        "excess_loss": 0.9737062893556647,
+        "missed_count": 37,
+        "missed_loss": 4.557855353035892,
+        "other_loss": 0.18906619887393372,
+        "value": 1377.064230006635
+      },
+      "inside": {
+        "acquire": 5.72062784126549,
+        "assign": 1.435670991279933,
+        "assign_after_check": 0.01699164100792183,
+        "assign_after_skip": 1.4186793502720112,
+        "excess_count": 10,
+        "excess_loss": 0.9737062893556647,
+        "missed_count": 37,
+        "missed_loss": 4.557855353035892,
+        "other_loss": 0.18906619887393372,
+        "value": 1377.064230006635
+      },
+      "mixture": {
+        "acquire": 5.84970235399788,
+        "assign": 1.1325489502048145,
+        "assign_after_check": 0.014458010084426931,
+        "assign_after_skip": 1.1180909401203876,
+        "excess_count": 9,
+        "excess_loss": 0.904544365589742,
+        "missed_count": 39,
+        "missed_loss": 4.788300010601175,
+        "other_loss": 0.15685797780696387,
+        "value": 1377.2382775349777
+      },
+      "no_read": {
+        "acquire": 5.2787439327271715,
+        "assign": 1.4354564252645416,
+        "assign_after_check": 0.016777074992530228,
+        "assign_after_skip": 1.4186793502720114,
+        "excess_count": 9,
+        "excess_loss": 0.5634045490285717,
+        "missed_count": 37,
+        "missed_loss": 4.557855353035892,
+        "other_loss": 0.1574840306627081,
+        "value": 1377.5063284811886
+      },
+      "off": {
+        "acquire": 5.929731124395605,
+        "assign": 1.4354564252645419,
+        "assign_after_check": 0.01677707499253067,
+        "assign_after_skip": 1.4186793502720112,
+        "excess_count": 11,
+        "excess_loss": 1.0195426342896097,
+        "missed_count": 38,
+        "missed_loss": 4.752704459443288,
+        "other_loss": 0.1574840306627081,
+        "value": 1376.8553412895203
+      },
+      "recent_only": {
+        "acquire": 41.86545553596103,
+        "assign": 118.76067398053522,
+        "assign_after_check": 45.33199699466399,
+        "assign_after_skip": 73.42867698587122,
+        "excess_count": 75,
+        "excess_loss": 18.661583665528823,
+        "missed_count": 16,
+        "missed_loss": 3.348243425525852,
+        "other_loss": 19.85562844490636,
+        "value": 1223.5943993226842
+      },
+      "single": {
+        "acquire": 8.886985285450699,
+        "assign": 1.0886210099432907,
+        "assign_after_check": 0.3645532645924465,
+        "assign_after_skip": 0.7240677453508442,
+        "excess_count": 32,
+        "excess_loss": 5.966177331281192,
+        "missed_count": 38,
+        "missed_loss": 2.823451456731182,
+        "other_loss": 0.09735649743832431,
+        "value": 1374.2449225437865
+      },
+      "target_prior": {
+        "acquire": 0.0,
+        "assign": 4.440892098500626e-16,
+        "assign_after_check": 2.220446049250313e-15,
+        "assign_after_skip": -1.7763568394002505e-15,
+        "excess_count": 0,
+        "excess_loss": 0.0,
+        "missed_count": 0,
+        "missed_loss": 0.0,
+        "other_loss": 0.0,
+        "value": 1384.2205288391804
+      }
+    }
+  },
+  "a5": {
+    "bounds": {
+      "recent_only": {
+        "minimum_refinements": 104,
+        "needed_gain": 87.71895996285195,
+        "size": 256
+      },
+      "single": {
+        "minimum_refinements": 10,
+        "needed_gain": 3.84362082648056,
+        "size": 256
+      }
+    },
+    "regret": {
+      "after": {
+        "acquire": 1.6969373895837527,
+        "assign": 0.4441724679388587,
+        "assign_after_check": 0.002200499074411999,
+        "assign_after_skip": 0.4419719688644467,
+        "excess_count": 2,
+        "excess_loss": 0.19631724507007342,
+        "missed_count": 14,
+        "missed_loss": 1.0914645792169704,
+        "other_loss": 0.40915556529670905,
+        "value": 555.1898760976466
+      },
+      "inside": {
+        "acquire": 1.485884249356073,
+        "assign": 0.44415326136809974,
+        "assign_after_check": 0.002200561142760016,
+        "assign_after_skip": 0.4419527002253397,
+        "excess_count": 2,
+        "excess_loss": 0.19631724507007342,
+        "missed_count": 14,
+        "missed_loss": 1.0914645792169704,
+        "other_loss": 0.1981024250690292,
+        "value": 555.400948444445
+      },
+      "mixture": {
+        "acquire": 1.6690549689345577,
+        "assign": 0.44415247750158493,
+        "assign_after_check": 0.0022004990744108888,
+        "assign_after_skip": 0.44195197842717404,
+        "excess_count": 2,
+        "excess_loss": 0.19631724507007342,
+        "missed_count": 14,
+        "missed_loss": 1.0914645792169704,
+        "other_loss": 0.38127314464751405,
+        "value": 555.2177785087331
+      },
+      "no_read": {
+        "acquire": 1.4738641279051836,
+        "assign": 0.4441717193407225,
+        "assign_after_check": 0.0022197409135484847,
+        "assign_after_skip": 0.44195197842717404,
+        "excess_count": 2,
+        "excess_loss": 0.19631724507007342,
+        "missed_count": 14,
+        "missed_loss": 1.0914645792169704,
+        "other_loss": 0.1860823036181397,
+        "value": 555.4129501079233
+      },
+      "off": {
+        "acquire": 1.6142363646032365,
+        "assign": 0.4441525395699323,
+        "assign_after_check": 0.0022005611427591276,
+        "assign_after_skip": 0.44195197842717315,
+        "excess_count": 2,
+        "excess_loss": 0.19631724507007342,
+        "missed_count": 13,
+        "missed_loss": 1.036645974885649,
+        "other_loss": 0.38127314464751405,
+        "value": 555.2725970509961
+      },
+      "recent_only": {
+        "acquire": 23.66356192379225,
+        "assign": 65.98543554978386,
+        "assign_after_check": 30.547377040110685,
+        "assign_after_skip": 35.43805850967318,
+        "excess_count": 29,
+        "excess_loss": 6.859795380639781,
+        "missed_count": 15,
+        "missed_loss": 3.125608729222811,
+        "other_loss": 13.678157813929664,
+        "value": 467.68198848159307
+      },
+      "single": {
+        "acquire": 2.8795629815074313,
+        "assign": 2.8940953556972513,
+        "assign_after_check": 1.650551323444972,
+        "assign_after_skip": 1.2435440322522795,
+        "excess_count": 5,
+        "excess_loss": 1.0730133963090978,
+        "missed_count": 10,
+        "missed_loss": 1.22810290212252,
+        "other_loss": 0.5784466830758135,
+        "value": 551.5573276179645
+      },
+      "target_prior": {
+        "acquire": 6.661338147750939e-16,
+        "assign": 4.218847493575595e-15,
+        "assign_after_check": 3.6637359812630166e-15,
+        "assign_after_skip": 5.551115123125783e-16,
+        "excess_count": 0,
+        "excess_loss": 0.0,
+        "missed_count": 0,
+        "missed_loss": 0.0,
+        "other_loss": 6.661338147750939e-16,
+        "value": 557.3309859551691
+      }
+    }
+  },
+  "a5-b5": {
+    "bounds": {
+      "recent_only": {
+        "minimum_refinements": 206,
+        "needed_gain": 180.87818172080904,
+        "size": 512
+      },
+      "single": {
+        "minimum_refinements": 13,
+        "needed_gain": 5.689502519868938,
+        "size": 512
+      }
+    },
+    "regret": {
+      "after": {
+        "acquire": 3.639294944391101,
+        "assign": 0.8632185210858626,
+        "assign_after_check": 0.09667568234711887,
+        "assign_after_skip": 0.7665428387387437,
+        "excess_count": 6,
+        "excess_loss": 0.48777966808953765,
+        "missed_count": 20,
+        "missed_loss": 2.4409018215061096,
+        "other_loss": 0.7106134547954538,
+        "value": 1116.3677990074734
+      },
+      "inside": {
+        "acquire": 3.428241804163421,
+        "assign": 0.8631993145151037,
+        "assign_after_check": 0.09667574441546689,
+        "assign_after_skip": 0.7665235700996368,
+        "excess_count": 6,
+        "excess_loss": 0.48777966808953765,
+        "missed_count": 20,
+        "missed_loss": 2.4409018215061096,
+        "other_loss": 0.49956031456777394,
+        "value": 1116.578871354272
+      },
+      "mixture": {
+        "acquire": 3.795578314655617,
+        "assign": 0.8507088695853354,
+        "assign_after_check": 0.0841860212838641,
+        "assign_after_skip": 0.7665228483014713,
+        "excess_count": 5,
+        "excess_loss": 0.48027923932869165,
+        "missed_count": 22,
+        "missed_loss": 2.580830876636753,
+        "other_loss": 0.7344681986901721,
+        "value": 1116.2240252887095
+      },
+      "no_read": {
+        "acquire": 3.4811042529145113,
+        "assign": 0.863220226150149,
+        "assign_after_check": 0.09669737784867882,
+        "assign_after_skip": 0.7665228483014702,
+        "excess_count": 7,
+        "excess_loss": 0.5009250737476043,
+        "missed_count": 20,
+        "missed_loss": 2.4409018215061096,
+        "other_loss": 0.5392773576607978,
+        "value": 1116.5259879938858
+      },
+      "off": {
+        "acquire": 3.6139760608517184,
+        "assign": 0.8631985927169364,
+        "assign_after_check": 0.09667574441546689,
+        "assign_after_skip": 0.7665228483014696,
+        "excess_count": 6,
+        "excess_loss": 0.4934246449867583,
+        "missed_count": 19,
+        "missed_loss": 2.3860832171747877,
+        "other_loss": 0.7344681986901721,
+        "value": 1116.3931378193818
+      },
+      "recent_only": {
+        "acquire": 49.63693485048403,
+        "assign": 135.53268798900345,
+        "assign_after_check": 62.805478971484206,
+        "assign_after_skip": 72.72720901751924,
+        "excess_count": 63,
+        "excess_loss": 13.83967834418548,
+        "missed_count": 27,
+        "missed_loss": 6.474542169770931,
+        "other_loss": 29.322714336527632,
+        "value": 935.700689633463
+      },
+      "single": {
+        "acquire": 6.127984491970853,
+        "assign": 3.8529591465763926,
+        "assign_after_check": 1.725653969786007,
+        "assign_after_skip": 2.127305176790386,
+        "excess_count": 15,
+        "excess_loss": 2.173770852198519,
+        "missed_count": 17,
+        "missed_loss": 1.9411903712657406,
+        "other_loss": 2.0130232685065934,
+        "value": 1110.889368834403
+      },
+      "target_prior": {
+        "acquire": 1.1102230246251565e-15,
+        "assign": 5.662137425588298e-15,
+        "assign_after_check": 8.548717289613705e-15,
+        "assign_after_skip": -2.886579864025407e-15,
+        "excess_count": 0,
+        "excess_loss": 0.0,
+        "missed_count": 0,
+        "missed_loss": 0.0,
+        "other_loss": 1.1102230246251565e-15,
+        "value": 1120.8703124729504
+      }
+    }
+  },
+  "b4": {
+    "bounds": {
+      "recent_only": {
+        "minimum_refinements": 80,
+        "needed_gain": 79.2728261400382,
+        "size": 256
+      },
+      "single": {
+        "minimum_refinements": 6,
+        "needed_gain": 2.3499310784134195,
+        "size": 256
+      }
+    },
+    "regret": {
+      "after": {
+        "acquire": 1.9925787523333927,
+        "assign": 1.2257957997654896,
+        "assign_after_check": 0.011772229157870129,
+        "assign_after_skip": 1.2140235706076195,
+        "excess_count": 4,
+        "excess_loss": 0.22226555039861973,
+        "missed_count": 18,
+        "missed_loss": 1.6488447898559488,
+        "other_loss": 0.12146841207882408,
+        "value": 687.24160898423
+      },
+      "inside": {
+        "acquire": 1.9925787523333927,
+        "assign": 1.2257957997654896,
+        "assign_after_check": 0.011772229157870129,
+        "assign_after_skip": 1.2140235706076195,
+        "excess_count": 4,
+        "excess_loss": 0.22226555039861973,
+        "missed_count": 18,
+        "missed_loss": 1.6488447898559488,
+        "other_loss": 0.12146841207882408,
+        "value": 687.24160898423
+      },
+      "mixture": {
+        "acquire": 1.92341682856747,
+        "assign": 0.9249928235984752,
+        "assign_after_check": 0.011557663142479413,
+        "assign_after_skip": 0.9134351604559958,
+        "excess_count": 3,
+        "excess_loss": 0.15310362663269705,
+        "missed_count": 18,
+        "missed_loss": 1.6488447898559488,
+        "other_loss": 0.12146841207882408,
+        "value": 687.6115738841629
+      },
+      "no_read": {
+        "acquire": 1.9925787523333927,
+        "assign": 1.2255812337500984,
+        "assign_after_check": 0.011557663142478969,
+        "assign_after_skip": 1.2140235706076195,
+        "excess_count": 4,
+        "excess_loss": 0.22226555039861973,
+        "missed_count": 18,
+        "missed_loss": 1.6488447898559488,
+        "other_loss": 0.12146841207882408,
+        "value": 687.2418235502454
+      },
+      "off": {
+        "acquire": 2.038415097267338,
+        "assign": 1.2255812337500989,
+        "assign_after_check": 0.011557663142479413,
+        "assign_after_skip": 1.2140235706076195,
+        "excess_count": 5,
+        "excess_loss": 0.2681018953325647,
+        "missed_count": 18,
+        "missed_loss": 1.6488447898559488,
+        "other_loss": 0.12146841207882408,
+        "value": 687.1959872053114
+      },
+      "recent_only": {
+        "acquire": 21.717343312567507,
+        "assign": 60.7738573795697,
+        "assign_after_check": 22.066454552286327,
+        "assign_after_skip": 38.707402827283374,
+        "excess_count": 39,
+        "excess_loss": 9.602626808596739,
+        "missed_count": 8,
+        "missed_loss": 1.3222293580982223,
+        "other_loss": 10.792487145872547,
+        "value": 607.9687828441918
+      },
+      "single": {
+        "acquire": 4.5729443560377385,
+        "assign": 0.9953612744746427,
+        "assign_after_check": 0.271508503855614,
+        "assign_after_skip": 0.7238527706190288,
+        "excess_count": 19,
+        "excess_loss": 3.4087820108268825,
+        "missed_count": 19,
+        "missed_loss": 1.112201844770008,
+        "other_loss": 0.051960500440848545,
+        "value": 684.8916779058166
+      },
+      "target_prior": {
+        "acquire": 0.0,
+        "assign": 1.7763568394002505e-15,
+        "assign_after_check": 4.440892098500626e-16,
+        "assign_after_skip": 1.3322676295501878e-15,
+        "excess_count": 0,
+        "excess_loss": 0.0,
+        "missed_count": 0,
+        "missed_loss": 0.0,
+        "other_loss": 0.0,
+        "value": 690.459983536329
+      }
+    }
+  },
+  "b5": {
+    "bounds": {
+      "recent_only": {
+        "minimum_refinements": 103,
+        "needed_gain": 93.15922175795697,
+        "size": 256
+      },
+      "single": {
+        "minimum_refinements": 4,
+        "needed_gain": 1.8458816933882645,
+        "size": 256
+      }
+    },
+    "regret": {
+      "after": {
+        "acquire": 1.942357554807348,
+        "assign": 0.41904605314700394,
+        "assign_after_check": 0.09447518327270688,
+        "assign_after_skip": 0.32457086987429706,
+        "excess_count": 4,
+        "excess_loss": 0.29146242301946423,
+        "missed_count": 6,
+        "missed_loss": 1.349437242289139,
+        "other_loss": 0.30145788949874475,
+        "value": 561.1779229098269
+      },
+      "inside": {
+        "acquire": 1.942357554807348,
+        "assign": 0.41904605314700394,
+        "assign_after_check": 0.09447518327270688,
+        "assign_after_skip": 0.32457086987429706,
+        "excess_count": 4,
+        "excess_loss": 0.29146242301946423,
+        "missed_count": 6,
+        "missed_loss": 1.349437242289139,
+        "other_loss": 0.30145788949874475,
+        "value": 561.1779229098269
+      },
+      "mixture": {
+        "acquire": 2.126523345721059,
+        "assign": 0.4065563920837505,
+        "assign_after_check": 0.08198552220945321,
+        "assign_after_skip": 0.3245708698742973,
+        "excess_count": 3,
+        "excess_loss": 0.28396199425861823,
+        "missed_count": 8,
+        "missed_loss": 1.489366297419783,
+        "other_loss": 0.35319505404265805,
+        "value": 561.0062467799764
+      },
+      "no_read": {
+        "acquire": 2.0072401250093277,
+        "assign": 0.4190485068094265,
+        "assign_after_check": 0.09447763693513034,
+        "assign_after_skip": 0.3245708698742962,
+        "excess_count": 5,
+        "excess_loss": 0.3046078286775309,
+        "missed_count": 6,
+        "missed_loss": 1.349437242289139,
+        "other_loss": 0.35319505404265805,
+        "value": 561.1130378859625
+      },
+      "off": {
+        "acquire": 1.999739696248482,
+        "assign": 0.41904605314700416,
+        "assign_after_check": 0.09447518327270776,
+        "assign_after_skip": 0.3245708698742964,
+        "excess_count": 4,
+        "excess_loss": 0.2971073999166849,
+        "missed_count": 6,
+        "missed_loss": 1.349437242289139,
+        "other_loss": 0.35319505404265805,
+        "value": 561.1205407683857
+      },
+      "recent_only": {
+        "acquire": 25.97337292669178,
+        "assign": 69.54725243921959,
+        "assign_after_check": 32.25810193137352,
+        "assign_after_skip": 37.28915050784607,
+        "excess_count": 34,
+        "excess_loss": 6.979882963545699,
+        "missed_count": 12,
+        "missed_loss": 3.3489334405481195,
+        "other_loss": 15.644556522597966,
+        "value": 468.0187011518699
+      },
+      "single": {
+        "acquire": 3.2484215104634218,
+        "assign": 0.9588637908791414,
+        "assign_after_check": 0.07510264634103492,
+        "assign_after_skip": 0.8837611445381065,
+        "excess_count": 10,
+        "excess_loss": 1.100757455889421,
+        "missed_count": 7,
+        "missed_loss": 0.7130874691432205,
+        "other_loss": 1.4345765854307801,
+        "value": 559.3320412164386
+      },
+      "target_prior": {
+        "acquire": 4.440892098500626e-16,
+        "assign": 1.4432899320127035e-15,
+        "assign_after_check": 4.884981308350689e-15,
+        "assign_after_skip": -3.4416913763379853e-15,
+        "excess_count": 0,
+        "excess_loss": 0.0,
+        "missed_count": 0,
+        "missed_loss": 0.0,
+        "other_loss": 4.440892098500626e-16,
+        "value": 563.5393265177812
+      }
+    }
+  }
+}

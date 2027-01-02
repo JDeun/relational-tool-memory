@@ -1,0 +1,160 @@
+{
+  "brier": {
+    "cells": 0.16765982297610088,
+    "cells2": 0.168328968964116,
+    "direct": 0.167626228923004,
+    "ignore": 0.1708716959517481,
+    "inputs2": 0.16772415111710598,
+    "olmo-1b": 0.16770467300256495,
+    "olmo-1b/off": 0.1693278982749576,
+    "oracle": 0.1423970581186889,
+    "qwen-2b": 0.16767274047574646,
+    "qwen-2b/off": 0.1726577093819083,
+    "use": 0.19606654063267007
+  },
+  "evaluation": 2048,
+  "forecasts": {
+    "cells": "bf7ae9b683aa9616e7883368d4a33fead52d888a0a358dde0c5bfcec275003d5",
+    "cells2": "0b402a3ea59d037cd76b14c25801ecc3e58393520624692729b1c7bde2228b9c",
+    "direct": "17c8e26ea2a9b58e6b66dd3ad179a901fa9baa41d20b5b403fa1b52a5a6d5bfb",
+    "ignore": "5c8c6082c382ee2bda7ee2ec75929eb05a9d64628c48ff623fa29c8c8435b5b4",
+    "inputs2": "6862e61d60caa6d200f444cd1cb6217266dacfaa19d49eadb4bb5a1cef456ef7",
+    "olmo-1b": "92d762aff702b03acfbc140adb51ea0b2e737420b44eac48a75d2a1758c3cefd",
+    "olmo-1b/off": "e9c7e36174be55a9f65f06a68896e21289f958ef10067865d03a88b0a991a4aa",
+    "qwen-2b": "da8ba80f6ddd7e59b544f49c302fb31c2efe79c0d7a04fe061dec775e96be60e",
+    "qwen-2b/off": "b8273717b8b39216610ef0c3a9873384ea721d6d1e5a4fc4e3b06911a4e65164",
+    "use": "8e850e6c6f74d0eca76c739a8e3ddfa2307172d2d35d6920c502ef74c1d19e1f"
+  },
+  "input": "423e04fd9c72b9736b7581676bcbabe2b34eea8d393684233e96dff407e0b64d",
+  "newTargets": 0,
+  "proof": {
+    "olmo-1b": {
+      "advance": false,
+      "comparisons": {
+        "cells": {
+          "gain": -4.4850026464060265e-05,
+          "interval": [
+            -8.944439611916971e-05,
+            5.469535450032692e-07
+          ],
+          "novel": -2.7414331861974294e-06,
+          "pass": false
+        },
+        "cells2": {
+          "gain": 0.0006242959615510538,
+          "interval": [
+            0.00012126740880402185,
+            0.001142896436414691
+          ],
+          "novel": 0.0013852611259050403,
+          "pass": false
+        },
+        "direct": {
+          "gain": -7.844407956092815e-05,
+          "interval": [
+            -0.0001752726112920073,
+            2.0451640996325318e-05
+          ],
+          "novel": -5.0972923457432924e-05,
+          "pass": false
+        },
+        "inputs2": {
+          "gain": 1.9478114541053846e-05,
+          "interval": [
+            -3.476312114011766e-05,
+            7.37407473267634e-05
+          ],
+          "novel": 1.8172459551134398e-05,
+          "pass": false
+        },
+        "olmo-1b/off": {
+          "gain": 0.0016232252723926489,
+          "interval": [
+            0.0005720729050601549,
+            0.0026592522916936354
+          ],
+          "novel": 0.0018134569910730626,
+          "pass": false
+        }
+      },
+      "ordinaryPreserved": true,
+      "sha256": "346afb6937f2dcd325d0725f39b502f71b4e291a11fd2ee1566e7413fb9599b6"
+    },
+    "qwen-2b": {
+      "advance": false,
+      "comparisons": {
+        "cells": {
+          "gain": -1.2917499645583528e-05,
+          "interval": [
+            -6.888461137708146e-05,
+            4.346849255613434e-05
+          ],
+          "novel": -5.708255367947431e-05,
+          "pass": false
+        },
+        "cells2": {
+          "gain": 0.0006562284883695306,
+          "interval": [
+            0.00016086671928891436,
+            0.0011574402560901719
+          ],
+          "novel": 0.0013309200054117632,
+          "pass": false
+        },
+        "direct": {
+          "gain": -4.6511552742451394e-05,
+          "interval": [
+            -0.00016380855072020893,
+            7.251111327086815e-05
+          ],
+          "novel": -0.00010531404395070984,
+          "pass": false
+        },
+        "inputs2": {
+          "gain": 5.141064135953058e-05,
+          "interval": [
+            -7.300720710303595e-06,
+            0.00011127474736622375
+          ],
+          "novel": -3.616866094214251e-05,
+          "pass": false
+        },
+        "qwen-2b/off": {
+          "gain": 0.004984968906161827,
+          "interval": [
+            0.002481531516081626,
+            0.007472446174211562
+          ],
+          "novel": 0.006807186726361889,
+          "pass": true
+        }
+      },
+      "ordinaryPreserved": true,
+      "sha256": "b17f88beff73dae369510b6af89b0448f731d5615b6f77e65b49339bb19a30e9"
+    }
+  },
+  "run": 775,
+  "training": 2048,
+  "tuning": {
+    "cells": {
+      "lambda": 100.0,
+      "validationBrier": 0.17427076755646462
+    },
+    "cells2": {
+      "lambda": 10.0,
+      "validationBrier": 0.17384553714183454
+    },
+    "inputs2": {
+      "lambda": 100.0,
+      "validationBrier": 0.17435678841195718
+    },
+    "olmo-1b": {
+      "lambda": 100.0,
+      "validationBrier": 0.17435014886899725
+    },
+    "qwen-2b": {
+      "lambda": 100.0,
+      "validationBrier": 0.17437566554630682
+    }
+  }
+}

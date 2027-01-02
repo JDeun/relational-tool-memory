@@ -1,0 +1,490 @@
+{
+  "joint": {
+    "blind": [
+      0.95,
+      0.975,
+      1.0
+    ],
+    "calibrated": [],
+    "conservative": [
+      0.95,
+      0.975,
+      1.0
+    ],
+    "priced": [
+      0.975,
+      1.0
+    ],
+    "reset": []
+  },
+  "rows": [
+    {
+      "flipped": 0,
+      "policies": {
+        "blind": {
+          "accuracy": 0.9163557696814215,
+          "calls": 0.5401401886965761
+        },
+        "calibrated": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        },
+        "conservative": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        },
+        "priced": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        },
+        "reset": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        }
+      },
+      "r": 0.5
+    },
+    {
+      "flipped": 1,
+      "policies": {
+        "blind": {
+          "accuracy": 0.9160687002316564,
+          "calls": 0.5392789803472808
+        },
+        "calibrated": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        },
+        "conservative": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        },
+        "priced": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        },
+        "reset": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        }
+      },
+      "r": 0.5
+    },
+    {
+      "flipped": 0,
+      "policies": {
+        "blind": {
+          "accuracy": 0.9177528394287741,
+          "calls": 0.5440579784346584
+        },
+        "calibrated": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        },
+        "conservative": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        },
+        "priced": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        },
+        "reset": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        }
+      },
+      "r": 0.625
+    },
+    {
+      "flipped": 1,
+      "policies": {
+        "blind": {
+          "accuracy": 0.9175341248550029,
+          "calls": 0.5439486737212957
+        },
+        "calibrated": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        },
+        "conservative": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        },
+        "priced": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        },
+        "reset": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        }
+      },
+      "r": 0.625
+    },
+    {
+      "flipped": 0,
+      "policies": {
+        "blind": {
+          "accuracy": 0.9191499091761267,
+          "calls": 0.5479757681727409
+        },
+        "calibrated": {
+          "accuracy": 0.9211971592598042,
+          "calls": 0.6233481494748281
+        },
+        "conservative": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        },
+        "priced": {
+          "accuracy": 0.9191499091761267,
+          "calls": 0.5479757681727409
+        },
+        "reset": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        }
+      },
+      "r": 0.75
+    },
+    {
+      "flipped": 1,
+      "policies": {
+        "blind": {
+          "accuracy": 0.9189995494783494,
+          "calls": 0.5486183670953105
+        },
+        "calibrated": {
+          "accuracy": 0.921226373812707,
+          "calls": 0.6234946042736742
+        },
+        "conservative": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        },
+        "priced": {
+          "accuracy": 0.9189995494783494,
+          "calls": 0.5486183670953105
+        },
+        "reset": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        }
+      },
+      "r": 0.75
+    },
+    {
+      "flipped": 0,
+      "policies": {
+        "blind": {
+          "accuracy": 0.9205469789234793,
+          "calls": 0.5518935579108232
+        },
+        "calibrated": {
+          "accuracy": 0.9216702343462634,
+          "calls": 0.6461434057941463
+        },
+        "conservative": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        },
+        "priced": {
+          "accuracy": 0.9203215759735862,
+          "calls": 0.5502335473241688
+        },
+        "reset": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        }
+      },
+      "r": 0.875
+    },
+    {
+      "flipped": 1,
+      "policies": {
+        "blind": {
+          "accuracy": 0.9204649741016958,
+          "calls": 0.5532880604693254
+        },
+        "calibrated": {
+          "accuracy": 0.9216657416000937,
+          "calls": 0.6439468568804568
+        },
+        "conservative": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        },
+        "priced": {
+          "accuracy": 0.9203211417112415,
+          "calls": 0.5459699511391376
+        },
+        "reset": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        }
+      },
+      "r": 0.875
+    },
+    {
+      "flipped": 0,
+      "policies": {
+        "blind": {
+          "accuracy": 0.9208263928729499,
+          "calls": 0.5526771158584396
+        },
+        "calibrated": {
+          "accuracy": 0.9217669265255755,
+          "calls": 0.6465384321616241
+        },
+        "conservative": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        },
+        "priced": {
+          "accuracy": 0.9204095155995196,
+          "calls": 0.5442722083043878
+        },
+        "reset": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        }
+      },
+      "r": 0.9
+    },
+    {
+      "flipped": 1,
+      "policies": {
+        "blind": {
+          "accuracy": 0.9207580590263651,
+          "calls": 0.5542219991441284
+        },
+        "calibrated": {
+          "accuracy": 0.9217651607457723,
+          "calls": 0.6442055349296143
+        },
+        "conservative": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        },
+        "priced": {
+          "accuracy": 0.9204595333976484,
+          "calls": 0.5455355792690719
+        },
+        "reset": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        }
+      },
+      "r": 0.9
+    },
+    {
+      "flipped": 0,
+      "policies": {
+        "blind": {
+          "accuracy": 0.9211058068224204,
+          "calls": 0.5534606738060561
+        },
+        "calibrated": {
+          "accuracy": 0.9217704871134644,
+          "calls": 0.6249618402290229
+        },
+        "conservative": {
+          "accuracy": 0.9210318684085769,
+          "calls": 0.571778381699921
+        },
+        "priced": {
+          "accuracy": 0.9207274391691488,
+          "calls": 0.5451911878392038
+        },
+        "reset": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        }
+      },
+      "r": 0.925
+    },
+    {
+      "flipped": 1,
+      "policies": {
+        "blind": {
+          "accuracy": 0.9210511439510344,
+          "calls": 0.5551559378189314
+        },
+        "calibrated": {
+          "accuracy": 0.9220441101168715,
+          "calls": 0.6175222963024893
+        },
+        "conservative": {
+          "accuracy": 0.9213045302254207,
+          "calls": 0.5668080833237176
+        },
+        "priced": {
+          "accuracy": 0.9207861547607956,
+          "calls": 0.5465502345325853
+        },
+        "reset": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        }
+      },
+      "r": 0.925
+    },
+    {
+      "flipped": 0,
+      "policies": {
+        "blind": {
+          "accuracy": 0.9213852207718909,
+          "calls": 0.5542442317536725
+        },
+        "calibrated": {
+          "accuracy": 0.9222365241767031,
+          "calls": 0.6179613191698275
+        },
+        "conservative": {
+          "accuracy": 0.9214441899650172,
+          "calls": 0.563454632637962
+        },
+        "priced": {
+          "accuracy": 0.921045362738778,
+          "calls": 0.5461101673740199
+        },
+        "reset": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        }
+      },
+      "r": 0.95
+    },
+    {
+      "flipped": 1,
+      "policies": {
+        "blind": {
+          "accuracy": 0.9213442288757037,
+          "calls": 0.5560898764937343
+        },
+        "calibrated": {
+          "accuracy": 0.9222197441257435,
+          "calls": 0.637702621149482
+        },
+        "conservative": {
+          "accuracy": 0.9213276015732136,
+          "calls": 0.5661948980739099
+        },
+        "priced": {
+          "accuracy": 0.9211127761239428,
+          "calls": 0.5475648897960987
+        },
+        "reset": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        }
+      },
+      "r": 0.95
+    },
+    {
+      "flipped": 0,
+      "policies": {
+        "blind": {
+          "accuracy": 0.9216646347213614,
+          "calls": 0.5550277897012891
+        },
+        "calibrated": {
+          "accuracy": 0.9225751494486162,
+          "calls": 0.6094654017829894
+        },
+        "conservative": {
+          "accuracy": 0.9216646347213614,
+          "calls": 0.5550277897012891
+        },
+        "priced": {
+          "accuracy": 0.9213632863084074,
+          "calls": 0.5470291469088359
+        },
+        "reset": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        }
+      },
+      "r": 0.975
+    },
+    {
+      "flipped": 1,
+      "policies": {
+        "blind": {
+          "accuracy": 0.921637313800373,
+          "calls": 0.5570238151685373
+        },
+        "calibrated": {
+          "accuracy": 0.9226302740121446,
+          "calls": 0.6293306066103102
+        },
+        "conservative": {
+          "accuracy": 0.921637313800373,
+          "calls": 0.5570238151685373
+        },
+        "priced": {
+          "accuracy": 0.92143939748709,
+          "calls": 0.5485795450596122
+        },
+        "reset": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        }
+      },
+      "r": 0.975
+    },
+    {
+      "flipped": 0,
+      "policies": {
+        "blind": {
+          "accuracy": 0.9219440486708319,
+          "calls": 0.5558113476489055
+        },
+        "calibrated": {
+          "accuracy": 0.9229796053355418,
+          "calls": 0.6335604990704985
+        },
+        "conservative": {
+          "accuracy": 0.9219440486708319,
+          "calls": 0.5558113476489055
+        },
+        "priced": {
+          "accuracy": 0.9216812098780366,
+          "calls": 0.5479481264436518
+        },
+        "reset": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        }
+      },
+      "r": 1.0
+    },
+    {
+      "flipped": 1,
+      "policies": {
+        "blind": {
+          "accuracy": 0.9219303987250422,
+          "calls": 0.5579577538433403
+        },
+        "calibrated": {
+          "accuracy": 0.9230241765960556,
+          "calls": 0.6310636136513138
+        },
+        "conservative": {
+          "accuracy": 0.9219303987250422,
+          "calls": 0.5579577538433403
+        },
+        "priced": {
+          "accuracy": 0.9217660188502372,
+          "calls": 0.5495942003231256
+        },
+        "reset": {
+          "accuracy": 0.921125,
+          "calls": 0.59375
+        }
+      },
+      "r": 1.0
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "closeFixedRanking": true,
+  "heldTargets": 3072,
+  "newTargets": 0,
+  "panels": {
+    "827": {
+      "belowThreshold": true,
+      "bestFree": 0.18845305507225346,
+      "bestWithin": 0.19156964321458203,
+      "blocksWithChoice": 7,
+      "gainFreeVsWait": 0.0031489384177018076,
+      "gainWithin": {
+        "removed": 5.132716703565299e-05,
+        "wait": 3.235027537326629e-05
+      }
+    },
+    "848": {
+      "belowThreshold": true,
+      "bestFree": 0.19192733276090812,
+      "bestWithin": 0.1951784355750655,
+      "blocksWithChoice": 11,
+      "gainFreeVsWait": 0.003349842537469311,
+      "gainWithin": {
+        "removed": 8.983896109324152e-05,
+        "wait": 9.873972331192471e-05
+      }
+    },
+    "886": {
+      "belowThreshold": true,
+      "bestFree": 0.17980703753814892,
+      "bestWithin": 0.18211979866172331,
+      "blocksWithChoice": 8,
+      "gainFreeVsWait": 0.002354991854773114,
+      "gainWithin": {
+        "removed": 2.1972387655389003e-05,
+        "wait": 4.22307311987169e-05
+      }
+    }
+  },
+  "run": 893,
+  "usesHeldLabels": true
+}

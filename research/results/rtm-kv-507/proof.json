@@ -1,0 +1,89 @@
+{
+  "dominant_removal": {
+    "after": [
+      [
+        4.0
+      ],
+      [
+        3.0
+      ],
+      [
+        4.5
+      ]
+    ],
+    "before": [
+      [
+        0.0
+      ],
+      [
+        0.0
+      ],
+      [
+        0.0
+      ]
+    ],
+    "fallback_rows": [
+      1,
+      2
+    ],
+    "max_lse_error": 0.0,
+    "max_output_error": 0.0,
+    "unchanged_suffix_kv": true
+  },
+  "joint_edit": {
+    "after": [
+      [
+        0.0
+      ],
+      [
+        1.0499583749578798
+      ],
+      [
+        3.3078884642963517
+      ]
+    ],
+    "before": [
+      [
+        0.0
+      ],
+      [
+        0.9300765566171627
+      ],
+      [
+        3.488613839609454
+      ]
+    ],
+    "fallback_rows": [],
+    "max_lse_error": 1.1102230246251565e-16,
+    "max_output_error": 8.881784197001252e-16,
+    "unchanged_suffix_kv": true
+  },
+  "value_only": {
+    "after": [
+      [
+        3.0
+      ],
+      [
+        3.0
+      ],
+      [
+        4.0
+      ]
+    ],
+    "before": [
+      [
+        0.0
+      ],
+      [
+        1.5
+      ],
+      [
+        3.0
+      ]
+    ],
+    "fallback_rows": [],
+    "max_lse_error": 0.0,
+    "max_output_error": 0.0,
+    "unchanged_suffix_kv": true
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "permutations": {
+    "matchedTriples": 17496,
+    "transportChecks": 157464
+  },
+  "selection": {
+    "conditionalDirect": 8,
+    "oneBitBest": 6,
+    "oneBitHitCounts": {
+      "2": 24,
+      "3": 32,
+      "4": 144,
+      "5": 32,
+      "6": 24
+    },
+    "questions": 8,
+    "selectBeforeEncoding": 8,
+    "twoBit": 8
+  }
+}

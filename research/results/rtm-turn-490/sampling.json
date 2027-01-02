@@ -1,0 +1,117 @@
+{
+  "parts": {
+    "dev": {
+      "counts": {
+        "active": 218,
+        "active_frames": 72,
+        "add": 56,
+        "calls": 1529,
+        "empty": 501,
+        "frames": 78,
+        "keep": 159,
+        "replace": 3,
+        "turns": 149,
+        "words": 3027
+      },
+      "digest": "4fba7777cfc5bed1fa9449e38f721b27345dc9276b22f2d5293c7e58a42997e1",
+      "duplicates": 0,
+      "multi": 11,
+      "n": 16,
+      "services": {
+        "Banks_2": 3,
+        "Flights_3": 3,
+        "Hotels_4": 3,
+        "Media_2": 3,
+        "Movies_2": 2,
+        "Restaurants_2": 2
+      }
+    },
+    "test": {
+      "counts": {
+        "active": 284,
+        "active_frames": 73,
+        "add": 61,
+        "calls": 1298,
+        "empty": 417,
+        "frames": 88,
+        "keep": 220,
+        "replace": 3,
+        "turns": 175,
+        "words": 3535
+      },
+      "digest": "68c4038e86c81e90919d97898096ef6f592528ddf11e6e345d483eceed5526b0",
+      "duplicates": 0,
+      "multi": 13,
+      "n": 16,
+      "services": {
+        "Alarm_1": 2,
+        "Buses_3": 2,
+        "Flights_4": 2,
+        "Homes_2": 2,
+        "Media_3": 2,
+        "Messaging_1": 1,
+        "Movies_3": 1,
+        "Music_3": 1,
+        "Payment_1": 1,
+        "Services_4": 1,
+        "Trains_1": 1
+      }
+    },
+    "train": {
+      "counts": {
+        "active": 1019,
+        "active_frames": 286,
+        "add": 196,
+        "calls": 4173,
+        "empty": 1716,
+        "frames": 305,
+        "keep": 814,
+        "replace": 9,
+        "turns": 496,
+        "words": 9921
+      },
+      "digest": "9026e70e68d4509fca4f0308ca2ff9a7c75469d99810e883c4c98477df0dc7d0",
+      "duplicates": 0,
+      "multi": 27,
+      "n": 48,
+      "services": {
+        "Buses_1": 4,
+        "Events_1": 4,
+        "Events_2": 4,
+        "Flights_1": 4,
+        "Hotels_2": 4,
+        "Media_1": 4,
+        "Movies_1": 4,
+        "Music_2": 4,
+        "Restaurants_1": 4,
+        "RideSharing_1": 3,
+        "RideSharing_2": 3,
+        "Travel_1": 3,
+        "Weather_1": 3
+      }
+    }
+  },
+  "sources": {
+    "dev/dialogues_005.json": "107d8bc1ce21b06453f33cc8dfc19172e0956646b47d9c1db7bdcd978a323d73",
+    "dev/dialogues_007.json": "d9af6ffcb69257ab3ce10e4637fc4d45d268094e55693b170a9b5b9d914dc611",
+    "dev/dialogues_010.json": "76d9ff1656e8cad2287cd5cd44bb8e18df0bd8cc7d3340543e1980b61241d3f8",
+    "dev/dialogues_015.json": "8d8d7b25c21e4a24ed5b3adf0310a66124496f6d3d9a962ca2e77a29eac0f51a",
+    "dev/dialogues_019.json": "2e3934d15b5e0b8d47b0018845fb6fb6b1f5d8f480e1788ea67d934aaa2179eb",
+    "dev/schema.json": "8fee8b1211500a4a1fb071765150e3267d20148bcad72a22c04bb1fdcd649366",
+    "test/dialogues_005.json": "9f344d5660b5d8bf6935f72cf4dc11149caaf9febf688fd748eacbe262c67c2b",
+    "test/dialogues_009.json": "5d30edca006e4b4159a8027d68c3bcd241447d2257deb51b467b9aeefa7b1158",
+    "test/dialogues_016.json": "b0515e87357d8537df046a38d2418257b38e16e9df1a960c9de2bd3d21e19c8b",
+    "test/dialogues_024.json": "728b605675f7d4da54dfe8c3746eabfdec884f75c9306f5cdb3d8eb3ab315e5c",
+    "test/dialogues_032.json": "b7b739ccdd51ce4cd60d0b4d4ccaa751831bf448965e9bacfe5b7a123bc0f806",
+    "test/schema.json": "0b4af32e01695aec4788681fe6b22fb7ee908907269f5ac7167d01f4c4132bcb",
+    "train/dialogues_005.json": "e19563efc34dead580435331d39ec3183c79230fa361b2e2d79035af242dd90b",
+    "train/dialogues_009.json": "d8cc086374bbce168a03169341687eaa9f886fe25f8b8dd5bd6832f6f441951d",
+    "train/dialogues_014.json": "5cd6cc68c676a2546a3312eda0f29be170ab5f0d6c602c9548ffa2c095037c7b",
+    "train/dialogues_020.json": "b2a3cd6d8e677c6a9d342f5703a947525b17b906348cd944a4da1c449ff4f3a4",
+    "train/dialogues_037.json": "6e6bd6787f30640305ce0dc1b1dac8fa3d9b53ab0dd28c224519ff727cea916f",
+    "train/dialogues_068.json": "ba2f245f26ba2c13463d34f8a8d1635347974a9f0e423bda53ca4bc15fb82a17",
+    "train/dialogues_090.json": "78310f5e8e4c5a48cb600d36ba762448d13ab15e820aa5f56cc6f25994b6902a",
+    "train/dialogues_116.json": "c0c409d8a0cf74e37a59d1843680501c245f91f9b28fea79c15a1e66195906ef",
+    "train/schema.json": "97b6c21673aa7e5c2d1ceef52aa35170c565223cdcbf33bb24c69739bda04a82"
+  }
+}
