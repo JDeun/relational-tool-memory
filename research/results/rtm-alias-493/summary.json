@@ -1,0 +1,6726 @@
+{
+  "a": {
+    "mixture": [
+      [
+        0.5030196107786818,
+        0.08198205401855206,
+        0.6496807226837328
+      ],
+      [
+        0.4969803892213182,
+        0.3410374486085376,
+        0.14231605497016803
+      ]
+    ],
+    "results": {
+      "4": {
+        "max_copy_error": 9.103828801926284e-15,
+        "passes": false,
+        "scores": {
+          "after": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 24,
+              "gained_and_retracted": 2,
+              "lost_and_restored": 6
+            },
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 256,
+              "probe_diff": 0
+            },
+            "drop": [
+              {
+                "both": 163,
+                "calls": 54,
+                "cost": 12.13,
+                "expected": 503.8805563158942,
+                "first": 180,
+                "net": 501.87,
+                "second": 171
+              },
+              {
+                "both": 167,
+                "calls": 56,
+                "cost": 12.65,
+                "expected": 504.10472292418785,
+                "first": 181,
+                "net": 509.35,
+                "second": 174
+              },
+              {
+                "both": 169,
+                "calls": 48,
+                "cost": 11.77,
+                "expected": 527.9405680243458,
+                "first": 185,
+                "net": 517.23,
+                "second": 175
+              },
+              {
+                "both": 182,
+                "calls": 34,
+                "cost": 5.69,
+                "expected": 533.5420158027871,
+                "first": 186,
+                "net": 547.31,
+                "second": 185
+              }
+            ],
+            "fixed": {
+              "both": 228,
+              "calls": 256,
+              "cost": 167.5,
+              "expected": 538.9146471375163,
+              "first": 241,
+              "net": 539.5,
+              "second": 238
+            },
+            "groups": [
+              {
+                "both": 64,
+                "calls": 10,
+                "cost": 1.95,
+                "expected": 185.94206470651073,
+                "first": 64,
+                "net": 190.05,
+                "second": 64
+              },
+              {
+                "both": 60,
+                "calls": 8,
+                "cost": 1.43,
+                "expected": 185.71789809821712,
+                "first": 63,
+                "net": 182.57,
+                "second": 61
+              },
+              {
+                "both": 58,
+                "calls": 16,
+                "cost": 2.31,
+                "expected": 161.88205299805924,
+                "first": 59,
+                "net": 174.69,
+                "second": 60
+              },
+              {
+                "both": 45,
+                "calls": 30,
+                "cost": 8.39,
+                "expected": 156.28060521961783,
+                "first": 58,
+                "net": 144.61,
+                "second": 50
+              }
+            ],
+            "inside": {
+              "both": 227,
+              "calls": 64,
+              "cost": 14.08,
+              "expected": 689.822621022405,
+              "first": 244,
+              "net": 691.92,
+              "second": 235
+            },
+            "mixture": {
+              "both": 227,
+              "calls": 62,
+              "cost": 13.18,
+              "expected": 689.6267036508148,
+              "first": 244,
+              "net": 692.82,
+              "second": 235
+            },
+            "never": {
+              "both": 210,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 662.4029597099548,
+              "first": 231,
+              "net": 666.0,
+              "second": 225
+            },
+            "nll": 0.6297309468957577,
+            "own": {
+              "both": 227,
+              "calls": 64,
+              "cost": 14.08,
+              "expected": 689.822621022405,
+              "first": 244,
+              "net": 691.92,
+              "second": 235
+            },
+            "probe_effect": {
+              "gained": 17,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 255,
+              "optimal_max": 3.1086244689504383e-15,
+              "posterior_max": 1.3877787807814457e-15,
+              "probe_changed": 1,
+              "utility_max": 3.1086244689504383e-15
+            }
+          },
+          "external": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 24,
+              "gained_and_retracted": 2,
+              "lost_and_restored": 6
+            },
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 0,
+              "probe_diff": 0
+            },
+            "drop": [
+              {
+                "both": 163,
+                "calls": 54,
+                "cost": 12.13,
+                "expected": 503.8805563158942,
+                "first": 180,
+                "net": 501.87,
+                "second": 171
+              },
+              {
+                "both": 167,
+                "calls": 56,
+                "cost": 12.65,
+                "expected": 504.10472292418785,
+                "first": 181,
+                "net": 509.35,
+                "second": 174
+              },
+              {
+                "both": 169,
+                "calls": 48,
+                "cost": 11.77,
+                "expected": 527.9405680243458,
+                "first": 185,
+                "net": 517.23,
+                "second": 175
+              },
+              {
+                "both": 182,
+                "calls": 34,
+                "cost": 5.69,
+                "expected": 533.5420158027871,
+                "first": 186,
+                "net": 547.31,
+                "second": 185
+              }
+            ],
+            "fixed": {
+              "both": 228,
+              "calls": 256,
+              "cost": 167.5,
+              "expected": 538.9146471375163,
+              "first": 241,
+              "net": 539.5,
+              "second": 238
+            },
+            "groups": [
+              {
+                "both": 64,
+                "calls": 10,
+                "cost": 1.95,
+                "expected": 185.94206470651073,
+                "first": 64,
+                "net": 190.05,
+                "second": 64
+              },
+              {
+                "both": 60,
+                "calls": 8,
+                "cost": 1.43,
+                "expected": 185.71789809821712,
+                "first": 63,
+                "net": 182.57,
+                "second": 61
+              },
+              {
+                "both": 58,
+                "calls": 16,
+                "cost": 2.31,
+                "expected": 161.88205299805924,
+                "first": 59,
+                "net": 174.69,
+                "second": 60
+              },
+              {
+                "both": 45,
+                "calls": 30,
+                "cost": 8.39,
+                "expected": 156.28060521961783,
+                "first": 58,
+                "net": 144.61,
+                "second": 50
+              }
+            ],
+            "inside": {
+              "both": 227,
+              "calls": 64,
+              "cost": 14.08,
+              "expected": 689.822621022405,
+              "first": 244,
+              "net": 691.92,
+              "second": 235
+            },
+            "mixture": {
+              "both": 227,
+              "calls": 62,
+              "cost": 13.18,
+              "expected": 689.6267036508148,
+              "first": 244,
+              "net": 692.82,
+              "second": 235
+            },
+            "never": {
+              "both": 210,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 662.4029597099548,
+              "first": 231,
+              "net": 666.0,
+              "second": 225
+            },
+            "nll": 0.6297401917013246,
+            "own": {
+              "both": 227,
+              "calls": 64,
+              "cost": 14.08,
+              "expected": 689.822621022405,
+              "first": 244,
+              "net": 691.92,
+              "second": 235
+            },
+            "probe_effect": {
+              "gained": 17,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 255,
+              "optimal_max": 5.240252676230739e-14,
+              "posterior_max": 1.687538997430238e-14,
+              "probe_changed": 1,
+              "utility_max": 5.240252676230739e-14
+            }
+          },
+          "inside": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 24,
+              "gained_and_retracted": 2,
+              "lost_and_restored": 6
+            },
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 0,
+              "probe_diff": 0
+            },
+            "drop": [
+              {
+                "both": 163,
+                "calls": 54,
+                "cost": 12.13,
+                "expected": 503.8805563158942,
+                "first": 180,
+                "net": 501.87,
+                "second": 171
+              },
+              {
+                "both": 167,
+                "calls": 56,
+                "cost": 12.65,
+                "expected": 504.10472292418785,
+                "first": 181,
+                "net": 509.35,
+                "second": 174
+              },
+              {
+                "both": 169,
+                "calls": 48,
+                "cost": 11.77,
+                "expected": 527.9405680243458,
+                "first": 185,
+                "net": 517.23,
+                "second": 175
+              },
+              {
+                "both": 182,
+                "calls": 34,
+                "cost": 5.69,
+                "expected": 533.5420158027871,
+                "first": 186,
+                "net": 547.31,
+                "second": 185
+              }
+            ],
+            "fixed": {
+              "both": 228,
+              "calls": 256,
+              "cost": 167.5,
+              "expected": 538.9146471375163,
+              "first": 241,
+              "net": 539.5,
+              "second": 238
+            },
+            "groups": [
+              {
+                "both": 64,
+                "calls": 10,
+                "cost": 1.95,
+                "expected": 185.94206470651073,
+                "first": 64,
+                "net": 190.05,
+                "second": 64
+              },
+              {
+                "both": 60,
+                "calls": 8,
+                "cost": 1.43,
+                "expected": 185.71789809821712,
+                "first": 63,
+                "net": 182.57,
+                "second": 61
+              },
+              {
+                "both": 58,
+                "calls": 16,
+                "cost": 2.31,
+                "expected": 161.88205299805924,
+                "first": 59,
+                "net": 174.69,
+                "second": 60
+              },
+              {
+                "both": 45,
+                "calls": 30,
+                "cost": 8.39,
+                "expected": 156.28060521961783,
+                "first": 58,
+                "net": 144.61,
+                "second": 50
+              }
+            ],
+            "inside": {
+              "both": 227,
+              "calls": 64,
+              "cost": 14.08,
+              "expected": 689.822621022405,
+              "first": 244,
+              "net": 691.92,
+              "second": 235
+            },
+            "mixture": {
+              "both": 227,
+              "calls": 62,
+              "cost": 13.18,
+              "expected": 689.6267036508148,
+              "first": 244,
+              "net": 692.82,
+              "second": 235
+            },
+            "never": {
+              "both": 210,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 662.4029597099548,
+              "first": 231,
+              "net": 666.0,
+              "second": 225
+            },
+            "nll": 0.6297401917013247,
+            "own": {
+              "both": 227,
+              "calls": 64,
+              "cost": 14.08,
+              "expected": 689.822621022405,
+              "first": 244,
+              "net": 691.92,
+              "second": 235
+            },
+            "probe_effect": {
+              "gained": 17,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 255,
+              "optimal_max": 3.9968028886505635e-15,
+              "posterior_max": 1.887379141862766e-15,
+              "probe_changed": 1,
+              "utility_max": 3.9968028886505635e-15
+            }
+          },
+          "late": {
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 256,
+              "probe_diff": 0
+            },
+            "drop": [
+              {
+                "both": 163,
+                "calls": 54,
+                "cost": 12.13,
+                "expected": 503.8805563158942,
+                "first": 180,
+                "net": 501.87,
+                "second": 171
+              },
+              {
+                "both": 167,
+                "calls": 56,
+                "cost": 12.65,
+                "expected": 504.10472292418785,
+                "first": 181,
+                "net": 509.35,
+                "second": 174
+              },
+              {
+                "both": 169,
+                "calls": 48,
+                "cost": 11.77,
+                "expected": 527.9405680243458,
+                "first": 185,
+                "net": 517.23,
+                "second": 175
+              },
+              {
+                "both": 182,
+                "calls": 34,
+                "cost": 5.69,
+                "expected": 533.5420158027871,
+                "first": 186,
+                "net": 547.31,
+                "second": 185
+              }
+            ],
+            "fixed": {
+              "both": 228,
+              "calls": 256,
+              "cost": 167.5,
+              "expected": 538.9146471375163,
+              "first": 241,
+              "net": 539.5,
+              "second": 238
+            },
+            "groups": [
+              {
+                "both": 64,
+                "calls": 10,
+                "cost": 1.95,
+                "expected": 185.94206470651073,
+                "first": 64,
+                "net": 190.05,
+                "second": 64
+              },
+              {
+                "both": 60,
+                "calls": 8,
+                "cost": 1.43,
+                "expected": 185.71789809821712,
+                "first": 63,
+                "net": 182.57,
+                "second": 61
+              },
+              {
+                "both": 58,
+                "calls": 16,
+                "cost": 2.31,
+                "expected": 161.88205299805924,
+                "first": 59,
+                "net": 174.69,
+                "second": 60
+              },
+              {
+                "both": 45,
+                "calls": 30,
+                "cost": 8.39,
+                "expected": 156.28060521961783,
+                "first": 58,
+                "net": 144.61,
+                "second": 50
+              }
+            ],
+            "inside": {
+              "both": 227,
+              "calls": 64,
+              "cost": 14.08,
+              "expected": 689.822621022405,
+              "first": 244,
+              "net": 691.92,
+              "second": 235
+            },
+            "mixture": {
+              "both": 227,
+              "calls": 62,
+              "cost": 13.18,
+              "expected": 689.6267036508148,
+              "first": 244,
+              "net": 692.82,
+              "second": 235
+            },
+            "never": {
+              "both": 210,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 662.4029597099548,
+              "first": 231,
+              "net": 666.0,
+              "second": 225
+            },
+            "nll": 0.6328289659206601,
+            "own": {
+              "both": 227,
+              "calls": 64,
+              "cost": 14.08,
+              "expected": 689.822621022405,
+              "first": 244,
+              "net": 691.92,
+              "second": 235
+            },
+            "probe_effect": {
+              "gained": 17,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 255,
+              "optimal_max": 4.884981308350689e-15,
+              "posterior_max": 1.7763568394002505e-15,
+              "probe_changed": 1,
+              "utility_max": 4.884981308350689e-15
+            }
+          },
+          "mixture": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 20,
+              "gained_and_retracted": 2,
+              "lost_and_restored": 6
+            },
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 256,
+              "probe_diff": 5
+            },
+            "drop": [
+              {
+                "both": 163,
+                "calls": 53,
+                "cost": 11.48,
+                "expected": 503.71540943429386,
+                "first": 180,
+                "net": 502.52,
+                "second": 171
+              },
+              {
+                "both": 167,
+                "calls": 54,
+                "cost": 11.75,
+                "expected": 503.90880555259764,
+                "first": 181,
+                "net": 510.25,
+                "second": 174
+              },
+              {
+                "both": 169,
+                "calls": 46,
+                "cost": 10.87,
+                "expected": 527.7178935457123,
+                "first": 185,
+                "net": 518.13,
+                "second": 175
+              },
+              {
+                "both": 182,
+                "calls": 33,
+                "cost": 5.44,
+                "expected": 533.5380024198405,
+                "first": 186,
+                "net": 547.56,
+                "second": 185
+              }
+            ],
+            "fixed": {
+              "both": 228,
+              "calls": 256,
+              "cost": 167.5,
+              "expected": 538.9310125022895,
+              "first": 241,
+              "net": 539.5,
+              "second": 238
+            },
+            "groups": [
+              {
+                "both": 64,
+                "calls": 9,
+                "cost": 1.7,
+                "expected": 185.9112942165209,
+                "first": 64,
+                "net": 190.3,
+                "second": 64
+              },
+              {
+                "both": 60,
+                "calls": 8,
+                "cost": 1.43,
+                "expected": 185.71789809821712,
+                "first": 63,
+                "net": 182.57,
+                "second": 61
+              },
+              {
+                "both": 58,
+                "calls": 16,
+                "cost": 2.31,
+                "expected": 161.90881010510242,
+                "first": 59,
+                "net": 174.69,
+                "second": 60
+              },
+              {
+                "both": 45,
+                "calls": 29,
+                "cost": 7.74,
+                "expected": 156.0887012309743,
+                "first": 58,
+                "net": 145.26,
+                "second": 50
+              }
+            ],
+            "inside": {
+              "both": 227,
+              "calls": 64,
+              "cost": 14.08,
+              "expected": 689.822621022405,
+              "first": 244,
+              "net": 691.92,
+              "second": 235
+            },
+            "mixture": {
+              "both": 227,
+              "calls": 62,
+              "cost": 13.18,
+              "expected": 689.6267036508148,
+              "first": 244,
+              "net": 692.82,
+              "second": 235
+            },
+            "never": {
+              "both": 210,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 662.4029597099548,
+              "first": 231,
+              "net": 666.0,
+              "second": 225
+            },
+            "nll": 0.632411313415151,
+            "own": {
+              "both": 227,
+              "calls": 62,
+              "cost": 13.18,
+              "expected": 689.6267036508148,
+              "first": 244,
+              "net": 692.82,
+              "second": 235
+            },
+            "probe_effect": {
+              "gained": 17,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 255,
+              "optimal_max": 8.881784197001252e-16,
+              "posterior_max": 0.0,
+              "probe_changed": 1,
+              "utility_max": 8.881784197001252e-16
+            }
+          },
+          "no_read": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 21,
+              "gained_and_retracted": 2,
+              "lost_and_restored": 6
+            },
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 256,
+              "probe_diff": 3
+            },
+            "drop": [
+              {
+                "both": 163,
+                "calls": 53,
+                "cost": 10.73,
+                "expected": 504.31761516326446,
+                "first": 180,
+                "net": 503.27,
+                "second": 171
+              },
+              {
+                "both": 167,
+                "calls": 55,
+                "cost": 11.25,
+                "expected": 504.5466068327261,
+                "first": 181,
+                "net": 510.75,
+                "second": 174
+              },
+              {
+                "both": 169,
+                "calls": 47,
+                "cost": 10.37,
+                "expected": 528.3556948258408,
+                "first": 185,
+                "net": 518.63,
+                "second": 175
+              },
+              {
+                "both": 182,
+                "calls": 34,
+                "cost": 5.69,
+                "expected": 533.5735979709984,
+                "first": 186,
+                "net": 547.31,
+                "second": 185
+              }
+            ],
+            "fixed": {
+              "both": 228,
+              "calls": 256,
+              "cost": 167.5,
+              "expected": 538.9146487820174,
+              "first": 241,
+              "net": 539.5,
+              "second": 238
+            },
+            "groups": [
+              {
+                "both": 64,
+                "calls": 10,
+                "cost": 1.95,
+                "expected": 185.94688976767878,
+                "first": 64,
+                "net": 190.05,
+                "second": 64
+              },
+              {
+                "both": 60,
+                "calls": 8,
+                "cost": 1.43,
+                "expected": 185.71789809821712,
+                "first": 63,
+                "net": 182.57,
+                "second": 61
+              },
+              {
+                "both": 58,
+                "calls": 16,
+                "cost": 2.31,
+                "expected": 161.90881010510242,
+                "first": 59,
+                "net": 174.69,
+                "second": 60
+              },
+              {
+                "both": 45,
+                "calls": 29,
+                "cost": 6.99,
+                "expected": 156.69090695994493,
+                "first": 58,
+                "net": 146.01,
+                "second": 50
+              }
+            ],
+            "inside": {
+              "both": 227,
+              "calls": 64,
+              "cost": 14.08,
+              "expected": 689.822621022405,
+              "first": 244,
+              "net": 691.92,
+              "second": 235
+            },
+            "mixture": {
+              "both": 227,
+              "calls": 62,
+              "cost": 13.18,
+              "expected": 689.6267036508148,
+              "first": 244,
+              "net": 692.82,
+              "second": 235
+            },
+            "never": {
+              "both": 210,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 662.4029597099548,
+              "first": 231,
+              "net": 666.0,
+              "second": 225
+            },
+            "nll": 0.6308966362948587,
+            "own": {
+              "both": 227,
+              "calls": 63,
+              "cost": 12.68,
+              "expected": 690.2645049309433,
+              "first": 244,
+              "net": 693.32,
+              "second": 235
+            },
+            "probe_effect": {
+              "gained": 17,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 255,
+              "optimal_max": 2.6645352591003757e-15,
+              "posterior_max": 1.1102230246251565e-15,
+              "probe_changed": 1,
+              "utility_max": 2.6645352591003757e-15
+            }
+          },
+          "off": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 20,
+              "gained_and_retracted": 2,
+              "lost_and_restored": 6
+            },
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 256,
+              "probe_diff": 3
+            },
+            "drop": [
+              {
+                "both": 163,
+                "calls": 53,
+                "cost": 11.48,
+                "expected": 503.71246431653003,
+                "first": 180,
+                "net": 502.52,
+                "second": 171
+              },
+              {
+                "both": 167,
+                "calls": 55,
+                "cost": 12.0,
+                "expected": 503.94145598599164,
+                "first": 181,
+                "net": 510.0,
+                "second": 174
+              },
+              {
+                "both": 169,
+                "calls": 47,
+                "cost": 11.12,
+                "expected": 527.7505439791064,
+                "first": 185,
+                "net": 517.88,
+                "second": 175
+              },
+              {
+                "both": 182,
+                "calls": 34,
+                "cost": 5.69,
+                "expected": 533.5735979709984,
+                "first": 186,
+                "net": 547.31,
+                "second": 185
+              }
+            ],
+            "fixed": {
+              "both": 228,
+              "calls": 256,
+              "cost": 167.5,
+              "expected": 538.9146487820174,
+              "first": 241,
+              "net": 539.5,
+              "second": 238
+            },
+            "groups": [
+              {
+                "both": 64,
+                "calls": 10,
+                "cost": 1.95,
+                "expected": 185.94688976767878,
+                "first": 64,
+                "net": 190.05,
+                "second": 64
+              },
+              {
+                "both": 60,
+                "calls": 8,
+                "cost": 1.43,
+                "expected": 185.71789809821712,
+                "first": 63,
+                "net": 182.57,
+                "second": 61
+              },
+              {
+                "both": 58,
+                "calls": 16,
+                "cost": 2.31,
+                "expected": 161.90881010510242,
+                "first": 59,
+                "net": 174.69,
+                "second": 60
+              },
+              {
+                "both": 45,
+                "calls": 29,
+                "cost": 7.74,
+                "expected": 156.08575611321044,
+                "first": 58,
+                "net": 145.26,
+                "second": 50
+              }
+            ],
+            "inside": {
+              "both": 227,
+              "calls": 64,
+              "cost": 14.08,
+              "expected": 689.822621022405,
+              "first": 244,
+              "net": 691.92,
+              "second": 235
+            },
+            "mixture": {
+              "both": 227,
+              "calls": 62,
+              "cost": 13.18,
+              "expected": 689.6267036508148,
+              "first": 244,
+              "net": 692.82,
+              "second": 235
+            },
+            "never": {
+              "both": 210,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 662.4029597099548,
+              "first": 231,
+              "net": 666.0,
+              "second": 225
+            },
+            "nll": 0.6280957514627135,
+            "own": {
+              "both": 227,
+              "calls": 63,
+              "cost": 13.43,
+              "expected": 689.6593540842089,
+              "first": 244,
+              "net": 692.57,
+              "second": 235
+            },
+            "probe_effect": {
+              "gained": 17,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 255,
+              "optimal_max": 2.6645352591003757e-15,
+              "posterior_max": 9.992007221626409e-16,
+              "probe_changed": 1,
+              "utility_max": 2.6645352591003757e-15
+            }
+          },
+          "recent_only": {
+            "compare_inside": {
+              "answer_diff": 55,
+              "gains": 38,
+              "losses": 7,
+              "prob_diff": 256,
+              "probe_diff": 89
+            },
+            "drop": [
+              {
+                "both": 137,
+                "calls": 85,
+                "cost": 23.96,
+                "expected": 438.8965729818677,
+                "first": 159,
+                "net": 428.04,
+                "second": 156
+              },
+              {
+                "both": 138,
+                "calls": 90,
+                "cost": 26.05,
+                "expected": 442.30307144706575,
+                "first": 160,
+                "net": 427.95,
+                "second": 156
+              },
+              {
+                "both": 151,
+                "calls": 68,
+                "cost": 17.11,
+                "expected": 473.06711479988826,
+                "first": 170,
+                "net": 470.89,
+                "second": 167
+              },
+              {
+                "both": 162,
+                "calls": 72,
+                "cost": 21.26,
+                "expected": 492.6100902066557,
+                "first": 171,
+                "net": 486.74,
+                "second": 175
+              }
+            ],
+            "fixed": {
+              "both": 195,
+              "calls": 256,
+              "cost": 167.5,
+              "expected": 462.8364689661866,
+              "first": 216,
+              "net": 463.5,
+              "second": 220
+            },
+            "groups": [
+              {
+                "both": 59,
+                "calls": 20,
+                "cost": 5.5,
+                "expected": 176.72904349662474,
+                "first": 61,
+                "net": 176.5,
+                "second": 62
+              },
+              {
+                "both": 58,
+                "calls": 15,
+                "cost": 3.41,
+                "expected": 173.3225450314267,
+                "first": 60,
+                "net": 176.59,
+                "second": 62
+              },
+              {
+                "both": 45,
+                "calls": 37,
+                "cost": 12.35,
+                "expected": 142.55850167860422,
+                "first": 50,
+                "net": 133.65,
+                "second": 51
+              },
+              {
+                "both": 34,
+                "calls": 33,
+                "cost": 8.2,
+                "expected": 123.01552627183679,
+                "first": 49,
+                "net": 117.8,
+                "second": 43
+              }
+            ],
+            "inside": {
+              "both": 190,
+              "calls": 64,
+              "cost": 14.08,
+              "expected": 607.8519760271737,
+              "first": 214,
+              "net": 604.92,
+              "second": 215
+            },
+            "mixture": {
+              "both": 191,
+              "calls": 62,
+              "cost": 13.18,
+              "expected": 607.32659749384,
+              "first": 213,
+              "net": 606.82,
+              "second": 216
+            },
+            "never": {
+              "both": 172,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 564.0815587254414,
+              "first": 197,
+              "net": 572.0,
+              "second": 203
+            },
+            "nll": 1.1391672232011603,
+            "own": {
+              "both": 196,
+              "calls": 105,
+              "cost": 29.46,
+              "expected": 615.6256164784925,
+              "first": 220,
+              "net": 604.54,
+              "second": 218
+            },
+            "probe_effect": {
+              "gained": 25,
+              "lost": 1
+            },
+            "rename": {
+              "distinct": 200,
+              "optimal_max": 2.6645352591003757e-15,
+              "posterior_max": 5.551115123125783e-16,
+              "probe_changed": 56,
+              "utility_max": 2.6645352591003757e-15
+            }
+          },
+          "reverse": {
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 256,
+              "probe_diff": 7
+            },
+            "drop": [
+              {
+                "both": 163,
+                "calls": 54,
+                "cost": 11.54,
+                "expected": 503.7808230621198,
+                "first": 180,
+                "net": 502.46,
+                "second": 171
+              },
+              {
+                "both": 167,
+                "calls": 54,
+                "cost": 11.56,
+                "expected": 503.9386658490257,
+                "first": 181,
+                "net": 510.44,
+                "second": 174
+              },
+              {
+                "both": 169,
+                "calls": 45,
+                "cost": 10.62,
+                "expected": 527.6823391997152,
+                "first": 185,
+                "net": 518.38,
+                "second": 175
+              },
+              {
+                "both": 182,
+                "calls": 33,
+                "cost": 5.25,
+                "expected": 533.5678622089689,
+                "first": 186,
+                "net": 547.75,
+                "second": 185
+              }
+            ],
+            "fixed": {
+              "both": 228,
+              "calls": 256,
+              "cost": 167.5,
+              "expected": 538.901864771252,
+              "first": 241,
+              "net": 539.5,
+              "second": 238
+            },
+            "groups": [
+              {
+                "both": 64,
+                "calls": 8,
+                "cost": 1.45,
+                "expected": 185.87574037782338,
+                "first": 64,
+                "net": 190.55,
+                "second": 64
+              },
+              {
+                "both": 60,
+                "calls": 8,
+                "cost": 1.43,
+                "expected": 185.71789759091757,
+                "first": 63,
+                "net": 182.57,
+                "second": 61
+              },
+              {
+                "both": 58,
+                "calls": 17,
+                "cost": 2.37,
+                "expected": 161.97422424022798,
+                "first": 59,
+                "net": 174.63,
+                "second": 60
+              },
+              {
+                "both": 45,
+                "calls": 29,
+                "cost": 7.74,
+                "expected": 156.0887012309743,
+                "first": 58,
+                "net": 145.26,
+                "second": 50
+              }
+            ],
+            "inside": {
+              "both": 227,
+              "calls": 64,
+              "cost": 14.08,
+              "expected": 689.8226205151054,
+              "first": 244,
+              "net": 691.92,
+              "second": 235
+            },
+            "mixture": {
+              "both": 227,
+              "calls": 62,
+              "cost": 13.18,
+              "expected": 689.6267031435152,
+              "first": 244,
+              "net": 692.82,
+              "second": 235
+            },
+            "never": {
+              "both": 210,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 662.4029597099548,
+              "first": 231,
+              "net": 666.0,
+              "second": 225
+            },
+            "nll": 0.6256821620576026,
+            "own": {
+              "both": 227,
+              "calls": 62,
+              "cost": 12.99,
+              "expected": 689.6565634399433,
+              "first": 244,
+              "net": 693.01,
+              "second": 235
+            },
+            "probe_effect": {
+              "gained": 17,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 255,
+              "optimal_max": 5.551115123125783e-15,
+              "posterior_max": 2.55351295663786e-15,
+              "probe_changed": 1,
+              "utility_max": 5.551115123125783e-15
+            }
+          },
+          "single": {
+            "audit": {
+              "altered_prior": 254,
+              "changed_probe": 15,
+              "gained_and_retracted": 0,
+              "lost_and_restored": 9
+            },
+            "compare_inside": {
+              "answer_diff": 10,
+              "gains": 4,
+              "losses": 4,
+              "prob_diff": 256,
+              "probe_diff": 35
+            },
+            "drop": [
+              {
+                "both": 163,
+                "calls": 64,
+                "cost": 15.71,
+                "expected": 503.25968446569715,
+                "first": 178,
+                "net": 497.29,
+                "second": 172
+              },
+              {
+                "both": 167,
+                "calls": 54,
+                "cost": 11.59,
+                "expected": 506.06942265602646,
+                "first": 179,
+                "net": 509.41,
+                "second": 175
+              },
+              {
+                "both": 171,
+                "calls": 51,
+                "cost": 12.4,
+                "expected": 525.7181227807722,
+                "first": 184,
+                "net": 519.6,
+                "second": 177
+              },
+              {
+                "both": 180,
+                "calls": 44,
+                "cost": 9.83,
+                "expected": 533.0125040114139,
+                "first": 185,
+                "net": 539.17,
+                "second": 184
+              }
+            ],
+            "fixed": {
+              "both": 225,
+              "calls": 256,
+              "cost": 167.5,
+              "expected": 537.8582629846419,
+              "first": 237,
+              "net": 531.5,
+              "second": 237
+            },
+            "groups": [
+              {
+                "both": 64,
+                "calls": 7,
+                "cost": 0.8,
+                "expected": 186.09356017227276,
+                "first": 64,
+                "net": 191.2,
+                "second": 64
+              },
+              {
+                "both": 60,
+                "calls": 17,
+                "cost": 4.92,
+                "expected": 183.28382198194342,
+                "first": 63,
+                "net": 179.08,
+                "second": 61
+              },
+              {
+                "both": 56,
+                "calls": 20,
+                "cost": 4.11,
+                "expected": 163.6351218571977,
+                "first": 58,
+                "net": 168.89,
+                "second": 59
+              },
+              {
+                "both": 47,
+                "calls": 27,
+                "cost": 6.68,
+                "expected": 156.34074062655603,
+                "first": 57,
+                "net": 149.32,
+                "second": 52
+              }
+            ],
+            "inside": {
+              "both": 226,
+              "calls": 64,
+              "cost": 14.08,
+              "expected": 689.505917793249,
+              "first": 242,
+              "net": 689.92,
+              "second": 236
+            },
+            "mixture": {
+              "both": 226,
+              "calls": 62,
+              "cost": 13.18,
+              "expected": 689.3076813567507,
+              "first": 242,
+              "net": 690.82,
+              "second": 236
+            },
+            "never": {
+              "both": 210,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 660.7860057056389,
+              "first": 227,
+              "net": 663.0,
+              "second": 226
+            },
+            "nll": 0.650279092037794,
+            "own": {
+              "both": 227,
+              "calls": 71,
+              "cost": 16.51,
+              "expected": 689.35324463797,
+              "first": 242,
+              "net": 688.49,
+              "second": 236
+            },
+            "probe_effect": {
+              "gained": 19,
+              "lost": 2
+            },
+            "rename": {
+              "distinct": 256,
+              "optimal_max": 4.440892098500626e-16,
+              "posterior_max": 0.0,
+              "probe_changed": 0,
+              "utility_max": 4.440892098500626e-16
+            }
+          },
+          "target_prior": {
+            "compare_inside": {
+              "answer_diff": 6,
+              "gains": 1,
+              "losses": 3,
+              "prob_diff": 256,
+              "probe_diff": 30
+            },
+            "drop": [
+              {
+                "both": 165,
+                "calls": 68,
+                "cost": 16.92,
+                "expected": 507.5958357407233,
+                "first": 179,
+                "net": 499.08,
+                "second": 172
+              },
+              {
+                "both": 169,
+                "calls": 73,
+                "cost": 17.79,
+                "expected": 507.9193280004538,
+                "first": 180,
+                "net": 506.21,
+                "second": 175
+              },
+              {
+                "both": 172,
+                "calls": 46,
+                "cost": 10.52,
+                "expected": 529.4735934961311,
+                "first": 185,
+                "net": 523.48,
+                "second": 177
+              },
+              {
+                "both": 181,
+                "calls": 44,
+                "cost": 9.43,
+                "expected": 536.2928786712462,
+                "first": 185,
+                "net": 540.57,
+                "second": 184
+              }
+            ],
+            "fixed": {
+              "both": 227,
+              "calls": 256,
+              "cost": 167.5,
+              "expected": 539.7394763609841,
+              "first": 240,
+              "net": 535.5,
+              "second": 236
+            },
+            "groups": [
+              {
+                "both": 64,
+                "calls": 9,
+                "cost": 1.3,
+                "expected": 186.16470956212817,
+                "first": 64,
+                "net": 190.7,
+                "second": 64
+              },
+              {
+                "both": 60,
+                "calls": 4,
+                "cost": 0.43,
+                "expected": 185.8412173023977,
+                "first": 63,
+                "net": 183.57,
+                "second": 61
+              },
+              {
+                "both": 57,
+                "calls": 31,
+                "cost": 7.7,
+                "expected": 164.28695180672034,
+                "first": 58,
+                "net": 166.3,
+                "second": 59
+              },
+              {
+                "both": 48,
+                "calls": 33,
+                "cost": 8.79,
+                "expected": 157.46766663160528,
+                "first": 58,
+                "net": 149.21,
+                "second": 52
+              }
+            ],
+            "inside": {
+              "both": 226,
+              "calls": 64,
+              "cost": 14.08,
+              "expected": 690.0324962139194,
+              "first": 243,
+              "net": 688.92,
+              "second": 234
+            },
+            "mixture": {
+              "both": 226,
+              "calls": 62,
+              "cost": 13.18,
+              "expected": 689.834259777421,
+              "first": 243,
+              "net": 689.82,
+              "second": 234
+            },
+            "never": {
+              "both": 209,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 663.2757667793869,
+              "first": 229,
+              "net": 661.0,
+              "second": 223
+            },
+            "nll": 0.5755729486290436,
+            "own": {
+              "both": 229,
+              "calls": 77,
+              "cost": 18.22,
+              "expected": 693.7605453028514,
+              "first": 243,
+              "net": 689.78,
+              "second": 236
+            },
+            "probe_effect": {
+              "gained": 20,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 256,
+              "optimal_max": 4.440892098500626e-16,
+              "posterior_max": 0.0,
+              "probe_changed": 0,
+              "utility_max": 4.440892098500626e-16
+            }
+          }
+        }
+      },
+      "5": {
+        "max_copy_error": 7.327471962526033e-15,
+        "passes": false,
+        "scores": {
+          "after": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 23,
+              "gained_and_retracted": 6,
+              "lost_and_restored": 5
+            },
+            "compare_inside": {
+              "answer_diff": 2,
+              "gains": 0,
+              "losses": 1,
+              "prob_diff": 256,
+              "probe_diff": 3
+            },
+            "drop": [
+              {
+                "both": 130,
+                "calls": 74,
+                "cost": 23.3,
+                "expected": 406.40869920223616,
+                "first": 161,
+                "net": 417.7,
+                "second": 150
+              },
+              {
+                "both": 123,
+                "calls": 72,
+                "cost": 17.1,
+                "expected": 403.08049766725117,
+                "first": 152,
+                "net": 406.9,
+                "second": 149
+              },
+              {
+                "both": 131,
+                "calls": 70,
+                "cost": 22.07,
+                "expected": 420.96281443998964,
+                "first": 157,
+                "net": 417.93,
+                "second": 152
+              },
+              {
+                "both": 138,
+                "calls": 69,
+                "cost": 20.45,
+                "expected": 435.11761698346277,
+                "first": 160,
+                "net": 441.55,
+                "second": 164
+              }
+            ],
+            "fixed": {
+              "both": 167,
+              "calls": 256,
+              "cost": 147.77,
+              "expected": 411.1464422797503,
+              "first": 204,
+              "net": 431.23,
+              "second": 208
+            },
+            "groups": [
+              {
+                "both": 44,
+                "calls": 21,
+                "cost": 4.34,
+                "expected": 148.7811768954104,
+                "first": 49,
+                "net": 143.66,
+                "second": 55
+              },
+              {
+                "both": 51,
+                "calls": 23,
+                "cost": 10.54,
+                "expected": 152.1093784303954,
+                "first": 58,
+                "net": 154.46,
+                "second": 56
+              },
+              {
+                "both": 43,
+                "calls": 25,
+                "cost": 5.57,
+                "expected": 134.22706165765692,
+                "first": 53,
+                "net": 143.43,
+                "second": 53
+              },
+              {
+                "both": 36,
+                "calls": 26,
+                "cost": 7.19,
+                "expected": 120.07225911418384,
+                "first": 50,
+                "net": 119.81,
+                "second": 41
+              }
+            ],
+            "inside": {
+              "both": 174,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.4009292378743,
+              "first": 210,
+              "net": 562.36,
+              "second": 206
+            },
+            "mixture": {
+              "both": 175,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.217739338525,
+              "first": 211,
+              "net": 564.36,
+              "second": 206
+            },
+            "never": {
+              "both": 138,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 507.8529057321915,
+              "first": 186,
+              "net": 509.0,
+              "second": 185
+            },
+            "nll": 1.5341910147994686,
+            "own": {
+              "both": 174,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.1898760976466,
+              "first": 210,
+              "net": 561.36,
+              "second": 205
+            },
+            "probe_effect": {
+              "gained": 37,
+              "lost": 1
+            },
+            "rename": {
+              "distinct": 246,
+              "optimal_max": 6.217248937900877e-15,
+              "posterior_max": 9.43689570931383e-16,
+              "probe_changed": 10,
+              "utility_max": 5.198774744030743e-11
+            },
+            "twins": {
+              "both_twins_correct": 53,
+              "correct_in_impossible": 77,
+              "impossible": 91,
+              "missed": 35,
+              "needs": 183,
+              "pair_total": 349,
+              "paired_bound": 386,
+              "possible": 92,
+              "tested": 57
+            }
+          },
+          "external": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 24,
+              "gained_and_retracted": 7,
+              "lost_and_restored": 4
+            },
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 0,
+              "probe_diff": 0
+            },
+            "drop": [
+              {
+                "both": 130,
+                "calls": 74,
+                "cost": 23.3,
+                "expected": 406.61975228039546,
+                "first": 161,
+                "net": 418.7,
+                "second": 151
+              },
+              {
+                "both": 122,
+                "calls": 72,
+                "cost": 17.1,
+                "expected": 403.291570076118,
+                "first": 151,
+                "net": 405.9,
+                "second": 150
+              },
+              {
+                "both": 130,
+                "calls": 70,
+                "cost": 22.07,
+                "expected": 421.14378990919397,
+                "first": 156,
+                "net": 415.93,
+                "second": 152
+              },
+              {
+                "both": 137,
+                "calls": 69,
+                "cost": 20.45,
+                "expected": 435.14773306762754,
+                "first": 159,
+                "net": 440.55,
+                "second": 165
+              }
+            ],
+            "fixed": {
+              "both": 166,
+              "calls": 256,
+              "cost": 147.77,
+              "expected": 411.15168068258413,
+              "first": 203,
+              "net": 429.23,
+              "second": 208
+            },
+            "groups": [
+              {
+                "both": 43,
+                "calls": 21,
+                "cost": 4.34,
+                "expected": 148.7811961640495,
+                "first": 48,
+                "net": 141.66,
+                "second": 55
+              },
+              {
+                "both": 51,
+                "calls": 23,
+                "cost": 10.54,
+                "expected": 152.10937836832704,
+                "first": 58,
+                "net": 154.46,
+                "second": 56
+              },
+              {
+                "both": 43,
+                "calls": 25,
+                "cost": 5.57,
+                "expected": 134.257158535251,
+                "first": 53,
+                "net": 144.43,
+                "second": 54
+              },
+              {
+                "both": 36,
+                "calls": 26,
+                "cost": 7.19,
+                "expected": 120.25321537681744,
+                "first": 50,
+                "net": 119.81,
+                "second": 41
+              }
+            ],
+            "inside": {
+              "both": 173,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.400948444445,
+              "first": 209,
+              "net": 560.36,
+              "second": 206
+            },
+            "mixture": {
+              "both": 174,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.2177585450958,
+              "first": 210,
+              "net": 562.36,
+              "second": 206
+            },
+            "never": {
+              "both": 137,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 507.8529250008306,
+              "first": 185,
+              "net": 507.0,
+              "second": 185
+            },
+            "nll": 1.5346259182197597,
+            "own": {
+              "both": 173,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.400948444445,
+              "first": 209,
+              "net": 560.36,
+              "second": 206
+            },
+            "probe_effect": {
+              "gained": 37,
+              "lost": 1
+            },
+            "rename": {
+              "distinct": 246,
+              "optimal_max": 8.615330671091215e-14,
+              "posterior_max": 1.3600232051658168e-14,
+              "probe_changed": 10,
+              "utility_max": 4.927969143864175e-11
+            },
+            "twins": {
+              "both_twins_correct": 53,
+              "correct_in_impossible": 78,
+              "impossible": 91,
+              "missed": 35,
+              "needs": 183,
+              "pair_total": 350,
+              "paired_bound": 386,
+              "possible": 92,
+              "tested": 57
+            }
+          },
+          "inside": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 24,
+              "gained_and_retracted": 7,
+              "lost_and_restored": 4
+            },
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 0,
+              "probe_diff": 0
+            },
+            "drop": [
+              {
+                "both": 130,
+                "calls": 74,
+                "cost": 23.3,
+                "expected": 406.61975228039546,
+                "first": 161,
+                "net": 418.7,
+                "second": 151
+              },
+              {
+                "both": 122,
+                "calls": 72,
+                "cost": 17.1,
+                "expected": 403.291570076118,
+                "first": 151,
+                "net": 405.9,
+                "second": 150
+              },
+              {
+                "both": 130,
+                "calls": 70,
+                "cost": 22.07,
+                "expected": 421.14378990919397,
+                "first": 156,
+                "net": 415.93,
+                "second": 152
+              },
+              {
+                "both": 137,
+                "calls": 69,
+                "cost": 20.45,
+                "expected": 435.14773306762754,
+                "first": 159,
+                "net": 440.55,
+                "second": 165
+              }
+            ],
+            "fixed": {
+              "both": 166,
+              "calls": 256,
+              "cost": 147.77,
+              "expected": 411.15168068258413,
+              "first": 203,
+              "net": 429.23,
+              "second": 208
+            },
+            "groups": [
+              {
+                "both": 43,
+                "calls": 21,
+                "cost": 4.34,
+                "expected": 148.7811961640495,
+                "first": 48,
+                "net": 141.66,
+                "second": 55
+              },
+              {
+                "both": 51,
+                "calls": 23,
+                "cost": 10.54,
+                "expected": 152.10937836832704,
+                "first": 58,
+                "net": 154.46,
+                "second": 56
+              },
+              {
+                "both": 43,
+                "calls": 25,
+                "cost": 5.57,
+                "expected": 134.257158535251,
+                "first": 53,
+                "net": 144.43,
+                "second": 54
+              },
+              {
+                "both": 36,
+                "calls": 26,
+                "cost": 7.19,
+                "expected": 120.25321537681744,
+                "first": 50,
+                "net": 119.81,
+                "second": 41
+              }
+            ],
+            "inside": {
+              "both": 173,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.400948444445,
+              "first": 209,
+              "net": 560.36,
+              "second": 206
+            },
+            "mixture": {
+              "both": 174,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.2177585450958,
+              "first": 210,
+              "net": 562.36,
+              "second": 206
+            },
+            "never": {
+              "both": 137,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 507.8529250008306,
+              "first": 185,
+              "net": 507.0,
+              "second": 185
+            },
+            "nll": 1.5346259182197597,
+            "own": {
+              "both": 173,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.400948444445,
+              "first": 209,
+              "net": 560.36,
+              "second": 206
+            },
+            "probe_effect": {
+              "gained": 37,
+              "lost": 1
+            },
+            "rename": {
+              "distinct": 246,
+              "optimal_max": 6.661338147750939e-15,
+              "posterior_max": 9.992007221626409e-16,
+              "probe_changed": 10,
+              "utility_max": 4.92774709925925e-11
+            },
+            "twins": {
+              "both_twins_correct": 53,
+              "correct_in_impossible": 78,
+              "impossible": 91,
+              "missed": 35,
+              "needs": 183,
+              "pair_total": 350,
+              "paired_bound": 386,
+              "possible": 92,
+              "tested": 57
+            }
+          },
+          "late": {
+            "compare_inside": {
+              "answer_diff": 2,
+              "gains": 0,
+              "losses": 1,
+              "prob_diff": 256,
+              "probe_diff": 2
+            },
+            "drop": [
+              {
+                "both": 130,
+                "calls": 74,
+                "cost": 23.3,
+                "expected": 406.58965540280144,
+                "first": 161,
+                "net": 417.7,
+                "second": 150
+              },
+              {
+                "both": 123,
+                "calls": 72,
+                "cost": 17.1,
+                "expected": 403.26145392988474,
+                "first": 152,
+                "net": 406.9,
+                "second": 149
+              },
+              {
+                "both": 131,
+                "calls": 70,
+                "cost": 22.07,
+                "expected": 421.14377064055486,
+                "first": 157,
+                "net": 417.93,
+                "second": 152
+              },
+              {
+                "both": 138,
+                "calls": 69,
+                "cost": 20.45,
+                "expected": 435.1176169213944,
+                "first": 160,
+                "net": 441.55,
+                "second": 164
+              }
+            ],
+            "fixed": {
+              "both": 166,
+              "calls": 256,
+              "cost": 147.77,
+              "expected": 411.1183918431208,
+              "first": 203,
+              "net": 429.23,
+              "second": 208
+            },
+            "groups": [
+              {
+                "both": 44,
+                "calls": 21,
+                "cost": 4.34,
+                "expected": 148.7811768954104,
+                "first": 49,
+                "net": 143.66,
+                "second": 55
+              },
+              {
+                "both": 51,
+                "calls": 23,
+                "cost": 10.54,
+                "expected": 152.10937836832704,
+                "first": 58,
+                "net": 154.46,
+                "second": 56
+              },
+              {
+                "both": 43,
+                "calls": 25,
+                "cost": 5.57,
+                "expected": 134.22706165765692,
+                "first": 53,
+                "net": 143.43,
+                "second": 53
+              },
+              {
+                "both": 36,
+                "calls": 26,
+                "cost": 7.19,
+                "expected": 120.25321537681744,
+                "first": 50,
+                "net": 119.81,
+                "second": 41
+              }
+            ],
+            "inside": {
+              "both": 174,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.4009291758059,
+              "first": 210,
+              "net": 562.36,
+              "second": 206
+            },
+            "mixture": {
+              "both": 175,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.2177392764567,
+              "first": 211,
+              "net": 564.36,
+              "second": 206
+            },
+            "never": {
+              "both": 139,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 507.61764068292456,
+              "first": 186,
+              "net": 511.0,
+              "second": 186
+            },
+            "nll": 1.5366690782330816,
+            "own": {
+              "both": 174,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.3708322982118,
+              "first": 210,
+              "net": 561.36,
+              "second": 205
+            },
+            "probe_effect": {
+              "gained": 36,
+              "lost": 1
+            },
+            "rename": {
+              "distinct": 246,
+              "optimal_max": 4.884981308350689e-15,
+              "posterior_max": 8.049116928532385e-16,
+              "probe_changed": 10,
+              "utility_max": 4.9173110028277733e-11
+            },
+            "twins": {
+              "both_twins_correct": 53,
+              "correct_in_impossible": 77,
+              "impossible": 91,
+              "missed": 35,
+              "needs": 183,
+              "pair_total": 349,
+              "paired_bound": 386,
+              "possible": 92,
+              "tested": 57
+            }
+          },
+          "mixture": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 25,
+              "gained_and_retracted": 8,
+              "lost_and_restored": 5
+            },
+            "compare_inside": {
+              "answer_diff": 3,
+              "gains": 1,
+              "losses": 2,
+              "prob_diff": 256,
+              "probe_diff": 4
+            },
+            "drop": [
+              {
+                "both": 131,
+                "calls": 74,
+                "cost": 23.3,
+                "expected": 406.43658153595914,
+                "first": 162,
+                "net": 420.7,
+                "second": 151
+              },
+              {
+                "both": 123,
+                "calls": 72,
+                "cost": 17.1,
+                "expected": 403.10840007833764,
+                "first": 152,
+                "net": 407.9,
+                "second": 150
+              },
+              {
+                "both": 130,
+                "calls": 70,
+                "cost": 22.07,
+                "expected": 420.9748545518778,
+                "first": 156,
+                "net": 415.93,
+                "second": 152
+              },
+              {
+                "both": 138,
+                "calls": 69,
+                "cost": 20.45,
+                "expected": 435.13349936002453,
+                "first": 160,
+                "net": 442.55,
+                "second": 165
+              }
+            ],
+            "fixed": {
+              "both": 165,
+              "calls": 256,
+              "cost": 147.77,
+              "expected": 411.1486313075695,
+              "first": 202,
+              "net": 427.23,
+              "second": 208
+            },
+            "groups": [
+              {
+                "both": 43,
+                "calls": 21,
+                "cost": 4.34,
+                "expected": 148.78119697277393,
+                "first": 48,
+                "net": 141.66,
+                "second": 55
+              },
+              {
+                "both": 51,
+                "calls": 23,
+                "cost": 10.54,
+                "expected": 152.1093784303954,
+                "first": 58,
+                "net": 154.46,
+                "second": 56
+              },
+              {
+                "both": 44,
+                "calls": 25,
+                "cost": 5.57,
+                "expected": 134.24292395685524,
+                "first": 54,
+                "net": 146.43,
+                "second": 54
+              },
+              {
+                "both": 36,
+                "calls": 26,
+                "cost": 7.19,
+                "expected": 120.08427914870849,
+                "first": 50,
+                "net": 119.81,
+                "second": 41
+              }
+            ],
+            "inside": {
+              "both": 173,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.4009492283114,
+              "first": 209,
+              "net": 560.36,
+              "second": 206
+            },
+            "mixture": {
+              "both": 174,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.2177785087331,
+              "first": 210,
+              "net": 562.36,
+              "second": 206
+            },
+            "never": {
+              "both": 135,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 507.4404460184906,
+              "first": 184,
+              "net": 503.0,
+              "second": 184
+            },
+            "nll": 1.538849441366163,
+            "own": {
+              "both": 174,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.2177785087331,
+              "first": 210,
+              "net": 562.36,
+              "second": 206
+            },
+            "probe_effect": {
+              "gained": 40,
+              "lost": 1
+            },
+            "rename": {
+              "distinct": 246,
+              "optimal_max": 8.881784197001252e-16,
+              "posterior_max": 0.0,
+              "probe_changed": 10,
+              "utility_max": 4.943467857287942e-11
+            },
+            "twins": {
+              "both_twins_correct": 54,
+              "correct_in_impossible": 78,
+              "impossible": 91,
+              "missed": 34,
+              "needs": 183,
+              "pair_total": 351,
+              "paired_bound": 387,
+              "possible": 92,
+              "tested": 58
+            }
+          },
+          "no_read": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 22,
+              "gained_and_retracted": 8,
+              "lost_and_restored": 4
+            },
+            "compare_inside": {
+              "answer_diff": 2,
+              "gains": 1,
+              "losses": 1,
+              "prob_diff": 256,
+              "probe_diff": 2
+            },
+            "drop": [
+              {
+                "both": 130,
+                "calls": 74,
+                "cost": 23.3,
+                "expected": 406.6317531351493,
+                "first": 161,
+                "net": 418.7,
+                "second": 151
+              },
+              {
+                "both": 122,
+                "calls": 72,
+                "cost": 17.1,
+                "expected": 403.30357173959624,
+                "first": 151,
+                "net": 405.9,
+                "second": 150
+              },
+              {
+                "both": 130,
+                "calls": 70,
+                "cost": 22.07,
+                "expected": 421.15579157267223,
+                "first": 156,
+                "net": 415.93,
+                "second": 152
+              },
+              {
+                "both": 137,
+                "calls": 69,
+                "cost": 20.45,
+                "expected": 435.14773387635194,
+                "first": 159,
+                "net": 440.55,
+                "second": 165
+              }
+            ],
+            "fixed": {
+              "both": 165,
+              "calls": 256,
+              "cost": 147.77,
+              "expected": 411.1214877228961,
+              "first": 202,
+              "net": 427.23,
+              "second": 208
+            },
+            "groups": [
+              {
+                "both": 43,
+                "calls": 21,
+                "cost": 4.34,
+                "expected": 148.78119697277393,
+                "first": 48,
+                "net": 141.66,
+                "second": 55
+              },
+              {
+                "both": 51,
+                "calls": 23,
+                "cost": 10.54,
+                "expected": 152.10937836832704,
+                "first": 58,
+                "net": 154.46,
+                "second": 56
+              },
+              {
+                "both": 43,
+                "calls": 25,
+                "cost": 5.57,
+                "expected": 134.257158535251,
+                "first": 53,
+                "net": 144.43,
+                "second": 54
+              },
+              {
+                "both": 36,
+                "calls": 26,
+                "cost": 7.19,
+                "expected": 120.2652162315713,
+                "first": 50,
+                "net": 119.81,
+                "second": 41
+              }
+            ],
+            "inside": {
+              "both": 173,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.4009491662431,
+              "first": 209,
+              "net": 560.36,
+              "second": 206
+            },
+            "mixture": {
+              "both": 174,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.2175098028255,
+              "first": 210,
+              "net": 562.36,
+              "second": 206
+            },
+            "never": {
+              "both": 137,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 507.6186407528526,
+              "first": 185,
+              "net": 507.0,
+              "second": 185
+            },
+            "nll": 1.5356929904073713,
+            "own": {
+              "both": 173,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.4129501079233,
+              "first": 209,
+              "net": 560.36,
+              "second": 206
+            },
+            "probe_effect": {
+              "gained": 37,
+              "lost": 1
+            },
+            "rename": {
+              "distinct": 246,
+              "optimal_max": 6.217248937900877e-15,
+              "posterior_max": 1.1657341758564144e-15,
+              "probe_changed": 10,
+              "utility_max": 3.924061076077123e-11
+            },
+            "twins": {
+              "both_twins_correct": 53,
+              "correct_in_impossible": 78,
+              "impossible": 91,
+              "missed": 35,
+              "needs": 183,
+              "pair_total": 350,
+              "paired_bound": 386,
+              "possible": 92,
+              "tested": 57
+            }
+          },
+          "off": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 24,
+              "gained_and_retracted": 7,
+              "lost_and_restored": 5
+            },
+            "compare_inside": {
+              "answer_diff": 3,
+              "gains": 1,
+              "losses": 2,
+              "prob_diff": 256,
+              "probe_diff": 5
+            },
+            "drop": [
+              {
+                "both": 131,
+                "calls": 75,
+                "cost": 23.36,
+                "expected": 406.4914000782221,
+                "first": 162,
+                "net": 420.64,
+                "second": 151
+              },
+              {
+                "both": 123,
+                "calls": 73,
+                "cost": 17.16,
+                "expected": 403.16321868266897,
+                "first": 152,
+                "net": 407.84,
+                "second": 150
+              },
+              {
+                "both": 130,
+                "calls": 70,
+                "cost": 22.07,
+                "expected": 420.97485448980945,
+                "first": 156,
+                "net": 415.93,
+                "second": 152
+              },
+              {
+                "both": 138,
+                "calls": 70,
+                "cost": 20.51,
+                "expected": 435.1883179022875,
+                "first": 160,
+                "net": 442.49,
+                "second": 165
+              }
+            ],
+            "fixed": {
+              "both": 165,
+              "calls": 256,
+              "cost": 147.77,
+              "expected": 411.14785356936454,
+              "first": 202,
+              "net": 427.23,
+              "second": 208
+            },
+            "groups": [
+              {
+                "both": 43,
+                "calls": 21,
+                "cost": 4.34,
+                "expected": 148.78119697277393,
+                "first": 48,
+                "net": 141.66,
+                "second": 55
+              },
+              {
+                "both": 51,
+                "calls": 23,
+                "cost": 10.54,
+                "expected": 152.10937836832704,
+                "first": 58,
+                "net": 154.46,
+                "second": 56
+              },
+              {
+                "both": 44,
+                "calls": 26,
+                "cost": 5.63,
+                "expected": 134.29774256118654,
+                "first": 54,
+                "net": 146.37,
+                "second": 54
+              },
+              {
+                "both": 36,
+                "calls": 26,
+                "cost": 7.19,
+                "expected": 120.08427914870849,
+                "first": 50,
+                "net": 119.81,
+                "second": 41
+              }
+            ],
+            "inside": {
+              "both": 173,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.4009491662431,
+              "first": 209,
+              "net": 560.36,
+              "second": 206
+            },
+            "mixture": {
+              "both": 174,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.2177784466647,
+              "first": 210,
+              "net": 562.36,
+              "second": 206
+            },
+            "never": {
+              "both": 137,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 507.8529257226288,
+              "first": 185,
+              "net": 507.0,
+              "second": 185
+            },
+            "nll": 1.5328195526110808,
+            "own": {
+              "both": 174,
+              "calls": 96,
+              "cost": 27.7,
+              "expected": 555.2725970509961,
+              "first": 210,
+              "net": 562.3,
+              "second": 206
+            },
+            "probe_effect": {
+              "gained": 38,
+              "lost": 1
+            },
+            "rename": {
+              "distinct": 246,
+              "optimal_max": 6.217248937900877e-15,
+              "posterior_max": 1.1102230246251565e-15,
+              "probe_changed": 10,
+              "utility_max": 4.892131144629275e-11
+            },
+            "twins": {
+              "both_twins_correct": 54,
+              "correct_in_impossible": 78,
+              "impossible": 91,
+              "missed": 34,
+              "needs": 183,
+              "pair_total": 351,
+              "paired_bound": 387,
+              "possible": 92,
+              "tested": 58
+            }
+          },
+          "recent_only": {
+            "compare_inside": {
+              "answer_diff": 94,
+              "gains": 54,
+              "losses": 11,
+              "prob_diff": 256,
+              "probe_diff": 88
+            },
+            "drop": [
+              {
+                "both": 92,
+                "calls": 89,
+                "cost": 25.6,
+                "expected": 332.79852255729224,
+                "first": 135,
+                "net": 323.4,
+                "second": 122
+              },
+              {
+                "both": 88,
+                "calls": 92,
+                "cost": 22.58,
+                "expected": 326.39763110821485,
+                "first": 127,
+                "net": 314.42,
+                "second": 122
+              },
+              {
+                "both": 107,
+                "calls": 86,
+                "cost": 25.4,
+                "expected": 365.1520131440703,
+                "first": 142,
+                "net": 360.6,
+                "second": 137
+              },
+              {
+                "both": 103,
+                "calls": 96,
+                "cost": 28.15,
+                "expected": 378.69779863520176,
+                "first": 139,
+                "net": 354.85,
+                "second": 141
+              }
+            ],
+            "fixed": {
+              "both": 123,
+              "calls": 256,
+              "cost": 147.77,
+              "expected": 336.3347635624171,
+              "first": 167,
+              "net": 323.23,
+              "second": 181
+            },
+            "groups": [
+              {
+                "both": 38,
+                "calls": 32,
+                "cost": 8.31,
+                "expected": 134.8834659243008,
+                "first": 46,
+                "net": 127.69,
+                "second": 52
+              },
+              {
+                "both": 42,
+                "calls": 29,
+                "cost": 11.33,
+                "expected": 141.2843573733782,
+                "first": 54,
+                "net": 136.67,
+                "second": 52
+              },
+              {
+                "both": 23,
+                "calls": 35,
+                "cost": 8.51,
+                "expected": 102.52997533752277,
+                "first": 39,
+                "net": 90.49,
+                "second": 37
+              },
+              {
+                "both": 27,
+                "calls": 25,
+                "cost": 5.76,
+                "expected": 88.98418984639127,
+                "first": 42,
+                "net": 96.24,
+                "second": 33
+              }
+            ],
+            "inside": {
+              "both": 134,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 476.375129041709,
+              "first": 178,
+              "net": 460.36,
+              "second": 176
+            },
+            "mixture": {
+              "both": 133,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 476.0411809589411,
+              "first": 178,
+              "net": 458.36,
+              "second": 175
+            },
+            "never": {
+              "both": 98,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 421.2573168212323,
+              "first": 149,
+              "net": 401.0,
+              "second": 154
+            },
+            "nll": 2.3496535845532103,
+            "own": {
+              "both": 130,
+              "calls": 121,
+              "cost": 33.91,
+              "expected": 467.68198848159307,
+              "first": 181,
+              "net": 451.09,
+              "second": 174
+            },
+            "probe_effect": {
+              "gained": 32,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 191,
+              "optimal_max": 8.881784197001252e-15,
+              "posterior_max": 1.3322676295501878e-15,
+              "probe_changed": 65,
+              "utility_max": 8.881784197001252e-15
+            },
+            "twins": {
+              "both_twins_correct": 36,
+              "correct_in_impossible": 70,
+              "impossible": 91,
+              "missed": 48,
+              "needs": 183,
+              "pair_total": 282,
+              "paired_bound": 373,
+              "possible": 92,
+              "tested": 44
+            }
+          },
+          "reverse": {
+            "compare_inside": {
+              "answer_diff": 3,
+              "gains": 1,
+              "losses": 2,
+              "prob_diff": 256,
+              "probe_diff": 5
+            },
+            "drop": [
+              {
+                "both": 131,
+                "calls": 75,
+                "cost": 23.36,
+                "expected": 406.4914000328127,
+                "first": 162,
+                "net": 420.64,
+                "second": 151
+              },
+              {
+                "both": 123,
+                "calls": 73,
+                "cost": 17.16,
+                "expected": 403.1632186456892,
+                "first": 152,
+                "net": 407.84,
+                "second": 150
+              },
+              {
+                "both": 130,
+                "calls": 70,
+                "cost": 22.07,
+                "expected": 420.9748544813798,
+                "first": 156,
+                "net": 415.93,
+                "second": 152
+              },
+              {
+                "both": 138,
+                "calls": 70,
+                "cost": 20.51,
+                "expected": 435.1883178568781,
+                "first": 160,
+                "net": 442.49,
+                "second": 165
+              }
+            ],
+            "fixed": {
+              "both": 165,
+              "calls": 256,
+              "cost": 147.77,
+              "expected": 411.13494176819074,
+              "first": 202,
+              "net": 427.23,
+              "second": 208
+            },
+            "groups": [
+              {
+                "both": 43,
+                "calls": 21,
+                "cost": 4.34,
+                "expected": 148.78119697277393,
+                "first": 48,
+                "net": 141.66,
+                "second": 55
+              },
+              {
+                "both": 51,
+                "calls": 23,
+                "cost": 10.54,
+                "expected": 152.10937835989745,
+                "first": 58,
+                "net": 154.46,
+                "second": 56
+              },
+              {
+                "both": 44,
+                "calls": 26,
+                "cost": 5.63,
+                "expected": 134.29774252420674,
+                "first": 54,
+                "net": 146.37,
+                "second": 54
+              },
+              {
+                "both": 36,
+                "calls": 26,
+                "cost": 7.19,
+                "expected": 120.08427914870849,
+                "first": 50,
+                "net": 119.81,
+                "second": 41
+              }
+            ],
+            "inside": {
+              "both": 173,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.4005964407311,
+              "first": 209,
+              "net": 560.36,
+              "second": 206
+            },
+            "mixture": {
+              "both": 174,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.2177784012553,
+              "first": 210,
+              "net": 562.36,
+              "second": 206
+            },
+            "never": {
+              "both": 136,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 507.5573017011642,
+              "first": 185,
+              "net": 505.0,
+              "second": 184
+            },
+            "nll": 1.5302899247031014,
+            "own": {
+              "both": 174,
+              "calls": 96,
+              "cost": 27.7,
+              "expected": 555.2725970055866,
+              "first": 210,
+              "net": 562.3,
+              "second": 206
+            },
+            "probe_effect": {
+              "gained": 39,
+              "lost": 1
+            },
+            "rename": {
+              "distinct": 246,
+              "optimal_max": 5.329070518200751e-15,
+              "posterior_max": 1.0824674490095276e-15,
+              "probe_changed": 10,
+              "utility_max": 9.254441657446932e-11
+            },
+            "twins": {
+              "both_twins_correct": 54,
+              "correct_in_impossible": 78,
+              "impossible": 91,
+              "missed": 34,
+              "needs": 183,
+              "pair_total": 351,
+              "paired_bound": 387,
+              "possible": 92,
+              "tested": 58
+            }
+          },
+          "single": {
+            "audit": {
+              "altered_prior": 255,
+              "changed_probe": 18,
+              "gained_and_retracted": 7,
+              "lost_and_restored": 5
+            },
+            "compare_inside": {
+              "answer_diff": 30,
+              "gains": 10,
+              "losses": 9,
+              "prob_diff": 256,
+              "probe_diff": 34
+            },
+            "drop": [
+              {
+                "both": 129,
+                "calls": 81,
+                "cost": 24.69,
+                "expected": 402.7761306451906,
+                "first": 161,
+                "net": 414.31,
+                "second": 149
+              },
+              {
+                "both": 122,
+                "calls": 76,
+                "cost": 17.34,
+                "expected": 401.83073796374447,
+                "first": 151,
+                "net": 404.66,
+                "second": 149
+              },
+              {
+                "both": 129,
+                "calls": 73,
+                "cost": 23.03,
+                "expected": 417.2420089895626,
+                "first": 157,
+                "net": 413.97,
+                "second": 151
+              },
+              {
+                "both": 136,
+                "calls": 76,
+                "cost": 22.03,
+                "expected": 432.82310525539583,
+                "first": 158,
+                "net": 434.97,
+                "second": 163
+              }
+            ],
+            "fixed": {
+              "both": 158,
+              "calls": 256,
+              "cost": 147.77,
+              "expected": 406.33659907780554,
+              "first": 196,
+              "net": 411.23,
+              "second": 205
+            },
+            "groups": [
+              {
+                "both": 43,
+                "calls": 21,
+                "cost": 4.34,
+                "expected": 148.78119697277393,
+                "first": 48,
+                "net": 141.66,
+                "second": 55
+              },
+              {
+                "both": 50,
+                "calls": 26,
+                "cost": 11.69,
+                "expected": 149.72658965422002,
+                "first": 58,
+                "net": 151.31,
+                "second": 55
+              },
+              {
+                "both": 43,
+                "calls": 29,
+                "cost": 6.0,
+                "expected": 134.31531862840188,
+                "first": 52,
+                "net": 142.0,
+                "second": 53
+              },
+              {
+                "both": 36,
+                "calls": 26,
+                "cost": 7.0,
+                "expected": 118.73422236256866,
+                "first": 51,
+                "net": 121.0,
+                "second": 41
+              }
+            ],
+            "inside": {
+              "both": 169,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 550.464972261208,
+              "first": 211,
+              "net": 553.36,
+              "second": 201
+            },
+            "mixture": {
+              "both": 170,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 550.2776734423725,
+              "first": 212,
+              "net": 555.36,
+              "second": 201
+            },
+            "never": {
+              "both": 133,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 503.61198335616916,
+              "first": 185,
+              "net": 499.0,
+              "second": 181
+            },
+            "nll": 1.5526672102811618,
+            "own": {
+              "both": 172,
+              "calls": 102,
+              "cost": 29.03,
+              "expected": 551.5573276179645,
+              "first": 209,
+              "net": 555.97,
+              "second": 204
+            },
+            "probe_effect": {
+              "gained": 41,
+              "lost": 2
+            },
+            "rename": {
+              "distinct": 247,
+              "optimal_max": 8.881784197001252e-16,
+              "posterior_max": 0.0,
+              "probe_changed": 9,
+              "utility_max": 5.4294790885478506e-11
+            },
+            "twins": {
+              "both_twins_correct": 55,
+              "correct_in_impossible": 80,
+              "impossible": 91,
+              "missed": 33,
+              "needs": 183,
+              "pair_total": 345,
+              "paired_bound": 388,
+              "possible": 92,
+              "tested": 59
+            }
+          },
+          "target_prior": {
+            "compare_inside": {
+              "answer_diff": 15,
+              "gains": 4,
+              "losses": 6,
+              "prob_diff": 256,
+              "probe_diff": 22
+            },
+            "drop": [
+              {
+                "both": 132,
+                "calls": 86,
+                "cost": 24.97,
+                "expected": 408.5497889823953,
+                "first": 163,
+                "net": 420.03,
+                "second": 150
+              },
+              {
+                "both": 124,
+                "calls": 84,
+                "cost": 18.77,
+                "expected": 405.2216075247718,
+                "first": 153,
+                "net": 407.23,
+                "second": 149
+              },
+              {
+                "both": 132,
+                "calls": 75,
+                "cost": 22.94,
+                "expected": 421.94943186913883,
+                "first": 158,
+                "net": 420.06,
+                "second": 153
+              },
+              {
+                "both": 137,
+                "calls": 76,
+                "cost": 21.25,
+                "expected": 436.2721294892015,
+                "first": 159,
+                "net": 437.75,
+                "second": 163
+              }
+            ],
+            "fixed": {
+              "both": 163,
+              "calls": 256,
+              "cost": 147.77,
+              "expected": 411.5652612610193,
+              "first": 202,
+              "net": 423.23,
+              "second": 206
+            },
+            "groups": [
+              {
+                "both": 43,
+                "calls": 21,
+                "cost": 4.34,
+                "expected": 148.78119697277393,
+                "first": 48,
+                "net": 141.66,
+                "second": 55
+              },
+              {
+                "both": 51,
+                "calls": 23,
+                "cost": 10.54,
+                "expected": 152.10937843039736,
+                "first": 58,
+                "net": 154.46,
+                "second": 56
+              },
+              {
+                "both": 43,
+                "calls": 32,
+                "cost": 6.37,
+                "expected": 135.38155408603026,
+                "first": 53,
+                "net": 141.63,
+                "second": 52
+              },
+              {
+                "both": 38,
+                "calls": 31,
+                "cost": 8.06,
+                "expected": 121.05885646596761,
+                "first": 52,
+                "net": 123.94,
+                "second": 42
+              }
+            ],
+            "inside": {
+              "both": 173,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.8451017058131,
+              "first": 211,
+              "net": 560.36,
+              "second": 204
+            },
+            "mixture": {
+              "both": 174,
+              "calls": 95,
+              "cost": 27.64,
+              "expected": 555.6619309862347,
+              "first": 212,
+              "net": 562.36,
+              "second": 204
+            },
+            "never": {
+              "both": 136,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 508.3506268161516,
+              "first": 187,
+              "net": 505.0,
+              "second": 182
+            },
+            "nll": 1.4789808067359855,
+            "own": {
+              "both": 175,
+              "calls": 107,
+              "cost": 29.31,
+              "expected": 557.3309859551691,
+              "first": 211,
+              "net": 561.69,
+              "second": 205
+            },
+            "probe_effect": {
+              "gained": 40,
+              "lost": 1
+            },
+            "rename": {
+              "distinct": 246,
+              "optimal_max": 8.881784197001252e-16,
+              "posterior_max": 0.0,
+              "probe_changed": 10,
+              "utility_max": 8.805889351037877e-11
+            },
+            "twins": {
+              "both_twins_correct": 53,
+              "correct_in_impossible": 81,
+              "impossible": 91,
+              "missed": 36,
+              "needs": 183,
+              "pair_total": 348,
+              "paired_bound": 385,
+              "possible": 92,
+              "tested": 56
+            }
+          }
+        }
+      }
+    },
+    "sha256": "35e0ee18ae966976d9cc170f94528301a02edb070537531fa6b4b7c5a8e0f1a9",
+    "single": [
+      0.20935290101890502,
+      0.4145479128679553
+    ]
+  },
+  "b": {
+    "mixture": [
+      [
+        0.49946045872773775,
+        0.08179799892560706,
+        0.6589585884070015
+      ],
+      [
+        0.500539541272263,
+        0.3382167633104977,
+        0.1412129080213683
+      ]
+    ],
+    "results": {
+      "4": {
+        "max_copy_error": 9.992007221626409e-15,
+        "passes": false,
+        "scores": {
+          "after": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 26,
+              "gained_and_retracted": 7,
+              "lost_and_restored": 5
+            },
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 256,
+              "probe_diff": 0
+            },
+            "drop": [
+              {
+                "both": 154,
+                "calls": 46,
+                "cost": 10.51,
+                "expected": 500.78973764540376,
+                "first": 168,
+                "net": 482.49,
+                "second": 171
+              },
+              {
+                "both": 159,
+                "calls": 48,
+                "cost": 11.41,
+                "expected": 502.72224355378813,
+                "first": 170,
+                "net": 492.59,
+                "second": 175
+              },
+              {
+                "both": 156,
+                "calls": 41,
+                "cost": 8.65,
+                "expected": 523.1400769235679,
+                "first": 167,
+                "net": 488.35,
+                "second": 174
+              },
+              {
+                "both": 179,
+                "calls": 30,
+                "cost": 6.06,
+                "expected": 535.0727688299303,
+                "first": 185,
+                "net": 542.94,
+                "second": 185
+              }
+            ],
+            "fixed": {
+              "both": 228,
+              "calls": 256,
+              "cost": 162.91,
+              "expected": 547.108294584155,
+              "first": 236,
+              "net": 544.09,
+              "second": 243
+            },
+            "groups": [
+              {
+                "both": 62,
+                "calls": 9,
+                "cost": 1.7,
+                "expected": 186.45187133882627,
+                "first": 62,
+                "net": 186.3,
+                "second": 64
+              },
+              {
+                "both": 57,
+                "calls": 7,
+                "cost": 0.8,
+                "expected": 184.51936543044187,
+                "first": 60,
+                "net": 176.2,
+                "second": 60
+              },
+              {
+                "both": 60,
+                "calls": 14,
+                "cost": 3.56,
+                "expected": 164.1015320606622,
+                "first": 63,
+                "net": 180.44,
+                "second": 61
+              },
+              {
+                "both": 37,
+                "calls": 25,
+                "cost": 6.15,
+                "expected": 152.1688401542997,
+                "first": 45,
+                "net": 125.85,
+                "second": 50
+              }
+            ],
+            "inside": {
+              "both": 216,
+              "calls": 55,
+              "cost": 12.21,
+              "expected": 687.24160898423,
+              "first": 230,
+              "net": 668.79,
+              "second": 235
+            },
+            "mixture": {
+              "both": 216,
+              "calls": 54,
+              "cost": 11.96,
+              "expected": 687.3107709079959,
+              "first": 230,
+              "net": 669.04,
+              "second": 235
+            },
+            "never": {
+              "both": 197,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 657.6323812558785,
+              "first": 217,
+              "net": 635.0,
+              "second": 221
+            },
+            "nll": 0.8313459298413899,
+            "own": {
+              "both": 216,
+              "calls": 55,
+              "cost": 12.21,
+              "expected": 687.24160898423,
+              "first": 230,
+              "net": 668.79,
+              "second": 235
+            },
+            "probe_effect": {
+              "gained": 19,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 256,
+              "optimal_max": 2.886579864025407e-15,
+              "posterior_max": 1.1934897514720433e-15,
+              "probe_changed": 0,
+              "utility_max": 2.886579864025407e-15
+            }
+          },
+          "external": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 26,
+              "gained_and_retracted": 7,
+              "lost_and_restored": 5
+            },
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 0,
+              "probe_diff": 0
+            },
+            "drop": [
+              {
+                "both": 154,
+                "calls": 46,
+                "cost": 10.51,
+                "expected": 500.78973764540376,
+                "first": 168,
+                "net": 482.49,
+                "second": 171
+              },
+              {
+                "both": 159,
+                "calls": 48,
+                "cost": 11.41,
+                "expected": 502.72224355378813,
+                "first": 170,
+                "net": 492.59,
+                "second": 175
+              },
+              {
+                "both": 156,
+                "calls": 41,
+                "cost": 8.65,
+                "expected": 523.1400769235679,
+                "first": 167,
+                "net": 488.35,
+                "second": 174
+              },
+              {
+                "both": 179,
+                "calls": 30,
+                "cost": 6.06,
+                "expected": 535.0727688299303,
+                "first": 185,
+                "net": 542.94,
+                "second": 185
+              }
+            ],
+            "fixed": {
+              "both": 228,
+              "calls": 256,
+              "cost": 162.91,
+              "expected": 547.108294584155,
+              "first": 236,
+              "net": 544.09,
+              "second": 243
+            },
+            "groups": [
+              {
+                "both": 62,
+                "calls": 9,
+                "cost": 1.7,
+                "expected": 186.45187133882627,
+                "first": 62,
+                "net": 186.3,
+                "second": 64
+              },
+              {
+                "both": 57,
+                "calls": 7,
+                "cost": 0.8,
+                "expected": 184.51936543044187,
+                "first": 60,
+                "net": 176.2,
+                "second": 60
+              },
+              {
+                "both": 60,
+                "calls": 14,
+                "cost": 3.56,
+                "expected": 164.1015320606622,
+                "first": 63,
+                "net": 180.44,
+                "second": 61
+              },
+              {
+                "both": 37,
+                "calls": 25,
+                "cost": 6.15,
+                "expected": 152.1688401542997,
+                "first": 45,
+                "net": 125.85,
+                "second": 50
+              }
+            ],
+            "inside": {
+              "both": 216,
+              "calls": 55,
+              "cost": 12.21,
+              "expected": 687.24160898423,
+              "first": 230,
+              "net": 668.79,
+              "second": 235
+            },
+            "mixture": {
+              "both": 216,
+              "calls": 54,
+              "cost": 11.96,
+              "expected": 687.3107709079959,
+              "first": 230,
+              "net": 669.04,
+              "second": 235
+            },
+            "never": {
+              "both": 197,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 657.6323812558785,
+              "first": 217,
+              "net": 635.0,
+              "second": 221
+            },
+            "nll": 0.8323325288243903,
+            "own": {
+              "both": 216,
+              "calls": 55,
+              "cost": 12.21,
+              "expected": 687.24160898423,
+              "first": 230,
+              "net": 668.79,
+              "second": 235
+            },
+            "probe_effect": {
+              "gained": 19,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 256,
+              "optimal_max": 4.04121180963557e-14,
+              "posterior_max": 1.1102230246251565e-14,
+              "probe_changed": 0,
+              "utility_max": 4.04121180963557e-14
+            }
+          },
+          "inside": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 26,
+              "gained_and_retracted": 7,
+              "lost_and_restored": 5
+            },
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 0,
+              "probe_diff": 0
+            },
+            "drop": [
+              {
+                "both": 154,
+                "calls": 46,
+                "cost": 10.51,
+                "expected": 500.78973764540376,
+                "first": 168,
+                "net": 482.49,
+                "second": 171
+              },
+              {
+                "both": 159,
+                "calls": 48,
+                "cost": 11.41,
+                "expected": 502.72224355378813,
+                "first": 170,
+                "net": 492.59,
+                "second": 175
+              },
+              {
+                "both": 156,
+                "calls": 41,
+                "cost": 8.65,
+                "expected": 523.1400769235679,
+                "first": 167,
+                "net": 488.35,
+                "second": 174
+              },
+              {
+                "both": 179,
+                "calls": 30,
+                "cost": 6.06,
+                "expected": 535.0727688299303,
+                "first": 185,
+                "net": 542.94,
+                "second": 185
+              }
+            ],
+            "fixed": {
+              "both": 228,
+              "calls": 256,
+              "cost": 162.91,
+              "expected": 547.108294584155,
+              "first": 236,
+              "net": 544.09,
+              "second": 243
+            },
+            "groups": [
+              {
+                "both": 62,
+                "calls": 9,
+                "cost": 1.7,
+                "expected": 186.45187133882627,
+                "first": 62,
+                "net": 186.3,
+                "second": 64
+              },
+              {
+                "both": 57,
+                "calls": 7,
+                "cost": 0.8,
+                "expected": 184.51936543044187,
+                "first": 60,
+                "net": 176.2,
+                "second": 60
+              },
+              {
+                "both": 60,
+                "calls": 14,
+                "cost": 3.56,
+                "expected": 164.1015320606622,
+                "first": 63,
+                "net": 180.44,
+                "second": 61
+              },
+              {
+                "both": 37,
+                "calls": 25,
+                "cost": 6.15,
+                "expected": 152.1688401542997,
+                "first": 45,
+                "net": 125.85,
+                "second": 50
+              }
+            ],
+            "inside": {
+              "both": 216,
+              "calls": 55,
+              "cost": 12.21,
+              "expected": 687.24160898423,
+              "first": 230,
+              "net": 668.79,
+              "second": 235
+            },
+            "mixture": {
+              "both": 216,
+              "calls": 54,
+              "cost": 11.96,
+              "expected": 687.3107709079959,
+              "first": 230,
+              "net": 669.04,
+              "second": 235
+            },
+            "never": {
+              "both": 197,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 657.6323812558785,
+              "first": 217,
+              "net": 635.0,
+              "second": 221
+            },
+            "nll": 0.8323325288243906,
+            "own": {
+              "both": 216,
+              "calls": 55,
+              "cost": 12.21,
+              "expected": 687.24160898423,
+              "first": 230,
+              "net": 668.79,
+              "second": 235
+            },
+            "probe_effect": {
+              "gained": 19,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 256,
+              "optimal_max": 2.6645352591003757e-15,
+              "posterior_max": 1.3322676295501878e-15,
+              "probe_changed": 0,
+              "utility_max": 2.6645352591003757e-15
+            }
+          },
+          "late": {
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 255,
+              "probe_diff": 0
+            },
+            "drop": [
+              {
+                "both": 154,
+                "calls": 46,
+                "cost": 10.51,
+                "expected": 500.78973764540376,
+                "first": 168,
+                "net": 482.49,
+                "second": 171
+              },
+              {
+                "both": 159,
+                "calls": 48,
+                "cost": 11.41,
+                "expected": 502.72224355378813,
+                "first": 170,
+                "net": 492.59,
+                "second": 175
+              },
+              {
+                "both": 156,
+                "calls": 41,
+                "cost": 8.65,
+                "expected": 523.1400769235679,
+                "first": 167,
+                "net": 488.35,
+                "second": 174
+              },
+              {
+                "both": 179,
+                "calls": 30,
+                "cost": 6.06,
+                "expected": 535.0727688299303,
+                "first": 185,
+                "net": 542.94,
+                "second": 185
+              }
+            ],
+            "fixed": {
+              "both": 228,
+              "calls": 256,
+              "cost": 162.91,
+              "expected": 547.1037189136897,
+              "first": 236,
+              "net": 544.09,
+              "second": 243
+            },
+            "groups": [
+              {
+                "both": 62,
+                "calls": 9,
+                "cost": 1.7,
+                "expected": 186.45187133882627,
+                "first": 62,
+                "net": 186.3,
+                "second": 64
+              },
+              {
+                "both": 57,
+                "calls": 7,
+                "cost": 0.8,
+                "expected": 184.51936543044187,
+                "first": 60,
+                "net": 176.2,
+                "second": 60
+              },
+              {
+                "both": 60,
+                "calls": 14,
+                "cost": 3.56,
+                "expected": 164.1015320606622,
+                "first": 63,
+                "net": 180.44,
+                "second": 61
+              },
+              {
+                "both": 37,
+                "calls": 25,
+                "cost": 6.15,
+                "expected": 152.1688401542997,
+                "first": 45,
+                "net": 125.85,
+                "second": 50
+              }
+            ],
+            "inside": {
+              "both": 216,
+              "calls": 55,
+              "cost": 12.21,
+              "expected": 687.24160898423,
+              "first": 230,
+              "net": 668.79,
+              "second": 235
+            },
+            "mixture": {
+              "both": 216,
+              "calls": 54,
+              "cost": 11.96,
+              "expected": 687.3107709079959,
+              "first": 230,
+              "net": 669.04,
+              "second": 235
+            },
+            "never": {
+              "both": 196,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 657.2423482495374,
+              "first": 217,
+              "net": 633.0,
+              "second": 220
+            },
+            "nll": 0.8415655431741504,
+            "own": {
+              "both": 216,
+              "calls": 55,
+              "cost": 12.21,
+              "expected": 687.24160898423,
+              "first": 230,
+              "net": 668.79,
+              "second": 235
+            },
+            "probe_effect": {
+              "gained": 20,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 256,
+              "optimal_max": 3.1086244689504383e-15,
+              "posterior_max": 1.3322676295501878e-15,
+              "probe_changed": 0,
+              "utility_max": 3.1086244689504383e-15
+            }
+          },
+          "mixture": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 22,
+              "gained_and_retracted": 6,
+              "lost_and_restored": 3
+            },
+            "compare_inside": {
+              "answer_diff": 1,
+              "gains": 0,
+              "losses": 1,
+              "prob_diff": 256,
+              "probe_diff": 1
+            },
+            "drop": [
+              {
+                "both": 155,
+                "calls": 45,
+                "cost": 10.26,
+                "expected": 501.15970254533664,
+                "first": 168,
+                "net": 484.74,
+                "second": 172
+              },
+              {
+                "both": 159,
+                "calls": 48,
+                "cost": 11.41,
+                "expected": 502.7224581198035,
+                "first": 170,
+                "net": 492.59,
+                "second": 175
+              },
+              {
+                "both": 157,
+                "calls": 40,
+                "cost": 8.4,
+                "expected": 523.5100418235008,
+                "first": 167,
+                "net": 490.6,
+                "second": 175
+              },
+              {
+                "both": 180,
+                "calls": 29,
+                "cost": 5.81,
+                "expected": 535.4425191638479,
+                "first": 185,
+                "net": 545.19,
+                "second": 186
+              }
+            ],
+            "fixed": {
+              "both": 228,
+              "calls": 256,
+              "cost": 162.91,
+              "expected": 548.2457856767303,
+              "first": 235,
+              "net": 544.09,
+              "second": 244
+            },
+            "groups": [
+              {
+                "both": 62,
+                "calls": 9,
+                "cost": 1.7,
+                "expected": 186.45187133882627,
+                "first": 62,
+                "net": 186.3,
+                "second": 64
+              },
+              {
+                "both": 58,
+                "calls": 6,
+                "cost": 0.55,
+                "expected": 184.88911576435942,
+                "first": 60,
+                "net": 178.45,
+                "second": 61
+              },
+              {
+                "both": 60,
+                "calls": 14,
+                "cost": 3.56,
+                "expected": 164.1015320606622,
+                "first": 63,
+                "net": 180.44,
+                "second": 61
+              },
+              {
+                "both": 37,
+                "calls": 25,
+                "cost": 6.15,
+                "expected": 152.16905472031505,
+                "first": 45,
+                "net": 125.85,
+                "second": 50
+              }
+            ],
+            "inside": {
+              "both": 217,
+              "calls": 55,
+              "cost": 12.21,
+              "expected": 687.542411960397,
+              "first": 230,
+              "net": 670.79,
+              "second": 236
+            },
+            "mixture": {
+              "both": 217,
+              "calls": 54,
+              "cost": 11.96,
+              "expected": 687.6115738841629,
+              "first": 230,
+              "net": 671.04,
+              "second": 236
+            },
+            "never": {
+              "both": 198,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 660.3050693657408,
+              "first": 217,
+              "net": 638.0,
+              "second": 223
+            },
+            "nll": 0.8340075135574888,
+            "own": {
+              "both": 217,
+              "calls": 54,
+              "cost": 11.96,
+              "expected": 687.6115738841629,
+              "first": 230,
+              "net": 671.04,
+              "second": 236
+            },
+            "probe_effect": {
+              "gained": 19,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 256,
+              "optimal_max": 4.440892098500626e-16,
+              "posterior_max": 0.0,
+              "probe_changed": 0,
+              "utility_max": 4.440892098500626e-16
+            }
+          },
+          "no_read": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 28,
+              "gained_and_retracted": 7,
+              "lost_and_restored": 6
+            },
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 256,
+              "probe_diff": 0
+            },
+            "drop": [
+              {
+                "both": 154,
+                "calls": 46,
+                "cost": 10.51,
+                "expected": 500.7899522114191,
+                "first": 168,
+                "net": 482.49,
+                "second": 171
+              },
+              {
+                "both": 159,
+                "calls": 48,
+                "cost": 11.41,
+                "expected": 502.7224581198035,
+                "first": 170,
+                "net": 492.59,
+                "second": 175
+              },
+              {
+                "both": 156,
+                "calls": 41,
+                "cost": 8.65,
+                "expected": 523.1402914895832,
+                "first": 167,
+                "net": 488.35,
+                "second": 174
+              },
+              {
+                "both": 179,
+                "calls": 30,
+                "cost": 6.06,
+                "expected": 535.0727688299303,
+                "first": 185,
+                "net": 542.94,
+                "second": 185
+              }
+            ],
+            "fixed": {
+              "both": 228,
+              "calls": 256,
+              "cost": 162.91,
+              "expected": 547.1016127026403,
+              "first": 236,
+              "net": 544.09,
+              "second": 243
+            },
+            "groups": [
+              {
+                "both": 62,
+                "calls": 9,
+                "cost": 1.7,
+                "expected": 186.45187133882627,
+                "first": 62,
+                "net": 186.3,
+                "second": 64
+              },
+              {
+                "both": 57,
+                "calls": 7,
+                "cost": 0.8,
+                "expected": 184.51936543044187,
+                "first": 60,
+                "net": 176.2,
+                "second": 60
+              },
+              {
+                "both": 60,
+                "calls": 14,
+                "cost": 3.56,
+                "expected": 164.1015320606622,
+                "first": 63,
+                "net": 180.44,
+                "second": 61
+              },
+              {
+                "both": 37,
+                "calls": 25,
+                "cost": 6.15,
+                "expected": 152.16905472031505,
+                "first": 45,
+                "net": 125.85,
+                "second": 50
+              }
+            ],
+            "inside": {
+              "both": 216,
+              "calls": 55,
+              "cost": 12.21,
+              "expected": 687.2418235502454,
+              "first": 230,
+              "net": 668.79,
+              "second": 235
+            },
+            "mixture": {
+              "both": 216,
+              "calls": 54,
+              "cost": 11.96,
+              "expected": 687.3109854740113,
+              "first": 230,
+              "net": 669.04,
+              "second": 235
+            },
+            "never": {
+              "both": 197,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 657.6323812558785,
+              "first": 217,
+              "net": 635.0,
+              "second": 221
+            },
+            "nll": 0.8292544031888204,
+            "own": {
+              "both": 216,
+              "calls": 55,
+              "cost": 12.21,
+              "expected": 687.2418235502454,
+              "first": 230,
+              "net": 668.79,
+              "second": 235
+            },
+            "probe_effect": {
+              "gained": 19,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 256,
+              "optimal_max": 3.552713678800501e-15,
+              "posterior_max": 1.7208456881689926e-15,
+              "probe_changed": 0,
+              "utility_max": 3.552713678800501e-15
+            }
+          },
+          "off": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 25,
+              "gained_and_retracted": 7,
+              "lost_and_restored": 4
+            },
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 255,
+              "probe_diff": 1
+            },
+            "drop": [
+              {
+                "both": 154,
+                "calls": 46,
+                "cost": 10.51,
+                "expected": 500.7899522114191,
+                "first": 168,
+                "net": 482.49,
+                "second": 171
+              },
+              {
+                "both": 159,
+                "calls": 49,
+                "cost": 11.47,
+                "expected": 502.67662177486955,
+                "first": 170,
+                "net": 492.53,
+                "second": 175
+              },
+              {
+                "both": 156,
+                "calls": 42,
+                "cost": 8.71,
+                "expected": 523.0944551446493,
+                "first": 167,
+                "net": 488.29,
+                "second": 174
+              },
+              {
+                "both": 179,
+                "calls": 31,
+                "cost": 6.12,
+                "expected": 535.0269324849965,
+                "first": 185,
+                "net": 542.88,
+                "second": 185
+              }
+            ],
+            "fixed": {
+              "both": 227,
+              "calls": 256,
+              "cost": 162.91,
+              "expected": 547.9366291445139,
+              "first": 235,
+              "net": 542.09,
+              "second": 243
+            },
+            "groups": [
+              {
+                "both": 62,
+                "calls": 10,
+                "cost": 1.76,
+                "expected": 186.40603499389232,
+                "first": 62,
+                "net": 186.24,
+                "second": 64
+              },
+              {
+                "both": 57,
+                "calls": 7,
+                "cost": 0.8,
+                "expected": 184.51936543044187,
+                "first": 60,
+                "net": 176.2,
+                "second": 60
+              },
+              {
+                "both": 60,
+                "calls": 14,
+                "cost": 3.56,
+                "expected": 164.1015320606622,
+                "first": 63,
+                "net": 180.44,
+                "second": 61
+              },
+              {
+                "both": 37,
+                "calls": 25,
+                "cost": 6.15,
+                "expected": 152.16905472031505,
+                "first": 45,
+                "net": 125.85,
+                "second": 50
+              }
+            ],
+            "inside": {
+              "both": 216,
+              "calls": 55,
+              "cost": 12.21,
+              "expected": 687.2418235502454,
+              "first": 230,
+              "net": 668.79,
+              "second": 235
+            },
+            "mixture": {
+              "both": 216,
+              "calls": 54,
+              "cost": 11.96,
+              "expected": 687.3109854740113,
+              "first": 230,
+              "net": 669.04,
+              "second": 235
+            },
+            "never": {
+              "both": 196,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 659.1357088393482,
+              "first": 217,
+              "net": 634.0,
+              "second": 221
+            },
+            "nll": 0.8278661764166227,
+            "own": {
+              "both": 216,
+              "calls": 56,
+              "cost": 12.27,
+              "expected": 687.1959872053114,
+              "first": 230,
+              "net": 668.73,
+              "second": 235
+            },
+            "probe_effect": {
+              "gained": 20,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 256,
+              "optimal_max": 2.6645352591003757e-15,
+              "posterior_max": 1.7763568394002505e-15,
+              "probe_changed": 0,
+              "utility_max": 2.6645352591003757e-15
+            }
+          },
+          "recent_only": {
+            "compare_inside": {
+              "answer_diff": 67,
+              "gains": 40,
+              "losses": 10,
+              "prob_diff": 256,
+              "probe_diff": 92
+            },
+            "drop": [
+              {
+                "both": 127,
+                "calls": 82,
+                "cost": 20.89,
+                "expected": 426.4162758556938,
+                "first": 151,
+                "net": 402.11,
+                "second": 145
+              },
+              {
+                "both": 131,
+                "calls": 82,
+                "cost": 18.94,
+                "expected": 434.42937933647113,
+                "first": 151,
+                "net": 414.06,
+                "second": 151
+              },
+              {
+                "both": 149,
+                "calls": 72,
+                "cost": 15.57,
+                "expected": 470.5032026293627,
+                "first": 165,
+                "net": 458.43,
+                "second": 160
+              },
+              {
+                "both": 151,
+                "calls": 64,
+                "cost": 15.7,
+                "expected": 492.5574907110476,
+                "first": 166,
+                "net": 466.3,
+                "second": 165
+              }
+            ],
+            "fixed": {
+              "both": 199,
+              "calls": 256,
+              "cost": 162.91,
+              "expected": 486.4819577533319,
+              "first": 219,
+              "net": 474.09,
+              "second": 219
+            },
+            "groups": [
+              {
+                "both": 59,
+                "calls": 18,
+                "cost": 2.81,
+                "expected": 181.55250698849795,
+                "first": 60,
+                "net": 178.19,
+                "second": 62
+              },
+              {
+                "both": 55,
+                "calls": 18,
+                "cost": 4.76,
+                "expected": 173.53940350772058,
+                "first": 60,
+                "net": 166.24,
+                "second": 56
+              },
+              {
+                "both": 37,
+                "calls": 28,
+                "cost": 8.13,
+                "expected": 137.465580214829,
+                "first": 46,
+                "net": 121.87,
+                "second": 47
+              },
+              {
+                "both": 35,
+                "calls": 36,
+                "cost": 8.0,
+                "expected": 115.41129213314414,
+                "first": 45,
+                "net": 114.0,
+                "second": 42
+              }
+            ],
+            "inside": {
+              "both": 184,
+              "calls": 55,
+              "cost": 12.21,
+              "expected": 604.1151664197989,
+              "first": 207,
+              "net": 580.79,
+              "second": 202
+            },
+            "mixture": {
+              "both": 184,
+              "calls": 54,
+              "cost": 11.96,
+              "expected": 604.1843620678621,
+              "first": 207,
+              "net": 581.04,
+              "second": 202
+            },
+            "never": {
+              "both": 167,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 568.8706220700445,
+              "first": 198,
+              "net": 555.0,
+              "second": 190
+            },
+            "nll": 1.242043920899079,
+            "own": {
+              "both": 186,
+              "calls": 100,
+              "cost": 23.7,
+              "expected": 607.9687828441918,
+              "first": 211,
+              "net": 580.3,
+              "second": 207
+            },
+            "probe_effect": {
+              "gained": 19,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 211,
+              "optimal_max": 2.6645352591003757e-15,
+              "posterior_max": 4.440892098500626e-16,
+              "probe_changed": 45,
+              "utility_max": 2.6645352591003757e-15
+            }
+          },
+          "reverse": {
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 255,
+              "probe_diff": 1
+            },
+            "drop": [
+              {
+                "both": 154,
+                "calls": 46,
+                "cost": 10.51,
+                "expected": 500.7899522114191,
+                "first": 168,
+                "net": 482.49,
+                "second": 171
+              },
+              {
+                "both": 159,
+                "calls": 49,
+                "cost": 11.47,
+                "expected": 502.67662177486955,
+                "first": 170,
+                "net": 492.53,
+                "second": 175
+              },
+              {
+                "both": 156,
+                "calls": 42,
+                "cost": 8.71,
+                "expected": 523.0944551446493,
+                "first": 167,
+                "net": 488.29,
+                "second": 174
+              },
+              {
+                "both": 179,
+                "calls": 31,
+                "cost": 6.12,
+                "expected": 535.0269324849965,
+                "first": 185,
+                "net": 542.88,
+                "second": 185
+              }
+            ],
+            "fixed": {
+              "both": 227,
+              "calls": 256,
+              "cost": 162.91,
+              "expected": 547.9309616226953,
+              "first": 235,
+              "net": 542.09,
+              "second": 243
+            },
+            "groups": [
+              {
+                "both": 62,
+                "calls": 10,
+                "cost": 1.76,
+                "expected": 186.40603499389232,
+                "first": 62,
+                "net": 186.24,
+                "second": 64
+              },
+              {
+                "both": 57,
+                "calls": 7,
+                "cost": 0.8,
+                "expected": 184.51936543044187,
+                "first": 60,
+                "net": 176.2,
+                "second": 60
+              },
+              {
+                "both": 60,
+                "calls": 14,
+                "cost": 3.56,
+                "expected": 164.1015320606622,
+                "first": 63,
+                "net": 180.44,
+                "second": 61
+              },
+              {
+                "both": 37,
+                "calls": 25,
+                "cost": 6.15,
+                "expected": 152.16905472031505,
+                "first": 45,
+                "net": 125.85,
+                "second": 50
+              }
+            ],
+            "inside": {
+              "both": 216,
+              "calls": 55,
+              "cost": 12.21,
+              "expected": 687.2418235502454,
+              "first": 230,
+              "net": 668.79,
+              "second": 235
+            },
+            "mixture": {
+              "both": 216,
+              "calls": 54,
+              "cost": 11.96,
+              "expected": 687.3109854740113,
+              "first": 230,
+              "net": 669.04,
+              "second": 235
+            },
+            "never": {
+              "both": 197,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 660.0044809555891,
+              "first": 217,
+              "net": 636.0,
+              "second": 222
+            },
+            "nll": 0.8222100499899053,
+            "own": {
+              "both": 216,
+              "calls": 56,
+              "cost": 12.27,
+              "expected": 687.1959872053114,
+              "first": 230,
+              "net": 668.73,
+              "second": 235
+            },
+            "probe_effect": {
+              "gained": 19,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 256,
+              "optimal_max": 2.6645352591003757e-15,
+              "posterior_max": 1.3322676295501878e-15,
+              "probe_changed": 0,
+              "utility_max": 2.6645352591003757e-15
+            }
+          },
+          "single": {
+            "audit": {
+              "altered_prior": 255,
+              "changed_probe": 9,
+              "gained_and_retracted": 4,
+              "lost_and_restored": 3
+            },
+            "compare_inside": {
+              "answer_diff": 19,
+              "gains": 5,
+              "losses": 10,
+              "prob_diff": 256,
+              "probe_diff": 38
+            },
+            "drop": [
+              {
+                "both": 158,
+                "calls": 61,
+                "cost": 16.64,
+                "expected": 498.8617936862696,
+                "first": 172,
+                "net": 485.36,
+                "second": 172
+              },
+              {
+                "both": 163,
+                "calls": 49,
+                "cost": 13.96,
+                "expected": 502.60485199987704,
+                "first": 175,
+                "net": 499.04,
+                "second": 175
+              },
+              {
+                "both": 166,
+                "calls": 58,
+                "cost": 16.29,
+                "expected": 519.9701189843506,
+                "first": 173,
+                "net": 501.71,
+                "second": 179
+              },
+              {
+                "both": 176,
+                "calls": 39,
+                "cost": 8.58,
+                "expected": 533.2382690469524,
+                "first": 185,
+                "net": 534.42,
+                "second": 182
+              }
+            ],
+            "fixed": {
+              "both": 229,
+              "calls": 256,
+              "cost": 162.91,
+              "expected": 547.6899491270945,
+              "first": 236,
+              "net": 546.09,
+              "second": 244
+            },
+            "groups": [
+              {
+                "both": 63,
+                "calls": 8,
+                "cost": 1.85,
+                "expected": 186.0298842195469,
+                "first": 63,
+                "net": 188.15,
+                "second": 64
+              },
+              {
+                "both": 58,
+                "calls": 20,
+                "cost": 4.53,
+                "expected": 182.2868259059395,
+                "first": 60,
+                "net": 174.47,
+                "second": 61
+              },
+              {
+                "both": 55,
+                "calls": 11,
+                "cost": 2.2,
+                "expected": 164.92155892146593,
+                "first": 62,
+                "net": 171.8,
+                "second": 57
+              },
+              {
+                "both": 45,
+                "calls": 30,
+                "cost": 9.91,
+                "expected": 151.65340885886422,
+                "first": 50,
+                "net": 139.09,
+                "second": 54
+              }
+            ],
+            "inside": {
+              "both": 220,
+              "calls": 55,
+              "cost": 12.21,
+              "expected": 685.4916421498086,
+              "first": 233,
+              "net": 675.79,
+              "second": 235
+            },
+            "mixture": {
+              "both": 220,
+              "calls": 54,
+              "cost": 11.96,
+              "expected": 685.5608040735746,
+              "first": 233,
+              "net": 676.04,
+              "second": 235
+            },
+            "never": {
+              "both": 200,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 656.6374574338964,
+              "first": 221,
+              "net": 643.0,
+              "second": 222
+            },
+            "nll": 0.8257339175024694,
+            "own": {
+              "both": 221,
+              "calls": 69,
+              "cost": 18.49,
+              "expected": 684.8916779058166,
+              "first": 235,
+              "net": 673.51,
+              "second": 236
+            },
+            "probe_effect": {
+              "gained": 21,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 254,
+              "optimal_max": 8.881784197001252e-16,
+              "posterior_max": 0.0,
+              "probe_changed": 2,
+              "utility_max": 8.881784197001252e-16
+            }
+          },
+          "target_prior": {
+            "compare_inside": {
+              "answer_diff": 12,
+              "gains": 3,
+              "losses": 8,
+              "prob_diff": 256,
+              "probe_diff": 26
+            },
+            "drop": [
+              {
+                "both": 159,
+                "calls": 60,
+                "cost": 14.06,
+                "expected": 504.00811219750267,
+                "first": 173,
+                "net": 491.94,
+                "second": 174
+              },
+              {
+                "both": 163,
+                "calls": 64,
+                "cost": 15.46,
+                "expected": 505.4859905297618,
+                "first": 175,
+                "net": 499.54,
+                "second": 177
+              },
+              {
+                "both": 164,
+                "calls": 49,
+                "cost": 11.84,
+                "expected": 525.1595495105923,
+                "first": 173,
+                "net": 504.16,
+                "second": 179
+              },
+              {
+                "both": 177,
+                "calls": 34,
+                "cost": 5.92,
+                "expected": 536.72629837113,
+                "first": 184,
+                "net": 539.08,
+                "second": 184
+              }
+            ],
+            "fixed": {
+              "both": 229,
+              "calls": 256,
+              "cost": 162.91,
+              "expected": 548.7275920165562,
+              "first": 236,
+              "net": 547.09,
+              "second": 245
+            },
+            "groups": [
+              {
+                "both": 62,
+                "calls": 9,
+                "cost": 1.7,
+                "expected": 186.45187133882627,
+                "first": 62,
+                "net": 186.3,
+                "second": 64
+              },
+              {
+                "both": 58,
+                "calls": 5,
+                "cost": 0.3,
+                "expected": 184.97399300656713,
+                "first": 60,
+                "net": 178.7,
+                "second": 61
+              },
+              {
+                "both": 57,
+                "calls": 20,
+                "cost": 3.92,
+                "expected": 165.3004340257366,
+                "first": 62,
+                "net": 174.08,
+                "second": 59
+              },
+              {
+                "both": 44,
+                "calls": 35,
+                "cost": 9.84,
+                "expected": 153.73368516519886,
+                "first": 51,
+                "net": 139.16,
+                "second": 54
+              }
+            ],
+            "inside": {
+              "both": 214,
+              "calls": 55,
+              "cost": 12.21,
+              "expected": 688.4674047839956,
+              "first": 229,
+              "net": 664.79,
+              "second": 234
+            },
+            "mixture": {
+              "both": 214,
+              "calls": 54,
+              "cost": 11.96,
+              "expected": 688.5365667077615,
+              "first": 229,
+              "net": 665.04,
+              "second": 234
+            },
+            "never": {
+              "both": 196,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 661.4473445346127,
+              "first": 217,
+              "net": 634.0,
+              "second": 221
+            },
+            "nll": 0.7335559017179241,
+            "own": {
+              "both": 221,
+              "calls": 69,
+              "cost": 15.76,
+              "expected": 690.459983536329,
+              "first": 235,
+              "net": 678.24,
+              "second": 238
+            },
+            "probe_effect": {
+              "gained": 25,
+              "lost": 0
+            },
+            "rename": {
+              "distinct": 256,
+              "optimal_max": 8.881784197001252e-16,
+              "posterior_max": 0.0,
+              "probe_changed": 0,
+              "utility_max": 8.881784197001252e-16
+            }
+          }
+        }
+      },
+      "5": {
+        "max_copy_error": 8.326672684688674e-15,
+        "passes": false,
+        "scores": {
+          "after": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 27,
+              "gained_and_retracted": 11,
+              "lost_and_restored": 7
+            },
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 256,
+              "probe_diff": 0
+            },
+            "drop": [
+              {
+                "both": 124,
+                "calls": 81,
+                "cost": 23.49,
+                "expected": 413.94833175345497,
+                "first": 157,
+                "net": 402.51,
+                "second": 145
+              },
+              {
+                "both": 120,
+                "calls": 77,
+                "cost": 22.37,
+                "expected": 402.85023639236067,
+                "first": 158,
+                "net": 398.63,
+                "second": 143
+              },
+              {
+                "both": 127,
+                "calls": 69,
+                "cost": 24.6,
+                "expected": 430.2167318580907,
+                "first": 160,
+                "net": 411.4,
+                "second": 149
+              },
+              {
+                "both": 136,
+                "calls": 64,
+                "cost": 21.73,
+                "expected": 436.51846872557417,
+                "first": 164,
+                "net": 432.27,
+                "second": 154
+              }
+            ],
+            "fixed": {
+              "both": 169,
+              "calls": 256,
+              "cost": 153.24,
+              "expected": 423.28826713281757,
+              "first": 209,
+              "net": 427.76,
+              "second": 203
+            },
+            "groups": [
+              {
+                "both": 45,
+                "calls": 16,
+                "cost": 7.24,
+                "expected": 147.2295911563719,
+                "first": 56,
+                "net": 145.76,
+                "second": 52
+              },
+              {
+                "both": 49,
+                "calls": 20,
+                "cost": 8.36,
+                "expected": 158.32768651746616,
+                "first": 55,
+                "net": 149.64,
+                "second": 54
+              },
+              {
+                "both": 42,
+                "calls": 28,
+                "cost": 6.13,
+                "expected": 130.96119105173614,
+                "first": 53,
+                "net": 136.87,
+                "second": 48
+              },
+              {
+                "both": 33,
+                "calls": 33,
+                "cost": 9.0,
+                "expected": 124.65945418425261,
+                "first": 49,
+                "net": 116.0,
+                "second": 43
+              }
+            ],
+            "inside": {
+              "both": 169,
+              "calls": 97,
+              "cost": 30.73,
+              "expected": 561.1779229098269,
+              "first": 213,
+              "net": 548.27,
+              "second": 197
+            },
+            "mixture": {
+              "both": 171,
+              "calls": 94,
+              "cost": 30.36,
+              "expected": 560.9999159806563,
+              "first": 214,
+              "net": 552.64,
+              "second": 198
+            },
+            "never": {
+              "both": 139,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 510.54603670249236,
+              "first": 191,
+              "net": 514.0,
+              "second": 184
+            },
+            "nll": 1.501673503747715,
+            "own": {
+              "both": 169,
+              "calls": 97,
+              "cost": 30.73,
+              "expected": 561.1779229098269,
+              "first": 213,
+              "net": 548.27,
+              "second": 197
+            },
+            "probe_effect": {
+              "gained": 34,
+              "lost": 4
+            },
+            "rename": {
+              "distinct": 248,
+              "optimal_max": 5.329070518200751e-15,
+              "posterior_max": 9.992007221626409e-16,
+              "probe_changed": 7,
+              "utility_max": 5.329070518200751e-15
+            },
+            "twins": {
+              "both_twins_correct": 52,
+              "correct_in_impossible": 81,
+              "impossible": 88,
+              "missed": 31,
+              "needs": 175,
+              "pair_total": 349,
+              "paired_bound": 393,
+              "possible": 87,
+              "tested": 56
+            }
+          },
+          "external": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 27,
+              "gained_and_retracted": 11,
+              "lost_and_restored": 7
+            },
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 0,
+              "probe_diff": 0
+            },
+            "drop": [
+              {
+                "both": 124,
+                "calls": 81,
+                "cost": 23.49,
+                "expected": 413.94833175345497,
+                "first": 157,
+                "net": 402.51,
+                "second": 145
+              },
+              {
+                "both": 120,
+                "calls": 77,
+                "cost": 22.37,
+                "expected": 402.85023639236067,
+                "first": 158,
+                "net": 398.63,
+                "second": 143
+              },
+              {
+                "both": 127,
+                "calls": 69,
+                "cost": 24.6,
+                "expected": 430.2167318580907,
+                "first": 160,
+                "net": 411.4,
+                "second": 149
+              },
+              {
+                "both": 136,
+                "calls": 64,
+                "cost": 21.73,
+                "expected": 436.51846872557417,
+                "first": 164,
+                "net": 432.27,
+                "second": 154
+              }
+            ],
+            "fixed": {
+              "both": 167,
+              "calls": 256,
+              "cost": 153.24,
+              "expected": 423.1619962834173,
+              "first": 209,
+              "net": 423.76,
+              "second": 201
+            },
+            "groups": [
+              {
+                "both": 45,
+                "calls": 16,
+                "cost": 7.24,
+                "expected": 147.2295911563719,
+                "first": 56,
+                "net": 145.76,
+                "second": 52
+              },
+              {
+                "both": 49,
+                "calls": 20,
+                "cost": 8.36,
+                "expected": 158.32768651746616,
+                "first": 55,
+                "net": 149.64,
+                "second": 54
+              },
+              {
+                "both": 42,
+                "calls": 28,
+                "cost": 6.13,
+                "expected": 130.96119105173614,
+                "first": 53,
+                "net": 136.87,
+                "second": 48
+              },
+              {
+                "both": 33,
+                "calls": 33,
+                "cost": 9.0,
+                "expected": 124.65945418425261,
+                "first": 49,
+                "net": 116.0,
+                "second": 43
+              }
+            ],
+            "inside": {
+              "both": 169,
+              "calls": 97,
+              "cost": 30.73,
+              "expected": 561.1779229098269,
+              "first": 213,
+              "net": 548.27,
+              "second": 197
+            },
+            "mixture": {
+              "both": 171,
+              "calls": 94,
+              "cost": 30.36,
+              "expected": 560.9999159806563,
+              "first": 214,
+              "net": 552.64,
+              "second": 198
+            },
+            "never": {
+              "both": 139,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 510.54603670249236,
+              "first": 191,
+              "net": 514.0,
+              "second": 184
+            },
+            "nll": 1.5019075767249417,
+            "own": {
+              "both": 169,
+              "calls": 97,
+              "cost": 30.73,
+              "expected": 561.1779229098269,
+              "first": 213,
+              "net": 548.27,
+              "second": 197
+            },
+            "probe_effect": {
+              "gained": 34,
+              "lost": 4
+            },
+            "rename": {
+              "distinct": 248,
+              "optimal_max": 7.505107646466058e-14,
+              "posterior_max": 1.0880185641326534e-14,
+              "probe_changed": 7,
+              "utility_max": 9.840706027830493e-11
+            },
+            "twins": {
+              "both_twins_correct": 52,
+              "correct_in_impossible": 81,
+              "impossible": 88,
+              "missed": 31,
+              "needs": 175,
+              "pair_total": 349,
+              "paired_bound": 393,
+              "possible": 87,
+              "tested": 56
+            }
+          },
+          "inside": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 27,
+              "gained_and_retracted": 11,
+              "lost_and_restored": 7
+            },
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 0,
+              "probe_diff": 0
+            },
+            "drop": [
+              {
+                "both": 124,
+                "calls": 81,
+                "cost": 23.49,
+                "expected": 413.94833175345497,
+                "first": 157,
+                "net": 402.51,
+                "second": 145
+              },
+              {
+                "both": 120,
+                "calls": 77,
+                "cost": 22.37,
+                "expected": 402.85023639236067,
+                "first": 158,
+                "net": 398.63,
+                "second": 143
+              },
+              {
+                "both": 127,
+                "calls": 69,
+                "cost": 24.6,
+                "expected": 430.2167318580907,
+                "first": 160,
+                "net": 411.4,
+                "second": 149
+              },
+              {
+                "both": 136,
+                "calls": 64,
+                "cost": 21.73,
+                "expected": 436.51846872557417,
+                "first": 164,
+                "net": 432.27,
+                "second": 154
+              }
+            ],
+            "fixed": {
+              "both": 167,
+              "calls": 256,
+              "cost": 153.24,
+              "expected": 423.1619962834173,
+              "first": 209,
+              "net": 423.76,
+              "second": 201
+            },
+            "groups": [
+              {
+                "both": 45,
+                "calls": 16,
+                "cost": 7.24,
+                "expected": 147.2295911563719,
+                "first": 56,
+                "net": 145.76,
+                "second": 52
+              },
+              {
+                "both": 49,
+                "calls": 20,
+                "cost": 8.36,
+                "expected": 158.32768651746616,
+                "first": 55,
+                "net": 149.64,
+                "second": 54
+              },
+              {
+                "both": 42,
+                "calls": 28,
+                "cost": 6.13,
+                "expected": 130.96119105173614,
+                "first": 53,
+                "net": 136.87,
+                "second": 48
+              },
+              {
+                "both": 33,
+                "calls": 33,
+                "cost": 9.0,
+                "expected": 124.65945418425261,
+                "first": 49,
+                "net": 116.0,
+                "second": 43
+              }
+            ],
+            "inside": {
+              "both": 169,
+              "calls": 97,
+              "cost": 30.73,
+              "expected": 561.1779229098269,
+              "first": 213,
+              "net": 548.27,
+              "second": 197
+            },
+            "mixture": {
+              "both": 171,
+              "calls": 94,
+              "cost": 30.36,
+              "expected": 560.9999159806563,
+              "first": 214,
+              "net": 552.64,
+              "second": 198
+            },
+            "never": {
+              "both": 139,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 510.54603670249236,
+              "first": 191,
+              "net": 514.0,
+              "second": 184
+            },
+            "nll": 1.5019075767249421,
+            "own": {
+              "both": 169,
+              "calls": 97,
+              "cost": 30.73,
+              "expected": 561.1779229098269,
+              "first": 213,
+              "net": 548.27,
+              "second": 197
+            },
+            "probe_effect": {
+              "gained": 34,
+              "lost": 4
+            },
+            "rename": {
+              "distinct": 248,
+              "optimal_max": 6.661338147750939e-15,
+              "posterior_max": 1.1102230246251565e-15,
+              "probe_changed": 7,
+              "utility_max": 9.840261938620642e-11
+            },
+            "twins": {
+              "both_twins_correct": 52,
+              "correct_in_impossible": 81,
+              "impossible": 88,
+              "missed": 31,
+              "needs": 175,
+              "pair_total": 349,
+              "paired_bound": 393,
+              "possible": 87,
+              "tested": 56
+            }
+          },
+          "late": {
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 256,
+              "probe_diff": 1
+            },
+            "drop": [
+              {
+                "both": 124,
+                "calls": 80,
+                "cost": 23.43,
+                "expected": 413.9298344837133,
+                "first": 157,
+                "net": 402.57,
+                "second": 145
+              },
+              {
+                "both": 120,
+                "calls": 76,
+                "cost": 22.31,
+                "expected": 402.83173912261907,
+                "first": 158,
+                "net": 398.69,
+                "second": 143
+              },
+              {
+                "both": 127,
+                "calls": 68,
+                "cost": 24.54,
+                "expected": 430.19823458834907,
+                "first": 160,
+                "net": 411.46,
+                "second": 149
+              },
+              {
+                "both": 136,
+                "calls": 64,
+                "cost": 21.73,
+                "expected": 436.51846872557417,
+                "first": 164,
+                "net": 432.27,
+                "second": 154
+              }
+            ],
+            "fixed": {
+              "both": 169,
+              "calls": 256,
+              "cost": 153.24,
+              "expected": 423.28826721482204,
+              "first": 209,
+              "net": 427.76,
+              "second": 203
+            },
+            "groups": [
+              {
+                "both": 45,
+                "calls": 16,
+                "cost": 7.24,
+                "expected": 147.2295911563719,
+                "first": 56,
+                "net": 145.76,
+                "second": 52
+              },
+              {
+                "both": 49,
+                "calls": 20,
+                "cost": 8.36,
+                "expected": 158.32768651746616,
+                "first": 55,
+                "net": 149.64,
+                "second": 54
+              },
+              {
+                "both": 42,
+                "calls": 28,
+                "cost": 6.13,
+                "expected": 130.96119105173614,
+                "first": 53,
+                "net": 136.87,
+                "second": 48
+              },
+              {
+                "both": 33,
+                "calls": 32,
+                "cost": 8.94,
+                "expected": 124.64095691451101,
+                "first": 49,
+                "net": 116.06,
+                "second": 43
+              }
+            ],
+            "inside": {
+              "both": 169,
+              "calls": 97,
+              "cost": 30.73,
+              "expected": 561.1784421293248,
+              "first": 213,
+              "net": 548.27,
+              "second": 197
+            },
+            "mixture": {
+              "both": 171,
+              "calls": 94,
+              "cost": 30.36,
+              "expected": 561.0004353028407,
+              "first": 214,
+              "net": 552.64,
+              "second": 198
+            },
+            "never": {
+              "both": 139,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 510.54603670249236,
+              "first": 191,
+              "net": 514.0,
+              "second": 184
+            },
+            "nll": 1.511549045014866,
+            "own": {
+              "both": 169,
+              "calls": 96,
+              "cost": 30.67,
+              "expected": 561.1594256400853,
+              "first": 213,
+              "net": 548.33,
+              "second": 197
+            },
+            "probe_effect": {
+              "gained": 34,
+              "lost": 4
+            },
+            "rename": {
+              "distinct": 248,
+              "optimal_max": 6.217248937900877e-15,
+              "posterior_max": 9.992007221626409e-16,
+              "probe_changed": 7,
+              "utility_max": 6.217248937900877e-15
+            },
+            "twins": {
+              "both_twins_correct": 52,
+              "correct_in_impossible": 81,
+              "impossible": 88,
+              "missed": 31,
+              "needs": 175,
+              "pair_total": 349,
+              "paired_bound": 393,
+              "possible": 87,
+              "tested": 56
+            }
+          },
+          "mixture": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 24,
+              "gained_and_retracted": 10,
+              "lost_and_restored": 8
+            },
+            "compare_inside": {
+              "answer_diff": 2,
+              "gains": 0,
+              "losses": 2,
+              "prob_diff": 256,
+              "probe_diff": 4
+            },
+            "drop": [
+              {
+                "both": 126,
+                "calls": 78,
+                "cost": 23.12,
+                "expected": 413.7766556236045,
+                "first": 158,
+                "net": 406.88,
+                "second": 146
+              },
+              {
+                "both": 122,
+                "calls": 74,
+                "cost": 22.0,
+                "expected": 402.67856026251025,
+                "first": 159,
+                "net": 403.0,
+                "second": 144
+              },
+              {
+                "both": 128,
+                "calls": 67,
+                "cost": 24.48,
+                "expected": 430.21154659693207,
+                "first": 160,
+                "net": 413.52,
+                "second": 150
+              },
+              {
+                "both": 137,
+                "calls": 63,
+                "cost": 21.48,
+                "expected": 436.35197785688234,
+                "first": 165,
+                "net": 434.52,
+                "second": 154
+              }
+            ],
+            "fixed": {
+              "both": 168,
+              "calls": 256,
+              "cost": 153.24,
+              "expected": 423.3007997484656,
+              "first": 209,
+              "net": 425.76,
+              "second": 202
+            },
+            "groups": [
+              {
+                "both": 45,
+                "calls": 16,
+                "cost": 7.24,
+                "expected": 147.2295911563719,
+                "first": 56,
+                "net": 145.76,
+                "second": 52
+              },
+              {
+                "both": 49,
+                "calls": 20,
+                "cost": 8.36,
+                "expected": 158.32768651746616,
+                "first": 55,
+                "net": 149.64,
+                "second": 54
+              },
+              {
+                "both": 43,
+                "calls": 27,
+                "cost": 5.88,
+                "expected": 130.7947001830443,
+                "first": 54,
+                "net": 139.12,
+                "second": 48
+              },
+              {
+                "both": 34,
+                "calls": 31,
+                "cost": 8.88,
+                "expected": 124.65426892309401,
+                "first": 49,
+                "net": 118.12,
+                "second": 44
+              }
+            ],
+            "inside": {
+              "both": 169,
+              "calls": 97,
+              "cost": 30.73,
+              "expected": 561.184253709147,
+              "first": 213,
+              "net": 548.27,
+              "second": 197
+            },
+            "mixture": {
+              "both": 171,
+              "calls": 94,
+              "cost": 30.36,
+              "expected": 561.0062467799764,
+              "first": 214,
+              "net": 552.64,
+              "second": 198
+            },
+            "never": {
+              "both": 139,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 510.54603670249236,
+              "first": 191,
+              "net": 514.0,
+              "second": 184
+            },
+            "nll": 1.4953601449509393,
+            "own": {
+              "both": 171,
+              "calls": 94,
+              "cost": 30.36,
+              "expected": 561.0062467799764,
+              "first": 214,
+              "net": 552.64,
+              "second": 198
+            },
+            "probe_effect": {
+              "gained": 34,
+              "lost": 2
+            },
+            "rename": {
+              "distinct": 248,
+              "optimal_max": 8.881784197001252e-16,
+              "posterior_max": 0.0,
+              "probe_changed": 7,
+              "utility_max": 4.438316381083496e-11
+            },
+            "twins": {
+              "both_twins_correct": 52,
+              "correct_in_impossible": 81,
+              "impossible": 88,
+              "missed": 31,
+              "needs": 175,
+              "pair_total": 349,
+              "paired_bound": 393,
+              "possible": 87,
+              "tested": 56
+            }
+          },
+          "no_read": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 28,
+              "gained_and_retracted": 11,
+              "lost_and_restored": 6
+            },
+            "compare_inside": {
+              "answer_diff": 0,
+              "gains": 0,
+              "losses": 0,
+              "prob_diff": 256,
+              "probe_diff": 2
+            },
+            "drop": [
+              {
+                "both": 124,
+                "calls": 81,
+                "cost": 23.49,
+                "expected": 413.89659458891106,
+                "first": 157,
+                "net": 402.51,
+                "second": 145
+              },
+              {
+                "both": 120,
+                "calls": 78,
+                "cost": 22.43,
+                "expected": 402.7853513684963,
+                "first": 158,
+                "net": 398.57,
+                "second": 143
+              },
+              {
+                "both": 127,
+                "calls": 70,
+                "cost": 24.66,
+                "expected": 430.2035839987702,
+                "first": 160,
+                "net": 411.34,
+                "second": 149
+              },
+              {
+                "both": 136,
+                "calls": 65,
+                "cost": 21.79,
+                "expected": 436.4535837017098,
+                "first": 164,
+                "net": 432.21,
+                "second": 154
+              }
+            ],
+            "fixed": {
+              "both": 166,
+              "calls": 256,
+              "cost": 153.24,
+              "expected": 422.879284877133,
+              "first": 208,
+              "net": 421.76,
+              "second": 201
+            },
+            "groups": [
+              {
+                "both": 45,
+                "calls": 17,
+                "cost": 7.3,
+                "expected": 147.21644329705143,
+                "first": 56,
+                "net": 145.7,
+                "second": 52
+              },
+              {
+                "both": 49,
+                "calls": 20,
+                "cost": 8.36,
+                "expected": 158.32768651746616,
+                "first": 55,
+                "net": 149.64,
+                "second": 54
+              },
+              {
+                "both": 42,
+                "calls": 28,
+                "cost": 6.13,
+                "expected": 130.90945388719223,
+                "first": 53,
+                "net": 136.87,
+                "second": 48
+              },
+              {
+                "both": 33,
+                "calls": 33,
+                "cost": 9.0,
+                "expected": 124.65945418425261,
+                "first": 49,
+                "net": 116.0,
+                "second": 43
+              }
+            ],
+            "inside": {
+              "both": 169,
+              "calls": 97,
+              "cost": 30.73,
+              "expected": 561.1779204561644,
+              "first": 213,
+              "net": 548.27,
+              "second": 197
+            },
+            "mixture": {
+              "both": 171,
+              "calls": 94,
+              "cost": 30.36,
+              "expected": 560.9999135269939,
+              "first": 214,
+              "net": 552.64,
+              "second": 198
+            },
+            "never": {
+              "both": 139,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 510.26747860485443,
+              "first": 191,
+              "net": 514.0,
+              "second": 184
+            },
+            "nll": 1.4997256116206032,
+            "own": {
+              "both": 169,
+              "calls": 98,
+              "cost": 30.79,
+              "expected": 561.1130378859625,
+              "first": 213,
+              "net": 548.21,
+              "second": 197
+            },
+            "probe_effect": {
+              "gained": 33,
+              "lost": 3
+            },
+            "rename": {
+              "distinct": 248,
+              "optimal_max": 6.661338147750939e-15,
+              "posterior_max": 8.881784197001252e-16,
+              "probe_changed": 7,
+              "utility_max": 6.976019761850694e-11
+            },
+            "twins": {
+              "both_twins_correct": 52,
+              "correct_in_impossible": 81,
+              "impossible": 88,
+              "missed": 31,
+              "needs": 175,
+              "pair_total": 349,
+              "paired_bound": 393,
+              "possible": 87,
+              "tested": 56
+            }
+          },
+          "off": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 29,
+              "gained_and_retracted": 11,
+              "lost_and_restored": 7
+            },
+            "compare_inside": {
+              "answer_diff": 1,
+              "gains": 0,
+              "losses": 1,
+              "prob_diff": 256,
+              "probe_diff": 3
+            },
+            "drop": [
+              {
+                "both": 125,
+                "calls": 80,
+                "cost": 23.43,
+                "expected": 413.9040950176719,
+                "first": 157,
+                "net": 404.57,
+                "second": 146
+              },
+              {
+                "both": 121,
+                "calls": 77,
+                "cost": 22.37,
+                "expected": 402.79285425091956,
+                "first": 158,
+                "net": 400.63,
+                "second": 144
+              },
+              {
+                "both": 128,
+                "calls": 69,
+                "cost": 24.6,
+                "expected": 430.21108688119347,
+                "first": 160,
+                "net": 413.4,
+                "second": 150
+              },
+              {
+                "both": 136,
+                "calls": 65,
+                "cost": 21.79,
+                "expected": 436.45358615537225,
+                "first": 164,
+                "net": 432.21,
+                "second": 154
+              }
+            ],
+            "fixed": {
+              "both": 167,
+              "calls": 256,
+              "cost": 153.24,
+              "expected": 423.16199628673417,
+              "first": 209,
+              "net": 423.76,
+              "second": 201
+            },
+            "groups": [
+              {
+                "both": 45,
+                "calls": 17,
+                "cost": 7.3,
+                "expected": 147.21644575071383,
+                "first": 56,
+                "net": 145.7,
+                "second": 52
+              },
+              {
+                "both": 49,
+                "calls": 20,
+                "cost": 8.36,
+                "expected": 158.32768651746616,
+                "first": 55,
+                "net": 149.64,
+                "second": 54
+              },
+              {
+                "both": 42,
+                "calls": 28,
+                "cost": 6.13,
+                "expected": 130.90945388719223,
+                "first": 53,
+                "net": 136.87,
+                "second": 48
+              },
+              {
+                "both": 34,
+                "calls": 32,
+                "cost": 8.94,
+                "expected": 124.66695461301347,
+                "first": 49,
+                "net": 118.06,
+                "second": 44
+              }
+            ],
+            "inside": {
+              "both": 169,
+              "calls": 97,
+              "cost": 30.73,
+              "expected": 561.1779229098269,
+              "first": 213,
+              "net": 548.27,
+              "second": 197
+            },
+            "mixture": {
+              "both": 171,
+              "calls": 94,
+              "cost": 30.36,
+              "expected": 560.9999159806563,
+              "first": 214,
+              "net": 552.64,
+              "second": 198
+            },
+            "never": {
+              "both": 138,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 510.4115997844917,
+              "first": 191,
+              "net": 512.0,
+              "second": 183
+            },
+            "nll": 1.4964909323320708,
+            "own": {
+              "both": 170,
+              "calls": 97,
+              "cost": 30.73,
+              "expected": 561.1205407683857,
+              "first": 213,
+              "net": 550.27,
+              "second": 198
+            },
+            "probe_effect": {
+              "gained": 34,
+              "lost": 2
+            },
+            "rename": {
+              "distinct": 248,
+              "optimal_max": 4.884981308350689e-15,
+              "posterior_max": 9.43689570931383e-16,
+              "probe_changed": 7,
+              "utility_max": 7.13114012285132e-11
+            },
+            "twins": {
+              "both_twins_correct": 52,
+              "correct_in_impossible": 81,
+              "impossible": 88,
+              "missed": 31,
+              "needs": 175,
+              "pair_total": 349,
+              "paired_bound": 393,
+              "possible": 87,
+              "tested": 56
+            }
+          },
+          "recent_only": {
+            "compare_inside": {
+              "answer_diff": 91,
+              "gains": 47,
+              "losses": 11,
+              "prob_diff": 256,
+              "probe_diff": 90
+            },
+            "drop": [
+              {
+                "both": 91,
+                "calls": 101,
+                "cost": 25.42,
+                "expected": 330.2438715524853,
+                "first": 130,
+                "net": 318.58,
+                "second": 123
+              },
+              {
+                "both": 91,
+                "calls": 90,
+                "cost": 24.08,
+                "expected": 326.0243663012786,
+                "first": 129,
+                "net": 322.92,
+                "second": 127
+              },
+              {
+                "both": 107,
+                "calls": 88,
+                "cost": 26.3,
+                "expected": 365.2599067438626,
+                "first": 134,
+                "net": 352.7,
+                "second": 138
+              },
+              {
+                "both": 110,
+                "calls": 84,
+                "cost": 24.67,
+                "expected": 382.5279588579831,
+                "first": 147,
+                "net": 369.33,
+                "second": 137
+              }
+            ],
+            "fixed": {
+              "both": 141,
+              "calls": 256,
+              "cost": 153.24,
+              "expected": 359.5657610414773,
+              "first": 184,
+              "net": 357.76,
+              "second": 186
+            },
+            "groups": [
+              {
+                "both": 42,
+                "calls": 20,
+                "cost": 8.07,
+                "expected": 137.77482959938453,
+                "first": 50,
+                "net": 135.93,
+                "second": 52
+              },
+              {
+                "both": 42,
+                "calls": 31,
+                "cost": 9.41,
+                "expected": 141.99433485059131,
+                "first": 51,
+                "net": 131.59,
+                "second": 48
+              },
+              {
+                "both": 26,
+                "calls": 33,
+                "cost": 7.19,
+                "expected": 102.75879440800726,
+                "first": 46,
+                "net": 101.81,
+                "second": 37
+              },
+              {
+                "both": 23,
+                "calls": 37,
+                "cost": 8.82,
+                "expected": 85.49074229388677,
+                "first": 33,
+                "net": 85.18,
+                "second": 38
+              }
+            ],
+            "inside": {
+              "both": 139,
+              "calls": 97,
+              "cost": 30.73,
+              "expected": 479.15322110785996,
+              "first": 183,
+              "net": 467.27,
+              "second": 176
+            },
+            "mixture": {
+              "both": 140,
+              "calls": 94,
+              "cost": 30.36,
+              "expected": 479.86350260875855,
+              "first": 183,
+              "net": 469.64,
+              "second": 177
+            },
+            "never": {
+              "both": 106,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 423.70356571067174,
+              "first": 155,
+              "net": 419.0,
+              "second": 158
+            },
+            "nll": 2.3469278259979682,
+            "own": {
+              "both": 133,
+              "calls": 121,
+              "cost": 33.49,
+              "expected": 468.0187011518699,
+              "first": 180,
+              "net": 454.51,
+              "second": 175
+            },
+            "probe_effect": {
+              "gained": 30,
+              "lost": 3
+            },
+            "rename": {
+              "distinct": 187,
+              "optimal_max": 7.993605777301127e-15,
+              "posterior_max": 1.2212453270876722e-15,
+              "probe_changed": 69,
+              "utility_max": 7.993605777301127e-15
+            },
+            "twins": {
+              "both_twins_correct": 37,
+              "correct_in_impossible": 65,
+              "impossible": 88,
+              "missed": 43,
+              "needs": 175,
+              "pair_total": 271,
+              "paired_bound": 381,
+              "possible": 87,
+              "tested": 44
+            }
+          },
+          "reverse": {
+            "compare_inside": {
+              "answer_diff": 1,
+              "gains": 0,
+              "losses": 1,
+              "prob_diff": 256,
+              "probe_diff": 4
+            },
+            "drop": [
+              {
+                "both": 125,
+                "calls": 80,
+                "cost": 23.43,
+                "expected": 413.9097179107945,
+                "first": 157,
+                "net": 404.57,
+                "second": 146
+              },
+              {
+                "both": 121,
+                "calls": 77,
+                "cost": 22.37,
+                "expected": 402.79847469037975,
+                "first": 158,
+                "net": 400.63,
+                "second": 144
+              },
+              {
+                "both": 128,
+                "calls": 69,
+                "cost": 24.6,
+                "expected": 430.2168922615532,
+                "first": 160,
+                "net": 413.4,
+                "second": 150
+              },
+              {
+                "both": 136,
+                "calls": 65,
+                "cost": 21.79,
+                "expected": 436.4533987608103,
+                "first": 164,
+                "net": 432.21,
+                "second": 154
+              }
+            ],
+            "fixed": {
+              "both": 166,
+              "calls": 256,
+              "cost": 153.24,
+              "expected": 423.16422678723484,
+              "first": 209,
+              "net": 421.76,
+              "second": 200
+            },
+            "groups": [
+              {
+                "both": 45,
+                "calls": 17,
+                "cost": 7.3,
+                "expected": 147.21644329705143,
+                "first": 56,
+                "net": 145.7,
+                "second": 52
+              },
+              {
+                "both": 49,
+                "calls": 20,
+                "cost": 8.36,
+                "expected": 158.32768651746616,
+                "first": 55,
+                "net": 149.64,
+                "second": 54
+              },
+              {
+                "both": 42,
+                "calls": 28,
+                "cost": 6.13,
+                "expected": 130.90926894629274,
+                "first": 53,
+                "net": 136.87,
+                "second": 48
+              },
+              {
+                "both": 34,
+                "calls": 32,
+                "cost": 8.94,
+                "expected": 124.67276244703555,
+                "first": 49,
+                "net": 118.06,
+                "second": 44
+              }
+            ],
+            "inside": {
+              "both": 169,
+              "calls": 97,
+              "cost": 30.73,
+              "expected": 561.1837282901865,
+              "first": 213,
+              "net": 548.27,
+              "second": 197
+            },
+            "mixture": {
+              "both": 171,
+              "calls": 94,
+              "cost": 30.36,
+              "expected": 561.005721361016,
+              "first": 214,
+              "net": 552.64,
+              "second": 198
+            },
+            "never": {
+              "both": 138,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 510.4115997844917,
+              "first": 191,
+              "net": 512.0,
+              "second": 183
+            },
+            "nll": 1.4897948494786781,
+            "own": {
+              "both": 170,
+              "calls": 97,
+              "cost": 30.73,
+              "expected": 561.1261612078458,
+              "first": 213,
+              "net": 550.27,
+              "second": 198
+            },
+            "probe_effect": {
+              "gained": 34,
+              "lost": 2
+            },
+            "rename": {
+              "distinct": 248,
+              "optimal_max": 5.329070518200751e-15,
+              "posterior_max": 9.43689570931383e-16,
+              "probe_changed": 7,
+              "utility_max": 3.7261749241679354e-11
+            },
+            "twins": {
+              "both_twins_correct": 52,
+              "correct_in_impossible": 81,
+              "impossible": 88,
+              "missed": 31,
+              "needs": 175,
+              "pair_total": 349,
+              "paired_bound": 393,
+              "possible": 87,
+              "tested": 56
+            }
+          },
+          "single": {
+            "audit": {
+              "altered_prior": 256,
+              "changed_probe": 19,
+              "gained_and_retracted": 6,
+              "lost_and_restored": 6
+            },
+            "compare_inside": {
+              "answer_diff": 21,
+              "gains": 1,
+              "losses": 11,
+              "prob_diff": 256,
+              "probe_diff": 31
+            },
+            "drop": [
+              {
+                "both": 134,
+                "calls": 87,
+                "cost": 27.15,
+                "expected": 412.2891181521925,
+                "first": 165,
+                "net": 418.85,
+                "second": 147
+              },
+              {
+                "both": 128,
+                "calls": 78,
+                "cost": 24.55,
+                "expected": 402.39400894076175,
+                "first": 164,
+                "net": 412.45,
+                "second": 145
+              },
+              {
+                "both": 135,
+                "calls": 72,
+                "cost": 26.31,
+                "expected": 427.61296599379125,
+                "first": 166,
+                "net": 425.69,
+                "second": 151
+              },
+              {
+                "both": 140,
+                "calls": 69,
+                "cost": 23.21,
+                "expected": 435.70003056257053,
+                "first": 168,
+                "net": 438.79,
+                "second": 154
+              }
+            ],
+            "fixed": {
+              "both": 165,
+              "calls": 256,
+              "cost": 153.24,
+              "expected": 420.71321549104493,
+              "first": 207,
+              "net": 417.76,
+              "second": 199
+            },
+            "groups": [
+              {
+                "both": 45,
+                "calls": 15,
+                "cost": 6.59,
+                "expected": 147.0429230642462,
+                "first": 56,
+                "net": 146.41,
+                "second": 52
+              },
+              {
+                "both": 51,
+                "calls": 24,
+                "cost": 9.19,
+                "expected": 156.9380322756769,
+                "first": 57,
+                "net": 152.81,
+                "second": 54
+              },
+              {
+                "both": 44,
+                "calls": 30,
+                "cost": 7.43,
+                "expected": 131.7190752226474,
+                "first": 55,
+                "net": 139.57,
+                "second": 48
+              },
+              {
+                "both": 39,
+                "calls": 33,
+                "cost": 10.53,
+                "expected": 123.63201065386814,
+                "first": 53,
+                "net": 126.47,
+                "second": 45
+              }
+            ],
+            "inside": {
+              "both": 173,
+              "calls": 97,
+              "cost": 30.73,
+              "expected": 557.2037771950606,
+              "first": 214,
+              "net": 555.27,
+              "second": 199
+            },
+            "mixture": {
+              "both": 175,
+              "calls": 94,
+              "cost": 30.36,
+              "expected": 557.0196114041469,
+              "first": 215,
+              "net": 559.64,
+              "second": 200
+            },
+            "never": {
+              "both": 141,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 506.26986169676104,
+              "first": 191,
+              "net": 514.0,
+              "second": 182
+            },
+            "nll": 1.5163295871250986,
+            "own": {
+              "both": 179,
+              "calls": 102,
+              "cost": 33.74,
+              "expected": 559.3320412164386,
+              "first": 221,
+              "net": 565.26,
+              "second": 199
+            },
+            "probe_effect": {
+              "gained": 39,
+              "lost": 1
+            },
+            "rename": {
+              "distinct": 248,
+              "optimal_max": 8.881784197001252e-16,
+              "posterior_max": 0.0,
+              "probe_changed": 7,
+              "utility_max": 8.061817879934097e-11
+            },
+            "twins": {
+              "both_twins_correct": 54,
+              "correct_in_impossible": 83,
+              "impossible": 88,
+              "missed": 30,
+              "needs": 175,
+              "pair_total": 352,
+              "paired_bound": 394,
+              "possible": 87,
+              "tested": 57
+            }
+          },
+          "target_prior": {
+            "compare_inside": {
+              "answer_diff": 15,
+              "gains": 2,
+              "losses": 8,
+              "prob_diff": 256,
+              "probe_diff": 15
+            },
+            "drop": [
+              {
+                "both": 130,
+                "calls": 83,
+                "cost": 23.59,
+                "expected": 416.3097353614093,
+                "first": 158,
+                "net": 413.41,
+                "second": 149
+              },
+              {
+                "both": 127,
+                "calls": 80,
+                "cost": 22.72,
+                "expected": 405.16135793063023,
+                "first": 160,
+                "net": 411.28,
+                "second": 147
+              },
+              {
+                "both": 131,
+                "calls": 69,
+                "cost": 23.8,
+                "expected": 431.5478548661515,
+                "first": 160,
+                "net": 419.2,
+                "second": 152
+              },
+              {
+                "both": 137,
+                "calls": 65,
+                "cost": 22.38,
+                "expected": 437.59903139515256,
+                "first": 164,
+                "net": 433.62,
+                "second": 155
+              }
+            ],
+            "fixed": {
+              "both": 167,
+              "calls": 256,
+              "cost": 153.24,
+              "expected": 424.1525954387333,
+              "first": 207,
+              "net": 419.76,
+              "second": 199
+            },
+            "groups": [
+              {
+                "both": 45,
+                "calls": 16,
+                "cost": 7.24,
+                "expected": 147.2295911563719,
+                "first": 56,
+                "net": 145.76,
+                "second": 52
+              },
+              {
+                "both": 48,
+                "calls": 19,
+                "cost": 8.11,
+                "expected": 158.377968587151,
+                "first": 54,
+                "net": 147.89,
+                "second": 54
+              },
+              {
+                "both": 44,
+                "calls": 30,
+                "cost": 7.03,
+                "expected": 131.99147165162964,
+                "first": 54,
+                "net": 139.97,
+                "second": 49
+              },
+              {
+                "both": 38,
+                "calls": 34,
+                "cost": 8.45,
+                "expected": 125.94029512262864,
+                "first": 50,
+                "net": 125.55,
+                "second": 46
+              }
+            ],
+            "inside": {
+              "both": 169,
+              "calls": 97,
+              "cost": 30.73,
+              "expected": 561.5969689629738,
+              "first": 211,
+              "net": 545.27,
+              "second": 196
+            },
+            "mixture": {
+              "both": 171,
+              "calls": 94,
+              "cost": 30.36,
+              "expected": 561.4128031720602,
+              "first": 212,
+              "net": 549.64,
+              "second": 197
+            },
+            "never": {
+              "both": 139,
+              "calls": 0,
+              "cost": 0.0,
+              "expected": 511.8960823434114,
+              "first": 190,
+              "net": 510.0,
+              "second": 181
+            },
+            "nll": 1.4377080515154725,
+            "own": {
+              "both": 175,
+              "calls": 99,
+              "cost": 30.83,
+              "expected": 563.5393265177812,
+              "first": 214,
+              "net": 559.17,
+              "second": 201
+            },
+            "probe_effect": {
+              "gained": 38,
+              "lost": 2
+            },
+            "rename": {
+              "distinct": 249,
+              "optimal_max": 8.881784197001252e-16,
+              "posterior_max": 0.0,
+              "probe_changed": 7,
+              "utility_max": 8.881784197001252e-16
+            },
+            "twins": {
+              "both_twins_correct": 53,
+              "correct_in_impossible": 82,
+              "impossible": 88,
+              "missed": 30,
+              "needs": 175,
+              "pair_total": 352,
+              "paired_bound": 394,
+              "possible": 87,
+              "tested": 57
+            }
+          }
+        }
+      }
+    },
+    "sha256": "37c728c3132cf5ab663fbd469ddd4d07d93f8d3cdebce3a56d021623bedcd242",
+    "single": [
+      0.2088075227927785,
+      0.41644225950364777
+    ]
+  }
+}
