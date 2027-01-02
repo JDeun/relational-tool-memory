@@ -53,3 +53,84 @@
 - 후보 섞기는 훈련 508103001~2, 평가 508104001~2로 고정한다. 각 요청은 독립적으로 후보를 섞고 역순으로도 검사한다. 점수는 소수 8자리로 반올림하고 동점이면 현재 순서의 앞 항목을 택한다. 정방향이 주 결과다. 역순으로 달라진 선택과 순서 양쪽을 모두 맞힌 수는 따로 센다.
 - 진단에서는 평가 때 도구 이름만 비우거나 중간 응답만 가린다. 또 다른 오류 검사는 훈련한 모형을 그대로 두고 보존한 과거 경험의 각 정답 위치를 다음 후보로 한 칸씩 잘못 옮긴다. 가상의 일괄 연결 오류다. 정정·철회·재적용할 때 원본에서 관계 특징과 점수를 다시 만든다. 오류가 있는 상태와 정상 상태의 예측과 특징을 각각 복원해 검산한다. 오류 위치를 탐지하는 능력은 이 방법으로 판정하지 않는다.
 - 각 반복과 각 임베딩에서 개별 두 연결 및 동시 정답 수가 비동치 직접 대조, 관계 제거 재학습과 출력 보정을 모두 앞서고 원질문을 하나씩 빼도 이겨야 확대한다. 도구 이름·응답의 유무와 과거 연결의 정정에 따른 획득과 손실을 보고한다. 정식 ToolHop 실행 성공률이나 실제 원인 구분의 판정으로 바꾸지 않는다. 추론에 공개한 도구의 순서를 제외한 발표용 원본은 익명 후보 번호와 수치로 한정한다.
+
+## 결과와 판정
+
+**과거 경험은 선택을 바꿨다. 어느 경험을 신뢰할지는 아직 해결하지 못했다.** A에서는 두 임베딩 모두 관계를 사용하면 관계를 제거하고 다시 학습했을 때보다 두 연결을 더 자주 맞혔다. B에서는 두 임베딩 모두 덜 맞혔다. A와 B는 주제뿐 아니라 훈련량과 도구 수 분포도 다르므로 반전의 원인까지 특정할 수 없다.
+
+[원자료 구조](../research/results/rtm-hop-508/structure.json)에서 엄격한 기준에 맞는 연결 1,648개가 전부 앞에서 뒤로 이어졌다. 이 중 1,622개(98.42%)는 세부 질문 목록에서 바로 다음 항목이었다. 이 숫자는 순서라는 단서의 강도를 보여준다. 아래 표의 후보 순서는 독립적으로 섞었다.
+
+### 한 원질문에서 한 사례를 고른 주 평가
+
+각 칸은 첫 연결 / 둘째 연결 / **둘 모두**를 맞힌 원질문 수다. A는 16건, B는 20건이다. 같은 분할을 두 임베딩으로 읽어 표본 수는 총 36건이다. 두 임베딩의 결과를 독립 표본처럼 합치지 않는다.
+
+| 방법 | 0.6B A | 0.6B B | 1.7B A | 1.7B B |
+|---|---:|---:|---:|---:|
+| 은닉층에 관계 결합 | 10 / 11 / **8** | 13 / 10 / **5** | 8 / 11 / **6** | 12 / 9 / **4** |
+| 관계 제거 후 재학습 | 13 / 4 / **2** | 13 / 12 / **7** | 14 / 4 / **3** | 12 / 13 / **5** |
+| 관계 점수 직접 계산 | 7 / 12 / **6** | 9 / 8 / **6** | 7 / 12 / **6** | 7 / 8 / **5** |
+| 출력에서 보정 | 14 / 4 / **3** | 13 / 11 / **6** | 14 / 5 / **4** | 10 / 13 / **5** |
+| 선형 학습 | 15 / 4 / **3** | 8 / 12 / **4** | 15 / 3 / **2** | 8 / 12 / **2** |
+| 인수와 명세 | 14 / 3 / **2** | 5 / 15 / **3** | 14 / 3 / **2** | 5 / 15 / **3** |
+| 어휘 | 14 / 3 / **2** | 5 / 13 / **2** | 14 / 3 / **2** | 5 / 13 / **2** |
+| 임베딩 | 14 / 1 / **0** | 13 / 8 / **5** | 15 / 2 / **1** | 10 / 10 / **5** |
+| 섞은 뒤 첫 후보 | 7 / 7 / **4** | 9 / 8 / **3** | 7 / 7 / **4** | 9 / 8 / **3** |
+| 이름 | 1 / 13 / **0** | 1 / 11 / **0** | 1 / 13 / **0** | 1 / 11 / **0** |
+| 평가 시 관계 지우기 | 14 / 2 / **1** | 16 / 8 / **4** | 14 / 5 / **4** | 17 / 8 / **6** |
+| 관계 부호 반전 | 9 / 2 / **2** | 16 / 8 / **8** | 10 / 2 / **2** | 15 / 8 / **7** |
+
+- A에서 0.6B의 동시 성공은 직접 관계 계산보다 3건을 얻고 1건을 잃었다. 원질문 한 건을 빼도 최소 1건 앞섰다. 하지만 첫 연결에서 선형 학습에 10 대 15로 밀렸고 둘째 연결에서 직접 관계 계산에 11 대 12로 밀렸다. 1.7B의 동시 성공은 직접 관계 계산과 동률이었다.
+- B에서 내부 결합은 직접 관계 계산보다 두 임베딩 모두 1건씩 적었다. 관계를 제거하고 재학습해도 더 많이 맞혔다. 반전 경로까지 포함하는 코드의 엄격한 판정과, 이를 진단에만 쓰는 사전 조건 모두 네 칸에서 탈락했다.
+- 같은 원질문의 변형을 포함할 때 은닉층 결합 대 관계 제거 재학습의 동시 성공은 0.6B에서 A 14 대 7(31건), B 5 대 7(28건), 1.7B에서 A 11 대 7, B 4 대 6이었다. A와 B의 차이는 남았다.
+
+### 무엇을 근거로 골랐나
+
+앞의 네 수치는 은닉층 결합의 동시 성공 수다. 괄호 안은 정상 대비 달라진 개별 선택 수다. 마지막 두 칸은 동시 성공의 획득과 손실이다. 정정은 오류 이력에서 정상 이력으로 바꾼 효과다. 재학습과의 비교는 관계 없이 재학습한 모델에서 정상 은닉층 결합으로 바꾼 효과다.
+
+| 조건 | 정상 | 중간 답 가림 | 이름 가림 | 잘못된 이력 | 정정 시 | 재학습과 비교 |
+|---|---:|---:|---:|---:|---:|---:|
+| 0.6B A | 8 | 8 (0) | 4 (11) | 2 (21) | +7 / −1 | +7 / −1 |
+| 0.6B B | 5 | 4 (4) | 7 (7) | 8 (20) | +4 / −7 | +0 / −2 |
+| 1.7B A | 6 | 6 (0) | 5 (7) | 3 (23) | +5 / −2 | +3 / −0 |
+| 1.7B B | 4 | 3 (3) | 5 (10) | 7 (19) | +3 / −6 | +1 / −2 |
+
+A에서 중간 답을 가려도 두 임베딩 모두 32번의 선택이 전부 같았다. 도구 이름을 가리면 11번과 7번이 바뀌었다. 관계를 사용해 더 잘 맞힌 사례가 있어도 실제 응답을 보고 추론했다는 근거는 약하다. B에서는 이력을 바로잡은 뒤 동시 성공이 각각 3건 감소했다. 잘못된 기록이 더 믿을 만하다는 뜻으로 해석할 수 없다. 변화한 조건에서 학습한 점수를 적용하는 방식과 우연한 정답을 구별해야 한다.
+
+후보를 거꾸로 놓아도 정상 은닉층 결합의 주 평가 선택은 한 번도 바뀌지 않았다. 정정과 철회, 재적용 후 두 상태의 관계 특징과 점수는 각각 원래 바이트를 복원했다. 동일 계수를 외부에서 전개한 선택은 모두 일치했고 최대 절대 오차는 약 8.89 × 10⁻¹⁶이었다. 계산 위치만의 이점은 관측하지 못했다.
+
+**결정**은 이 선택기를 그대로 확대하지 않는 것이다. 이 실험은 정적 주석을 이용한 진단이다. 실제 도구를 통한 인과 검증, 일반 질의 보존, 전층 언어 모델 성능 또는 Dory 4B의 시간·메모리 우위는 판정하지 않았다. 그에 따라 비용 실측도 시작하지 않았다.
+
+## 근거와 재현
+
+[최초 등록](https://github.com/JDeun/relational-tool-memory/commit/fd9580fb8d3f8125ca7fd3319f186f7cec524fdc) · [분할 기준](https://github.com/JDeun/relational-tool-memory/commit/3c2854384bbe1e936e29af67f15eee20bef6e420) · [예측 전 비교 조건](https://github.com/JDeun/relational-tool-memory/commit/23c6dd3ba82db63139ff0c4beee689d2f0e75621) · [고정 구현](https://github.com/JDeun/relational-tool-memory/commit/598a79ef9fc9cc25082d31019a279ba6252c0095) · [예측 A](../research/results/rtm-hop-508/a.json) · [예측 B](../research/results/rtm-hop-508/b.json) · [전체 집계](../research/results/rtm-hop-508/summary.json)
+
+각 예측은 고정 커밋을 새 디렉터리에 풀어 다시 생성하고 파일 전체가 같은지 확인했다. [독립 검산기](../research/evaluations/rtm_hop_recount.py)가 원천 자료에서 연결과 후보 순서를 다시 구성하여 두 집합 × 두 임베딩 × 두 표본 범위 × 다섯 조건 × 열두 방법 × 세 지표의 1,440개 정답 수를 대조했다.
+
+실험 환경은 macOS CPU, Python 3.13.13, NumPy 2.5.5, PyTorch 2.15.0, Transformers 5.14.0, gguf 0.19.0이다. [판독 모듈](../research/evaluations/rtm_qwen3_stream.py)의 `DIGEST`에 맞는 두 GGUF가 로컬의 `~/.ollama/models/blobs/sha256-<해시>`에 있어야 한다. 모델이나 원자료 사본은 저장소에 싣지 않는다. 아래는 저장소 루트에서 실행한다. 임시 폴더는 출력 대조 후 정리한다.
+
+```sh
+set -eu
+export PYTHONPATH=research/evaluations:tests PYTHONDONTWRITEBYTECODE=1
+export OPENBLAS_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1 OMP_NUM_THREADS=1
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+work=$(mktemp -d)
+hop="$work/ToolHop.json"
+more="$work/verified.json"
+out=research/results/rtm-hop-508
+curl --proto '=https' --proto-redir '=https' --max-filesize 19720396 -fsSL 'https://huggingface.co/datasets/bytedance-research/ToolHop/resolve/b439d7279af359fda46e8117ae4f0245b75f5c6b/data/ToolHop.json' -o "$hop"
+curl --proto '=https' --proto-redir '=https' --max-filesize 4230947 -fsSL 'https://huggingface.co/datasets/alabnii/morehopqa/resolve/e839079eb8eb686ecf42c6d334a87964f1b90eef/data/with_human_verification.json' -o "$more"
+echo '0a51f71a44b7025645e452123af3caf2e348301922af91778e268db0188a7fab  '"$hop" | shasum -a 256 -c -
+echo '41b1c31af2546f005fd699148bc1ae68968349179941f0218ef7975596489f4a  '"$more" | shasum -a 256 -c -
+python -m unittest test_rtm_hop_source test_rtm_hop_links test_rtm_hop_direct test_rtm_hop_memory test_rtm_hop_trial test_rtm_hop_score test_rtm_hop_audit test_rtm_hop_features test_rtm_hop_recount
+python research/evaluations/rtm_hop_source.py "$hop" "$more" > "$work/structure.json"
+python research/evaluations/rtm_hop_links.py "$hop" "$more" > "$work/protocol.json"
+python research/evaluations/rtm_hop_audit.py "$hop" "$more"
+python research/evaluations/rtm_hop_trial.py "$hop" "$more" 0 > "$work/a.json"
+python research/evaluations/rtm_hop_trial.py "$hop" "$more" 1 > "$work/b.json"
+python research/evaluations/rtm_hop_score.py "$hop" "$more" "$work/a.json" "$work/b.json" > "$work/summary.json"
+python research/evaluations/rtm_hop_recount.py "$hop" "$more" "$work/a.json" "$work/b.json" "$work/summary.json"
+for file in structure protocol a b summary
+do
+    cmp "$work/$file.json" "$out/$file.json"
+done
+```
