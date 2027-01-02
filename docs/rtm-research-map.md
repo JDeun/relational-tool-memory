@@ -65,11 +65,11 @@
 | 과거 작업이 실제로 필요했는가 | [MemoryArena](https://arxiv.org/abs/2602.16313) · [공개 코드](https://github.com/ZexueHe/MemoryArena) | 현재 문장을 그대로 고정하고 과거의 실행 결과만 교체한다. 정답이 바뀌는 사례와 유지되는 사례가 모두 있어야 한다. 이전 정보를 지워도 맞는다면 세션 간 기억의 증거에서 제외한다. |
 | 자원을 어디서 절약하는가 | [Mixture-of-Depths](https://arxiv.org/abs/2404.02258) | 관계가 신뢰할 만할 때 남은 블록의 실제 연산을 줄일 수 있는지 본다. 직접 계산도 같은 조기 종료를 허용한다. 같은 입력과 출력량에서 절약한 연산보다 확인·기억 유지 비용이 크면 기각한다. |
 
-각 논문에서 영감을 받은 검사를 해당 논문의 구현 재현이나 공식 벤치마크 결과로 취급하지 않는다. 위 표는 향후 설계다.
+각 논문에서 영감을 받은 검사를 해당 논문의 구현 재현이나 공식 벤치마크 결과로 취급하지 않는다. [공개 요청과 합성 서비스에 대한 첫 결과](massive-transfer.md)를 함께 확인한다.
 
 ### 다음 공개 자료를 고른 이유
 
-Kulkarni 외의 [MASSIVE-Agents](https://aclanthology.org/2025.findings-emnlp.1099.pdf)는 52개 언어와 55개 함수에 대해 어떤 함수를 무슨 인수로 호출할지 평가한다. [데이터 허가](https://huggingface.co/datasets/AmazonScience/massive-agents/blob/b6156972182bdf34e68c5b5dfbfe6d30db82f104/LICENSE)는 CC BY 4.0이다. 이번에는 축약본의 [한국어](https://huggingface.co/datasets/AmazonScience/massive-agents/tree/b6156972182bdf34e68c5b5dfbfe6d30db82f104/massive-10k-converted-all-langs-fixed/ko-KR)와 [영어](https://huggingface.co/datasets/AmazonScience/massive-agents/tree/b6156972182bdf34e68c5b5dfbfe6d30db82f104/massive-10k-converted-all-langs-fixed/en-US) 파일의 버전·크기·식별자만 고정했다. 입력과 정답은 열지 않았다.
+Kulkarni 외의 [MASSIVE-Agents](https://aclanthology.org/2025.findings-emnlp.1099.pdf)는 52개 언어와 55개 함수에 대해 어떤 함수를 무슨 인수로 호출할지 평가한다. [데이터 허가](https://huggingface.co/datasets/AmazonScience/massive-agents/blob/b6156972182bdf34e68c5b5dfbfe6d30db82f104/LICENSE)는 CC BY 4.0이다. 선정 당시 축약본의 [한국어](https://huggingface.co/datasets/AmazonScience/massive-agents/tree/b6156972182bdf34e68c5b5dfbfe6d30db82f104/massive-10k-converted-all-langs-fixed/ko-KR)와 [영어](https://huggingface.co/datasets/AmazonScience/massive-agents/tree/b6156972182bdf34e68c5b5dfbfe6d30db82f104/massive-10k-converted-all-langs-fixed/en-US) 파일의 버전·크기·식별자만 고정했다. 그 뒤 [분리 절차와 결과](massive-transfer.md)를 공개했다.
 
 | 언어 | 파일 | 바이트 | Git blob |
 | --- | --- | ---: | --- |
@@ -87,3 +87,13 @@ Kulkarni 외의 [MASSIVE-Agents](https://aclanthology.org/2025.findings-emnlp.10
 같은 은닉 상태와 가중치에 정확히 같은 계산을 다시 하면 출력은 같다. 이를 계속 비교해 얻은 동점은 수학적 검산으로 한 번만 기록한다. 직접 계산이 내부 후보의 모든 연산을 같은 예산으로 그대로 수행할 수 있으면 해당 후보군에는 엄격한 정확도 우위가 없다. 그 경우 연구의 다음 질문은 어떤 중간 표현이 사라지기 전에 경험을 활용하면 이후의 추론이나 연산량이 바뀌는가이다.
 
 계산을 생략했다면 직접 계산에도 같은 생략을 허용한다. 캐시나 새로운 정보 접근이 한쪽에만 있다면 그 차이의 효과를 별도 표시한다. 직접 계산보다 앞서지 못한 구조를 비교 대상을 바꿔 통과시키지 않는다. 입력 최적화는 별도 항목이다. 모든 정확도·보존 기준을 통과한 뒤에만 실제 모델의 총시간과 전체 및 추가 피크 RSS를 잰다.
+
+## 다음 검증에서 바꿀 조건
+
+[MASSIVE-Agents 자체 평가](massive-transfer.md)의 가장 큰 제약은 개발 자료에서 봤던 값만 복사한 것이다. 정답 함수를 알려 줘도 266건 중 66건밖에 맞힐 수 없었다. 유사도 문턱을 다시 고르는 것으로 이 문제를 해결할 수 없다. 실제로 쓰기를 완전히 끈 사례도 없었다. 과거 값을 그대로 쓰는 경우, 새로 등장한 값을 발화의 어느 위치에서 가져와야 하는 경우, 이미 철회한 값을 쓰면 안 되는 경우를 분리해야 한다.
+
+다음 자료 후보는 [SGD 논문](https://arxiv.org/abs/1909.05855)과 [공개 저장소의 고정 버전](https://github.com/google-research-datasets/dstc8-schema-guided-dialogue/blob/e852981ae34990f4358979625854259302feaa78/README.md)이다. 모의 대화를 사람이 다듬었고, 발화 속 비범주형 인수 위치와 다중 턴 상태를 제공한다. [SGD-X](https://arxiv.org/abs/2110.06800)는 같은 의미의 서비스 설명을 여러 표현으로 바꿔서 문구에 기대는지 검사할 수 있다. 두 자료의 허가는 CC BY-SA 4.0이다. 현재는 문서와 버전까지만 확인했다.
+
+1. 개발 자료의 인수 값 자체가 아니라 어떤 표현과 위치가 어떤 역할을 하는지 학습한다. 새 값과 새 서비스에서 같은 예산을 받은 외부 위치 선택기, 가장 최근 발화, 대화 이력 전체를 사용하는 직접 계산과 비교한다. 서비스가 바뀌어도 후보를 동등하게 제공한다.
+2. 실제 대화의 수정 전후를 보존한다. 이전 값을 믿어야 하는 경우, 최신 값으로 대체해야 하는 경우, 둘 다 무효인 경우를 함께 검사한다. 원문에 나타나지 않는 정규화 값과 범주형 인수도 분모에서 임의로 제외하지 않는다. 위치 선택과 최종 상태 정확도를 구분한다.
+3. 정답 상태, 내부 동작 주석이나 미래 대화를 입력으로 노출하지 않는다. 점수보다 먼저 관측으로 해결 가능한 범위를 구한다. 원인을 구분할 수 없으면 직접 확인 가능한 행동 또는 보류를 비용과 함께 측정한다. 서비스의 누적 상태, 검증의 비용과 부작용을 별도 기록한다.
